@@ -407,7 +407,8 @@ function sunshine_modal_favorites_share_process() {
 	}
 	sunshine_add_rate_limit_attempt( 'favorites_share', HOUR_IN_SECONDS );
 
-	// For guests, attach sender info from the share form.
+	// Sender info only ever comes from the cleaned share form fields, never straight from the request.
+	unset( $post_data['guest_name'], $post_data['guest_email'] );
 	if ( ! is_user_logged_in() ) {
 		$post_data['guest_name']  = ! empty( $post_data['sender_name'] ) ? sanitize_text_field( $post_data['sender_name'] ) : '';
 		$post_data['guest_email'] = ! empty( $post_data['sender_email'] ) ? sanitize_email( $post_data['sender_email'] ) : '';
@@ -435,14 +436,30 @@ function sunshine_delete_favorite( $image_id ) {
 	update_post_meta( $image_id, 'favorite_count', $favorite_count );
 }
 
-function sunshine_create_guest_favorites_share_key() {
-	$favorite_ids = sunshine_get_session_favorite_ids();
+/**
+ * Make a share link key for the current customer's favorites, guest or logged in.
+ * The key holds the favorites as they are now and stops working after 30 days.
+ *
+ * @return string|false The key, or false when there is nothing to share.
+ */
+function sunshine_create_favorites_share_key() {
+	$favorite_ids = array();
+	foreach ( array_filter( (array) SPC()->customer->get_favorites(), 'sunshine_can_favorite_image' ) as $image ) {
+		$favorite_ids[] = $image->get_id();
+	}
 	if ( empty( $favorite_ids ) ) {
 		return false;
 	}
 	$key = wp_generate_password( 20, false );
 	set_transient( 'sunshine_shared_favorites_' . $key, $favorite_ids, 30 * DAY_IN_SECONDS );
 	return $key;
+}
+
+/**
+ * @deprecated 3.8.3 Use sunshine_create_favorites_share_key(), which works for guests and logged-in customers.
+ */
+function sunshine_create_guest_favorites_share_key() {
+	return sunshine_create_favorites_share_key();
 }
 
 /**
@@ -464,23 +481,6 @@ function sunshine_get_favorites_by_key( $key, $ids = true ) {
 		return false;
 	}
 
-	// Check registered users first.
-	$args  = array(
-		'meta_key'   => 'sunshine_favorite_key',
-		'meta_value' => $key,
-	);
-	$users = get_users( $args );
-	if ( ! empty( $users ) ) {
-		$customer = new SPC_Customer( $users[0]->ID );
-		if ( $ids ) {
-			$images = $customer->get_favorite_ids();
-		} else {
-			$images = $customer->get_favorites();
-		}
-		return $images;
-	}
-
-	// Check guest share transients.
 	$transient_ids = get_transient( 'sunshine_shared_favorites_' . $key );
 	if ( ! empty( $transient_ids ) && is_array( $transient_ids ) ) {
 		if ( $ids ) {

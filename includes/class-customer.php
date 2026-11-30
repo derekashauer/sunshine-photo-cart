@@ -3,7 +3,6 @@ class SPC_Customer extends WP_User {
 
 	private $favorite_ids = array();
 	private $favorites    = array();
-	private $favorite_key;
 	private $credits = 0;
 
 	public function __construct( $user_id ) {
@@ -17,9 +16,6 @@ class SPC_Customer extends WP_User {
 		}
 		if ( ! empty( $all_meta['sunshine_favorites'][0] ) ) {
 			$this->favorite_ids = maybe_unserialize( $all_meta['sunshine_favorites'][0] );
-		}
-		if ( ! empty( $all_meta['sunshine_favorite_key'][0] ) ) {
-			$this->favorite_key = $all_meta['sunshine_favorite_key'][0];
 		}
 		if ( ! empty( $all_meta['sunshine_credits'][0] ) ) {
 			$this->credits = $all_meta['sunshine_credits'][0];
@@ -217,6 +213,16 @@ class SPC_Customer extends WP_User {
 	}
 
 	/**
+	 * A share link key for this customer's favorites. Keys now expire after 30 days, so each call makes a new one.
+	 *
+	 * @deprecated 3.8.3 Use sunshine_create_favorites_share_key().
+	 * @return string|false
+	 */
+	public function get_favorite_key() {
+		return sunshine_create_favorites_share_key();
+	}
+
+	/**
 	 * Get the customer's favorite images.
 	 *
 	 * @return array|false An array of favorite image objects or false if no favorites.
@@ -374,19 +380,6 @@ class SPC_Customer extends WP_User {
 			$this->update_meta( 'favorites', '' );
 			SPC()->log( 'Customer ' . $this->get_id() . ' cleared favorites' );
 		}
-	}
-
-	/**
-	 * Get the customer's favorite key.
-	 *
-	 * @return string The customer's favorite key.
-	 */
-	public function get_favorite_key() {
-		if ( empty( $this->favorite_key ) ) {
-			$this->favorite_key = wp_generate_password( 20, false );
-			$this->update_meta( 'favorite_key', $this->favorite_key );
-		}
-		return $this->favorite_key;
 	}
 
 	/**

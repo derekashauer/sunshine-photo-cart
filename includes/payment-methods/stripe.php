@@ -3057,6 +3057,12 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 			return;
 		}
 
+		// Stripe sends the payment's secret back with the customer; without it anyone could act on an order by its payment ID.
+		if ( empty( $payment_intent_object['client_secret'] ) || ! hash_equals( (string) $payment_intent_object['client_secret'], $client_secret ) ) {
+			SPC()->log( 'Stripe payment return refused, client secret does not match: ' . $payment_intent_id );
+			return;
+		}
+
 		$order = $this->get_order_by_payment_intent( $payment_intent_id );
 		if ( ! $order || ! $order->exists() ) {
 			SPC()->log( 'Could not find order by payment intent in payment return: ' . $payment_intent_id );

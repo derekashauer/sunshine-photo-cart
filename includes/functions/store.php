@@ -228,26 +228,27 @@ function sunshine_multi_image_select_images_item() {
 
 	$hash      = ( ! empty( $_POST['ref'] ) ) ? sanitize_text_field( $_POST['ref'] ) : '';
 	$key       = ( isset( $_POST['key'] ) ) ? sanitize_text_field( $_POST['key'] ) : '';
-	$image_ids = ( ! empty( $_POST['selected_image_ids'] ) ) ? array_map( 'intval', $_POST['selected_image_ids'] ) : '';
+	$image_ids = ( ! empty( $_POST['selected_image_ids'] ) ) ? array_map( 'intval', (array) $_POST['selected_image_ids'] ) : array();
 
-	do_action( 'sunshine_multi_image_select_images_item', $image_ids, $hash, $key );
-
-	$image_data = array();
-	if ( ! empty( $image_ids ) ) {
-		foreach ( $image_ids as $image_id ) {
-			if ( $image_id <= 0 ) {
-				continue;
-			}
-			$image = sunshine_get_image( $image_id );
-			if ( ! $image->can_access() ) {
-				continue;
-			}
-			$image_data[] = array(
-				'id'  => $image->get_id(),
-				'url' => $image->get_image_url(),
-			);
+	// Only photos this visitor can open may be saved to a cart item.
+	$allowed_ids = array();
+	$image_data  = array();
+	foreach ( $image_ids as $image_id ) {
+		if ( $image_id <= 0 ) {
+			continue;
 		}
+		$image = sunshine_get_image( $image_id );
+		if ( ! $image->can_access() ) {
+			continue;
+		}
+		$allowed_ids[] = $image_id;
+		$image_data[]  = array(
+			'id'  => $image->get_id(),
+			'url' => $image->get_image_url(),
+		);
 	}
+
+	do_action( 'sunshine_multi_image_select_images_item', $allowed_ids, $hash, $key );
 	wp_send_json_success( $image_data );
 
 }

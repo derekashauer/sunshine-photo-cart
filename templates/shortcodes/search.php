@@ -10,7 +10,7 @@ if ( $gallery ) {
 ?>
 <form method="get" action="<?php echo esc_url( $action_url ); ?>" class="sunshine--form--fields" id="sunshine--search">
 	<div class="sunshine--form--field">
-		<input type="search" name="sunshine_search" id="sunshine--search--field" required="required" value="<?php echo esc_attr( ( isset( $_GET['sunshine_search'] ) ) ? sanitize_text_field( $_GET['sunshine_search'] ) : '' ); ?>" />
+		<input type="search" name="sunshine_search" id="sunshine--search--field" required="required" value="<?php echo esc_attr( ! empty( SPC()->frontend ) ? (string) SPC()->frontend->search_term : '' ); ?>" />
 	</div>
 	<div class="sunshine--form--field sunshine--form--field-submit">
 		<button type="submit" class="button sunshine--button"><?php echo esc_html( $label ); ?></button>
