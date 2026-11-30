@@ -990,11 +990,13 @@ function sunshine_oembed_response_data( $data, $post ) {
 	return $data;
 }
 
-add_action( 'pre_get_posts', 'sunshine_hide_gallery_lists' );
+add_action( 'pre_get_posts', 'sunshine_hide_gallery_lists', 999 );
 /**
  * Galleries have no WordPress list pages of their own (no archive), but WordPress still answers
  * ?post_type=sunshine-gallery with a list, a search or a feed of every gallery, private and
- * Direct URL ones included. Sunshine's own gallery lists don't use the main query, so it shows nothing.
+ * Direct URL ones included. Sunshine's own gallery lists don't use the main query, so galleries are
+ * taken out of it and any other post types in the same list stay. Runs late so it sees galleries
+ * other plugins add to the query.
  *
  * @param WP_Query $query The query.
  */
@@ -1002,8 +1004,15 @@ function sunshine_hide_gallery_lists( $query ) {
 	if ( is_admin() || ! $query->is_main_query() || $query->is_singular() || current_user_can( 'edit_sunshine_galleries' ) ) {
 		return;
 	}
-	if ( in_array( 'sunshine-gallery', (array) $query->get( 'post_type' ), true ) ) {
+	$post_types = (array) $query->get( 'post_type' );
+	if ( ! in_array( 'sunshine-gallery', $post_types, true ) ) {
+		return;
+	}
+	$post_types = array_values( array_diff( $post_types, array( 'sunshine-gallery' ) ) );
+	if ( empty( $post_types ) ) {
 		$query->set( 'post__in', array( 0 ) );
+	} else {
+		$query->set( 'post_type', $post_types );
 	}
 }
 

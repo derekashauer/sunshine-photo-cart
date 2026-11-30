@@ -213,6 +213,16 @@ class SPC_Customer extends WP_User {
 	}
 
 	/**
+	 * A share link key for this customer's favorites. Keys now expire after 30 days, so each call makes a new one.
+	 *
+	 * @deprecated 3.8.3 Use sunshine_create_favorites_share_key().
+	 * @return string|false
+	 */
+	public function get_favorite_key() {
+		return sunshine_create_favorites_share_key();
+	}
+
+	/**
 	 * Get the customer's favorite images.
 	 *
 	 * @return array|false An array of favorite image objects or false if no favorites.

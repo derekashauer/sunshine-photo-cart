@@ -456,6 +456,13 @@ function sunshine_create_favorites_share_key() {
 }
 
 /**
+ * @deprecated 3.8.3 Use sunshine_create_favorites_share_key(), which works for guests and logged-in customers.
+ */
+function sunshine_create_guest_favorites_share_key() {
+	return sunshine_create_favorites_share_key();
+}
+
+/**
  * Whether a value looks like a favorites share key: letters and numbers, never empty.
  * Keys come from wp_generate_password( 20, false ).
  *
