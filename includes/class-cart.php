@@ -2750,7 +2750,7 @@ class SPC_Cart {
 		if ( ! $notes_field || ! $this->is_checkout_field_visible( $notes_field, $data ) ) {
 			$data['customer_notes'] = '';
 		} elseif ( isset( $_POST['customer_notes'] ) ) {
-			$data['customer_notes'] = sanitize_textarea_field( $_POST['customer_notes'] );
+			$data['customer_notes'] = sanitize_textarea_field( wp_unslash( $_POST['customer_notes'] ) );
 		}
 
 		// The customer said their billing address is the same as where the order is going, so

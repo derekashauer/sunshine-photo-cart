@@ -20,6 +20,42 @@ function sunshine_gallery_image_ids_sql() {
 }
 
 /**
+ * Meta keys add-ons put on files that have no gallery as parent but must stay private:
+ * Digital Downloads zips and Video Sales videos.
+ *
+ * @return string[]
+ */
+function sunshine_private_attachment_meta_keys() {
+	return array( 'sunshine_download_zip', '_sunshine_hide_from_media_library' );
+}
+
+/**
+ * SQL subquery listing the IDs of those private add-on files.
+ *
+ * @return string
+ */
+function sunshine_private_attachment_ids_sql() {
+	global $wpdb;
+	$keys = "'" . implode( "','", array_map( 'esc_sql', sunshine_private_attachment_meta_keys() ) ) . "'";
+	return "SELECT sunshine_private_files.post_id FROM {$wpdb->postmeta} AS sunshine_private_files WHERE sunshine_private_files.meta_key IN ( {$keys} )";
+}
+
+/**
+ * Whether an attachment is one of those private add-on files.
+ *
+ * @param int $attachment_id Attachment ID.
+ * @return bool
+ */
+function sunshine_is_private_attachment( $attachment_id ) {
+	foreach ( sunshine_private_attachment_meta_keys() as $key ) {
+		if ( metadata_exists( 'post', $attachment_id, $key ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
  * SQL condition, for a comments query, that leaves out order logs and comments on gallery photos.
  *
  * @return string
@@ -70,6 +106,9 @@ function sunshine_rest_single_item_access( $response, $handler, $request ) {
 	if ( 'attachment' === $post->post_type && sunshine_rest_is_gallery_image( $post->ID ) && ! current_user_can( 'edit_post', $post->post_parent ) ) {
 		return sunshine_rest_forbidden();
 	}
+	if ( 'attachment' === $post->post_type && sunshine_is_private_attachment( $post->ID ) && ! current_user_can( 'edit_post', $post->ID ) ) {
+		return sunshine_rest_forbidden();
+	}
 	return $response;
 }
 
@@ -102,6 +141,7 @@ function sunshine_rest_attachment_where( $where, $query ) {
 	global $wpdb;
 	if ( $query->get( 'sunshine_hide_gallery_images' ) ) {
 		$where .= " AND {$wpdb->posts}.ID NOT IN ( " . sunshine_gallery_image_ids_sql() . ' )';
+		$where .= " AND {$wpdb->posts}.ID NOT IN ( " . sunshine_private_attachment_ids_sql() . ' )';
 	}
 	return $where;
 }

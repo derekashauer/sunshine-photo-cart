@@ -990,6 +990,44 @@ function sunshine_oembed_response_data( $data, $post ) {
 	return $data;
 }
 
+add_action( 'pre_get_posts', 'sunshine_hide_gallery_lists' );
+/**
+ * Galleries have no WordPress list pages of their own (no archive), but WordPress still answers
+ * ?post_type=sunshine-gallery with a list, a search or a feed of every gallery, private and
+ * Direct URL ones included. Sunshine's own gallery lists don't use the main query, so it shows nothing.
+ *
+ * @param WP_Query $query The query.
+ */
+function sunshine_hide_gallery_lists( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || $query->is_singular() || current_user_can( 'edit_sunshine_galleries' ) ) {
+		return;
+	}
+	if ( in_array( 'sunshine-gallery', (array) $query->get( 'post_type' ), true ) ) {
+		$query->set( 'post__in', array( 0 ) );
+	}
+}
+
+add_filter( 'wpseo_frontend_presenters', 'sunshine_yoast_hide_locked_images' );
+/**
+ * Yoast SEO puts a locked gallery's cover or photo in its share tags and schema, even while
+ * Sunshine shows the password, email or login screen. Leave those out until the visitor gets in.
+ *
+ * @param array $presenters Yoast's presenter objects.
+ * @return array
+ */
+function sunshine_yoast_hide_locked_images( $presenters ) {
+	if ( ! is_singular() || sunshine_can_show_outside_sunshine( get_queried_object() ) ) {
+		return $presenters;
+	}
+	foreach ( $presenters as $i => $presenter ) {
+		$class = get_class( $presenter );
+		if ( '\\Image_Presenter' === substr( $class, -16 ) || '\\Schema_Presenter' === substr( $class, -17 ) ) {
+			unset( $presenters[ $i ] );
+		}
+	}
+	return $presenters;
+}
+
 /*
  * Gallery save steps. They run on every save, not only on the gallery screen, so a gallery made
  * or changed anywhere else (the Connect API, WP-CLI, AI tools, imports) gets the same password

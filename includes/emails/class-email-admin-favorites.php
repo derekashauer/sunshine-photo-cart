@@ -34,7 +34,7 @@ class SPC_Email_Admin_Favorites extends SPC_Email {
 
 		// Generate a favorites URL for the admin to view.
 		if ( SPC()->customer->is_guest() ) {
-			$share_key     = sunshine_create_guest_favorites_share_key();
+			$share_key     = sunshine_create_favorites_share_key();
 			$favorites_url = add_query_arg( 'favorites_key', $share_key, sunshine_get_page_permalink( 'favorites' ) );
 		} else {
 			$favorites_url = admin_url( 'edit.php?post_type=sunshine-gallery&page=sunshine-customers&customer=' . SPC()->customer->ID );

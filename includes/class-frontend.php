@@ -190,6 +190,10 @@ class SPC_Frontend {
 
 		// Check by post type
 		if ( is_attachment() ) {
+			// Add-on files like download zips and paid videos have no page of their own.
+			if ( sunshine_is_private_attachment( $post->ID ) && ! current_user_can( 'edit_post', $post->ID ) ) {
+				$this->die();
+			}
 			if ( $post->post_parent ) {
 				$parent = get_post( $post->post_parent );
 				if ( get_post_type( $parent ) == 'sunshine-gallery' ) {
@@ -265,12 +269,13 @@ class SPC_Frontend {
 			}
 		}
 
-		if ( is_sunshine_page( 'favorites' ) && isset( $_GET['key'] ) && sunshine_is_favorites_key( $_GET['key'] ) ) {
-			SPC()->session->set( 'favorite_key', sanitize_text_field( $_GET['key'] ) );
+		// A shared favorites link lets this visitor open those photos until the link expires.
+		if ( is_sunshine_page( 'favorites' ) && isset( $_GET['favorites_key'] ) && sunshine_is_favorites_key( $_GET['favorites_key'] ) ) {
+			SPC()->session->set( 'favorite_key', sanitize_text_field( $_GET['favorites_key'] ) );
 		}
 
 		if ( isset( $_GET['sunshine_search'] ) ) {
-			$this->search_term = sanitize_text_field( $_GET['sunshine_search'] );
+			$this->search_term = sanitize_text_field( wp_unslash( $_GET['sunshine_search'] ) );
 			$args              = array(
 				's' => $this->search_term,
 			);

@@ -38,12 +38,7 @@ class SPC_Email_Custom_Favorites extends SPC_Email {
 			$this->set_subject( $this->get_subject() );
 		}
 
-		// Generate favorites URL — use transient key for guests, user meta key for logged-in.
-		if ( SPC()->customer->is_guest() ) {
-			$share_key = sunshine_create_guest_favorites_share_key();
-		} else {
-			$share_key = SPC()->customer->get_favorite_key();
-		}
+		$share_key = sunshine_create_favorites_share_key();
 
 		$args = array(
 			'favorites'     => SPC()->customer->get_favorites(),

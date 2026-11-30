@@ -244,6 +244,14 @@ Security is important to us. Please report security bugs through the [Patchstack
 == Changelog ==
 
 = 3.8.3 =
+* Security: A shared favorites link now stops working after 30 days, for logged-in customers too. Each share makes its own link with the favorites as they were when shared. Old share links from logged-in customers, and the older ?key= link, no longer work
+* Security: Locked photos can no longer be added to a package or multi-image product in the cart
+* Security: WordPress's own gallery lists and feeds (?post_type=sunshine-gallery) no longer list galleries to visitors
+* Security: Digital Downloads zips and Video Sales videos are no longer listed in the WordPress REST API or reachable as attachment pages
+* Security: Yoast SEO no longer shows a locked gallery's cover photo or photo in its share tags and schema
+* Security: The favorites share email only uses the sender name from the share form
+* Security: The Stripe payment return page now checks the payment's secret
+* Fix: Gallery search words and checkout notes no longer show added backslashes
 * Security: New entries in Sunshine's log files (the debug log and the error log), and the lines Sunshine adds to the WordPress debug log, now hide most of each email address, so a log sent to support doesn't show customers' emails. A few letters are kept as a hint of whose it is: derek@example.com shows as d***k@e***.com
 * Security: On block themes (or with the Alternate integration setting on), text a customer types (order notes, addresses, gallery search words) always shows as plain text on order and search pages and is never run as a shortcode. Checkout also ignores a note when the Notes field is turned off
 * Fix: Sites updating from Sunshine 2 could get stuck with the "needs the database to be updated" notice. If the update steps weren't finished on the first visit to the update page, later visits showed only the changelog. The steps now show until the update is done
