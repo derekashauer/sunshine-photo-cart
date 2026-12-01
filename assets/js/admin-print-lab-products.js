@@ -324,7 +324,9 @@ jQuery( function( $ ) {
 		if ( $all.length && ! shown ) {
 			section.$rows.append( messageRow( section, strings.no_match ).addClass( 'sunshine-plp-nomatch' ) );
 		}
-		section.$checkAll.prop( 'hidden', ! $all.length );
+		// A short list needs no find box, and one row needs no "check all".
+		section.$filter.closest( '.sunshine-plp-filter' ).prop( 'hidden', $all.length <= 8 );
+		section.$checkAll.prop( 'hidden', $all.length < 2 ).text( typed ? strings.check_shown : strings.check_all );
 	}
 
 	$groups.on( 'input', '.sunshine-plp-filter-input', function() {
@@ -364,7 +366,7 @@ jQuery( function( $ ) {
 		var rows = ready ? list.reduce( function( count, section ) {
 			return count + section.$rows.find( 'tr' ).not( '.sunshine-plp-empty, .is-added' ).length;
 		}, 0 ) : 0;
-		$everything.prop( 'hidden', ! ready || ! rows || ( ! markup && rows > CHECK_ALL_LIMIT ) );
+		$everything.prop( 'hidden', ! ready || ! rows || ( ! markup && rows > CHECK_ALL_LIMIT ) ).text( strings.check_everything.replace( '%d', rows ) );
 	}
 
 	$everything.on( 'click', function() {
