@@ -403,6 +403,24 @@ spc_plp_check(
 spc_plp_check( 'the product is in it', $term && has_term( $term->term_id, 'sunshine-product-category', $first['data']['product_id'] ) );
 $reply = spc_plp_ajax( 'create', array_merge( $base, array( 'category' => 'new' ) ) );
 spc_plp_check( 'a new category needs a name', false === $reply['success'] );
+$slug_name = 'PLP Slug ' . wp_generate_password( 4, false );
+$similar   = wp_insert_term( 'PLP Something & ' . $slug_name, 'sunshine-product-category', array( 'slug' => sanitize_title( $slug_name ) ) );
+$GLOBALS['spc_plp']['terms'][] = $similar['term_id'];
+$reply     = spc_plp_ajax(
+	'create',
+	array_merge(
+		$base,
+		array(
+			'category'     => 'new',
+			'new_category' => $slug_name,
+		)
+	)
+);
+$made_term = get_term_by( 'name', $slug_name, 'sunshine-product-category' );
+if ( $made_term ) {
+	$GLOBALS['spc_plp']['terms'][] = $made_term->term_id;
+}
+spc_plp_check( 'a new category whose name is another one\'s slug gets its own category', $made_term && (int) $made_term->term_id !== (int) $similar['term_id'] && (int) $reply['data']['category'] === (int) $made_term->term_id );
 $orphan = 'PLP orphan ' . wp_generate_password( 4, false );
 spc_plp_ajax(
 	'create',

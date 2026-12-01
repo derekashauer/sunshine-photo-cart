@@ -218,7 +218,10 @@ function sunshine_create_print_lab_product( $lab_id, $args ) {
 	$category = absint( $args['category'] );
 	$new_name = trim( (string) $args['new_category'] );
 	if ( '' !== $new_name ) {
-		$term = term_exists( $new_name, 'sunshine-product-category' );
+		// By name only: term_exists() also matches a slug, which would put "Wall Art" into an
+		// existing "Canvas & Wall Art" whose slug is wall-art.
+		$term = get_term_by( 'name', $new_name, 'sunshine-product-category' );
+		$term = $term ? array( 'term_id' => $term->term_id ) : false;
 		if ( ! $term ) {
 			$term = wp_insert_term( $new_name, 'sunshine-product-category' );
 			if ( is_wp_error( $term ) && 'term_exists' === $term->get_error_code() ) {
