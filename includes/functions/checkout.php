@@ -326,10 +326,35 @@ function sunshine_checkout_scripts() {
 
 		sunshine_state_change_security = '<?php echo esc_js( wp_create_nonce( 'sunshine-checkout-update-state' ) ); ?>';
 
+		// Changing the country redraws the address fields from what was last saved (or the
+		// customer's profile), so anything typed since would be lost or swapped back. Copy what
+		// was typed into the new fields, except the country and state, which belong to the new
+		// country.
+		function sunshine_checkout_address_values( $section, type ) {
+			var values = {};
+			$section.find( 'input, select, textarea' ).each( function() {
+				var name = $( this ).attr( 'name' );
+				if ( name && 0 === name.indexOf( type + '_' ) && type + '_country' !== name && type + '_state' !== name && ! $( this ).is( ':checkbox, :radio' ) ) {
+					values[ name ] = $( this ).val();
+				}
+			} );
+			return values;
+		}
+
+		function sunshine_checkout_restore_address_values( $section, values ) {
+			$.each( values, function( name, value ) {
+				var $field = $section.find( '[name="' + name + '"]' );
+				if ( $field.length ) {
+					$field.val( value ).closest( '.sunshine--checkout--field' ).addClass( 'filled' );
+				}
+			} );
+		}
+
 		$( document ).on( 'change', 'select[name="shipping_country"]', function(){
 			console.log( 'changing shipping country' );
 			sunshine_checkout_updating();
 			var sunshine_selected_shipping_country = $( this ).val();
+			var sunshine_shipping_values = sunshine_checkout_address_values( $( '#sunshine--checkout--shipping' ), 'shipping' );
 			var sunshine_selected_shipping_country_required;
 			if ( $( this ).prop( 'required' ) ) {
 				sunshine_selected_shipping_country_required = true;
@@ -349,6 +374,7 @@ function sunshine_checkout_scripts() {
 						if ( output ) {
 							$( '#sunshine--checkout--shipping .sunshine--form--fields' ).html( '' );
 							$( '#sunshine--checkout--shipping .sunshine--form--fields' ).html( output );
+							sunshine_checkout_restore_address_values( $( '#sunshine--checkout--shipping' ), sunshine_shipping_values );
 							//sunshine_mark_filled();
 						}
 						$( document ).trigger( 'sunshine_shipping_country_change', [ sunshine_selected_shipping_country ] );
@@ -366,6 +392,7 @@ function sunshine_checkout_scripts() {
 			console.log( 'changing billing country' );
 			sunshine_checkout_updating();
 			var sunshine_selected_billing_country = $( this ).val();
+			var sunshine_billing_values = sunshine_checkout_address_values( $( '#sunshine--checkout--billing' ), 'billing' );
 			var sunshine_selected_billing_country_required;
 			if ( $( this ).prop( 'required' ) ) {
 				sunshine_selected_billing_country_required = true;
@@ -392,6 +419,7 @@ function sunshine_checkout_scripts() {
 							} else {
 								$( '#sunshine--checkout--billing .sunshine--form--fields' ).append( output );
 							}
+							sunshine_checkout_restore_address_values( $( '#sunshine--checkout--billing' ), sunshine_billing_values );
 						}
 						$( document ).trigger( 'sunshine_billing_country_change', [ sunshine_selected_billing_country ] );
 						sunshine_checkout_updating_done();
