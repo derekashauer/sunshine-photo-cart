@@ -31,8 +31,7 @@
 
 /* Products, each opening to its sizes */
 .sunshine-plp-groups { display: flex; flex-direction: column; gap: 10px; }
-.sunshine-plp-group { background: #FFF; border-radius: 8px; box-shadow: 0 1px 4px rgb(18 25 97 / 8%); border-left: 4px solid transparent; }
-.sunshine-plp-group.has-checked { border-left-color: var(--accent); }
+.sunshine-plp-group { background: #FFF; border-radius: 8px; box-shadow: 0 1px 4px rgb(18 25 97 / 8%); }
 #sunshine-plp .sunshine-plp-group-heading { margin: 0; font-size: 15px; }
 #sunshine-plp .sunshine-plp-group-head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 16px 20px; border: 0; background: none; text-align: left; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--strong); border-radius: 8px; }
 #sunshine-plp .sunshine-plp-group-head:hover { background: var(--lightest); }
@@ -85,7 +84,7 @@
 
 /* Side panel */
 .sunshine-plp-side { position: sticky; top: 48px; }
-.sunshine-plp-card { background: #FFF; border-radius: 8px; box-shadow: 0 1px 4px rgb(18 25 97 / 8%); padding: 22px 22px 18px; border-top: 4px solid var(--accent); }
+.sunshine-plp-card { background: #FFF; border-radius: 8px; box-shadow: 0 1px 4px rgb(18 25 97 / 8%); padding: 22px 22px 18px; }
 #sunshine-plp .sunshine-plp-card h2 { margin: 0 0 4px; font-size: 17px; color: var(--strong); }
 #sunshine-plp .sunshine-plp-total { margin: 0 0 10px; color: var(--medium); }
 #sunshine-plp .sunshine-plp-picked { margin: 0 0 18px; padding: 0; }

@@ -233,7 +233,7 @@ jQuery( function( $ ) {
 	function loadSection( section ) {
 		section.state = 'loading';
 		section.$rows.empty().append( messageRow( section, strings.loading ) );
-		section.$checkAll.prop( 'hidden', true );
+		section.$checkAll.prop( 'disabled', true );
 		request( 'items', { group: section.id, group_name: section.name } ).done( function( reply ) {
 			section.state = 'loaded';
 			section.$rows.empty();
@@ -333,9 +333,10 @@ jQuery( function( $ ) {
 		if ( $all.length && ! shown ) {
 			section.$rows.append( messageRow( section, strings.no_match ).addClass( 'sunshine-plp-nomatch' ) );
 		}
-		// A short list needs no find box, and one row needs no "check all".
+		// A short list needs no find box. "Check all" stays in place and turns off when it has
+		// nothing to do, so the row doesn't jump around.
 		section.$filter.closest( '.sunshine-plp-filter' ).prop( 'hidden', $all.length <= 8 );
-		section.$checkAll.prop( 'hidden', $all.length < 2 ).text( typed ? strings.check_shown : strings.check_all );
+		section.$checkAll.prop( 'disabled', adding || ! shownUnchecked( section ).length ).text( typed ? strings.check_shown : strings.check_all );
 	}
 
 	$groups.on( 'input', '.sunshine-plp-filter-input', function() {
@@ -378,8 +379,8 @@ jQuery( function( $ ) {
 		var left = ready ? list.reduce( function( count, section ) {
 			return count + section.$rows.find( 'tr' ).not( '.sunshine-plp-empty, .is-added, .is-checked' ).length;
 		}, 0 ) : 0;
-		ready = ready && left > 0;
-		$everything.prop( 'hidden', ! ready || ! rows || ( ! markup && rows > CHECK_ALL_LIMIT ) ).text( strings.check_everything.replace( '%d', rows ) );
+		// Shown once the catalog allows it, then turned off (not hidden) when everything is checked.
+		$everything.prop( 'hidden', ! ready || ! rows || ( ! markup && rows > CHECK_ALL_LIMIT ) ).prop( 'disabled', adding || ! left ).text( strings.check_everything.replace( '%d', rows ) );
 	}
 
 	$everything.on( 'click', function() {
@@ -423,6 +424,19 @@ jQuery( function( $ ) {
 		}
 		value = parseFloat( value.replace( /[^0-9.\-]/g, '' ) );
 		return isNaN( value ) ? null : value;
+	}
+
+	// An amount field takes only numbers and the store's decimal mark; anything else typed or
+	// pasted is dropped where it lands.
+	function onlyAmount( input ) {
+		var keep = new RegExp( '[^0-9\\' + ( config.decimal || '.' ) + ']', 'g' );
+		var before = input.value;
+		var after = before.replace( keep, '' );
+		if ( after !== before ) {
+			var caret = before.slice( 0, input.selectionStart ).replace( keep, '' ).length;
+			input.value = after;
+			input.setSelectionRange( caret, caret );
+		}
 	}
 
 	function writeAmount( value ) {
@@ -591,6 +605,7 @@ jQuery( function( $ ) {
 
 	// A typed price is the photographer's, so the rule leaves it alone.
 	$groups.on( 'input', '.sunshine-plp-price input', function() {
+		onlyAmount( this );
 		$( this ).data( 'typed', '' !== $.trim( $( this ).val() ) );
 		update();
 	} );
@@ -610,6 +625,9 @@ jQuery( function( $ ) {
 		update();
 	} );
 
+	$amount.on( 'input', function() {
+		onlyAmount( this );
+	} );
 	$rules.add( $amount ).add( $round ).on( 'input change', function() {
 		checkedRows().each( function() {
 			fillPrice( $( this ) );
@@ -635,9 +653,8 @@ jQuery( function( $ ) {
 		$picked.empty();
 		allSections().forEach( function( section ) {
 			var count = section.$rows.find( 'tr.is-checked' ).not( '.is-added' ).length;
-			section.$el.toggleClass( 'has-checked', count > 0 );
 			if ( 'loaded' === section.state ) {
-				section.$checkAll.prop( 'hidden', section.$rows.find( 'tr' ).not( '.sunshine-plp-empty' ).length < 2 || ! shownUnchecked( section ).length );
+				section.$checkAll.prop( 'disabled', adding || ! shownUnchecked( section ).length );
 			}
 			section.$el.find( '.sunshine-plp-group-badge' ).text( count ? strings.group_checked.replace( '%d', count ) : '' );
 			if ( count ) {
