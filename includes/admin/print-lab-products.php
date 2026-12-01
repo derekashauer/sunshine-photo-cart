@@ -87,7 +87,6 @@ function sunshine_print_lab_products_scripts( $hook ) {
 			'has_category' => is_callable( isset( $labs[ $lab_id ]['products']['categories'] ) ? $labs[ $lab_id ]['products']['categories'] : null ) && is_callable( isset( $labs[ $lab_id ]['products']['category'] ) ? $labs[ $lab_id ]['products']['category'] : null ),
 			'decimals'     => (int) apply_filters( 'sunshine_format_amount_decimals', 2, 0 ),
 			'decimal'      => (string) SPC()->get_option( 'currency_decimal_separator' ),
-			'money'        => html_entity_decode( wp_strip_all_tags( sunshine_currency_filter( '%s' ) ), ENT_QUOTES, 'UTF-8' ),
 			'products_url' => admin_url( 'edit.php?post_type=sunshine-product' ),
 			'strings'      => array(
 				'loading'        => __( 'Loading...', 'sunshine-photo-cart' ),
@@ -106,6 +105,8 @@ function sunshine_print_lab_products_scripts( $hook ) {
 				'progress'       => __( 'Adding %1$d of %2$d...', 'sunshine-photo-cart' ),
 				'added'          => __( 'Added', 'sunshine-photo-cart' ),
 				'edit'           => __( 'Edit', 'sunshine-photo-cart' ),
+				/* translators: %1$d: products added, %2$d: products that could not be added */
+				'some_failed'    => __( '%1$d added, %2$d could not be added. See the notes in red.', 'sunshine-photo-cart' ),
 				'done'           => __( 'Done. See your products', 'sunshine-photo-cart' ),
 			),
 		)
@@ -410,8 +411,9 @@ function sunshine_print_lab_products_ajax_create() {
 			wp_send_json_error( array( 'message' => __( 'Type a name for the new category.', 'sunshine-photo-cart' ) ) );
 		}
 		// Each product is its own request, so the first one makes the category and the rest find it.
-		$term = term_exists( $name, 'sunshine-product-category' );
-		if ( ! $term ) {
+		$term     = term_exists( $name, 'sunshine-product-category' );
+		$new_term = ! $term;
+		if ( $new_term ) {
 			$term = wp_insert_term( $name, 'sunshine-product-category' );
 		}
 		if ( is_wp_error( $term ) ) {
@@ -433,6 +435,10 @@ function sunshine_print_lab_products_ajax_create() {
 		)
 	);
 	if ( is_wp_error( $product_id ) ) {
+		// A category made for a product that couldn't be made would be left empty.
+		if ( ! empty( $new_term ) ) {
+			wp_delete_term( $category, 'sunshine-product-category' );
+		}
 		sunshine_print_lab_products_send( $product_id );
 	}
 

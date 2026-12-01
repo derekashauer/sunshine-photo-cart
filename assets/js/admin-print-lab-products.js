@@ -32,6 +32,8 @@ jQuery( function( $ ) {
 	var currentGroup = '';
 	var choiceList = [];
 	var costVersion = 0;
+	var groupsVersion = 0;
+	var itemsVersion = 0;
 	var costQueue = [];
 	var costBusy = false;
 	var adding = false;
@@ -73,10 +75,16 @@ jQuery( function( $ ) {
 	}
 
 	function findGroups( data ) {
+		var version = ++groupsVersion;
 		showStatus( strings.loading );
 		$groups.empty();
 		request( 'groups', data ).done( function( reply ) {
+			// A newer search was sent while this one was on its way.
+			if ( version !== groupsVersion ) {
+				return;
+			}
 			showStatus( '' );
+			$groups.empty();
 			if ( ! reply.groups || ! reply.groups.length ) {
 				showStatus( strings.no_results );
 				return;
@@ -85,7 +93,11 @@ jQuery( function( $ ) {
 				var $button = $( '<button type="button">' ).text( group.name ).data( 'group', group );
 				$groups.append( $( '<li>' ).append( $button ) );
 			} );
-		} ).fail( showStatus );
+		} ).fail( function( message ) {
+			if ( version === groupsVersion ) {
+				showStatus( message );
+			}
+		} );
 	}
 
 	function search() {
@@ -122,6 +134,7 @@ jQuery( function( $ ) {
 	/* One product's sizes */
 
 	function openGroup( group ) {
+		var version = ++itemsVersion;
 		currentGroup = String( group.id );
 		costVersion++;
 		costQueue = [];
@@ -132,7 +145,13 @@ jQuery( function( $ ) {
 		showStatus( strings.loading );
 
 		request( 'items', { group: currentGroup, group_name: group.name } ).done( function( reply ) {
+			// Another product was picked while this one loaded.
+			if ( version !== itemsVersion ) {
+				return;
+			}
 			showStatus( '' );
+			$rows.empty();
+			$choices.empty();
 			if ( ! reply.items.length ) {
 				showStatus( strings.no_items );
 				return;
@@ -153,7 +172,11 @@ jQuery( function( $ ) {
 			} );
 			$group.show();
 			updateAddButton();
-		} ).fail( showStatus );
+		} ).fail( function( message ) {
+			if ( version === itemsVersion ) {
+				showStatus( message );
+			}
+		} );
 	}
 
 	function itemRow( item ) {
@@ -346,9 +369,9 @@ jQuery( function( $ ) {
 	} );
 
 	$choices.on( 'change', 'select', function() {
+		// A request still on its way finishes and is thrown away; only one runs at a time.
 		costVersion++;
 		costQueue = [];
-		costBusy = false;
 		checkedRows().each( function() {
 			askCost( $( this ) );
 		} );
@@ -368,6 +391,14 @@ jQuery( function( $ ) {
 	} );
 
 	/* Adding */
+
+	// While products are added, nothing that goes into them can change.
+	function lockForm( locked ) {
+		$choices.find( 'select' ).add( $rule ).add( $amount ).add( $round ).add( $productCategory ).add( $newCategory ).add( $taxable ).add( $groups.find( 'button' ) ).add( $searchButton ).add( $category ).prop( 'disabled', locked );
+		$rows.find( 'tr' ).filter( function() {
+			return ! $( this ).data( 'added' );
+		} ).find( 'input' ).prop( 'disabled', locked );
+	}
 
 	function updateAddButton() {
 		var count = checkedRows().length;
@@ -402,42 +433,64 @@ jQuery( function( $ ) {
 		$add.prop( 'disabled', true );
 		var total = rows.length;
 		var done = 0;
+		var failed = 0;
 		var choices = chosen();
 		var group = currentGroup;
+		var category = $productCategory.val();
+		var newCategory = $newCategory.val();
+		var taxable = $taxable.is( ':checked' ) ? 1 : '';
+		var jobs = rows.map( function( $row ) {
+			return {
+				$row: $row,
+				item: $row.data( 'item' ),
+				name: $row.find( '.sunshine-plp-name' ).val(),
+				price: $row.find( '.sunshine-plp-price input' ).val()
+			};
+		} );
+		lockForm( true );
 
 		function next() {
-			if ( ! rows.length ) {
+			if ( ! jobs.length ) {
 				adding = false;
+				lockForm( false );
 				updateAddButton();
-				$addStatus.empty().append( $( '<a>' ).attr( 'href', config.products_url ).text( strings.done ) );
+				var $link = $( '<a>' ).attr( 'href', config.products_url ).text( strings.done );
+				$addStatus.empty();
+				if ( failed ) {
+					$addStatus.append( $( '<span class="sunshine-plp-error">' ).text( strings.some_failed.replace( '%1$d', total - failed ).replace( '%2$d', failed ) ), ' ' );
+				}
+				$addStatus.append( $link );
 				return;
 			}
-			var $row = rows.shift();
+			var job = jobs.shift();
+			var $row = job.$row;
 			$row.find( '.sunshine-plp-price .sunshine-plp-error' ).remove();
 			$addStatus.text( strings.progress.replace( '%1$d', done + 1 ).replace( '%2$d', total ) );
 			request( 'create', {
 				group: group,
-				item: $row.data( 'item' ),
+				item: job.item,
 				choices: choices,
-				name: $row.find( '.sunshine-plp-name' ).val(),
-				price: $row.find( '.sunshine-plp-price input' ).val(),
-				category: $productCategory.val(),
-				new_category: $newCategory.val(),
-				taxable: $taxable.is( ':checked' ) ? 1 : ''
+				name: job.name,
+				price: job.price,
+				category: category,
+				new_category: newCategory,
+				taxable: taxable
 			} ).done( function( reply ) {
-				var $check = $row.find( 'input[type="checkbox"]' );
-				$check.prop( 'disabled', true );
-				$row.find( 'input[type="text"]' ).prop( 'readonly', true );
+				$row.data( 'added', true );
+				$row.find( 'input' ).prop( 'disabled', true );
 				$row.find( '.sunshine-plp-price' ).append(
-					$( '<small class="sunshine-plp-added">' ).text( strings.added + ' ' ).append( $( '<a target="_blank">' ).attr( 'href', reply.edit_url ).text( strings.edit ) )
+					$( '<small class="sunshine-plp-added">' ).text( strings.added ),
+					$( '<small>' ).append( $( '<a target="_blank">' ).attr( 'href', reply.edit_url ).text( strings.edit ) )
 				);
 				// A new category was made with the first product, so the rest go in it too.
-				if ( 'new' === $productCategory.val() && reply.category ) {
-					$productCategory.find( 'option[value="new"]' ).before( $( '<option>' ).val( reply.category ).text( $.trim( $newCategory.val() ) ) );
-					$productCategory.val( String( reply.category ) );
+				if ( 'new' === category && reply.category ) {
+					category = String( reply.category );
+					$productCategory.find( 'option[value="new"]' ).before( $( '<option>' ).val( category ).text( $.trim( newCategory ) ) );
+					$productCategory.val( category );
 					$newCategory.hide().val( '' );
 				}
 			} ).fail( function( message ) {
+				failed++;
 				$row.find( '.sunshine-plp-price' ).append( $( '<small class="sunshine-plp-error">' ).text( message ) );
 			} ).always( function() {
 				done++;

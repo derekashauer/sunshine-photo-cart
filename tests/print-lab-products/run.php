@@ -336,6 +336,20 @@ spc_plp_check( 'the next product goes in the same new category, not a second cop
 spc_plp_check( 'the product is in it', $term && has_term( $term->term_id, 'sunshine-product-category', $first['data']['product_id'] ) );
 $reply = spc_plp_ajax( 'create', array_merge( $base, array( 'category' => 'new' ) ) );
 spc_plp_check( 'a new category needs a name', false === $reply['success'] );
+$orphan = 'PLP orphan ' . wp_generate_password( 4, false );
+spc_plp_ajax(
+	'create',
+	array_merge(
+		$base,
+		array(
+			'item'         => 'f-16x20',
+			'choices'      => array( 'color' => 'black' ),
+			'category'     => 'new',
+			'new_category' => $orphan,
+		)
+	)
+);
+spc_plp_check( 'a new category is not left empty when its product is refused', ! get_term_by( 'name', $orphan, 'sunshine-product-category' ) );
 
 // A store using a comma for cents types 12,50.
 $comma = function () {
