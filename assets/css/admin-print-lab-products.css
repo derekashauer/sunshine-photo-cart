@@ -44,6 +44,13 @@
 .sunshine-plp-group-body { padding: 0 20px 20px 54px; }
 
 /* Options */
+.sunshine-plp-category-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 0 0 14px; }
+#sunshine-plp .sunshine-plp-category-pick label { display: block; font-weight: 600; color: var(--strong); }
+#sunshine-plp .sunshine-plp-category-pick label[hidden] { display: none; }
+#sunshine-plp .sunshine-plp-category-pick select,
+#sunshine-plp .sunshine-plp-category-pick input { display: block; width: 100%; max-width: none; height: 40px; margin: 6px 0 0; border: 1px solid var(--medium-light); border-radius: 6px; font-weight: normal; }
+#sunshine-plp .sunshine-plp-category-pick select:focus,
+#sunshine-plp .sunshine-plp-category-pick input:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); outline: none; }
 .sunshine-plp-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 0 0 14px; }
 .sunshine-plp-options:empty { display: none; }
 #sunshine-plp .sunshine-plp-options-note { grid-column: 1 / -1; margin: 0; color: var(--medium); }

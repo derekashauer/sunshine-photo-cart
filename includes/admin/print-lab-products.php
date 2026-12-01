@@ -120,7 +120,8 @@ function sunshine_print_lab_products_scripts( $hook ) {
 				'none_checked'       => $sizes ? __( 'Check the sizes you want to sell.', 'sunshine-photo-cart' ) : __( 'Check the products you want to sell.', 'sunshine-photo-cart' ),
 				'needs_price'        => __( 'Every checked row needs a name and a price.', 'sunshine-photo-cart' ),
 				'needs_markup'       => __( 'Every checked row needs a name and a markup.', 'sunshine-photo-cart' ),
-				'needs_category'     => __( 'Type a name for the new category.', 'sunshine-photo-cart' ),
+				/* translators: %s: a product's name, such as Stretched canvas */
+				'needs_category'     => __( 'Type a name for the new category for %s.', 'sunshine-photo-cart' ),
 				/* translators: %1$s: an example cost, %2$s: the price it would sell for */
 				'example'            => __( 'Example: a %1$s cost sells for %2$s.', 'sunshine-photo-cart' ),
 				/* translators: %1$d: products made so far, %2$d: products to make */
@@ -155,7 +156,6 @@ function sunshine_print_lab_products_page() {
 	$products     = $lab['products'];
 	$lab_name     = ! empty( $lab['name'] ) ? $lab['name'] : $lab_id;
 	$categories   = sunshine_get_product_categories();
-	$default      = sunshine_get_default_product_category();
 	$price_levels = sunshine_get_price_levels();
 	$pricing      = sunshine_get_print_lab_pricing( $lab );
 	$sizes        = empty( $products['item_label'] );
@@ -226,6 +226,19 @@ function sunshine_print_lab_products_page() {
 							</button>
 						</h2>
 						<div class="sunshine-plp-group-body" hidden>
+							<div class="sunshine-plp-category-pick">
+								<label><?php esc_html_e( 'Category', 'sunshine-photo-cart' ); ?>
+									<select class="sunshine-plp-cat-select">
+										<?php foreach ( (array) $categories as $category ) { ?>
+											<option value="<?php echo esc_attr( $category->get_id() ); ?>"><?php echo esc_html( $category->get_name() ); ?></option>
+										<?php } ?>
+										<option value="new"><?php esc_html_e( '+ New category', 'sunshine-photo-cart' ); ?></option>
+									</select>
+								</label>
+								<label class="sunshine-plp-cat-name-label"><?php esc_html_e( 'New category name', 'sunshine-photo-cart' ); ?>
+									<input type="text" class="sunshine-plp-cat-name" />
+								</label>
+							</div>
 							<div class="sunshine-plp-options"></div>
 							<div class="sunshine-plp-toolbar">
 								<div class="sunshine-plp-search sunshine-plp-filter">
@@ -298,19 +311,6 @@ function sunshine_print_lab_products_page() {
 					<?php if ( is_array( $price_levels ) && count( $price_levels ) > 1 ) { ?>
 						<p class="description"><?php esc_html_e( 'Every price level gets the same amount. Change it for each level on the product later.', 'sunshine-photo-cart' ); ?></p>
 					<?php } ?>
-
-					<div class="sunshine-plp-field">
-						<label for="sunshine-plp-product-category"><?php esc_html_e( 'Category', 'sunshine-photo-cart' ); ?></label>
-						<select id="sunshine-plp-product-category">
-							<?php foreach ( (array) $categories as $category ) { ?>
-								<option value="<?php echo esc_attr( $category->get_id() ); ?>" <?php selected( $default && $default->get_id() === $category->get_id() ); ?>><?php echo esc_html( $category->get_name() ); ?></option>
-							<?php } ?>
-							<option value="new"><?php esc_html_e( '+ New category', 'sunshine-photo-cart' ); ?></option>
-							<option value="group"><?php echo esc_html( $sizes ? __( '+ One new category per product, named after it', 'sunshine-photo-cart' ) : __( '+ One new category per group, named after it', 'sunshine-photo-cart' ) ); ?></option>
-						</select>
-						<label for="sunshine-plp-new-category" class="screen-reader-text"><?php esc_html_e( 'New category name', 'sunshine-photo-cart' ); ?></label>
-						<input type="text" id="sunshine-plp-new-category" placeholder="<?php esc_attr_e( 'Category name, like Canvas', 'sunshine-photo-cart' ); ?>" hidden />
-					</div>
 
 					<?php if ( SPC()->get_option( 'taxes_enabled' ) ) { ?>
 						<label class="sunshine-plp-check-label"><input type="checkbox" id="sunshine-plp-taxable" checked="checked" /> <?php esc_html_e( 'Charge tax on these products', 'sunshine-photo-cart' ); ?></label>

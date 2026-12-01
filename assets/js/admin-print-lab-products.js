@@ -27,8 +27,6 @@ jQuery( function( $ ) {
 	var $amount = $( '#sunshine-plp-amount' );
 	var $round = $( '#sunshine-plp-round' );
 	var $example = $( '#sunshine-plp-example' );
-	var $productCategory = $( '#sunshine-plp-product-category' );
-	var $newCategory = $( '#sunshine-plp-new-category' );
 	var $taxable = $( '#sunshine-plp-taxable' );
 	var $total = $( '#sunshine-plp-total' );
 	var $picked = $( '#sunshine-plp-picked' );
@@ -190,6 +188,8 @@ jQuery( function( $ ) {
 			$filter: $el.find( '.sunshine-plp-filter-input' ),
 			$count: $el.find( '.sunshine-plp-count' ),
 			$checkAll: $el.find( '.sunshine-plp-check-all' ),
+			$catSelect: $el.find( '.sunshine-plp-cat-select' ),
+			$catName: $el.find( '.sunshine-plp-cat-name' ),
 			number: ++sectionCount,
 			columns: $el.find( 'thead th' ).length,
 			state: '',
@@ -197,10 +197,56 @@ jQuery( function( $ ) {
 		};
 		$el.data( 'section', section );
 		$el.find( '.sunshine-plp-group-name' ).text( group.name );
+		// A store category with the same name is picked; otherwise a new one named after the lab's
+		// product, which the photographer can rename.
+		var $match = section.$catSelect.find( 'option' ).filter( function() {
+			return 'new' !== this.value && sameName( $( this ).text(), group.name );
+		} ).first();
+		section.$catSelect.val( $match.length ? $match.val() : 'new' );
+		section.$catName.val( group.name );
+		showCategoryName( section );
 		sections[ section.id ] = section;
 		order.push( section.id );
 		$groups.append( $el );
 		return section;
+	}
+
+	function sameName( a, b ) {
+		return $.trim( a ).toLowerCase() === $.trim( b ).toLowerCase();
+	}
+
+	function showCategoryName( section ) {
+		section.$catName.closest( 'label' ).prop( 'hidden', 'new' !== section.$catSelect.val() );
+	}
+
+	$groups.on( 'change', '.sunshine-plp-cat-select', function() {
+		var section = $( this ).closest( '.sunshine-plp-group' ).data( 'section' );
+		showCategoryName( section );
+		if ( 'new' === section.$catSelect.val() ) {
+			section.$catName.trigger( 'focus' ).trigger( 'select' );
+		}
+		update();
+	} );
+	$groups.on( 'input', '.sunshine-plp-cat-name', update );
+
+	// A category made while adding is offered in every product's list from then on.
+	function addCategoryOption( id, name ) {
+		var $selects = $groups.find( '.sunshine-plp-cat-select' ).add( $( template.content ).find( '.sunshine-plp-cat-select' ) );
+		$selects.each( function() {
+			var $select = $( this );
+			if ( ! $select.find( 'option' ).filter( function() {
+				return this.value === id;
+			} ).length ) {
+				$select.find( 'option[value="new"]' ).before( $( '<option>' ).val( id ).text( name ) );
+			}
+		} );
+		// Any other product waiting to make a category by this name uses this one instead.
+		allSections().forEach( function( section ) {
+			if ( 'new' === section.$catSelect.val() && sameName( section.$catName.val(), name ) ) {
+				section.$catSelect.val( id );
+				showCategoryName( section );
+			}
+		} );
 	}
 
 	function openSection( section ) {
@@ -663,15 +709,6 @@ jQuery( function( $ ) {
 		update();
 	} );
 
-	$productCategory.on( 'change', function() {
-		var isNew = 'new' === $productCategory.val();
-		$newCategory.prop( 'hidden', ! isNew );
-		if ( isNew ) {
-			$newCategory.trigger( 'focus' );
-		}
-		update();
-	} );
-	$newCategory.on( 'input', update );
 
 	/* The side panel, and what's still needed before Add works */
 
@@ -717,8 +754,11 @@ jQuery( function( $ ) {
 		if ( missing ) {
 			return markup ? strings.needs_markup : strings.needs_price;
 		}
-		if ( 'new' === $productCategory.val() && ! $.trim( $newCategory.val() ) ) {
-			return strings.needs_category;
+		var unnamed = allSections().filter( function( section ) {
+			return section.$rows.find( 'tr.is-checked' ).not( '.is-added' ).length && 'new' === section.$catSelect.val() && ! $.trim( section.$catName.val() );
+		} );
+		if ( unnamed.length ) {
+			return strings.needs_category.replace( '%s', unnamed[0].name );
 		}
 		return '';
 	}
@@ -742,7 +782,7 @@ jQuery( function( $ ) {
 
 	// While products are added, nothing that goes into them can change.
 	function lockForm( locked ) {
-		$groups.find( 'select, .sunshine-plp-check-all, .sunshine-plp-filter-input' ).add( $search ).add( $rules ).add( $amount ).add( $round ).add( $productCategory ).add( $newCategory ).add( $taxable ).add( $searchButton ).add( $everything ).prop( 'disabled', locked );
+		$groups.find( 'select, .sunshine-plp-check-all, .sunshine-plp-filter-input, .sunshine-plp-cat-name' ).add( $search ).add( $rules ).add( $amount ).add( $round ).add( $taxable ).add( $searchButton ).add( $everything ).prop( 'disabled', locked );
 		// The category list stays off when it never loaded.
 		$category.prop( 'disabled', locked || ! categoriesLoaded );
 		$groups.find( 'tbody tr' ).not( '.is-added' ).find( 'input' ).prop( 'disabled', locked );
@@ -753,8 +793,6 @@ jQuery( function( $ ) {
 			update();
 			return;
 		}
-		var category = $productCategory.val();
-		var newCategory = $newCategory.val();
 		var taxable = $taxable.is( ':checked' ) ? 1 : '';
 		var choices = {};
 		var jobs = checkedRows().toArray().map( function( row ) {
@@ -803,16 +841,15 @@ jQuery( function( $ ) {
 			var $row = job.$row;
 			$row.find( '.sunshine-plp-error' ).remove();
 			$addStatus.text( strings.progress.replace( '%1$d', done + 1 ).replace( '%2$d', total ) );
-			// "One per product" makes or finds a category named after each product.
-			var perProduct = 'group' === category;
+			var category = job.section.$catSelect.val();
 			request( 'create', {
 				group: job.section.id,
 				item: job.item,
 				choices: choices[ job.section.id ],
 				name: job.name,
 				price: job.price,
-				category: perProduct ? 'new' : category,
-				new_category: perProduct ? job.section.name : newCategory,
+				category: category,
+				new_category: 'new' === category ? $.trim( job.section.$catName.val() ) : '',
 				taxable: taxable
 			} ).done( function( reply ) {
 				$row.removeClass( 'is-checked' ).addClass( 'is-added' ).find( 'input' ).prop( 'disabled', true );
@@ -820,17 +857,9 @@ jQuery( function( $ ) {
 					$( '<span class="sunshine-plp-added">' ).text( strings.added ),
 					$( '<a class="sunshine-plp-added" target="_blank">' ).attr( 'href', reply.edit_url ).text( strings.edit )
 				);
-				// A new category was made with the first product, so the rest go in it too.
+				// A new category was made with the product's first size, so the rest go in it too.
 				if ( 'new' === category && reply.category ) {
-					category = String( reply.category );
-					// A name that was already a category picks that one; only a new one is added.
-					if ( ! $productCategory.find( 'option' ).filter( function() {
-						return this.value === category;
-					} ).length ) {
-						$productCategory.find( 'option[value="new"]' ).before( $( '<option>' ).val( category ).text( reply.category_name || $.trim( newCategory ) ) );
-					}
-					$productCategory.val( category );
-					$newCategory.prop( 'hidden', true ).val( '' );
+					addCategoryOption( String( reply.category ), reply.category_name || $.trim( job.section.$catName.val() ) );
 				}
 			} ).fail( function( message ) {
 				failed++;
