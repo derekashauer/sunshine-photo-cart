@@ -103,7 +103,12 @@ function sunshine_print_lab_products_scripts( $hook ) {
 				'no_items'       => __( 'This product has nothing that can be added here.', 'sunshine-photo-cart' ),
 				'no_match'       => __( 'Nothing matches that.', 'sunshine-photo-cart' ),
 				'choose'         => __( 'Choose...', 'sunshine-photo-cart' ),
-				'pick_options'   => __( 'Choose the options first', 'sunshine-photo-cart' ),
+				/* translators: %s: a product's name, such as Stretched canvas */
+				'pick_options'   => __( 'Choose the options for %s', 'sunshine-photo-cart' ),
+				/* translators: %d: number of rows checked in one product */
+				'group_checked'  => __( '%d checked', 'sunshine-photo-cart' ),
+				'filter_first'   => __( 'Too many to check at once. Find the sizes first.', 'sunshine-photo-cart' ),
+				'options_note'   => $sizes ? __( 'These go on every size you check here.', 'sunshine-photo-cart' ) : __( 'These go on every product you check here.', 'sunshine-photo-cart' ),
 				'waiting_cost'   => __( 'Getting costs...', 'sunshine-photo-cart' ),
 				'none_checked'   => $sizes ? __( 'Check the sizes you want to sell.', 'sunshine-photo-cart' ) : __( 'Check the products you want to sell.', 'sunshine-photo-cart' ),
 				'needs_price'    => __( 'Every checked row needs a name and a price.', 'sunshine-photo-cart' ),
@@ -164,7 +169,7 @@ function sunshine_print_lab_products_page() {
 		<p class="sunshine-plp-intro">
 			<?php
 			/* translators: %s: print lab name, such as Prodigi */
-			echo esc_html( sprintf( __( 'Pick a %s product, check what you want to sell, and add them all at once. Each one becomes a regular product you can change later.', 'sunshine-photo-cart' ), $lab_name ) );
+			echo esc_html( sprintf( __( 'Open any of %s\'s products, check what you want to sell, and add everything you checked at once. Each one becomes a regular product you can change later.', 'sunshine-photo-cart' ), $lab_name ) );
 			?>
 		</p>
 
@@ -178,99 +183,81 @@ function sunshine_print_lab_products_page() {
 
 		<div class="sunshine-plp-layout">
 			<div class="sunshine-plp-main">
-
-				<section class="sunshine-plp-step is-open" id="sunshine-plp-step-find">
-					<header class="sunshine-plp-step-head">
-						<span class="sunshine-plp-step-number" aria-hidden="true">1</span>
-						<div class="sunshine-plp-step-title">
-							<h2><?php esc_html_e( 'Choose a product', 'sunshine-photo-cart' ); ?></h2>
-							<p class="sunshine-plp-step-note" id="sunshine-plp-chosen"></p>
-						</div>
-						<button type="button" class="button" id="sunshine-plp-change" hidden><?php esc_html_e( 'Change', 'sunshine-photo-cart' ); ?></button>
-					</header>
-					<div class="sunshine-plp-step-body">
-						<?php if ( $has_search || $has_category ) { ?>
-							<div class="sunshine-plp-find">
-								<?php if ( $has_search ) { ?>
-									<div class="sunshine-plp-search">
-										<label for="sunshine-plp-search" class="screen-reader-text"><?php esc_html_e( 'Search products', 'sunshine-photo-cart' ); ?></label>
-										<span class="dashicons dashicons-search" aria-hidden="true"></span>
-										<input type="search" id="sunshine-plp-search" placeholder="<?php esc_attr_e( 'Search, like canvas or framed print', 'sunshine-photo-cart' ); ?>" />
-										<button type="button" id="sunshine-plp-search-button" class="button"><?php esc_html_e( 'Search', 'sunshine-photo-cart' ); ?></button>
-									</div>
-								<?php } ?>
-								<?php if ( $has_search && $has_category ) { ?>
-									<span class="sunshine-plp-or"><?php esc_html_e( 'or', 'sunshine-photo-cart' ); ?></span>
-								<?php } ?>
-								<?php if ( $has_category ) { ?>
-									<label for="sunshine-plp-category" class="screen-reader-text"><?php esc_html_e( 'Browse a category', 'sunshine-photo-cart' ); ?></label>
-									<select id="sunshine-plp-category" disabled>
-										<option value=""><?php esc_html_e( 'Browse a category', 'sunshine-photo-cart' ); ?></option>
-									</select>
-								<?php } ?>
+				<?php if ( $has_search || $has_category ) { ?>
+					<div class="sunshine-plp-findbar">
+						<?php if ( $has_search ) { ?>
+							<div class="sunshine-plp-search">
+								<label for="sunshine-plp-search" class="screen-reader-text"><?php esc_html_e( 'Search products', 'sunshine-photo-cart' ); ?></label>
+								<span class="dashicons dashicons-search" aria-hidden="true"></span>
+								<input type="search" id="sunshine-plp-search" placeholder="<?php esc_attr_e( 'Search, like canvas or framed print', 'sunshine-photo-cart' ); ?>" />
+								<button type="button" id="sunshine-plp-search-button" class="button"><?php esc_html_e( 'Search', 'sunshine-photo-cart' ); ?></button>
 							</div>
 						<?php } ?>
-						<p class="sunshine-plp-status" id="sunshine-plp-status" aria-live="polite"></p>
-						<ul class="sunshine-plp-tiles" id="sunshine-plp-groups" aria-label="<?php esc_attr_e( 'Products found', 'sunshine-photo-cart' ); ?>"></ul>
+						<?php if ( $has_search && $has_category ) { ?>
+							<span class="sunshine-plp-or"><?php esc_html_e( 'or', 'sunshine-photo-cart' ); ?></span>
+						<?php } ?>
+						<?php if ( $has_category ) { ?>
+							<label for="sunshine-plp-category" class="screen-reader-text"><?php esc_html_e( 'Browse a category', 'sunshine-photo-cart' ); ?></label>
+							<select id="sunshine-plp-category" disabled>
+								<option value=""><?php esc_html_e( 'Browse a category', 'sunshine-photo-cart' ); ?></option>
+							</select>
+						<?php } ?>
 					</div>
-				</section>
+				<?php } ?>
 
-				<section class="sunshine-plp-step" id="sunshine-plp-step-options" hidden>
-					<header class="sunshine-plp-step-head">
-						<span class="sunshine-plp-step-number" aria-hidden="true">2</span>
-						<div class="sunshine-plp-step-title">
-							<h2><?php esc_html_e( 'Choose the options', 'sunshine-photo-cart' ); ?></h2>
-							<p class="sunshine-plp-step-note"><?php echo esc_html( $sizes ? __( 'These go on every size you add.', 'sunshine-photo-cart' ) : __( 'These go on every product you add.', 'sunshine-photo-cart' ) ); ?></p>
-						</div>
-					</header>
-					<div class="sunshine-plp-step-body">
-						<div class="sunshine-plp-options" id="sunshine-plp-choices"></div>
-					</div>
-				</section>
+				<div class="sunshine-plp-list-head">
+					<p class="sunshine-plp-status" id="sunshine-plp-status" aria-live="polite"></p>
+					<button type="button" class="button" id="sunshine-plp-check-everything" hidden><?php esc_html_e( 'Check everything', 'sunshine-photo-cart' ); ?></button>
+				</div>
+				<div class="sunshine-plp-groups" id="sunshine-plp-groups"></div>
 
-				<section class="sunshine-plp-step" id="sunshine-plp-step-items" hidden>
-					<header class="sunshine-plp-step-head">
-						<span class="sunshine-plp-step-number" aria-hidden="true">3</span>
-						<div class="sunshine-plp-step-title">
-							<h2><?php echo esc_html( $sizes ? __( 'Check the sizes to sell', 'sunshine-photo-cart' ) : __( 'Check the products to sell', 'sunshine-photo-cart' ) ); ?></h2>
-							<p class="sunshine-plp-step-note" id="sunshine-plp-group-name"></p>
-						</div>
-					</header>
-					<div class="sunshine-plp-step-body">
-						<div class="sunshine-plp-toolbar">
-							<div class="sunshine-plp-search sunshine-plp-filter">
-								<label for="sunshine-plp-filter" class="screen-reader-text"><?php echo esc_html( $sizes ? __( 'Find a size', 'sunshine-photo-cart' ) : __( 'Find in this list', 'sunshine-photo-cart' ) ); ?></label>
-								<span class="dashicons dashicons-filter" aria-hidden="true"></span>
-								<input type="search" id="sunshine-plp-filter" placeholder="<?php echo esc_attr( $sizes ? __( 'Find a size, like 16x20', 'sunshine-photo-cart' ) : __( 'Find in this list', 'sunshine-photo-cart' ) ); ?>" />
+				<template id="sunshine-plp-group-template">
+					<section class="sunshine-plp-group">
+						<h2 class="sunshine-plp-group-heading">
+							<button type="button" class="sunshine-plp-group-head" aria-expanded="false">
+								<span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+								<span class="sunshine-plp-group-name"></span>
+								<span class="sunshine-plp-group-badge"></span>
+							</button>
+						</h2>
+						<div class="sunshine-plp-group-body" hidden>
+							<div class="sunshine-plp-options"></div>
+							<div class="sunshine-plp-toolbar">
+								<div class="sunshine-plp-search sunshine-plp-filter">
+									<span class="dashicons dashicons-filter" aria-hidden="true"></span>
+									<input type="search" class="sunshine-plp-filter-input" aria-label="<?php echo esc_attr( $sizes ? __( 'Find a size', 'sunshine-photo-cart' ) : __( 'Find in this list', 'sunshine-photo-cart' ) ); ?>" placeholder="<?php echo esc_attr( $sizes ? __( 'Find a size, like 16x20', 'sunshine-photo-cart' ) : __( 'Find in this list', 'sunshine-photo-cart' ) ); ?>" />
+								</div>
+								<span class="sunshine-plp-count"></span>
+								<button type="button" class="button sunshine-plp-check-all"><?php esc_html_e( 'Check all shown', 'sunshine-photo-cart' ); ?></button>
 							</div>
-							<span class="sunshine-plp-count" id="sunshine-plp-count" aria-live="polite"></span>
+							<div class="sunshine-plp-table-wrap">
+								<table class="sunshine-plp-table">
+									<thead>
+										<tr>
+											<th scope="col" class="sunshine-plp-check"><span class="screen-reader-text"><?php esc_html_e( 'Add', 'sunshine-photo-cart' ); ?></span></th>
+											<th scope="col"><?php echo esc_html( $item_label ); ?></th>
+											<th scope="col"><?php esc_html_e( 'Product name', 'sunshine-photo-cart' ); ?></th>
+											<?php if ( 'markup' === $pricing ) { ?>
+												<th scope="col" class="sunshine-plp-num"><?php esc_html_e( 'Markup', 'sunshine-photo-cart' ); ?></th>
+											<?php } else { ?>
+												<th scope="col" class="sunshine-plp-num"><?php esc_html_e( 'Your cost', 'sunshine-photo-cart' ); ?></th>
+												<th scope="col" class="sunshine-plp-num"><?php esc_html_e( 'Price', 'sunshine-photo-cart' ); ?></th>
+											<?php } ?>
+										</tr>
+									</thead>
+									<tbody></tbody>
+								</table>
+							</div>
 						</div>
-						<div class="sunshine-plp-table-wrap">
-							<table id="sunshine-plp-items" class="sunshine-plp-table">
-								<thead>
-									<tr>
-										<th scope="col" class="sunshine-plp-check"><span class="screen-reader-text"><?php esc_html_e( 'Add', 'sunshine-photo-cart' ); ?></span></th>
-										<th scope="col"><?php echo esc_html( $item_label ); ?></th>
-										<th scope="col"><?php esc_html_e( 'Product name', 'sunshine-photo-cart' ); ?></th>
-										<?php if ( 'markup' === $pricing ) { ?>
-											<th scope="col" class="sunshine-plp-num"><?php esc_html_e( 'Markup', 'sunshine-photo-cart' ); ?></th>
-										<?php } else { ?>
-											<th scope="col" class="sunshine-plp-num"><?php esc_html_e( 'Your cost', 'sunshine-photo-cart' ); ?></th>
-											<th scope="col" class="sunshine-plp-num"><?php esc_html_e( 'Price', 'sunshine-photo-cart' ); ?></th>
-										<?php } ?>
-									</tr>
-								</thead>
-								<tbody></tbody>
-							</table>
-						</div>
-					</div>
-				</section>
+					</section>
+				</template>
 			</div>
 
 			<aside class="sunshine-plp-side" aria-labelledby="sunshine-plp-side-title">
 				<div class="sunshine-plp-card">
 					<h2 id="sunshine-plp-side-title"><?php esc_html_e( 'Your new products', 'sunshine-photo-cart' ); ?></h2>
 					<p class="sunshine-plp-total"><strong id="sunshine-plp-total">0</strong> <span><?php esc_html_e( 'checked', 'sunshine-photo-cart' ); ?></span></p>
+					<ul class="sunshine-plp-picked" id="sunshine-plp-picked"></ul>
 
 					<?php if ( 'markup' === $pricing ) { ?>
 						<div class="sunshine-plp-field">
@@ -314,6 +301,7 @@ function sunshine_print_lab_products_page() {
 								<option value="<?php echo esc_attr( $category->get_id() ); ?>" <?php selected( $default && $default->get_id() === $category->get_id() ); ?>><?php echo esc_html( $category->get_name() ); ?></option>
 							<?php } ?>
 							<option value="new"><?php esc_html_e( '+ New category', 'sunshine-photo-cart' ); ?></option>
+							<option value="group"><?php echo esc_html( $sizes ? __( '+ One new category per product, named after it', 'sunshine-photo-cart' ) : __( '+ One new category per group, named after it', 'sunshine-photo-cart' ) ); ?></option>
 						</select>
 						<label for="sunshine-plp-new-category" class="screen-reader-text"><?php esc_html_e( 'New category name', 'sunshine-photo-cart' ); ?></label>
 						<input type="text" id="sunshine-plp-new-category" placeholder="<?php esc_attr_e( 'Category name, like Canvas', 'sunshine-photo-cart' ); ?>" hidden />
