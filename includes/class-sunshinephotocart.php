@@ -222,6 +222,7 @@ final class Sunshine_Photo_Cart {
 			include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/options/shipping-methods.php';
 			include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/options/payment-methods.php';
 			include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/options/print-labs.php';
+			include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/print-lab-products.php';
 			include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/options/taxes.php';
 			include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/options/emails.php';
 
