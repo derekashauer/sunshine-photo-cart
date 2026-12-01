@@ -100,6 +100,8 @@ jQuery( function( $ ) {
 		order = keep.map( function( section ) {
 			return section.id;
 		} );
+		// Kept products fold up, so the new results are in view; the panel still lists them.
+		keep.forEach( closeSection );
 		groups.forEach( function( group ) {
 			if ( ! sections[ String( group.id ) ] ) {
 				addSection( group );
