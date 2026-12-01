@@ -244,6 +244,7 @@ Security is important to us. Please report security bugs through the [Patchstack
 == Changelog ==
 
 = 3.8.3 =
+* New: Add from Print Lab (Products > Add from Print Lab) adds many products at once from a print lab's catalog. Find a product, check the sizes to sell, price them all with one rule, and pick a category. Print lab add-ons that support it show up there
 * Security: A shared favorites link now stops working after 30 days, for logged-in customers too. Each share makes its own link with the favorites as they were when shared. Old share links from logged-in customers, and the older ?key= link, no longer work
 * Security: Locked photos can no longer be added to a package or multi-image product in the cart
 * Security: WordPress's own gallery lists and feeds (?post_type=sunshine-gallery) no longer list galleries to visitors
