@@ -366,6 +366,10 @@ jQuery( function( $ ) {
 		var rows = ready ? list.reduce( function( count, section ) {
 			return count + section.$rows.find( 'tr' ).not( '.sunshine-plp-empty, .is-added' ).length;
 		}, 0 ) : 0;
+		var left = ready ? list.reduce( function( count, section ) {
+			return count + section.$rows.find( 'tr' ).not( '.sunshine-plp-empty, .is-added, .is-checked' ).length;
+		}, 0 ) : 0;
+		ready = ready && left > 0;
 		$everything.prop( 'hidden', ! ready || ! rows || ( ! markup && rows > CHECK_ALL_LIMIT ) ).text( strings.check_everything.replace( '%d', rows ) );
 	}
 
@@ -617,6 +621,9 @@ jQuery( function( $ ) {
 		allSections().forEach( function( section ) {
 			var count = section.$rows.find( 'tr.is-checked' ).not( '.is-added' ).length;
 			section.$el.toggleClass( 'has-checked', count > 0 );
+			if ( 'loaded' === section.state ) {
+				section.$checkAll.prop( 'hidden', section.$rows.find( 'tr' ).not( '.sunshine-plp-empty' ).length < 2 || ! shownUnchecked( section ).length );
+			}
 			section.$el.find( '.sunshine-plp-group-badge' ).text( count ? strings.group_checked.replace( '%d', count ) : '' );
 			if ( count ) {
 				var $link = $( '<button type="button" class="button-link">' ).text( section.name ).on( 'click', function() {
