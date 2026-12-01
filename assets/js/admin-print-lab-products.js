@@ -284,6 +284,8 @@ jQuery( function( $ ) {
 			section.state = 'loaded';
 			section.$rows.empty();
 			section.$choices.empty();
+			// With nothing to add, only the reason shows: no category, search or "Check all".
+			section.$el.toggleClass( 'is-empty', ! reply.items.length );
 			if ( ! reply.items.length ) {
 				section.$rows.append( messageRow( section, strings.no_items ) );
 				updateEverything();
@@ -309,6 +311,7 @@ jQuery( function( $ ) {
 			updateEverything();
 		} ).fail( function( message ) {
 			section.state = '';
+			section.$el.addClass( 'is-empty' );
 			section.$rows.empty().append( messageRow( section, message ) );
 		} );
 	}

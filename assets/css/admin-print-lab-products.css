@@ -44,6 +44,10 @@
 .sunshine-plp-group-body { padding: 0 20px 20px 54px; }
 
 /* Options */
+.sunshine-plp-group.is-empty .sunshine-plp-category-pick,
+.sunshine-plp-group.is-empty .sunshine-plp-options,
+.sunshine-plp-group.is-empty .sunshine-plp-toolbar,
+.sunshine-plp-group.is-empty thead { display: none; }
 .sunshine-plp-category-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 0 0 14px; }
 #sunshine-plp .sunshine-plp-category-pick label { display: block; font-weight: 600; color: var(--strong); }
 #sunshine-plp .sunshine-plp-category-pick label[hidden] { display: none; }
