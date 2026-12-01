@@ -224,6 +224,10 @@ if ( ! class_exists( 'SPC_Settings_API' ) ) {
 			);
 			$field    = wp_parse_args( $field, $defaults );
 
+			// A hidden field (another lab's or payment method's settings) is only on the page so
+			// saving keeps its value. It doesn't call for a Save button on its own.
+			$had_submit = $this->show_submit;
+
 			switch ( $field['type'] ) {
 
 				case 'text':
@@ -619,6 +623,10 @@ if ( ! class_exists( 'SPC_Settings_API' ) ) {
 						$html_safe .= '<div class="sunshine-settings-description">' . wp_kses_post( $field['description'] ) . '</div>';
 					}
 					break;
+			}
+
+			if ( ! empty( $field['class'] ) && in_array( 'hidden', explode( ' ', $field['class'] ), true ) ) {
+				$this->show_submit = $had_submit;
 			}
 
 			// Everything in the html_safe variable is escaped, so we can safely ignore the output not escaped warning.
