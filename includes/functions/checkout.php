@@ -326,9 +326,10 @@ function sunshine_checkout_scripts() {
 
 		sunshine_state_change_security = '<?php echo esc_js( wp_create_nonce( 'sunshine-checkout-update-state' ) ); ?>';
 
-		// Changing the country redraws the address fields from what was last saved, so anything
-		// typed since (like the name) would be lost. Copy it into the new fields, except the
-		// country and state, which belong to the new country.
+		// Changing the country redraws the address fields from what was last saved (or the
+		// customer's profile), so anything typed since would be lost or swapped back. Copy what
+		// was typed into the new fields, except the country and state, which belong to the new
+		// country.
 		function sunshine_checkout_address_values( $section, type ) {
 			var values = {};
 			$section.find( 'input, select, textarea' ).each( function() {
@@ -343,7 +344,7 @@ function sunshine_checkout_scripts() {
 		function sunshine_checkout_restore_address_values( $section, values ) {
 			$.each( values, function( name, value ) {
 				var $field = $section.find( '[name="' + name + '"]' );
-				if ( $field.length && '' !== value && '' === $field.val() ) {
+				if ( $field.length ) {
 					$field.val( value ).closest( '.sunshine--checkout--field' ).addClass( 'filled' );
 				}
 			} );
