@@ -43,6 +43,8 @@ jQuery( function( $ ) {
 	var costBusy = false;
 	var adding = false;
 	var finished = '';
+	var sectionCount = 0;
+	var categoriesLoaded = false;
 
 	function request( action, data ) {
 		return $.post( ajaxurl, $.extend( {
@@ -81,6 +83,7 @@ jQuery( function( $ ) {
 				var indent = new Array( ( parseInt( category.depth, 10 ) || 0 ) + 1 ).join( '— ' );
 				$category.append( $( '<option>' ).val( category.id ).text( indent + category.name ) );
 			} );
+			categoriesLoaded = true;
 			$category.prop( 'disabled', false );
 		} ).fail( showStatus );
 	}
@@ -187,6 +190,7 @@ jQuery( function( $ ) {
 			$filter: $el.find( '.sunshine-plp-filter-input' ),
 			$count: $el.find( '.sunshine-plp-count' ),
 			$checkAll: $el.find( '.sunshine-plp-check-all' ),
+			number: ++sectionCount,
 			columns: $el.find( 'thead th' ).length,
 			state: '',
 			costVersion: 0
@@ -215,6 +219,9 @@ jQuery( function( $ ) {
 	}
 
 	$groups.on( 'click', '.sunshine-plp-group-head', function() {
+		if ( adding ) {
+			return;
+		}
 		var section = $( this ).closest( '.sunshine-plp-group' ).data( 'section' );
 		if ( 'true' === section.$head.attr( 'aria-expanded' ) ) {
 			closeSection( section );
@@ -240,7 +247,7 @@ jQuery( function( $ ) {
 				section.$choices.append( $( '<p class="sunshine-plp-options-note">' ).text( strings.options_note ) );
 			}
 			$.each( reply.choices, function( i, choice ) {
-				var id = 'sunshine-plp-choice-' + section.id.replace( /[^a-z0-9_-]/gi, '' ) + '-' + i;
+				var id = 'sunshine-plp-choice-' + section.number + '-' + i;
 				var $select = $( '<select>' ).attr( 'id', id ).attr( 'data-choice', choice.id ).addClass( 'is-missing' );
 				$select.append( $( '<option value="">' ).text( strings.choose ) );
 				$.each( choice.values, function( value, label ) {
@@ -539,7 +546,9 @@ jQuery( function( $ ) {
 				return;
 			}
 			$.each( batch, function( i, $row ) {
-				$row.find( '.sunshine-plp-cost' ).empty().append( $( '<span class="sunshine-plp-error">' ).text( message ) );
+				if ( $row.hasClass( 'is-checked' ) ) {
+					$row.find( '.sunshine-plp-cost' ).empty().append( $( '<span class="sunshine-plp-error">' ).text( message ) );
+				}
 			} );
 		} ).always( function() {
 			costBusy = false;
@@ -564,6 +573,10 @@ jQuery( function( $ ) {
 	}
 
 	$groups.on( 'change', 'tbody input[type="checkbox"]', function() {
+		if ( adding ) {
+			$( this ).prop( 'checked', ! $( this ).is( ':checked' ) );
+			return;
+		}
 		setChecked( $( this ).closest( 'tr' ), $( this ).is( ':checked' ) );
 	} );
 
@@ -629,6 +642,9 @@ jQuery( function( $ ) {
 			section.$el.find( '.sunshine-plp-group-badge' ).text( count ? strings.group_checked.replace( '%d', count ) : '' );
 			if ( count ) {
 				var $link = $( '<button type="button" class="button-link">' ).text( section.name ).on( 'click', function() {
+					if ( adding ) {
+						return;
+					}
 					openSection( section );
 					section.$el[0].scrollIntoView( { behavior: 'smooth', block: 'start' } );
 				} );
@@ -682,7 +698,9 @@ jQuery( function( $ ) {
 
 	// While products are added, nothing that goes into them can change.
 	function lockForm( locked ) {
-		$groups.find( 'select, .sunshine-plp-check-all, .sunshine-plp-filter-input' ).add( $search ).add( $rules ).add( $amount ).add( $round ).add( $productCategory ).add( $newCategory ).add( $taxable ).add( $searchButton ).add( $category ).add( $everything ).prop( 'disabled', locked );
+		$groups.find( 'select, .sunshine-plp-check-all, .sunshine-plp-filter-input' ).add( $search ).add( $rules ).add( $amount ).add( $round ).add( $productCategory ).add( $newCategory ).add( $taxable ).add( $searchButton ).add( $everything ).prop( 'disabled', locked );
+		// The category list stays off when it never loaded.
+		$category.prop( 'disabled', locked || ! categoriesLoaded );
 		$groups.find( 'tbody tr' ).not( '.is-added' ).find( 'input' ).prop( 'disabled', locked );
 	}
 
@@ -726,6 +744,14 @@ jQuery( function( $ ) {
 				update();
 				if ( failed ) {
 					$addStatus.html( finished ).removeClass( 'is-done' ).addClass( 'is-problem' );
+					// Open every product with a row that failed, and show the first one.
+					var $failed = $groups.find( 'tbody .sunshine-plp-error' ).closest( '.sunshine-plp-group' );
+					$failed.each( function() {
+						openSection( $( this ).data( 'section' ) );
+					} );
+					if ( $failed.length ) {
+						$failed.first().find( '.sunshine-plp-error' ).first().closest( 'tr' )[0].scrollIntoView( { behavior: 'smooth', block: 'center' } );
+					}
 				}
 				return;
 			}
@@ -753,7 +779,12 @@ jQuery( function( $ ) {
 				// A new category was made with the first product, so the rest go in it too.
 				if ( 'new' === category && reply.category ) {
 					category = String( reply.category );
-					$productCategory.find( 'option[value="new"]' ).before( $( '<option>' ).val( category ).text( $.trim( newCategory ) ) );
+					// A name that was already a category picks that one; only a new one is added.
+					if ( ! $productCategory.find( 'option' ).filter( function() {
+						return this.value === category;
+					} ).length ) {
+						$productCategory.find( 'option[value="new"]' ).before( $( '<option>' ).val( category ).text( reply.category_name || $.trim( newCategory ) ) );
+					}
 					$productCategory.val( category );
 					$newCategory.prop( 'hidden', true ).val( '' );
 				}

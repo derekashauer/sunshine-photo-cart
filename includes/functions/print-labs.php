@@ -199,6 +199,29 @@ function sunshine_create_print_lab_product( $lab_id, $args ) {
 		$meta['taxable'] = 1;
 	}
 
+	// A new category is made only now, once the lab has said the product can be made, so a refused
+	// product never leaves an empty one. Two requests for the same new name share one category.
+	$category = absint( $args['category'] );
+	$new_name = trim( (string) $args['new_category'] );
+	if ( '' !== $new_name ) {
+		// By name only: term_exists() also matches a slug, which would put "Wall Art" into an
+		// existing "Canvas & Wall Art" whose slug is wall-art.
+		$term = get_term_by( 'name', $new_name, 'sunshine-product-category' );
+		$term = $term ? array( 'term_id' => $term->term_id ) : false;
+		if ( ! $term ) {
+			$term = wp_insert_term( $new_name, 'sunshine-product-category' );
+			if ( is_wp_error( $term ) && 'term_exists' === $term->get_error_code() ) {
+				$term = array( 'term_id' => $term->get_error_data() );
+			}
+		}
+		// Filed somewhere the photographer didn't ask for would go unnoticed, so stop instead.
+		if ( is_wp_error( $term ) ) {
+			/* translators: %s: why WordPress could not make the category */
+			return new WP_Error( 'sunshine_print_lab_no_category', sprintf( __( 'The new category could not be made: %s', 'sunshine-photo-cart' ), $term->get_error_message() ) );
+		}
+		$category = absint( $term['term_id'] );
+	}
+
 	$product_id = wp_insert_post(
 		array(
 			'post_title'     => $name,
@@ -213,23 +236,6 @@ function sunshine_create_print_lab_product( $lab_id, $args ) {
 		return $product_id;
 	}
 
-	// A new category is made only now, once there's a product to put in it, so a refused product
-	// never leaves an empty one. Two requests for the same new name share one category.
-	$category = absint( $args['category'] );
-	$new_name = trim( (string) $args['new_category'] );
-	if ( '' !== $new_name ) {
-		// By name only: term_exists() also matches a slug, which would put "Wall Art" into an
-		// existing "Canvas & Wall Art" whose slug is wall-art.
-		$term = get_term_by( 'name', $new_name, 'sunshine-product-category' );
-		$term = $term ? array( 'term_id' => $term->term_id ) : false;
-		if ( ! $term ) {
-			$term = wp_insert_term( $new_name, 'sunshine-product-category' );
-			if ( is_wp_error( $term ) && 'term_exists' === $term->get_error_code() ) {
-				$term = array( 'term_id' => $term->get_error_data() );
-			}
-		}
-		$category = is_wp_error( $term ) ? 0 : absint( $term['term_id'] );
-	}
 	if ( $category && term_exists( $category, 'sunshine-product-category' ) ) {
 		wp_set_object_terms( $product_id, $category, 'sunshine-product-category' );
 	} else {

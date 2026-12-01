@@ -118,8 +118,6 @@ function sunshine_print_lab_products_scripts( $hook ) {
 				'needs_price'      => __( 'Every checked row needs a name and a price.', 'sunshine-photo-cart' ),
 				'needs_markup'     => __( 'Every checked row needs a name and a markup.', 'sunshine-photo-cart' ),
 				'needs_category'   => __( 'Type a name for the new category.', 'sunshine-photo-cart' ),
-				/* translators: %d: number of rows checked */
-				'checked'          => __( 'Checked: %d', 'sunshine-photo-cart' ),
 				/* translators: %1$s: an example cost, %2$s: the price it would sell for */
 				'example'          => __( 'Example: a %1$s cost sells for %2$s.', 'sunshine-photo-cart' ),
 				/* translators: %1$d: products made so far, %2$d: products to make */
@@ -508,12 +506,14 @@ function sunshine_print_lab_products_ajax_create() {
 		sunshine_print_lab_products_send( $product_id );
 	}
 
-	$terms = wp_get_object_terms( $product_id, 'sunshine-product-category', array( 'fields' => 'ids' ) );
+	$terms = wp_get_object_terms( $product_id, 'sunshine-product-category' );
+	$term  = ( ! is_wp_error( $terms ) && $terms ) ? $terms[0] : null;
 	wp_send_json_success(
 		array(
-			'product_id' => $product_id,
-			'edit_url'   => get_edit_post_link( $product_id, 'raw' ),
-			'category'   => ( ! is_wp_error( $terms ) && $terms ) ? (int) $terms[0] : 0,
+			'product_id'    => $product_id,
+			'edit_url'      => get_edit_post_link( $product_id, 'raw' ),
+			'category'      => $term ? (int) $term->term_id : 0,
+			'category_name' => $term ? html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ) : '',
 		)
 	);
 }

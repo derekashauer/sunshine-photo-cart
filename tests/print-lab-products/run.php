@@ -403,10 +403,28 @@ spc_plp_check(
 spc_plp_check( 'the product is in it', $term && has_term( $term->term_id, 'sunshine-product-category', $first['data']['product_id'] ) );
 $reply = spc_plp_ajax( 'create', array_merge( $base, array( 'category' => 'new' ) ) );
 spc_plp_check( 'a new category needs a name', false === $reply['success'] );
-$slug_name = 'PLP Slug ' . wp_generate_password( 4, false );
-$similar   = wp_insert_term( 'PLP Something & ' . $slug_name, 'sunshine-product-category', array( 'slug' => sanitize_title( $slug_name ) ) );
+$refuse = function () {
+	return new WP_Error( 'nope', 'Not today' );
+};
+add_filter( 'pre_insert_term', $refuse );
+$count_before = (int) wp_count_posts( 'sunshine-product' )->publish;
+$reply        = spc_plp_ajax(
+	'create',
+	array_merge(
+		$base,
+		array(
+			'category'     => 'new',
+			'new_category' => 'PLP refused ' . wp_generate_password( 4, false ),
+		)
+	)
+);
+remove_filter( 'pre_insert_term', $refuse );
+wp_cache_delete( _count_posts_cache_key( 'sunshine-product' ), 'counts' );
+spc_plp_check( 'when the new category can\'t be made, the product isn\'t made in another one', false === $reply['success'] && (int) wp_count_posts( 'sunshine-product' )->publish === $count_before );
+$slug_name                     = 'PLP Slug ' . wp_generate_password( 4, false );
+$similar                       = wp_insert_term( 'PLP Something & ' . $slug_name, 'sunshine-product-category', array( 'slug' => sanitize_title( $slug_name ) ) );
 $GLOBALS['spc_plp']['terms'][] = $similar['term_id'];
-$reply     = spc_plp_ajax(
+$reply                         = spc_plp_ajax(
 	'create',
 	array_merge(
 		$base,
@@ -416,7 +434,7 @@ $reply     = spc_plp_ajax(
 		)
 	)
 );
-$made_term = get_term_by( 'name', $slug_name, 'sunshine-product-category' );
+$made_term                     = get_term_by( 'name', $slug_name, 'sunshine-product-category' );
 if ( $made_term ) {
 	$GLOBALS['spc_plp']['terms'][] = $made_term->term_id;
 }
