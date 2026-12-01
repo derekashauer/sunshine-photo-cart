@@ -13,6 +13,8 @@
  *
  *     'products' => array(
  *         'type'         => 'prodigi',
+ *         'pricing'      => 'price' (the default) or 'markup'.
+ *         'groups'       => callable(): every group, listed when the screen opens, or WP_Error.
  *         'categories'   => callable(): array of array( 'id', 'name', 'depth' ), or WP_Error.
  *         'search'       => callable( $search ): array of array( 'id', 'name' ) groups, or WP_Error.
  *         'category'     => callable( $category_id ): the same, for one category.
@@ -23,15 +25,22 @@
  *         ), or WP_Error.
  *         'costs'        => callable( $group_id, $item_ids, $choices ): array item id => cost
  *                           as a float, or WP_Error for that item. Or WP_Error for all of them.
- *         'product_meta' => callable( $group_id, $item_id, $choices ): the lab's meta for the new
- *                           product (its catalog item, the cost), or WP_Error when it can't be made.
+ *         'product_meta' => callable( $group_id, $item_id, $choices, $amount ): the lab's meta for
+ *                           the new product (its catalog item, the cost), or WP_Error when it
+ *                           can't be made. $amount is the price, or the markup percent.
  *     )
  *
  * A group is one catalog product, like Stretched Canvas, and its items are what becomes a Sunshine
  * product each, like each size. Choices are the options every item in the group shares, like the
  * edge wrap, picked once for all of them. 'title' is the product name to suggest, and 'existing' how
- * many products already use the item. 'categories' and 'search' are optional; 'items', 'costs' and
- * 'product_meta' are needed. Error messages are shown to the photographer as they are.
+ * many products already use the item. 'items' and 'product_meta' are needed, and 'costs' too for
+ * 'price' pricing. 'groups', 'categories' and 'search' are optional; a lab needs at least one way
+ * to find a group. Error messages are shown to the photographer as they are.
+ *
+ * Pricing: with 'price', each product gets a price, worked out from the lab's cost. With 'markup',
+ * the customer pays the lab's price for what they pick plus a percent (WHCC, where the size is
+ * picked in WHCC's editor): the screen asks for the percent instead, there's no cost column, and
+ * the lab saves the markup itself from $amount. The product's price is 0 on every level then.
  *
  * @package SunshinePhotoCart
  */
@@ -75,12 +84,26 @@ function sunshine_get_print_labs_with_products() {
 		if ( ! is_array( $products ) || empty( $products['type'] ) ) {
 			continue;
 		}
-		$needed = array_intersect_key( $products, array_flip( array( 'items', 'costs', 'product_meta' ) ) );
-		if ( 3 === count( array_filter( $needed, 'is_callable' ) ) ) {
+		$needed = array( 'items', 'product_meta' );
+		if ( 'markup' !== sunshine_get_print_lab_pricing( $lab ) ) {
+			$needed[] = 'costs';
+		}
+		$found = array_intersect_key( $products, array_flip( array( 'groups', 'search', 'category' ) ) );
+		if ( count( array_filter( array_intersect_key( $products, array_flip( $needed ) ), 'is_callable' ) ) === count( $needed ) && array_filter( $found, 'is_callable' ) ) {
 			$labs[ $id ] = $lab;
 		}
 	}
 	return $labs;
+}
+
+/**
+ * How a lab's products are priced on the Add from Print Lab screen.
+ *
+ * @param array $lab The lab's registration.
+ * @return string price or markup.
+ */
+function sunshine_get_print_lab_pricing( $lab ) {
+	return ( isset( $lab['products']['pricing'] ) && 'markup' === $lab['products']['pricing'] ) ? 'markup' : 'price';
 }
 
 /**
@@ -110,7 +133,7 @@ function sunshine_get_print_lab_products_url( $id = '' ) {
  *     @type string $item     The catalog item.
  *     @type array  $choices  The group's choices, as id => value.
  *     @type string $name     The product name.
- *     @type string $price    The price, as typed.
+ *     @type string $price    The price, or the markup percent, as typed.
  *     @type int    $category Product category ID, or 0 for the default category.
  *     @type bool   $taxable  Whether tax is charged on it.
  * }
@@ -141,20 +164,26 @@ function sunshine_create_print_lab_product( $lab_id, $args ) {
 		return new WP_Error( 'sunshine_print_lab_no_name', __( 'Give this product a name.', 'sunshine-photo-cart' ) );
 	}
 
-	$price = '' === trim( (string) $args['price'] ) ? '' : sunshine_sanitize_amount( (string) $args['price'] );
-	if ( '' === $price || (float) $price <= 0 ) {
+	$markup = 'markup' === sunshine_get_print_lab_pricing( $labs[ $lab_id ] );
+	$amount = '' === trim( (string) $args['price'] ) ? '' : sunshine_sanitize_amount( (string) $args['price'] );
+	if ( $markup && ( '' === $amount || (float) $amount < 0 ) ) {
+		return new WP_Error( 'sunshine_print_lab_no_markup', __( 'Give this product a markup.', 'sunshine-photo-cart' ) );
+	}
+	if ( ! $markup && ( '' === $amount || (float) $amount <= 0 ) ) {
 		return new WP_Error( 'sunshine_print_lab_no_price', __( 'Give this product a price.', 'sunshine-photo-cart' ) );
 	}
 
 	$products = $labs[ $lab_id ]['products'];
-	$meta     = call_user_func( $products['product_meta'], (string) $args['group'], (string) $args['item'], (array) $args['choices'] );
+	$meta     = call_user_func( $products['product_meta'], (string) $args['group'], (string) $args['item'], (array) $args['choices'], $amount );
 	if ( is_wp_error( $meta ) ) {
 		return $meta;
 	}
 
+	// A markup product's price comes from the lab, so its own price is 0, which still lets it be
+	// bought on every level.
 	$prices = array();
 	foreach ( (array) sunshine_get_price_levels() as $price_level ) {
-		$prices[ $price_level->get_id() ] = $price;
+		$prices[ $price_level->get_id() ] = $markup ? '0' : $amount;
 	}
 
 	$meta['type']  = $products['type'];

@@ -137,6 +137,48 @@ function spc_plp_lab( $labs ) {
 			},
 		),
 	);
+	// A markup lab, like WHCC: every group listed from the start, no costs, a percent per product.
+	$labs['markuplab'] = array(
+		'name'     => 'Markup Lab',
+		'products' => array(
+			'type'         => 'markuplab',
+			'pricing'      => 'markup',
+			'groups'       => function () {
+				return array(
+					array(
+						'id'   => 'wall',
+						'name' => 'Wall Art',
+					),
+				);
+			},
+			'items'        => function () {
+				return array(
+					'items' => array(
+						array(
+							'id'   => 'metal',
+							'name' => 'Metal Print',
+						),
+					),
+				);
+			},
+			'product_meta' => function ( $group, $item, $choices, $amount ) {
+				return array(
+					'markuplab_item'   => $item,
+					'markuplab_markup' => $amount,
+				);
+			},
+		),
+	);
+	// A lab with no way to find anything doesn't get the screen.
+	$labs['blindlab'] = array(
+		'name'     => 'Blind Lab',
+		'products' => array(
+			'type'         => 'blindlab',
+			'pricing'      => 'markup',
+			'items'        => '__return_empty_array',
+			'product_meta' => '__return_empty_array',
+		),
+	);
 	// A lab missing a needed callback doesn't get the screen.
 	$labs['halflab'] = array(
 		'name'     => 'Half Lab',
@@ -172,6 +214,8 @@ WP_CLI::log( 'Which labs get the screen' );
 $labs = sunshine_get_print_labs_with_products();
 spc_plp_check( 'a lab with every needed callback gets the screen', isset( $labs['testlab'] ) );
 spc_plp_check( 'a lab missing costs and product_meta does not', ! isset( $labs['halflab'] ) );
+spc_plp_check( 'a markup lab gets it without a costs callback', isset( $labs['markuplab'] ) );
+spc_plp_check( 'a lab with no search, category or list does not', ! isset( $labs['blindlab'] ) );
 spc_plp_check( 'the link opens the screen for that lab', false !== strpos( sunshine_get_print_lab_products_url( 'testlab' ), 'page=sunshine-print-lab-products&print_lab=testlab' ) );
 
 WP_CLI::log( 'Who can use it' );
@@ -255,7 +299,7 @@ $last = end( $GLOBALS['spc_plp']['calls'] );
 spc_plp_check( 'one request asks the lab for at most 10 costs, so a slow lab can\'t time out', 10 === count( $last[2] ) );
 
 WP_CLI::log( 'Making products' );
-$base = array(
+$base         = array(
 	'lab'      => 'testlab',
 	'group'    => 'frames',
 	'item'     => 'f-8x10',
@@ -332,7 +376,18 @@ if ( $term ) {
 	$GLOBALS['spc_plp']['terms'][] = $term->term_id;
 }
 spc_plp_check( 'a new category is made with the first product', $term && (int) $term->term_id === (int) $first['data']['category'] );
-spc_plp_check( 'the next product goes in the same new category, not a second copy', $term && (int) $again['data']['category'] === (int) $term->term_id && 1 === count( get_terms( array( 'taxonomy' => 'sunshine-product-category', 'name' => $name, 'hide_empty' => false ) ) ) );
+spc_plp_check(
+	'the next product goes in the same new category, not a second copy',
+	$term && (int) $again['data']['category'] === (int) $term->term_id && 1 === count(
+		get_terms(
+			array(
+				'taxonomy'   => 'sunshine-product-category',
+				'name'       => $name,
+				'hide_empty' => false,
+			)
+		)
+	)
+);
 spc_plp_check( 'the product is in it', $term && has_term( $term->term_id, 'sunshine-product-category', $first['data']['product_id'] ) );
 $reply = spc_plp_ajax( 'create', array_merge( $base, array( 'category' => 'new' ) ) );
 spc_plp_check( 'a new category needs a name', false === $reply['success'] );
@@ -365,6 +420,37 @@ remove_filter( 'pre_option_sunshine_currency_decimal_separator', $comma );
 remove_filter( 'pre_option_sunshine_currency_thousands_separator', $dot );
 $prices = get_post_meta( $reply['data']['product_id'], 'price', true );
 spc_plp_check( 'a price typed the store\'s way (1.234,50) is saved as 1234.50', '1234.50' === reset( $prices ) );
+
+WP_CLI::log( 'Markup pricing' );
+$reply = spc_plp_ajax( 'groups', array( 'lab' => 'markuplab' ) );
+spc_plp_check( 'a lab that lists every group answers with no search', 'Wall Art' === $reply['data']['groups'][0]['name'] );
+$reply = spc_plp_ajax(
+	'costs',
+	array(
+		'lab'   => 'markuplab',
+		'group' => 'wall',
+		'items' => array( 'metal' ),
+	)
+);
+spc_plp_check( 'asking a markup lab for costs gets none, not an error', true === $reply['success'] && array() === $reply['data']['costs'] );
+$markup_base = array(
+	'lab'   => 'markuplab',
+	'group' => 'wall',
+	'item'  => 'metal',
+	'name'  => 'Metal Print',
+);
+$reply       = spc_plp_ajax( 'create', array_merge( $markup_base, array( 'price' => '' ) ) );
+spc_plp_check( 'a markup product needs a markup', false === $reply['success'] );
+$reply = spc_plp_ajax( 'create', array_merge( $markup_base, array( 'price' => '-5' ) ) );
+spc_plp_check( 'a markup below 0 is refused', false === $reply['success'] );
+$reply = spc_plp_ajax( 'create', array_merge( $markup_base, array( 'price' => '80' ) ) );
+$id    = $reply['data']['product_id'];
+spc_plp_check( 'a markup product is made', ! empty( $id ) );
+spc_plp_check( 'the lab gets the markup to save its own way', '80.00' === get_post_meta( $id, 'markuplab_markup', true ) );
+$prices = (array) get_post_meta( $id, 'price', true );
+spc_plp_check( 'its own price is 0 on every level, so it can be bought in every gallery', count( $levels ) === count( $prices ) && array( '0' ) === array_values( array_unique( $prices ) ) );
+$reply = spc_plp_ajax( 'create', array_merge( $markup_base, array( 'price' => '0' ) ) );
+spc_plp_check( 'a markup of 0 is allowed: the customer pays what the lab charges', ! empty( $reply['data']['product_id'] ) );
 
 // Clean up.
 foreach ( $GLOBALS['spc_plp']['made'] as $made ) {

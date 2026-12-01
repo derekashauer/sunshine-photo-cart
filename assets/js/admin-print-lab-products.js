@@ -37,6 +37,7 @@ jQuery( function( $ ) {
 	var costQueue = [];
 	var costBusy = false;
 	var adding = false;
+	var markup = 'markup' === config.pricing;
 
 	function request( action, data ) {
 		return $.post( ajaxurl, $.extend( {
@@ -102,12 +103,21 @@ jQuery( function( $ ) {
 
 	function search() {
 		var text = $.trim( $search.val() );
+		if ( ! text && config.has_groups ) {
+			findGroups( {} );
+			return;
+		}
 		if ( ! text ) {
 			showStatus( strings.search_empty );
 			return;
 		}
 		$category.val( '' );
 		findGroups( { search: text } );
+	}
+
+	// A lab with a short catalog lists all of it from the start.
+	if ( config.has_groups ) {
+		findGroups( {} );
 	}
 
 	$searchButton.on( 'click', search );
@@ -193,7 +203,7 @@ jQuery( function( $ ) {
 			$( '<th scope="row" class="check-column">' ).append( $check ),
 			$size,
 			$( '<td>' ).append( $( '<input type="text" class="sunshine-plp-name">' ).val( item.title || item.name ).attr( 'aria-label', item.name ) ),
-			$( '<td class="sunshine-plp-cost">' ),
+			markup ? $() : $( '<td class="sunshine-plp-cost">' ),
 			$( '<td class="sunshine-plp-price">' ).append( $( '<input type="text" inputmode="decimal">' ).attr( 'aria-label', item.name ) )
 		);
 		return $row;
@@ -288,11 +298,20 @@ jQuery( function( $ ) {
 		if ( $input.data( 'typed' ) ) {
 			return;
 		}
+		// A markup is the same percent for every row, whatever the lab charges.
+		if ( markup ) {
+			$input.val( $.trim( $amount.val() ) );
+			return;
+		}
 		var price = priceFor( $row.data( 'cost' ) === undefined ? null : $row.data( 'cost' ) );
 		$input.val( null === price ? '' : writeAmount( price ) );
 	}
 
 	function askCost( $row ) {
+		if ( markup ) {
+			fillPrice( $row );
+			return;
+		}
 		var $cell = $row.find( '.sunshine-plp-cost' );
 		$row.removeData( 'cost' );
 		if ( ! allChosen() ) {
@@ -420,7 +439,7 @@ jQuery( function( $ ) {
 			return ! $.trim( $row.find( '.sunshine-plp-name' ).val() ) || null === readAmount( $row.find( '.sunshine-plp-price input' ).val() );
 		} );
 		if ( missing ) {
-			$addStatus.text( strings.needs_price );
+			$addStatus.text( markup ? strings.needs_markup : strings.needs_price );
 			return;
 		}
 		if ( 'new' === $productCategory.val() && ! $.trim( $newCategory.val() ) ) {
