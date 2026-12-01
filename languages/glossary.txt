@@ -25,7 +25,7 @@ Brand:            Sunshine Photo Cart, Sunshine, WP Sunshine
 Payment gateways: Stripe, Square, PayPal, Authorize.Net, Mollie, PayFast,
                   Paystack, Mercado Pago, QuickPay
 Fulfillment/other proper nouns: WHCC, Mailchimp, Campaign Monitor, Lightroom
-Add-on names:     Connect, Crop & Wall Preview, Lightroom Plug-in
+Add-on names:     Connect, Crop & Wall Preview, Lightroom Plugin
 Other apps:       Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, Zapier,
                   Make, n8n, MCP Adapter, and the menu, button and setting names
                   inside those apps (e.g. "Settings, Connectors, Add custom
