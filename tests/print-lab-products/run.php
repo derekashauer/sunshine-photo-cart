@@ -127,6 +127,11 @@ function spc_plp_lab( $labs ) {
 			},
 			'product_meta' => function ( $group, $item, $choices ) {
 				if ( 'f-16x20' === $item && 'black' === $choices['color'] ) {
+					// Another request puts its product in the new category while this one runs.
+					if ( ! empty( $GLOBALS['spc_plp']['race'] ) ) {
+						$term = get_term_by( 'name', $GLOBALS['spc_plp']['race'][0], 'sunshine-product-category' );
+						wp_set_object_terms( $GLOBALS['spc_plp']['race'][1], $term->term_id, 'sunshine-product-category' );
+					}
 					return new WP_Error( 'no', 'Not made in black' );
 				}
 				return array(
@@ -405,6 +410,27 @@ spc_plp_ajax(
 	)
 );
 spc_plp_check( 'a new category is not left empty when its product is refused', ! get_term_by( 'name', $orphan, 'sunshine-product-category' ) );
+$shared                    = 'PLP shared ' . wp_generate_password( 4, false );
+$other                     = spc_plp_ajax( 'create', $base );
+$GLOBALS['spc_plp']['race'] = array( $shared, $other['data']['product_id'] );
+spc_plp_ajax(
+	'create',
+	array_merge(
+		$base,
+		array(
+			'item'         => 'f-16x20',
+			'choices'      => array( 'color' => 'black' ),
+			'category'     => 'new',
+			'new_category' => $shared,
+		)
+	)
+);
+unset( $GLOBALS['spc_plp']['race'] );
+$shared_term = get_term_by( 'name', $shared, 'sunshine-product-category' );
+if ( $shared_term ) {
+	$GLOBALS['spc_plp']['terms'][] = $shared_term->term_id;
+}
+spc_plp_check( 'but one another request put a product in meanwhile is kept', $shared_term && has_term( $shared_term->term_id, 'sunshine-product-category', $other['data']['product_id'] ) );
 
 // A store using a comma for cents types 12,50.
 $comma = function () {

@@ -102,6 +102,9 @@ jQuery( function( $ ) {
 	}
 
 	function search() {
+		if ( adding ) {
+			return;
+		}
 		var text = $.trim( $search.val() );
 		if ( ! text && config.has_groups ) {
 			findGroups( {} );
@@ -135,6 +138,9 @@ jQuery( function( $ ) {
 	} );
 
 	$groups.on( 'click', 'button', function() {
+		if ( adding ) {
+			return;
+		}
 		var group = $( this ).data( 'group' );
 		$groups.find( 'li' ).removeClass( 'is-chosen' );
 		$( this ).closest( 'li' ).addClass( 'is-chosen' );
@@ -314,6 +320,11 @@ jQuery( function( $ ) {
 		}
 		var $cell = $row.find( '.sunshine-plp-cost' );
 		$row.removeData( 'cost' );
+		// The old price was for the old options, so it can't be added until the new cost is in.
+		var $price = $row.find( '.sunshine-plp-price input' );
+		if ( ! $price.data( 'typed' ) ) {
+			$price.val( '' );
+		}
 		if ( ! allChosen() ) {
 			$cell.text( strings.choose_first );
 			fillPrice( $row );
@@ -413,7 +424,7 @@ jQuery( function( $ ) {
 
 	// While products are added, nothing that goes into them can change.
 	function lockForm( locked ) {
-		$choices.find( 'select' ).add( $rule ).add( $amount ).add( $round ).add( $productCategory ).add( $newCategory ).add( $taxable ).add( $groups.find( 'button' ) ).add( $searchButton ).add( $category ).prop( 'disabled', locked );
+		$choices.find( 'select' ).add( $search ).add( $rule ).add( $amount ).add( $round ).add( $productCategory ).add( $newCategory ).add( $taxable ).add( $groups.find( 'button' ) ).add( $searchButton ).add( $category ).prop( 'disabled', locked );
 		$rows.find( 'tr' ).filter( function() {
 			return ! $( this ).data( 'added' );
 		} ).find( 'input' ).prop( 'disabled', locked );

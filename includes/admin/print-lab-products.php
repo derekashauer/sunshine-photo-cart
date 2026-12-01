@@ -467,7 +467,8 @@ function sunshine_print_lab_products_ajax_create() {
 	);
 	if ( is_wp_error( $product_id ) ) {
 		// A category made for a product that couldn't be made would be left empty.
-		if ( ! empty( $new_term ) ) {
+		// Another request may have put a product in it meanwhile, so only an empty one goes.
+		if ( ! empty( $new_term ) && ! get_objects_in_term( $category, 'sunshine-product-category' ) ) {
 			wp_delete_term( $category, 'sunshine-product-category' );
 		}
 		sunshine_print_lab_products_send( $product_id );
