@@ -1,6 +1,6 @@
 /**
- * Add from Print Lab: find a lab product, check its sizes, price them with one rule and add them
- * all. The lab's own code answers each request; see includes/admin/print-lab-products.php.
+ * Add from Print Lab: pick a lab product, pick its options, check its sizes, and add them all with
+ * one price rule. The lab's own code answers each request; see includes/admin/print-lab-products.php.
  */
 jQuery( function( $ ) {
 
@@ -9,35 +9,44 @@ jQuery( function( $ ) {
 		return;
 	}
 	var strings = config.strings;
+	var markup = 'markup' === config.pricing;
 
+	var $findStep = $( '#sunshine-plp-step-find' );
+	var $optionsStep = $( '#sunshine-plp-step-options' );
+	var $itemsStep = $( '#sunshine-plp-step-items' );
+	var $chosen = $( '#sunshine-plp-chosen' );
+	var $change = $( '#sunshine-plp-change' );
 	var $search = $( '#sunshine-plp-search' );
 	var $searchButton = $( '#sunshine-plp-search-button' );
 	var $category = $( '#sunshine-plp-category' );
 	var $status = $( '#sunshine-plp-status' );
 	var $groups = $( '#sunshine-plp-groups' );
-	var $group = $( '#sunshine-plp-group' );
 	var $groupName = $( '#sunshine-plp-group-name' );
 	var $choices = $( '#sunshine-plp-choices' );
 	var $filter = $( '#sunshine-plp-filter' );
+	var $count = $( '#sunshine-plp-count' );
 	var $rows = $( '#sunshine-plp-items tbody' );
-	var $rule = $( '#sunshine-plp-rule' );
+	var $rules = $( 'input[name="sunshine-plp-rule"]' );
+	var $unit = $( '#sunshine-plp-unit' );
 	var $amount = $( '#sunshine-plp-amount' );
 	var $round = $( '#sunshine-plp-round' );
+	var $example = $( '#sunshine-plp-example' );
 	var $productCategory = $( '#sunshine-plp-product-category' );
 	var $newCategory = $( '#sunshine-plp-new-category' );
 	var $taxable = $( '#sunshine-plp-taxable' );
+	var $total = $( '#sunshine-plp-total' );
 	var $add = $( '#sunshine-plp-add' );
 	var $addStatus = $( '#sunshine-plp-add-status' );
+	var columns = $( '#sunshine-plp-items thead th' ).length;
 
 	var currentGroup = '';
-	var choiceList = [];
 	var costVersion = 0;
 	var groupsVersion = 0;
 	var itemsVersion = 0;
 	var costQueue = [];
 	var costBusy = false;
 	var adding = false;
-	var markup = 'markup' === config.pricing;
+	var finished = '';
 
 	function request( action, data ) {
 		return $.post( ajaxurl, $.extend( {
@@ -58,12 +67,19 @@ jQuery( function( $ ) {
 		$status.text( text || '' );
 	}
 
-	/* Finding a product */
-
-	if ( ! config.has_search ) {
-		$search.hide();
-		$searchButton.hide();
+	function money( value ) {
+		return config.money.replace( '%s', writeAmount( value ).replace( new RegExp( '\\' + ( config.decimal || '.' ) + '0+$' ), '' ) );
 	}
+
+	/* Step numbers follow the steps shown, so a product with no options goes 1, 2. */
+	function numberSteps() {
+		var number = 0;
+		$( '.sunshine-plp-step' ).not( '[hidden]' ).each( function() {
+			$( this ).find( '.sunshine-plp-step-number' ).text( ++number );
+		} );
+	}
+
+	/* Step 1: choose a product */
 
 	if ( config.has_category ) {
 		request( 'categories', {} ).done( function( data ) {
@@ -71,7 +87,7 @@ jQuery( function( $ ) {
 				var indent = new Array( ( parseInt( category.depth, 10 ) || 0 ) + 1 ).join( '— ' );
 				$category.append( $( '<option>' ).val( category.id ).text( indent + category.name ) );
 			} );
-			$category.show();
+			$category.prop( 'disabled', false );
 		} ).fail( showStatus );
 	}
 
@@ -112,6 +128,7 @@ jQuery( function( $ ) {
 		}
 		if ( ! text ) {
 			showStatus( strings.search_empty );
+			$search.trigger( 'focus' );
 			return;
 		}
 		$category.val( '' );
@@ -133,6 +150,7 @@ jQuery( function( $ ) {
 
 	$category.on( 'change', function() {
 		if ( $category.val() ) {
+			$search.val( '' );
 			findGroups( { category: $category.val() } );
 		}
 	} );
@@ -141,58 +159,76 @@ jQuery( function( $ ) {
 		if ( adding ) {
 			return;
 		}
-		var group = $( this ).data( 'group' );
-		$groups.find( 'li' ).removeClass( 'is-chosen' );
-		$( this ).closest( 'li' ).addClass( 'is-chosen' );
-		openGroup( group );
+		openGroup( $( this ).data( 'group' ) );
 	} );
 
-	/* One product's sizes */
+	// Back to the list of products. What was checked for the last one is dropped.
+	$change.on( 'click', function() {
+		if ( adding ) {
+			return;
+		}
+		$findStep.addClass( 'is-open' ).removeClass( 'is-done' );
+		$change.prop( 'hidden', true );
+		$chosen.text( '' );
+		( $search.length ? $search : $groups.find( 'button' ).first() ).trigger( 'focus' );
+	} );
+
+	/* Steps 2 and 3: options and the list */
 
 	function openGroup( group ) {
 		var version = ++itemsVersion;
 		currentGroup = String( group.id );
 		costVersion++;
 		costQueue = [];
-		$rows.empty();
-		$choices.empty();
+		finished = '';
 		$filter.val( '' );
-		$group.hide();
-		showStatus( strings.loading );
+		$findStep.removeClass( 'is-open' ).addClass( 'is-done' );
+		$chosen.text( group.name );
+		$change.prop( 'hidden', false );
+		$optionsStep.prop( 'hidden', true );
+		$itemsStep.prop( 'hidden', false ).addClass( 'is-open' );
+		$groupName.text( '' );
+		$rows.empty().append( messageRow( strings.loading ) );
+		$choices.empty();
+		numberSteps();
+		update();
 
 		request( 'items', { group: currentGroup, group_name: group.name } ).done( function( reply ) {
 			// Another product was picked while this one loaded.
 			if ( version !== itemsVersion ) {
 				return;
 			}
-			showStatus( '' );
 			$rows.empty();
 			$choices.empty();
 			if ( ! reply.items.length ) {
-				showStatus( strings.no_items );
+				$rows.append( messageRow( strings.no_items ) );
 				return;
 			}
-			$groupName.text( reply.name || group.name );
-			choiceList = reply.choices;
-			$.each( choiceList, function( i, choice ) {
+			$.each( reply.choices, function( i, choice ) {
 				var id = 'sunshine-plp-choice-' + i;
-				var $select = $( '<select>' ).attr( 'id', id ).attr( 'data-choice', choice.id );
+				var $select = $( '<select>' ).attr( 'id', id ).attr( 'data-choice', choice.id ).addClass( 'is-missing' );
 				$select.append( $( '<option value="">' ).text( strings.choose ) );
 				$.each( choice.values, function( value, label ) {
 					$select.append( $( '<option>' ).val( value ).text( label ) );
 				} );
-				$choices.append( $( '<div class="sunshine-plp-row">' ).append( $( '<label>' ).attr( 'for', id ).text( choice.label ), $select ) );
+				$choices.append( $( '<div>' ).append( $( '<label>' ).attr( 'for', id ).text( choice.label ), $select ) );
 			} );
+			$optionsStep.prop( 'hidden', ! reply.choices.length ).toggleClass( 'is-open', !! reply.choices.length );
 			$.each( reply.items, function( i, item ) {
 				$rows.append( itemRow( item ) );
 			} );
-			$group.show();
-			updateAddButton();
+			numberSteps();
+			countShown();
+			update();
 		} ).fail( function( message ) {
 			if ( version === itemsVersion ) {
-				showStatus( message );
+				$rows.empty().append( messageRow( message ) );
 			}
 		} );
+	}
+
+	function messageRow( text ) {
+		return $( '<tr class="sunshine-plp-empty">' ).append( $( '<td>' ).attr( 'colspan', columns ).text( text ) );
 	}
 
 	function itemRow( item ) {
@@ -203,14 +239,20 @@ jQuery( function( $ ) {
 			$size.append( $( '<small>' ).text( item.detail ) );
 		}
 		if ( item.existing ) {
-			$size.append( $( '<small>' ).text( item.existing ) );
+			$size.append( $( '<span class="sunshine-plp-have">' ).text( item.existing ) );
 		}
 		$row.append(
-			$( '<th scope="row" class="check-column">' ).append( $check ),
+			$( '<td class="sunshine-plp-check">' ).append( $check ),
 			$size,
-			$( '<td>' ).append( $( '<input type="text" class="sunshine-plp-name">' ).val( item.title || item.name ).attr( 'aria-label', item.name ) ),
-			markup ? $() : $( '<td class="sunshine-plp-cost">' ),
-			$( '<td class="sunshine-plp-price">' ).append( $( '<input type="text" inputmode="decimal">' ).attr( 'aria-label', item.name ) )
+			$( '<td>' ).append(
+				$( '<input type="text" class="sunshine-plp-name sunshine-plp-edit">' ).val( item.title || item.name ).attr( 'aria-label', item.name ),
+				$( '<span class="sunshine-plp-muted">' ).text( '—' )
+			),
+			markup ? $() : $( '<td class="sunshine-plp-cost sunshine-plp-num">' ),
+			$( '<td class="sunshine-plp-price sunshine-plp-num">' ).append(
+				$( '<input type="text" inputmode="decimal" class="sunshine-plp-edit">' ).attr( 'aria-label', item.name ),
+				$( '<span class="sunshine-plp-muted">' ).text( '—' )
+			)
 		);
 		return $row;
 	}
@@ -226,6 +268,17 @@ jQuery( function( $ ) {
 		return new RegExp( '(^|[^0-9.])' + escaped + '($|[^0-9.])' );
 	}
 
+	function countShown() {
+		var all = $rows.find( 'tr' ).not( '.sunshine-plp-empty' );
+		var shown = all.filter( ':visible' ).length;
+		$count.text( shown === all.length ? '' : shown + ' / ' + all.length );
+		$rows.find( '.sunshine-plp-nomatch' ).remove();
+		if ( all.length && ! shown ) {
+			$rows.append( messageRow( strings.no_match ).addClass( 'sunshine-plp-nomatch' ) );
+		}
+	}
+
+	// Checked rows stay in view while filtering, so nothing checked goes missing.
 	$filter.on( 'input', function() {
 		var typed = sizeText( $filter.val() );
 		var parts = typed.match( /^(\d+)x(\d+)$/ );
@@ -233,13 +286,15 @@ jQuery( function( $ ) {
 		if ( parts ) {
 			patterns.push( sizePattern( parts[ 2 ] + 'x' + parts[ 1 ] ) );
 		}
-		$rows.find( 'tr' ).each( function() {
-			var text = sizeText( $( this ).find( '.sunshine-plp-size strong' ).text() );
-			var shown = $( this ).find( 'input[type="checkbox"]' ).is( ':checked' ) || ! patterns.length || patterns.some( function( pattern ) {
+		$rows.find( 'tr' ).not( '.sunshine-plp-empty' ).each( function() {
+			var $row = $( this );
+			var text = sizeText( $row.find( '.sunshine-plp-size strong' ).text() + ' ' + $row.find( '.sunshine-plp-size small' ).text() );
+			var shown = $row.hasClass( 'is-checked' ) || ! patterns.length || patterns.some( function( pattern ) {
 				return pattern.test( text );
 			} );
-			$( this ).toggle( shown );
+			$row.toggle( shown );
 		} );
+		countShown();
 	} );
 	$filter.on( 'keydown', function( event ) {
 		if ( 13 === event.which ) {
@@ -266,9 +321,7 @@ jQuery( function( $ ) {
 	}
 
 	function checkedRows() {
-		return $rows.find( 'tr' ).filter( function() {
-			return $( this ).find( 'input[type="checkbox"]' ).is( ':checked:enabled' );
-		} );
+		return $rows.find( 'tr.is-checked' ).not( '.is-added' );
 	}
 
 	function readAmount( text ) {
@@ -287,16 +340,37 @@ jQuery( function( $ ) {
 		return config.decimal ? text.replace( '.', config.decimal ) : text;
 	}
 
+	function rule() {
+		return $rules.filter( ':checked' ).val();
+	}
+
 	function priceFor( cost ) {
 		var amount = readAmount( $amount.val() );
 		if ( null === cost || null === amount ) {
 			return null;
 		}
-		var price = 'add' === $rule.val() ? cost + amount : cost * amount;
+		var price = 'add' === rule() ? cost + amount : cost * amount;
 		if ( $round.is( ':checked' ) ) {
 			price = Math.ceil( price - 0.000001 );
 		}
 		return price;
+	}
+
+	// A worked example under the rule, from the first cost on screen, so the numbers make sense.
+	function showExample() {
+		if ( markup || ! $example.length ) {
+			return;
+		}
+		$unit.text( 'add' === rule() ? '+' : '×' );
+		var cost = null;
+		checkedRows().each( function() {
+			if ( null === cost && undefined !== $( this ).data( 'cost' ) ) {
+				cost = $( this ).data( 'cost' );
+			}
+		} );
+		var sample = null === cost ? 10 : cost;
+		var price = priceFor( sample );
+		$example.text( null === price ? '' : strings.example.replace( '%1$s', money( sample ) ).replace( '%2$s', money( price ) ) );
 	}
 
 	function fillPrice( $row ) {
@@ -326,8 +400,7 @@ jQuery( function( $ ) {
 			$price.val( '' );
 		}
 		if ( ! allChosen() ) {
-			$cell.text( strings.choose_first );
-			fillPrice( $row );
+			$cell.text( '—' );
 			return;
 		}
 		$cell.text( strings.loading );
@@ -337,11 +410,13 @@ jQuery( function( $ ) {
 
 	function nextCosts() {
 		if ( costBusy || ! costQueue.length ) {
+			update();
 			return;
 		}
 		var batch = costQueue.splice( 0, 10 );
 		var version = costVersion;
 		costBusy = true;
+		update();
 		request( 'costs', {
 			group: currentGroup,
 			items: batch.map( function( $row ) {
@@ -354,7 +429,7 @@ jQuery( function( $ ) {
 			}
 			$.each( batch, function( i, $row ) {
 				// Unticked while its cost was on the way.
-				if ( ! $row.find( 'input[type="checkbox"]' ).is( ':checked' ) ) {
+				if ( ! $row.hasClass( 'is-checked' ) ) {
 					return;
 				}
 				var answer = reply.costs[ $row.data( 'item' ) ] || {};
@@ -367,6 +442,7 @@ jQuery( function( $ ) {
 				}
 				fillPrice( $row );
 			} );
+			showExample();
 		} ).fail( function( message ) {
 			if ( version !== costVersion ) {
 				return;
@@ -380,9 +456,9 @@ jQuery( function( $ ) {
 		} );
 	}
 
-	$rows.on( 'change', 'input[type="checkbox"]', function() {
-		var $row = $( this ).closest( 'tr' );
-		if ( $( this ).is( ':checked' ) ) {
+	function setChecked( $row, checked ) {
+		$row.toggleClass( 'is-checked', checked ).find( 'input[type="checkbox"]' ).prop( 'checked', checked );
+		if ( checked ) {
 			askCost( $row );
 		} else {
 			costQueue = costQueue.filter( function( $queued ) {
@@ -390,97 +466,115 @@ jQuery( function( $ ) {
 			} );
 			$row.find( '.sunshine-plp-cost' ).empty();
 			$row.find( '.sunshine-plp-price input' ).val( '' ).removeData( 'typed' );
+			$row.find( '.sunshine-plp-error' ).remove();
 		}
-		updateAddButton();
+		finished = '';
+		update();
+	}
+
+	$rows.on( 'change', 'input[type="checkbox"]', function() {
+		setChecked( $( this ).closest( 'tr' ), $( this ).is( ':checked' ) );
 	} );
 
-	// Typing in a row checks it, and a typed price is the photographer's, so the rule leaves it.
+	// The whole row checks it, not only the small box.
+	$rows.on( 'click', 'tr', function( event ) {
+		var $row = $( this );
+		if ( adding || $row.hasClass( 'is-added' ) || $row.hasClass( 'sunshine-plp-empty' ) || $( event.target ).is( 'input, a, label, button' ) ) {
+			return;
+		}
+		setChecked( $row, ! $row.hasClass( 'is-checked' ) );
+	} );
+
+	// A typed price is the photographer's, so the rule leaves it alone.
 	$rows.on( 'input', '.sunshine-plp-price input', function() {
 		$( this ).data( 'typed', '' !== $.trim( $( this ).val() ) );
+		update();
 	} );
-	$rows.on( 'input', 'input[type="text"]', function() {
-		var $check = $( this ).closest( 'tr' ).find( 'input[type="checkbox"]' );
-		if ( ! $check.is( ':checked' ) && ! $check.is( ':disabled' ) ) {
-			$check.prop( 'checked', true ).trigger( 'change' );
-		}
-	} );
+	$rows.on( 'input', '.sunshine-plp-name', update );
 
 	$choices.on( 'change', 'select', function() {
+		$( this ).toggleClass( 'is-missing', ! $( this ).val() );
 		// A request still on its way finishes and is thrown away; only one runs at a time.
 		costVersion++;
 		costQueue = [];
 		checkedRows().each( function() {
 			askCost( $( this ) );
 		} );
+		update();
 	} );
 
-	$rule.add( $amount ).add( $round ).on( 'input change', function() {
+	$rules.add( $amount ).add( $round ).on( 'input change', function() {
 		checkedRows().each( function() {
 			fillPrice( $( this ) );
 		} );
+		showExample();
+		update();
 	} );
 
 	$productCategory.on( 'change', function() {
-		$newCategory.toggle( 'new' === $productCategory.val() );
-		if ( 'new' === $productCategory.val() ) {
+		var isNew = 'new' === $productCategory.val();
+		$newCategory.prop( 'hidden', ! isNew );
+		if ( isNew ) {
 			$newCategory.trigger( 'focus' );
 		}
+		update();
 	} );
+	$newCategory.on( 'input', update );
 
-	/* Adding */
+	/* The button, and what's still needed before it works */
+
+	function problem() {
+		var rows = checkedRows();
+		if ( ! rows.length ) {
+			return strings.none_checked;
+		}
+		if ( ! allChosen() ) {
+			return strings.pick_options;
+		}
+		if ( costBusy || costQueue.length ) {
+			return strings.waiting_cost;
+		}
+		var missing = rows.toArray().some( function( row ) {
+			return ! $.trim( $( row ).find( '.sunshine-plp-name' ).val() ) || null === readAmount( $( row ).find( '.sunshine-plp-price input' ).val() );
+		} );
+		if ( missing ) {
+			return markup ? strings.needs_markup : strings.needs_price;
+		}
+		if ( 'new' === $productCategory.val() && ! $.trim( $newCategory.val() ) ) {
+			return strings.needs_category;
+		}
+		return '';
+	}
+
+	function update() {
+		var count = checkedRows().length;
+		$total.text( count );
+		if ( adding ) {
+			return;
+		}
+		var why = problem();
+		$add.prop( 'disabled', '' !== why );
+		$addStatus.removeClass( 'is-problem is-done' );
+		if ( finished && ! count ) {
+			$addStatus.html( finished );
+			return;
+		}
+		$addStatus.text( why );
+	}
 
 	// While products are added, nothing that goes into them can change.
 	function lockForm( locked ) {
-		$choices.find( 'select' ).add( $search ).add( $rule ).add( $amount ).add( $round ).add( $productCategory ).add( $newCategory ).add( $taxable ).add( $groups.find( 'button' ) ).add( $searchButton ).add( $category ).prop( 'disabled', locked );
-		$rows.find( 'tr' ).filter( function() {
-			return ! $( this ).data( 'added' );
-		} ).find( 'input' ).prop( 'disabled', locked );
-	}
-
-	function updateAddButton() {
-		var count = checkedRows().length;
-		$add.prop( 'disabled', adding || ! count );
-		if ( ! adding ) {
-			$addStatus.text( count ? strings.checked.replace( '%d', count ) : '' );
-		}
+		$choices.find( 'select' ).add( $search ).add( $rules ).add( $amount ).add( $round ).add( $productCategory ).add( $newCategory ).add( $taxable ).add( $searchButton ).add( $category ).add( $change ).prop( 'disabled', locked );
+		$rows.find( 'tr' ).not( '.is-added' ).find( 'input' ).prop( 'disabled', locked );
 	}
 
 	$add.on( 'click', function() {
-		var rows = checkedRows().toArray().map( function( row ) {
-			return $( row );
-		} );
-		if ( ! rows.length ) {
-			$addStatus.text( strings.none_checked );
+		if ( problem() ) {
+			update();
 			return;
 		}
-		if ( ! allChosen() ) {
-			$addStatus.text( strings.choose_first );
-			return;
-		}
-		var missing = rows.some( function( $row ) {
-			return ! $.trim( $row.find( '.sunshine-plp-name' ).val() ) || null === readAmount( $row.find( '.sunshine-plp-price input' ).val() );
-		} );
-		if ( missing ) {
-			$addStatus.text( markup ? strings.needs_markup : strings.needs_price );
-			return;
-		}
-		if ( 'new' === $productCategory.val() && ! $.trim( $newCategory.val() ) ) {
-			$addStatus.text( strings.needs_category );
-			$newCategory.trigger( 'focus' );
-			return;
-		}
-
-		adding = true;
-		$add.prop( 'disabled', true );
-		var total = rows.length;
-		var done = 0;
-		var failed = 0;
-		var choices = chosen();
-		var group = currentGroup;
-		var category = $productCategory.val();
-		var newCategory = $newCategory.val();
-		var taxable = $taxable.is( ':checked' ) ? 1 : '';
-		var jobs = rows.map( function( $row ) {
+		var jobs = checkedRows().toArray().map( function( row ) {
+			var $row = $( row );
 			return {
 				$row: $row,
 				item: $row.data( 'item' ),
@@ -488,24 +582,36 @@ jQuery( function( $ ) {
 				price: $row.find( '.sunshine-plp-price input' ).val()
 			};
 		} );
+		var total = jobs.length;
+		var done = 0;
+		var failed = 0;
+		var choices = chosen();
+		var group = currentGroup;
+		var category = $productCategory.val();
+		var newCategory = $newCategory.val();
+		var taxable = $taxable.is( ':checked' ) ? 1 : '';
+
+		adding = true;
+		$add.prop( 'disabled', true );
 		lockForm( true );
 
 		function next() {
 			if ( ! jobs.length ) {
 				adding = false;
 				lockForm( false );
-				updateAddButton();
 				var $link = $( '<a>' ).attr( 'href', config.products_url ).text( strings.done );
-				$addStatus.empty();
+				var $message = $( '<span>' ).text( failed ? strings.some_failed.replace( '%1$d', total - failed ).replace( '%2$d', failed ) : strings.all_added.replace( '%d', total - failed ) );
+				finished = $( '<div>' ).append( $message, $link ).html();
+				update();
+				$addStatus.addClass( failed ? 'is-problem' : 'is-done' );
 				if ( failed ) {
-					$addStatus.append( $( '<span class="sunshine-plp-error">' ).text( strings.some_failed.replace( '%1$d', total - failed ).replace( '%2$d', failed ) ), ' ' );
+					$addStatus.html( finished );
 				}
-				$addStatus.append( $link );
 				return;
 			}
 			var job = jobs.shift();
 			var $row = job.$row;
-			$row.find( '.sunshine-plp-price .sunshine-plp-error' ).remove();
+			$row.find( '.sunshine-plp-error' ).remove();
 			$addStatus.text( strings.progress.replace( '%1$d', done + 1 ).replace( '%2$d', total ) );
 			request( 'create', {
 				group: group,
@@ -517,22 +623,21 @@ jQuery( function( $ ) {
 				new_category: newCategory,
 				taxable: taxable
 			} ).done( function( reply ) {
-				$row.data( 'added', true );
-				$row.find( 'input' ).prop( 'disabled', true );
+				$row.removeClass( 'is-checked' ).addClass( 'is-added' ).find( 'input' ).prop( 'disabled', true );
 				$row.find( '.sunshine-plp-price' ).append(
-					$( '<small class="sunshine-plp-added">' ).text( strings.added ),
-					$( '<small>' ).append( $( '<a target="_blank">' ).attr( 'href', reply.edit_url ).text( strings.edit ) )
+					$( '<span class="sunshine-plp-added">' ).text( strings.added ),
+					$( '<a class="sunshine-plp-added" target="_blank">' ).attr( 'href', reply.edit_url ).text( strings.edit )
 				);
 				// A new category was made with the first product, so the rest go in it too.
 				if ( 'new' === category && reply.category ) {
 					category = String( reply.category );
 					$productCategory.find( 'option[value="new"]' ).before( $( '<option>' ).val( category ).text( $.trim( newCategory ) ) );
 					$productCategory.val( category );
-					$newCategory.hide().val( '' );
+					$newCategory.prop( 'hidden', true ).val( '' );
 				}
 			} ).fail( function( message ) {
 				failed++;
-				$row.find( '.sunshine-plp-price' ).append( $( '<small class="sunshine-plp-error">' ).text( message ) );
+				$row.find( '.sunshine-plp-price' ).append( $( '<span class="sunshine-plp-error">' ).text( message ) );
 			} ).always( function() {
 				done++;
 				next();
@@ -540,5 +645,9 @@ jQuery( function( $ ) {
 		}
 		next();
 	} );
+
+	numberSteps();
+	showExample();
+	update();
 
 } );
