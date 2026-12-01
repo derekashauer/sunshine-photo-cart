@@ -127,11 +127,6 @@ function spc_plp_lab( $labs ) {
 			},
 			'product_meta' => function ( $group, $item, $choices ) {
 				if ( 'f-16x20' === $item && 'black' === $choices['color'] ) {
-					// Another request puts its product in the new category while this one runs.
-					if ( ! empty( $GLOBALS['spc_plp']['race'] ) ) {
-						$term = get_term_by( 'name', $GLOBALS['spc_plp']['race'][0], 'sunshine-product-category' );
-						wp_set_object_terms( $GLOBALS['spc_plp']['race'][1], $term->term_id, 'sunshine-product-category' );
-					}
 					return new WP_Error( 'no', 'Not made in black' );
 				}
 				return array(
@@ -184,6 +179,17 @@ function spc_plp_lab( $labs ) {
 			'product_meta' => '__return_empty_array',
 		),
 	);
+	// One category callback with no list of categories gives nothing to click.
+	$labs['categorylab'] = array(
+		'name'     => 'Category Lab',
+		'products' => array(
+			'type'         => 'categorylab',
+			'pricing'      => 'markup',
+			'category'     => '__return_empty_array',
+			'items'        => '__return_empty_array',
+			'product_meta' => '__return_empty_array',
+		),
+	);
 	// A lab missing a needed callback doesn't get the screen.
 	$labs['halflab'] = array(
 		'name'     => 'Half Lab',
@@ -221,6 +227,7 @@ spc_plp_check( 'a lab with every needed callback gets the screen', isset( $labs[
 spc_plp_check( 'a lab missing costs and product_meta does not', ! isset( $labs['halflab'] ) );
 spc_plp_check( 'a markup lab gets it without a costs callback', isset( $labs['markuplab'] ) );
 spc_plp_check( 'a lab with no search, category or list does not', ! isset( $labs['blindlab'] ) );
+spc_plp_check( 'nor one that can open a category but has no list of them', ! isset( $labs['categorylab'] ) );
 spc_plp_check( 'the link opens the screen for that lab', false !== strpos( sunshine_get_print_lab_products_url( 'testlab' ), 'page=sunshine-print-lab-products&print_lab=testlab' ) );
 
 WP_CLI::log( 'Who can use it' );
@@ -410,27 +417,21 @@ spc_plp_ajax(
 	)
 );
 spc_plp_check( 'a new category is not left empty when its product is refused', ! get_term_by( 'name', $orphan, 'sunshine-product-category' ) );
-$shared                    = 'PLP shared ' . wp_generate_password( 4, false );
-$other                     = spc_plp_ajax( 'create', $base );
-$GLOBALS['spc_plp']['race'] = array( $shared, $other['data']['product_id'] );
-spc_plp_ajax(
+$after       = spc_plp_ajax(
 	'create',
 	array_merge(
 		$base,
 		array(
-			'item'         => 'f-16x20',
-			'choices'      => array( 'color' => 'black' ),
 			'category'     => 'new',
-			'new_category' => $shared,
+			'new_category' => $orphan,
 		)
 	)
 );
-unset( $GLOBALS['spc_plp']['race'] );
-$shared_term = get_term_by( 'name', $shared, 'sunshine-product-category' );
-if ( $shared_term ) {
-	$GLOBALS['spc_plp']['terms'][] = $shared_term->term_id;
+$orphan_term = get_term_by( 'name', $orphan, 'sunshine-product-category' );
+if ( $orphan_term ) {
+	$GLOBALS['spc_plp']['terms'][] = $orphan_term->term_id;
 }
-spc_plp_check( 'but one another request put a product in meanwhile is kept', $shared_term && has_term( $shared_term->term_id, 'sunshine-product-category', $other['data']['product_id'] ) );
+spc_plp_check( 'the next product that can be made makes it, and goes in it', $orphan_term && (int) $after['data']['category'] === (int) $orphan_term->term_id && has_term( $orphan_term->term_id, 'sunshine-product-category', $after['data']['product_id'] ) );
 
 // A store using a comma for cents types 12,50.
 $comma = function () {

@@ -95,6 +95,7 @@ function sunshine_print_lab_products_scripts( $hook ) {
 				'request_failed' => __( 'That request failed. Please try again.', 'sunshine-photo-cart' ),
 				'search_empty'   => __( 'Type what you are looking for first.', 'sunshine-photo-cart' ),
 				'no_results'     => __( 'Nothing found. Try another word or pick a category.', 'sunshine-photo-cart' ),
+				'nothing_listed' => __( 'This lab has nothing that can be added here yet.', 'sunshine-photo-cart' ),
 				'no_items'       => __( 'This product has nothing that can be added here.', 'sunshine-photo-cart' ),
 				'choose'         => __( 'Choose...', 'sunshine-photo-cart' ),
 				'choose_first'   => __( 'Choose the options above', 'sunshine-photo-cart' ),
@@ -435,50 +436,35 @@ add_action( 'wp_ajax_sunshine_print_lab_products_create', 'sunshine_print_lab_pr
 function sunshine_print_lab_products_ajax_create() {
 	$products = sunshine_print_lab_products_ajax_lab();
 
-	$category = sunshine_print_lab_products_posted( 'category' );
-	if ( 'new' === $category ) {
-		$name = sunshine_print_lab_products_posted( 'new_category' );
-		if ( '' === $name ) {
-			wp_send_json_error( array( 'message' => __( 'Type a name for the new category.', 'sunshine-photo-cart' ) ) );
-		}
-		// Each product is its own request, so the first one makes the category and the rest find it.
-		$term     = term_exists( $name, 'sunshine-product-category' );
-		$new_term = ! $term;
-		if ( $new_term ) {
-			$term = wp_insert_term( $name, 'sunshine-product-category' );
-		}
-		if ( is_wp_error( $term ) ) {
-			wp_send_json_error( array( 'message' => $term->get_error_message() ) );
-		}
-		$category = $term['term_id'];
+	$category     = sunshine_print_lab_products_posted( 'category' );
+	$new_category = 'new' === $category ? sunshine_print_lab_products_posted( 'new_category' ) : '';
+	if ( 'new' === $category && '' === $new_category ) {
+		wp_send_json_error( array( 'message' => __( 'Type a name for the new category.', 'sunshine-photo-cart' ) ) );
 	}
 
 	$product_id = sunshine_create_print_lab_product(
 		$products['id'],
 		array(
-			'group'    => sunshine_print_lab_products_posted( 'group' ),
-			'item'     => sunshine_print_lab_products_posted( 'item' ),
-			'choices'  => sunshine_print_lab_products_posted_choices(),
-			'name'     => sunshine_print_lab_products_posted( 'name' ),
-			'price'    => sunshine_print_lab_products_posted( 'price' ),
-			'category' => absint( $category ),
-			'taxable'  => ! empty( $_POST['taxable'] ), // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in sunshine_print_lab_products_ajax_lab().
+			'group'        => sunshine_print_lab_products_posted( 'group' ),
+			'item'         => sunshine_print_lab_products_posted( 'item' ),
+			'choices'      => sunshine_print_lab_products_posted_choices(),
+			'name'         => sunshine_print_lab_products_posted( 'name' ),
+			'price'        => sunshine_print_lab_products_posted( 'price' ),
+			'category'     => absint( $category ),
+			'new_category' => $new_category,
+			'taxable'      => ! empty( $_POST['taxable'] ), // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in sunshine_print_lab_products_ajax_lab().
 		)
 	);
 	if ( is_wp_error( $product_id ) ) {
-		// A category made for a product that couldn't be made would be left empty.
-		// Another request may have put a product in it meanwhile, so only an empty one goes.
-		if ( ! empty( $new_term ) && ! get_objects_in_term( $category, 'sunshine-product-category' ) ) {
-			wp_delete_term( $category, 'sunshine-product-category' );
-		}
 		sunshine_print_lab_products_send( $product_id );
 	}
 
+	$terms = wp_get_object_terms( $product_id, 'sunshine-product-category', array( 'fields' => 'ids' ) );
 	wp_send_json_success(
 		array(
 			'product_id' => $product_id,
 			'edit_url'   => get_edit_post_link( $product_id, 'raw' ),
-			'category'   => absint( $category ),
+			'category'   => ( ! is_wp_error( $terms ) && $terms ) ? (int) $terms[0] : 0,
 		)
 	);
 }

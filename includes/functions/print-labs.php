@@ -14,6 +14,8 @@
  *     'products' => array(
  *         'type'         => 'prodigi',
  *         'pricing'      => 'price' (the default) or 'markup'.
+ *         'item_label'   => what an item is, for the list's heading, when it isn't a size (the
+ *                           default), like 'Product'.
  *         'groups'       => callable(): every group, listed when the screen opens, or WP_Error.
  *         'categories'   => callable(): array of array( 'id', 'name', 'depth' ), or WP_Error.
  *         'search'       => callable( $search ): array of array( 'id', 'name' ) groups, or WP_Error.
@@ -34,8 +36,8 @@
  * product each, like each size. Choices are the options every item in the group shares, like the
  * edge wrap, picked once for all of them. 'title' is the product name to suggest, and 'existing' how
  * many products already use the item. 'items' and 'product_meta' are needed, and 'costs' too for
- * 'price' pricing. 'groups', 'categories' and 'search' are optional; a lab needs at least one way
- * to find a group. Error messages are shown to the photographer as they are.
+ * 'price' pricing. 'groups', 'search' and 'categories' with 'category' are optional, but a lab needs
+ * at least one of them to reach a group. Error messages are shown to the photographer as they are.
  *
  * Pricing: with 'price', each product gets a price, worked out from the lab's cost. With 'markup',
  * the customer pays the lab's price for what they pick plus a percent (WHCC, where the size is
@@ -88,8 +90,11 @@ function sunshine_get_print_labs_with_products() {
 		if ( 'markup' !== sunshine_get_print_lab_pricing( $lab ) ) {
 			$needed[] = 'costs';
 		}
-		$found = array_intersect_key( $products, array_flip( array( 'groups', 'search', 'category' ) ) );
-		if ( count( array_filter( array_intersect_key( $products, array_flip( $needed ) ), 'is_callable' ) ) === count( $needed ) && array_filter( $found, 'is_callable' ) ) {
+		// A way to reach a group: the full list, a search, or categories to browse.
+		$can_find = ( isset( $products['groups'] ) && is_callable( $products['groups'] ) )
+			|| ( isset( $products['search'] ) && is_callable( $products['search'] ) )
+			|| ( isset( $products['categories'], $products['category'] ) && is_callable( $products['categories'] ) && is_callable( $products['category'] ) );
+		if ( $can_find && count( array_filter( array_intersect_key( $products, array_flip( $needed ) ), 'is_callable' ) ) === count( $needed ) ) {
 			$labs[ $id ] = $lab;
 		}
 	}
@@ -134,7 +139,8 @@ function sunshine_get_print_lab_products_url( $id = '' ) {
  *     @type array  $choices  The group's choices, as id => value.
  *     @type string $name     The product name.
  *     @type string $price    The price, or the markup percent, as typed.
- *     @type int    $category Product category ID, or 0 for the default category.
+ *     @type int    $category     Product category ID, or 0 for the default category.
+ *     @type string $new_category Name of a category to put it in, made when it doesn't exist yet.
  *     @type bool   $taxable  Whether tax is charged on it.
  * }
  * @return int|WP_Error The new product's ID.
@@ -149,13 +155,14 @@ function sunshine_create_print_lab_product( $lab_id, $args ) {
 	$args = wp_parse_args(
 		$args,
 		array(
-			'group'    => '',
-			'item'     => '',
-			'choices'  => array(),
-			'name'     => '',
-			'price'    => '',
-			'category' => 0,
-			'taxable'  => false,
+			'group'        => '',
+			'item'         => '',
+			'choices'      => array(),
+			'name'         => '',
+			'price'        => '',
+			'category'     => 0,
+			'new_category' => '',
+			'taxable'      => false,
 		)
 	);
 
@@ -206,7 +213,20 @@ function sunshine_create_print_lab_product( $lab_id, $args ) {
 		return $product_id;
 	}
 
+	// A new category is made only now, once there's a product to put in it, so a refused product
+	// never leaves an empty one. Two requests for the same new name share one category.
 	$category = absint( $args['category'] );
+	$new_name = trim( (string) $args['new_category'] );
+	if ( '' !== $new_name ) {
+		$term = term_exists( $new_name, 'sunshine-product-category' );
+		if ( ! $term ) {
+			$term = wp_insert_term( $new_name, 'sunshine-product-category' );
+			if ( is_wp_error( $term ) && 'term_exists' === $term->get_error_code() ) {
+				$term = array( 'term_id' => $term->get_error_data() );
+			}
+		}
+		$category = is_wp_error( $term ) ? 0 : absint( $term['term_id'] );
+	}
 	if ( $category && term_exists( $category, 'sunshine-product-category' ) ) {
 		wp_set_object_terms( $product_id, $category, 'sunshine-product-category' );
 	} else {

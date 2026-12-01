@@ -87,7 +87,7 @@ jQuery( function( $ ) {
 			showStatus( '' );
 			$groups.empty();
 			if ( ! reply.groups || ! reply.groups.length ) {
-				showStatus( strings.no_results );
+				showStatus( config.has_search || config.has_category ? strings.no_results : strings.nothing_listed );
 				return;
 			}
 			$.each( reply.groups, function( i, group ) {
@@ -353,6 +353,10 @@ jQuery( function( $ ) {
 				return;
 			}
 			$.each( batch, function( i, $row ) {
+				// Unticked while its cost was on the way.
+				if ( ! $row.find( 'input[type="checkbox"]' ).is( ':checked' ) ) {
+					return;
+				}
 				var answer = reply.costs[ $row.data( 'item' ) ] || {};
 				var $cell = $row.find( '.sunshine-plp-cost' );
 				if ( answer.error ) {
@@ -381,6 +385,9 @@ jQuery( function( $ ) {
 		if ( $( this ).is( ':checked' ) ) {
 			askCost( $row );
 		} else {
+			costQueue = costQueue.filter( function( $queued ) {
+				return $queued[0] !== $row[0];
+			} );
 			$row.find( '.sunshine-plp-cost' ).empty();
 			$row.find( '.sunshine-plp-price input' ).val( '' ).removeData( 'typed' );
 		}
@@ -444,6 +451,10 @@ jQuery( function( $ ) {
 		} );
 		if ( ! rows.length ) {
 			$addStatus.text( strings.none_checked );
+			return;
+		}
+		if ( ! allChosen() ) {
+			$addStatus.text( strings.choose_first );
 			return;
 		}
 		var missing = rows.some( function( $row ) {
