@@ -336,7 +336,16 @@ jQuery( function( $ ) {
 		// A short list needs no find box. "Check all" stays in place and turns off when it has
 		// nothing to do, so the row doesn't jump around.
 		section.$filter.closest( '.sunshine-plp-filter' ).prop( 'hidden', $all.length <= 8 );
-		section.$checkAll.prop( 'disabled', adding || ! shownUnchecked( section ).length ).text( typed ? strings.check_shown : strings.check_all );
+		checkAllButton( section );
+	}
+
+	// "Check all" turns into "Uncheck all" once every row shown is checked.
+	function checkAllButton( section ) {
+		var filtered = '' !== $.trim( section.$filter.val() );
+		var uncheck = ! shownUnchecked( section ).length && shownChecked( section ).length > 0;
+		section.$checkAll.data( 'uncheck', uncheck ).prop( 'disabled', adding || ( ! uncheck && ! shownUnchecked( section ).length ) ).text(
+			uncheck ? ( filtered ? strings.uncheck_shown : strings.uncheck_all ) : ( filtered ? strings.check_shown : strings.check_all )
+		);
 	}
 
 	$groups.on( 'input', '.sunshine-plp-filter-input', function() {
@@ -354,8 +363,20 @@ jQuery( function( $ ) {
 		} );
 	}
 
+	function shownChecked( section ) {
+		return section.$rows.find( 'tr.is-checked' ).not( '.is-added' ).filter( function() {
+			return 'none' !== this.style.display;
+		} );
+	}
+
 	$groups.on( 'click', '.sunshine-plp-check-all', function() {
 		var section = $( this ).closest( '.sunshine-plp-group' ).data( 'section' );
+		if ( $( this ).data( 'uncheck' ) ) {
+			shownChecked( section ).each( function() {
+				setChecked( $( this ), false );
+			} );
+			return;
+		}
 		var $rows = shownUnchecked( section );
 		if ( ! markup && $rows.length > CHECK_ALL_LIMIT ) {
 			section.$count.text( strings.filter_first );
@@ -379,11 +400,17 @@ jQuery( function( $ ) {
 		var left = ready ? list.reduce( function( count, section ) {
 			return count + section.$rows.find( 'tr' ).not( '.sunshine-plp-empty, .is-added, .is-checked' ).length;
 		}, 0 ) : 0;
-		// Shown once the catalog allows it, then turned off (not hidden) when everything is checked.
-		$everything.prop( 'hidden', ! ready || ! rows || ( ! markup && rows > CHECK_ALL_LIMIT ) ).prop( 'disabled', adding || ! left ).text( strings.check_everything.replace( '%d', rows ) );
+		// Shown once the catalog allows it, then it turns into "Uncheck all" when everything is checked.
+		$everything.prop( 'hidden', ! ready || ! rows || ( ! markup && rows > CHECK_ALL_LIMIT ) ).prop( 'disabled', adding ).data( 'uncheck', ! left ).text( ( left ? strings.check_everything : strings.uncheck_everything ).replace( '%d', rows ) );
 	}
 
 	$everything.on( 'click', function() {
+		if ( $everything.data( 'uncheck' ) ) {
+			checkedRows().each( function() {
+				setChecked( $( this ), false );
+			} );
+			return;
+		}
 		allSections().forEach( function( section ) {
 			section.$filter.val( '' );
 			filterRows( section );
@@ -654,7 +681,7 @@ jQuery( function( $ ) {
 		allSections().forEach( function( section ) {
 			var count = section.$rows.find( 'tr.is-checked' ).not( '.is-added' ).length;
 			if ( 'loaded' === section.state ) {
-				section.$checkAll.prop( 'disabled', adding || ! shownUnchecked( section ).length );
+				checkAllButton( section );
 			}
 			section.$el.find( '.sunshine-plp-group-badge' ).text( count ? strings.group_checked.replace( '%d', count ) : '' );
 			if ( count ) {
