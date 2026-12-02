@@ -787,6 +787,7 @@ table#sunshine-orders-table,
 .sunshine-customer-timeline li.sunshine-customer-action-download_free_gallery:before { content: "\f107"; }
 .sunshine-customer-timeline li.sunshine-customer-action-signup:before { content: "\f10a"; }
 .sunshine-customer-timeline li.sunshine-customer-action-search:before { content: "\f139"; }
+.sunshine-customer-timeline li.sunshine-customer-action-protection_attempt:before { content: "\f153"; }
 
 /* Reports */
 #sunshine-reports-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--light-accent); }
