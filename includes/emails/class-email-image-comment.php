@@ -34,8 +34,12 @@ class SPC_Email_Image_Comment extends SPC_Email {
 		);
 		$this->add_args( $args );
 
+		$gallery        = $image->get_gallery();
 		$search_replace = array(
-			'name' => $comment->comment_author,
+			'name'         => $comment->comment_author,
+			// The file name, so the photographer can find the photo whatever name customers see.
+			'image_name'   => $image->get_name( 'filename' ),
+			'gallery_name' => $gallery ? $gallery->get_name() : '',
 		);
 		$this->add_search_replace( $search_replace );
 

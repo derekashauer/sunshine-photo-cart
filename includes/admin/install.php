@@ -134,6 +134,11 @@ function maybe_sunshine_create_custom_tables() {
 
 add_action( 'admin_init', 'sunshine_install_redirect' );
 function sunshine_install_redirect() {
+	// Only a real admin page can show the setup screen. An Ajax request (a photo upload, the
+	// Heartbeat) would get the redirect instead of its answer, and use up the one-time flag.
+	if ( wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return;
+	}
 	if ( get_option( 'sunshine_install_redirect', false ) ) {
 		// Check user capabilities - require either capability.
 		if ( ! ( current_user_can( 'sunshine_manage_options' ) || current_user_can( 'manage_options' ) ) ) {
@@ -225,6 +230,25 @@ function sunshine_get_sunshine_2_addon_data( $plugin ) {
 }
 
 /**
+ * When the Weekly Summary goes out next: 8am in the site's time zone on the first day of the week.
+ *
+ * @param int $now Time to count from. Default now.
+ * @return int Timestamp.
+ */
+function sunshine_summary_first_send( $now = 0 ) {
+	$now        = $now ? $now : time();
+	$week_start = (int) get_option( 'start_of_week' );
+	$start      = new DateTime( '@' . $now );
+	$start->setTimezone( wp_timezone() );
+	$start->modify( "Sunday + $week_start days 8am" );
+	// On a Sunday after 8am, with weeks starting on Sunday, that is already past and would send right away.
+	if ( $start->getTimestamp() <= $now ) {
+		$start->modify( '+1 week' );
+	}
+	return $start->getTimestamp();
+}
+
+/**
  * Schedule the repeating jobs. Fresh installs and updates both run this.
  */
 function sunshine_schedule_events() {
@@ -234,10 +258,13 @@ function sunshine_schedule_events() {
 	if ( ! wp_next_scheduled( 'sunshine_session_garbage_collection' ) ) {
 		wp_schedule_event( time(), 'twicedaily', 'sunshine_session_garbage_collection' );
 	}
+	// The summary used to be set for 8am UTC. Clear that once so it is set again for 8am site time.
+	if ( ! get_option( 'sunshine_summary_site_time' ) ) {
+		wp_clear_scheduled_hook( 'sunshine_send_summary' );
+		update_option( 'sunshine_summary_site_time', 1, false );
+	}
 	if ( ! wp_next_scheduled( 'sunshine_send_summary' ) ) {
-		$week_start = (int) get_option( 'start_of_week' );
-		$start      = strtotime( "Sunday + $week_start days 8am" );
-		wp_schedule_event( $start, 'weekly', 'sunshine_send_summary' );
+		wp_schedule_event( sunshine_summary_first_send(), 'weekly', 'sunshine_send_summary' );
 	}
 	if ( ! wp_next_scheduled( 'sunshine_license_check' ) ) {
 		wp_schedule_event( time(), 'weekly', 'sunshine_license_check' );

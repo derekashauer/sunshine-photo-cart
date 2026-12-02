@@ -313,6 +313,34 @@ class SPC_Gallery extends Sunshine_Data {
 	}
 
 	/**
+	 * Take a photo off this gallery's photo list.
+	 *
+	 * @param int $image_id Attachment ID.
+	 * @return bool Whether it was on the list.
+	 */
+	public function remove_image_id( $image_id ) {
+		if ( ! in_array( (int) $image_id, array_map( 'intval', $this->get_image_ids() ), true ) ) {
+			return false;
+		}
+		// Take a turn with uploads that may be adding to the list right now.
+		$locked = $this->lock_image_ids();
+		wp_cache_delete( $this->get_id(), 'post_meta' );
+		$image_ids = array_values(
+			array_filter(
+				$this->get_image_ids(),
+				function ( $item_image_id ) use ( $image_id ) {
+					return (int) $item_image_id !== (int) $image_id;
+				}
+			)
+		);
+		$this->set_image_ids( $image_ids );
+		if ( $locked ) {
+			sunshine_import_unlock( 'gallery_images_' . $this->get_id() );
+		}
+		return true;
+	}
+
+	/**
 	 * Wait for a turn to change this gallery's photo list.
 	 *
 	 * @return bool Whether this request has the turn. False only if it never came,
@@ -484,22 +512,10 @@ class SPC_Gallery extends Sunshine_Data {
 		if ( ! in_array( $image_id, $image_ids ) ) {
 			return false;
 		}
+		// Deleting the photo takes it off its own gallery's list (sunshine_remove_deleted_image_from_gallery()).
+		// This gallery's list is checked as well, in case the photo belongs to another gallery.
 		if ( wp_delete_attachment( $image_id, true ) ) {
-			// Take a turn with uploads that may be adding to the list right now.
-			$locked = $this->lock_image_ids();
-			wp_cache_delete( $this->get_id(), 'post_meta' );
-			$image_ids = $this->get_image_ids();
-			// TODO: What is the function for this to get the array key from value?!
-			foreach ( $image_ids as $key => $item_image_id ) {
-				if ( $image_id == $item_image_id ) {
-					unset( $image_ids[ $key ] );
-					break;
-				}
-			}
-			$this->set_image_ids( $image_ids );
-			if ( $locked ) {
-				sunshine_import_unlock( 'gallery_images_' . $this->get_id() );
-			}
+			$this->remove_image_id( $image_id );
 			return true;
 		}
 		return false;

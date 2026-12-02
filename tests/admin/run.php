@@ -1,0 +1,217 @@
+<?php
+/**
+ * Admin tests: the system report, the setup screen after a fresh install, and when the Weekly
+ * Summary email goes out.
+ *
+ * - The system report (Tools > Site Health > Info) says whether each hidden key is set, without
+ *   showing it. Every key used to say "Hidden, but present", set or not (issue #79).
+ * - After a fresh install, the first admin page opens the setup screen once. When the first admin
+ *   request was an Ajax one (a photo upload, the Heartbeat), it got the redirect instead, so the
+ *   upload failed and the setup screen was never shown (issue #92). Checked with real requests.
+ * - The Weekly Summary is meant for 8am in the site's time zone, not 8am UTC (issue #25). Sites
+ *   with the old time get it moved once.
+ *
+ * Run on a test site, never a live store:
+ *   wp eval-file wp-content/plugins/sunshine-photo-cart/tests/admin/run.php
+ *
+ * The summary schedule is put back as it was at the end. Needs an administrator account.
+ *
+ * @package SunshinePhotoCart
+ */
+
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+	exit;
+}
+if ( 'production' === wp_get_environment_type() ) {
+	WP_CLI::error( 'Run these tests on a test site.' );
+}
+
+$GLOBALS['spc_adm_t'] = array(
+	'passes'   => 0,
+	'failures' => 0,
+);
+/**
+ * Record one check and print it.
+ *
+ * @param string $what   What is checked.
+ * @param bool   $ok     Whether it passed.
+ * @param string $detail What was found, shown on failure.
+ */
+function spc_adm_check( $what, $ok, $detail = '' ) {
+	if ( $ok ) {
+		++$GLOBALS['spc_adm_t']['passes'];
+		WP_CLI::log( "  ok    $what" );
+	} else {
+		++$GLOBALS['spc_adm_t']['failures'];
+		WP_CLI::log( "  FAIL  $what" . ( $detail ? " ($detail)" : '' ) );
+	}
+}
+
+/*
+ * System report.
+ */
+WP_CLI::log( 'System report' );
+require_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/settings-fields.php';
+require_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/system-info.php';
+
+/**
+ * What the system report shows for the Google Maps key when it is saved as $value.
+ *
+ * @param mixed $value Saved value (false = never saved).
+ * @return string
+ */
+function spc_adm_report_value( $value ) {
+	$filter = function () use ( $value ) {
+		return $value;
+	};
+	add_filter( 'pre_option_sunshine_google_maps_api_key', $filter );
+	$info = sunshine_site_health_info( array() );
+	remove_filter( 'pre_option_sunshine_google_maps_api_key', $filter );
+	return isset( $info['sunshine-photo-cart']['fields']['google_maps_api_key']['value'] ) ? $info['sunshine-photo-cart']['fields']['google_maps_api_key']['value'] : '(not listed)';
+}
+$shown = spc_adm_report_value( 'AIzaSyTestKey123' );
+spc_adm_check( 'a saved key says "Hidden, but present"', 'Hidden, but present' === $shown, $shown );
+$shown = spc_adm_report_value( '' );
+spc_adm_check( 'an empty key says NULL', 'NULL' === $shown, $shown );
+$shown = spc_adm_report_value( false );
+spc_adm_check( 'a key never saved says NULL', 'NULL' === $shown, $shown );
+
+/*
+ * Setup screen after a fresh install, with real requests.
+ */
+WP_CLI::log( 'Setup screen after a fresh install' );
+$admins  = get_users(
+	array(
+		'role'   => 'administrator',
+		'number' => 1,
+	)
+);
+$admin   = $admins[0];
+$expires = time() + HOUR_IN_SECONDS;
+$token   = WP_Session_Tokens::get_instance( $admin->ID )->create( $expires );
+$jar     = array();
+foreach ( array(
+	SECURE_AUTH_COOKIE => 'secure_auth',
+	AUTH_COOKIE        => 'auth',
+	LOGGED_IN_COOKIE   => 'logged_in',
+) as $name => $scheme ) {
+	$jar[] = new WP_Http_Cookie(
+		array(
+			'name'  => $name,
+			'value' => wp_generate_auth_cookie( $admin->ID, $expires, $scheme, $token ),
+		)
+	);
+}
+$request = array(
+	'sslverify'   => false,
+	'redirection' => 0,
+	'timeout'     => 60,
+	'cookies'     => $jar,
+);
+$setup   = 'page=sunshine-install';
+
+update_option( 'sunshine_install_redirect', 1, false );
+$response = wp_remote_post( admin_url( 'admin-ajax.php' ), $request + array( 'body' => array( 'action' => 'heartbeat' ) ) );
+$location = (string) wp_remote_retrieve_header( $response, 'location' );
+spc_adm_check( 'an Ajax request is answered, not sent to the setup screen', false === strpos( $location, $setup ) && 302 !== wp_remote_retrieve_response_code( $response ), wp_remote_retrieve_response_code( $response ) . ' ' . $location );
+wp_cache_delete( 'sunshine_install_redirect', 'options' );
+wp_cache_delete( 'alloptions', 'options' );
+spc_adm_check( 'the setup screen is still waiting after the Ajax request', (bool) get_option( 'sunshine_install_redirect' ) );
+
+update_option( 'sunshine_install_redirect', 1, false );
+$response = wp_remote_get( rest_url( 'wp/v2/types' ), $request );
+wp_cache_delete( 'sunshine_install_redirect', 'options' );
+wp_cache_delete( 'alloptions', 'options' );
+spc_adm_check( 'a REST request leaves the setup screen waiting', (bool) get_option( 'sunshine_install_redirect' ) );
+
+$response = wp_remote_get( admin_url( 'index.php' ), $request );
+$location = (string) wp_remote_retrieve_header( $response, 'location' );
+spc_adm_check( 'the next admin page opens the setup screen', false !== strpos( $location, $setup ), wp_remote_retrieve_response_code( $response ) . ' ' . $location );
+wp_cache_delete( 'sunshine_install_redirect', 'options' );
+wp_cache_delete( 'alloptions', 'options' );
+spc_adm_check( 'the setup screen is only opened once', ! get_option( 'sunshine_install_redirect' ) );
+delete_option( 'sunshine_install_redirect' );
+WP_Session_Tokens::get_instance( $admin->ID )->destroy( $token );
+
+/*
+ * Weekly Summary time.
+ */
+WP_CLI::log( 'Weekly Summary time' );
+$saved_time = wp_next_scheduled( 'sunshine_send_summary' );
+$saved_flag = get_option( 'sunshine_summary_site_time' );
+$timezone   = wp_timezone_string();
+
+foreach ( array( 'America/Denver', 'Asia/Tokyo' ) as $zone ) {
+	$use_zone = function () use ( $zone ) {
+		return $zone;
+	};
+	add_filter( 'pre_option_timezone_string', $use_zone );
+	wp_clear_scheduled_hook( 'sunshine_send_summary' );
+	sunshine_schedule_events();
+	$next = wp_next_scheduled( 'sunshine_send_summary' );
+	spc_adm_check( "in $zone it is set for 8:00 site time", $next && '08:00' === wp_date( 'H:i', $next ), $next ? wp_date( 'D H:i T', $next ) : 'not scheduled' );
+	spc_adm_check( "in $zone it is set for the first day of the week", $next && (int) get_option( 'start_of_week' ) === (int) wp_date( 'w', $next ), $next ? wp_date( 'l', $next ) : 'not scheduled' );
+	remove_filter( 'pre_option_timezone_string', $use_zone );
+}
+
+// The first send, worked out from set times in Denver (UTC-7 in December).
+$use_denver = function () {
+	return 'America/Denver';
+};
+add_filter( 'pre_option_timezone_string', $use_denver );
+$cases = array(
+	// Start of week, now, expected first send (all UTC).
+	array( 0, '2026-12-06 17:00:00', '2026-12-13 15:00:00', 'Sunday 10am, weeks start Sunday: next Sunday 8am, not earlier today' ),
+	array( 0, '2026-12-06 14:00:00', '2026-12-06 15:00:00', 'Sunday 7am, weeks start Sunday: today 8am' ),
+	array( 1, '2026-12-01 19:00:00', '2026-12-07 15:00:00', 'Tuesday noon, weeks start Monday: next Monday 8am' ),
+	array( 1, '2026-12-07 16:00:00', '2026-12-14 15:00:00', 'Monday 9am, weeks start Monday: the Monday after' ),
+);
+foreach ( $cases as $case ) {
+	$week_start = $case[0];
+	$use_start  = function () use ( $week_start ) {
+		return $week_start;
+	};
+	add_filter( 'pre_option_start_of_week', $use_start );
+	$first = sunshine_summary_first_send( strtotime( $case[1] . ' UTC' ) );
+	spc_adm_check( $case[3], strtotime( $case[2] . ' UTC' ) === $first, gmdate( 'D Y-m-d H:i', $first ) . ' UTC' );
+	remove_filter( 'pre_option_start_of_week', $use_start );
+}
+remove_filter( 'pre_option_timezone_string', $use_denver );
+
+// A site that still has the old 8am UTC time gets it moved once, the next time Sunshine updates.
+$use_denver = function () {
+	return 'America/Denver';
+};
+add_filter( 'pre_option_timezone_string', $use_denver );
+wp_clear_scheduled_hook( 'sunshine_send_summary' );
+$old_time = strtotime( 'next sunday 8am UTC' );
+wp_schedule_event( $old_time, 'weekly', 'sunshine_send_summary' );
+delete_option( 'sunshine_summary_site_time' );
+sunshine_schedule_events();
+$next = wp_next_scheduled( 'sunshine_send_summary' );
+spc_adm_check( 'an existing 8am UTC summary is moved to 8:00 site time', $next && '08:00' === wp_date( 'H:i', $next ), $next ? wp_date( 'D H:i T', $next ) : 'not scheduled' );
+
+// Only once: a time changed after that (by hand or by a plugin) is left alone.
+wp_clear_scheduled_hook( 'sunshine_send_summary' );
+wp_schedule_event( $old_time, 'weekly', 'sunshine_send_summary' );
+sunshine_schedule_events();
+spc_adm_check( 'the move only happens once', wp_next_scheduled( 'sunshine_send_summary' ) === $old_time, wp_date( 'D H:i T', wp_next_scheduled( 'sunshine_send_summary' ) ) );
+remove_filter( 'pre_option_timezone_string', $use_denver );
+
+// Put it back as it was.
+wp_clear_scheduled_hook( 'sunshine_send_summary' );
+if ( $saved_time ) {
+	wp_schedule_event( $saved_time, 'weekly', 'sunshine_send_summary' );
+}
+if ( false === $saved_flag ) {
+	delete_option( 'sunshine_summary_site_time' );
+} else {
+	update_option( 'sunshine_summary_site_time', $saved_flag, false );
+}
+
+$t = $GLOBALS['spc_adm_t'];
+WP_CLI::log( '' );
+if ( $t['failures'] ) {
+	WP_CLI::error( sprintf( '%d passed, %d failed', $t['passes'], $t['failures'] ) );
+}
+WP_CLI::success( sprintf( 'All %d checks passed', $t['passes'] ) );

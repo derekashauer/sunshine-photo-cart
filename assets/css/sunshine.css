@@ -305,7 +305,14 @@ table#sunshine--cart--items { width: 100%; border-bottom: 1px solid #CCC; margin
 #sunshine--cart--items td.sunshine--cart-item--qty { min-width: 70px; }
 #sunshine--cart--items .sunshine--cart-item--total { text-align: right; }
 #sunshine--cart--items td.sunshine--cart-item--name h2 { font-weight: bold; font-size: 15px; }
-#sunshine--cart--items a.sunshine--cart-item--delete { text-decoration: none; }
+/* The remove X takes the color of the text around it, not the theme's link color, which can match the page background. */
+#sunshine #sunshine--cart--items a.sunshine--cart-item--delete,
+#sunshine #sunshine--cart--items a.sunshine--cart-item--delete:hover,
+#sunshine #sunshine--cart--items a.sunshine--cart-item--delete:focus,
+#sunshine #sunshine--cart--items a.sunshine--cart-item--delete:active,
+#sunshine #sunshine--cart--items a.sunshine--cart-item--delete:visited { color: inherit; text-decoration: none; background: none; border: 0; box-shadow: none; }
+#sunshine #sunshine--cart--items a.sunshine--cart-item--delete { display: inline-block; vertical-align: middle; font-size: 1.25em; line-height: 1; padding: 0.4em; }
+#sunshine #sunshine--cart--items a.sunshine--cart-item--delete:hover { opacity: .6; }
 #sunshine--cart--items a.sunshine--cart-item--delete:before { content: "\f10c"; font-family: "SunshineIcons"; }
 
 #sunshine--cart--totals { width: auto; max-width: 50%; float: right; text-align: left; }

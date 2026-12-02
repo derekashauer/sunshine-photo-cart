@@ -856,7 +856,12 @@ function sunshine_meta_gallery_images_display() {
 				result = null;
 			}
 			console.log( 'SUNSHINE: Upload reply:', file.name, result );
-			if ( result && result.success === true ) {
+			if ( result && result.success === true && result.data.extra_file ) {
+				// A file an add-on keeps that isn't a photo: say where it went.
+				current_image_count++;
+				$( '#sunshine-gallery-images-processing span.processed' ).html( current_image_count );
+				upload_error( result.data.message ).addClass( 'sunshine-gallery-upload-note' );
+			} else if ( result && result.success === true ) {
 				current_image_count++;
 				$( '#sunshine-gallery-images-processing span.processed' ).html( current_image_count );
 				upload_done.push( { position: file._sunshine_position, image_id: parseInt( result.data.image_id, 10 ) } );
@@ -1433,6 +1438,19 @@ function sunshine_gallery_admin_ajax_upload() {
 				wp_send_json_error( array( 'error' => $e->getMessage() ) );
 				return;
 			}
+		} else {
+			// Not a photo, but an add-on allows its file type (Digital Downloads sends a PDF along
+			// with the photo of the same name), so the file stays with the gallery's files.
+			$file_name = wp_basename( $file_upload['file'] );
+			SPC()->log( 'CORE: Saved a file that is not an image: ' . $file_name );
+			wp_send_json_success(
+				array(
+					'extra_file' => true,
+					'file_name'  => $file_name,
+					/* translators: %s is the file name */
+					'message'    => sprintf( __( '%s was saved with this gallery\'s files. It is not a photo, so it is not shown with the photos.', 'sunshine-photo-cart' ), $file_name ),
+				)
+			);
 		}
 
 		// Log final memory usage

@@ -379,9 +379,9 @@ class SPC_Admin_Order {
 		} elseif ( $action == 'sunshine_order_view_items' ) {
 
 			// Get template
-			if ( file_exists( TEMPLATEPATH . '/sunshine/templates/admin/order-items.php' ) ) {
-				$template_path = TEMPLATEPATH . '/sunshine/templates/admin/order-items.php';
-			} else {
+			// A copy in the theme comes first: the child theme's, then the parent's.
+			$template_path = locate_template( 'sunshine/templates/admin/order-items.php' );
+			if ( ! $template_path ) {
 				$template_path = SUNSHINE_PHOTO_CART_PATH . 'templates/admin/order-items.php';
 			}
 

@@ -147,7 +147,12 @@ function sunshine_format_amount( $amount, $decimals = true ) {
 	$decimals  = apply_filters( 'sunshine_format_amount_decimals', $decimals ? 2 : 0, $amount );
 	$formatted = number_format( floatval( $amount ), $decimals, $decimal_sep, $thousands_sep );
 
-	$formatted = str_replace( $decimal_sep . '00', '', $formatted ); // Don't use trailing .00, yuck.
+	// Don't use trailing .00, yuck. Only zeros after the decimal separator at the very end are
+	// dropped: with no decimal separator there are no cents to drop, and "00" anywhere else is
+	// part of the price (3.000 Ft).
+	if ( '' !== (string) $decimal_sep && $decimals > 0 ) {
+		$formatted = preg_replace( '/' . preg_quote( $decimal_sep, '/' ) . '0+$/', '', $formatted );
+	}
 
 	return apply_filters( 'sunshine_format_amount', $formatted, $amount, $decimals, $decimal_sep, $thousands_sep );
 }

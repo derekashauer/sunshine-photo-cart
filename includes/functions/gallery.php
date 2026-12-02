@@ -372,6 +372,22 @@ function sunshine_get_gallery_parent_map( $status = 'publish', $flush = false ) 
 	return $maps[ $key ];
 }
 
+add_action( 'delete_attachment', 'sunshine_remove_deleted_image_from_gallery', 10, 2 );
+/**
+ * A gallery photo deleted anywhere (the Media Library, WP-CLI, another plugin) comes off its
+ * gallery's photo list, so the gallery's count stays right.
+ *
+ * @param int     $attachment_id Attachment being deleted.
+ * @param WP_Post $post          The attachment.
+ */
+function sunshine_remove_deleted_image_from_gallery( $attachment_id, $post = null ) {
+	$gallery_id = $post ? (int) $post->post_parent : (int) wp_get_post_parent_id( $attachment_id );
+	if ( ! $gallery_id || 'sunshine-gallery' !== get_post_type( $gallery_id ) ) {
+		return;
+	}
+	sunshine_get_gallery( $gallery_id )->remove_image_id( $attachment_id );
+}
+
 /**
  * Adding, changing or removing a gallery makes the cached parent map stale.
  */

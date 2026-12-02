@@ -56,7 +56,7 @@ function sunshine_site_health_info( $debug_info ) {
 				continue;
 			}
 			if ( ! empty( $field['hide_system_info'] ) || str_contains( $field['id'], 'key' ) ) {
-				if ( $value = '' ) {
+				if ( '' === (string) $value ) {
 					$value = 'NULL';
 				} else {
 					$value = 'Hidden, but present';

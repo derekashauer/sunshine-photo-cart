@@ -235,6 +235,7 @@ body.sunshine #wpbody .wp-list-table tbody span.sunshine--id { color: var(--medi
 
 #sunshine-gallery-image-errors li { background: red; padding: 5px 10px; color: #FFF; margin: 0 0 3px 0; }
 #sunshine-gallery-image-errors li a { color: #FFF; }
+#sunshine-gallery-image-errors li.sunshine-gallery-upload-note { background: #f0f0f1; color: #1d2327; }
 
 #sunshine-gallery-image-list { display: flex; flex-wrap: wrap; max-height: 290px; overflow: scroll; }
 #sunshine-gallery-image-list li { width: 120px; position: relative; margin: 4px; background: #f8f8f8; font-size: 12px; text-align: center; }
