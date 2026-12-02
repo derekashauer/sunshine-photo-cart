@@ -230,6 +230,25 @@ function sunshine_get_sunshine_2_addon_data( $plugin ) {
 }
 
 /**
+ * When the Weekly Summary goes out next: 8am in the site's time zone on the first day of the week.
+ *
+ * @param int $now Time to count from. Default now.
+ * @return int Timestamp.
+ */
+function sunshine_summary_first_send( $now = 0 ) {
+	$now        = $now ? $now : time();
+	$week_start = (int) get_option( 'start_of_week' );
+	$start      = new DateTime( '@' . $now );
+	$start->setTimezone( wp_timezone() );
+	$start->modify( "Sunday + $week_start days 8am" );
+	// On a Sunday after 8am, with weeks starting on Sunday, that is already past and would send right away.
+	if ( $start->getTimestamp() <= $now ) {
+		$start->modify( '+1 week' );
+	}
+	return $start->getTimestamp();
+}
+
+/**
  * Schedule the repeating jobs. Fresh installs and updates both run this.
  */
 function sunshine_schedule_events() {
@@ -245,9 +264,7 @@ function sunshine_schedule_events() {
 		update_option( 'sunshine_summary_site_time', 1, false );
 	}
 	if ( ! wp_next_scheduled( 'sunshine_send_summary' ) ) {
-		$week_start = (int) get_option( 'start_of_week' );
-		$start      = new DateTime( "Sunday + $week_start days 8am", wp_timezone() );
-		wp_schedule_event( $start->getTimestamp(), 'weekly', 'sunshine_send_summary' );
+		wp_schedule_event( sunshine_summary_first_send(), 'weekly', 'sunshine_send_summary' );
 	}
 	if ( ! wp_next_scheduled( 'sunshine_license_check' ) ) {
 		wp_schedule_event( time(), 'weekly', 'sunshine_license_check' );

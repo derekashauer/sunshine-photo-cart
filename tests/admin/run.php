@@ -154,6 +154,30 @@ foreach ( array( 'America/Denver', 'Asia/Tokyo' ) as $zone ) {
 	remove_filter( 'pre_option_timezone_string', $use_zone );
 }
 
+// The first send, worked out from set times in Denver (UTC-7 in December).
+$use_denver = function () {
+	return 'America/Denver';
+};
+add_filter( 'pre_option_timezone_string', $use_denver );
+$cases = array(
+	// Start of week, now, expected first send (all UTC).
+	array( 0, '2026-12-06 17:00:00', '2026-12-13 15:00:00', 'Sunday 10am, weeks start Sunday: next Sunday 8am, not earlier today' ),
+	array( 0, '2026-12-06 14:00:00', '2026-12-06 15:00:00', 'Sunday 7am, weeks start Sunday: today 8am' ),
+	array( 1, '2026-12-01 19:00:00', '2026-12-07 15:00:00', 'Tuesday noon, weeks start Monday: next Monday 8am' ),
+	array( 1, '2026-12-07 16:00:00', '2026-12-14 15:00:00', 'Monday 9am, weeks start Monday: the Monday after' ),
+);
+foreach ( $cases as $case ) {
+	$week_start = $case[0];
+	$use_start  = function () use ( $week_start ) {
+		return $week_start;
+	};
+	add_filter( 'pre_option_start_of_week', $use_start );
+	$first = sunshine_summary_first_send( strtotime( $case[1] . ' UTC' ) );
+	spc_adm_check( $case[3], strtotime( $case[2] . ' UTC' ) === $first, gmdate( 'D Y-m-d H:i', $first ) . ' UTC' );
+	remove_filter( 'pre_option_start_of_week', $use_start );
+}
+remove_filter( 'pre_option_timezone_string', $use_denver );
+
 // A site that still has the old 8am UTC time gets it moved once, the next time Sunshine updates.
 $use_denver = function () {
 	return 'America/Denver';

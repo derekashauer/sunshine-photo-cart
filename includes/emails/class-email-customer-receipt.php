@@ -44,6 +44,8 @@ class SPC_Email_Customer_Receipt extends SPC_Email {
 			);
 			$this->set_args( $args );
 
+			// With invoices off, the invoice tags stay empty, like the View invoice button.
+			$invoice_url    = SPC()->get_option( 'disable_invoice' ) ? '' : $order->get_invoice_permalink();
 			$search_replace = array(
 				'order_id'     => $order->get_id(),
 				'order_number' => $order->get_order_number(),
@@ -53,8 +55,8 @@ class SPC_Email_Customer_Receipt extends SPC_Email {
 				'status'       => $order->get_status_name(),
 				'receipt_url'  => $order->get_received_permalink(),
 				'receipt_link' => '<a href="' . $order->get_received_permalink() . '">' . __( 'View order', 'sunshine-photo-cart' ) . '</a>',
-				'invoice_url'  => $order->get_invoice_permalink(),
-				'invoice_link' => '<a href="' . $order->get_invoice_permalink() . '">' . __( 'View invoice', 'sunshine-photo-cart' ) . '</a>',
+				'invoice_url'  => $invoice_url,
+				'invoice_link' => $invoice_url ? '<a href="' . $invoice_url . '">' . __( 'View invoice', 'sunshine-photo-cart' ) . '</a>' : '',
 			);
 			$search_replace = apply_filters( 'sunshine_order_email_search_replace', $search_replace, $order );
 			$this->add_search_replace( $search_replace );

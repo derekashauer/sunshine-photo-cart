@@ -188,6 +188,49 @@ $response = spc_pw_post(
 $json     = json_decode( wp_remote_retrieve_body( $response ), true );
 spc_pw_check( 'the login pop-up still turns away a wrong password', empty( $json['success'] ) && ! spc_pw_logged_in( $response ) );
 
+WP_CLI::log( 'Passwords saved by Sunshine before 3.8.3' );
+// The old forms cleaned the password with sanitize_text_field() before saving it.
+$old_email    = 'spc-pw-test-old@example.com';
+$old_password = 'pa<b>ss</b>  word %2F';
+$old_user_id  = wp_insert_user(
+	array(
+		'user_login' => 'spc-pw-test-old',
+		'user_email' => $old_email,
+		'user_pass'  => 'placeholder',
+		'role'       => sunshine_get_customer_role(),
+	)
+);
+wp_set_password( sanitize_text_field( wp_slash( $old_password ) ), $old_user_id );
+$response = spc_pw_post(
+	$account_url,
+	array(
+		'sunshine_login'          => wp_create_nonce( 'sunshine_login' ),
+		'sunshine_login_email'    => $old_email,
+		'sunshine_login_password' => $old_password,
+	)
+);
+spc_pw_check( 'the Account page login form still accepts it', spc_pw_logged_in( $response ) );
+$response = spc_pw_post(
+	$ajax_url,
+	array(
+		'action'   => 'sunshine_modal_login',
+		'security' => wp_create_nonce( 'sunshine_login' ),
+		'email'    => $old_email,
+		'password' => $old_password,
+	)
+);
+spc_pw_check( 'the login pop-up still accepts it', spc_pw_logged_in( $response ), wp_remote_retrieve_body( $response ) );
+$response = spc_pw_post(
+	$ajax_url,
+	array(
+		'action'   => 'sunshine_modal_login',
+		'security' => wp_create_nonce( 'sunshine_login' ),
+		'email'    => $old_email,
+		'password' => 'pa<b>ss</b>  wxrd %2F',
+	)
+);
+spc_pw_check( 'a different password is still turned away', ! spc_pw_logged_in( $response ) );
+
 WP_CLI::log( 'Signing up' );
 $signup_email = 'spc-pw-test-signup@example.com';
 $response     = spc_pw_post(

@@ -75,6 +75,25 @@ function spc_mail_last() {
 }
 
 /**
+ * The last message whose subject has this text. One trigger can send more than one email (the
+ * order receipt also goes to the admin), so the one to check is picked by its subject.
+ *
+ * @param string $marker Text in the subject.
+ * @return array Subject and message.
+ */
+function spc_mail_last_with_subject( $marker ) {
+	foreach ( array_reverse( $GLOBALS['spc_mail_t']['sent'] ) as $sent ) {
+		if ( false !== strpos( $sent['subject'], $marker ) ) {
+			return $sent;
+		}
+	}
+	return array(
+		'subject' => '',
+		'message' => '',
+	);
+}
+
+/**
  * Use this setting for the rest of the run.
  *
  * @param string $key   Option name without the sunshine_ prefix.
@@ -228,9 +247,18 @@ foreach ( array( 'receipt_link', 'invoice_url', 'invoice_link' ) as $receipt_tag
 	spc_mail_check( "[$receipt_tag] is listed", in_array( $receipt_tag, $listed, true ) );
 }
 spc_mail_option( 'email_customer-receipt_message', spc_mail_tag_text( $listed ) );
+spc_mail_option( 'email_customer-receipt_subject', 'SPC-CUSTOMER-RECEIPT [order_name]' );
 do_action( 'sunshine_order_notify', $test_order );
-$sent = spc_mail_last();
+$sent = spc_mail_last_with_subject( 'SPC-CUSTOMER-RECEIPT' );
+spc_mail_check( 'the receipt sent to the customer has the tag text', false !== strpos( $sent['message'], ';order_id=' ) );
 spc_mail_check_tags( 'Customer Order Receipt', $listed, $email, $sent['message'] );
+
+spc_mail_option( 'disable_invoice', 1 );
+spc_mail_option( 'email_customer-receipt_message', ';invoice_url=[invoice_url];invoice_link=[invoice_link];' );
+do_action( 'sunshine_order_notify', $test_order );
+$sent = spc_mail_last_with_subject( 'SPC-CUSTOMER-RECEIPT' );
+spc_mail_check( 'with invoices off, the invoice tags are empty', false !== strpos( $sent['message'], ';invoice_url=;invoice_link=;' ) );
+remove_all_filters( 'pre_option_sunshine_disable_invoice' );
 
 /*
  * View invoice button on the Order Status email.
