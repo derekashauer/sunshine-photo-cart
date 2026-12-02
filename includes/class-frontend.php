@@ -458,11 +458,12 @@ class SPC_Frontend {
 
 	function disable_comments( $open, $post_id ) {
 		$post = get_post( $post_id );
-		if ( $post->post_type == 'attachment' && get_post_type( $post->post_parent ) == 'sunshine-gallery' ) {
-			$gallery = sunshine_get_gallery( $post->post_parent );
-			if ( $gallery->allow_comments() ) {
-				return true;
-			}
+		if ( empty( $post ) ) {
+			return $open;
+		}
+		if ( $post->post_type == 'attachment' && $post->post_parent && get_post_type( $post->post_parent ) == 'sunshine-gallery' ) {
+			// Photo comments only go through sunshine_modal_add_comment, which checks gallery access.
+			// Closed here so WordPress's own comment form and REST API can't skip those checks.
 			return false;
 		} elseif ( $post->post_type == 'sunshine-order' ) {
 			return false; // No comments on any order

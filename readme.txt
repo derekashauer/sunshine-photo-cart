@@ -247,6 +247,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 = 3.8.4 =
 * Security: Visitors can no longer read private posts by pointing a fake comment at a photo in a private gallery
+* Security: Photo comments can only be added through the gallery's comment box, so gallery access and the approval setting always apply
 * Fix: Image Protection blocks dragging a photo out of the gallery grid again
 * Fix: Customer page lists screenshot, save and print attempts and gallery terms agreements made as a guest with the same email
 * Fix: Screenshot, Save and Print Attempts table on the customer page has normal cell spacing
