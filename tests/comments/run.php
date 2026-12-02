@@ -212,14 +212,15 @@ function spc_com_box( $image_id, $content, $change = array() ) {
 }
 
 /**
- * Move a photo's comments two hours back, so the next one isn't caught by WordPress's
- * "posting too quickly" check.
+ * Move a photo's comments back in time, so the next one isn't caught by WordPress's
+ * "posting too quickly" check (15 seconds).
  *
  * @param int $image_id Photo.
+ * @param int $seconds  How far back.
  */
-function spc_com_age( $image_id ) {
+function spc_com_age( $image_id, $seconds = 20 ) {
 	global $wpdb;
-	$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->comments} SET comment_date = DATE_SUB( comment_date, INTERVAL 2 HOUR ), comment_date_gmt = DATE_SUB( comment_date_gmt, INTERVAL 2 HOUR ) WHERE comment_post_ID = %d", $image_id ) );
+	$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->comments} SET comment_date = DATE_SUB( comment_date, INTERVAL %d SECOND ), comment_date_gmt = DATE_SUB( comment_date_gmt, INTERVAL %d SECOND ) WHERE comment_post_ID = %d", $seconds, $seconds, $image_id ) );
 	wp_cache_set_comments_last_changed();
 }
 
@@ -246,7 +247,7 @@ function spc_com_warnings( $since ) {
 		return '';
 	}
 	$new = file_get_contents( $log, false, null, $since ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-	preg_match_all( '/^.*PHP (Warning|Notice|Deprecated).*functions\/comments\.php.*$/m', $new, $found );
+	preg_match_all( '/^.*PHP (Warning|Notice|Deprecated).*comments?\.php.*$/m', $new, $found );
 	return implode( "\n", $found[0] );
 }
 
@@ -292,6 +293,21 @@ spc_com_check(
 	),
 	wp_json_encode( $reply )
 );
+
+spc_com_age( $image_id );
+$moderation = get_option( 'moderation_keys' );
+update_option( 'moderation_keys', 'spc-hold-word-' . $run );
+$reply  = spc_com_box( $image_id, 'Has spc-hold-word-' . $run );
+$newest = get_comments(
+	array(
+		'post_id' => $image_id,
+		'status'  => 'all',
+		'number'  => 1,
+		'orderby' => 'comment_ID',
+	)
+);
+update_option( 'moderation_keys', $moderation );
+spc_com_check( 'a comment with a word from Settings > Discussion > Comment Moderation waits for approval', ! empty( $reply['success'] ) && $newest && '0' === $newest[0]->comment_approved, wp_json_encode( $reply ) );
 
 spc_com_age( $image_id );
 clearstatcache();
