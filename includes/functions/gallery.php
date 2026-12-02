@@ -430,7 +430,7 @@ function sunshine_get_gallery_descendant_ids( $gallery_id, $status = 'publish' )
 
 /**
  * Who has ordered from a gallery. An order from a gallery below it counts too. Failed,
- * cancelled and refunded orders don't count.
+ * cancelled, refunded and trashed orders don't count.
  *
  * @param int $gallery_id Gallery ID.
  * @return array 'emails' (lowercase) and 'user_ids' of the buyers.
@@ -453,7 +453,8 @@ function sunshine_get_gallery_buyers( $gallery_id ) {
 	);
 
 	foreach ( $order_ids as $order_id ) {
-		if ( 'sunshine-order' !== get_post_type( $order_id ) ) {
+		// Trashed orders keep their items until the trash is emptied.
+		if ( 'sunshine-order' !== get_post_type( $order_id ) || 'trash' === get_post_status( $order_id ) ) {
 			continue;
 		}
 		$status = get_the_terms( $order_id, 'sunshine-order-status' );
