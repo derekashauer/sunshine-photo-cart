@@ -428,6 +428,55 @@ function sunshine_get_gallery_descendant_ids( $gallery_id, $status = 'publish' )
 	return array_keys( $children );
 }
 
+/**
+ * Who has ordered from a gallery. An order from a gallery below it counts too. Failed,
+ * cancelled, refunded and trashed orders don't count.
+ *
+ * @param int $gallery_id Gallery ID.
+ * @return array 'emails' (lowercase) and 'user_ids' of the buyers.
+ */
+function sunshine_get_gallery_buyers( $gallery_id ) {
+	global $wpdb;
+
+	$buyers      = array(
+		'emails'   => array(),
+		'user_ids' => array(),
+	);
+	$gallery_ids = array_merge( array( (int) $gallery_id ), array_map( 'intval', sunshine_get_gallery_descendant_ids( $gallery_id, 'any' ) ) );
+
+	$placeholders = implode( ',', array_fill( 0, count( $gallery_ids ), '%d' ) );
+	$order_ids    = $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT DISTINCT order_id FROM {$wpdb->prefix}sunshine_order_items WHERE gallery_id IN ($placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$gallery_ids
+		)
+	);
+
+	foreach ( $order_ids as $order_id ) {
+		// Trashed orders keep their items until the trash is emptied.
+		if ( 'sunshine-order' !== get_post_type( $order_id ) || 'trash' === get_post_status( $order_id ) ) {
+			continue;
+		}
+		$status = get_the_terms( $order_id, 'sunshine-order-status' );
+		if ( ! empty( $status ) && ! is_wp_error( $status ) && in_array( $status[0]->slug, array( 'failed', 'cancelled', 'refunded' ), true ) ) {
+			continue;
+		}
+		$email_address = strtolower( trim( (string) get_post_meta( $order_id, 'email', true ) ) );
+		if ( $email_address ) {
+			$buyers['emails'][ $email_address ] = $email_address;
+		}
+		$user_id = (int) get_post_meta( $order_id, 'customer_id', true );
+		if ( $user_id ) {
+			$buyers['user_ids'][ $user_id ] = $user_id;
+		}
+	}
+
+	$buyers['emails']   = array_values( $buyers['emails'] );
+	$buyers['user_ids'] = array_values( $buyers['user_ids'] );
+
+	return $buyers;
+}
+
 function sunshine_get_image_dimensions( $size = 'thumbnail' ) {
 	return SPC()->get_option( $size . '_size' );
 }

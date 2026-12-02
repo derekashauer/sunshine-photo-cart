@@ -755,6 +755,56 @@ class SPC_Gallery extends Sunshine_Data {
 		$this->update_meta_value( 'emails', $emails );
 	}
 
+	/**
+	 * Everyone tied to this gallery: customers assigned to it (or to the gallery above it that
+	 * sets who can see it), people who gave their email to get in, and signed-in customers who
+	 * viewed it. Views are recorded by the Automated Emails add-on, so they're only there for the
+	 * time it was active.
+	 *
+	 * @return array Keyed by lowercase email address. Each has 'user_id' (0 when the person
+	 *               only gave an email) and 'sources': any of 'assigned', 'email' and 'viewed'.
+	 */
+	public function get_people() {
+		$people = array();
+		$add    = function ( $email_address, $user_id, $source ) use ( &$people ) {
+			$email_address = strtolower( trim( (string) $email_address ) );
+			if ( '' === $email_address ) {
+				return;
+			}
+			if ( ! isset( $people[ $email_address ] ) ) {
+				$people[ $email_address ] = array(
+					'user_id' => 0,
+					'sources' => array(),
+				);
+			}
+			if ( $user_id ) {
+				$people[ $email_address ]['user_id'] = (int) $user_id;
+			}
+			if ( ! in_array( $source, $people[ $email_address ]['sources'], true ) ) {
+				$people[ $email_address ]['sources'][] = $source;
+			}
+		};
+
+		$sources = array(
+			'assigned' => $this->get_private_users( true ),
+			'viewed'   => $this->get_meta_value( 'user_views' ),
+		);
+		foreach ( $sources as $source => $user_ids ) {
+			foreach ( array_unique( array_filter( array_map( 'absint', (array) $user_ids ) ) ) as $user_id ) {
+				$user = get_user_by( 'id', $user_id );
+				if ( $user ) {
+					$add( $user->user_email, $user->ID, $source );
+				}
+			}
+		}
+
+		foreach ( (array) $this->get_emails() as $email_address ) {
+			$add( $email_address, 0, 'email' );
+		}
+
+		return $people;
+	}
+
 	public function allow_favorites() {
 		return ! $this->disable_favorites;
 	}
