@@ -6,7 +6,7 @@ Tags: client photo gallery, photo proofing, client proofing, sell photos, client
 Requires at least: 5.9
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.8.2
+Stable tag: 3.8.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -243,7 +243,7 @@ Security is important to us. Please report security bugs through the [Patchstack
 
 == Changelog ==
 
-= 3.8.3 =
+= 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many products at once from a print lab's catalog. Find a product, check the sizes to sell, price them all with one rule, and pick a category. Print lab add-ons that support it show up there
 * Security: A shared favorites link now stops working after 30 days, for logged-in customers too. Each share makes its own link with the favorites as they were when shared. Old share links from logged-in customers, and the older ?key= link, no longer work
 * Security: Locked photos can no longer be added to a package or multi-image product in the cart
