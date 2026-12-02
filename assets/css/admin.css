@@ -720,13 +720,14 @@ a.view-products:before { content: "\f137"; font-family: "SunshineIcons"; display
 #sunshine-dashboard-widget-recent { border-top: 1px solid #dfdfdf; padding: 20px; }
 #sunshine-dashboard-widget-recent h3 { font-weight: bold; font-size: 12px; text-transform: uppercase; }
 table#sunshine-orders-table,
-.sunshine-customer-tab table { width: 100%; border-collapse: collapse; }
+/* Plain lists. Tables with WordPress's own widefat style keep its padding. */
+.sunshine-customer-tab table:not(.widefat) { width: 100%; border-collapse: collapse; }
 #sunshine-orders-table td,
-.sunshine-customer-tab table td { padding: 4px 10px 4px 0; border-top: 1px solid #dfdfdf; }
+.sunshine-customer-tab table:not(.widefat) td { padding: 4px 10px 4px 0; border-top: 1px solid #dfdfdf; }
 #sunshine-orders-table td:last-child,
-.sunshine-customer-tab table td:last-child { padding-right: 0; text-align: right; }
-.sunshine-customer-tab th { text-align: left; padding: 4px 10px 4px 0; }
-.sunshine-customer-tab table th:last-child { padding-right: 0; text-align: right; }
+.sunshine-customer-tab table:not(.widefat) td:last-child { padding-right: 0; text-align: right; }
+.sunshine-customer-tab table:not(.widefat) th { text-align: left; padding: 4px 10px 4px 0; }
+.sunshine-customer-tab table:not(.widefat) th:last-child { padding-right: 0; text-align: right; }
 
 #sunshine-dashboard-setup .inside,
 #sunshine-dashboard-setup ol { padding: 0; margin: 0; }

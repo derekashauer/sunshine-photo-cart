@@ -72,8 +72,10 @@ table {
 
 #order-customer,
 #order-files { clear: both; margin: 80px 0 0 0; }
-#order-customer td { width: 50%; }
+#order-customer td { width: 50%; padding-right: 20px; }
 #order-customer h4 { font-weight: bold; margin: 0; }
+
+#order-tracking a { text-decoration: underline; }
 
 #photo-list { margin: 0 0 40px 0; }
 #photo-list td { text-align: center; padding: 0 3px 15px 3px; }

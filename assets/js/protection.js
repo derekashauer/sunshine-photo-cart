@@ -348,8 +348,15 @@
 		}
 	}, true );
 
+	// The CSS stops the photo itself from being dragged, so the browser drags the link around it
+	// instead, carrying the photo along. Block both.
+	function isPhotoLink( element ) {
+		return 'A' === element.tagName && element.closest( '#sunshine, #sunshine--modal, .lg-container' ) && element.querySelector( 'img' );
+	}
+
 	document.addEventListener( 'dragstart', function ( event ) {
-		if ( event.target && 'IMG' === event.target.tagName ) {
+		var target = event.target;
+		if ( target && ( 'IMG' === target.tagName || isPhotoLink( target ) ) ) {
 			event.preventDefault();
 		}
 	}, true );
