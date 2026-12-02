@@ -14,7 +14,7 @@ Client photo galleries and photo proofing for photographers. Sell prints and dig
 
 == Description ==
 
-[Sunshine Photo Cart](https://www.sunshinephotocart.com/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) is the #1 WordPress plugin for creating **client photo galleries** and **photo proofing** galleries that help photographers sell more photos and grow their business. Join thousands of professional photographers who trust Sunshine to deliver proof galleries, sell prints and digital downloads, and manage client orders—all from their own WordPress website with no monthly fees or commissions. With **100+ 5-star ratings** and proven results, Sunshine Photo Cart is the trusted choice for photographers worldwide. 🎯
+[Sunshine Photo Cart](https://www.sunshinephotocart.com/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) is the #1 WordPress plugin for creating **client photo galleries** and **photo proofing** galleries that help photographers sell more photos and grow their business. Join thousands of professional photographers who trust Sunshine to deliver proof galleries, sell prints and digital downloads, and manage client orders—all from their own WordPress website with no monthly fees or commissions. With **100+ 5-star ratings** and proven results, Sunshine Photo Cart is the trusted choice for photographers worldwide.
 
 https://www.youtube.com/watch?v=wNGcKgWCigI
 
@@ -40,19 +40,19 @@ https://www.youtube.com/watch?v=wNGcKgWCigI
 
 Whether you're a wedding photographer, portrait photographer, school/sports photographer, or fine art photographer, Sunshine Photo Cart gives you everything you need to create beautiful **client photo galleries** and streamline your **photo proofing** workflow.
 
-**✨ Deliver proof galleries that convert** - Share password-protected galleries with expiration dates that create urgency and encourage clients to purchase before time runs out. Your clients can easily browse, select favorites, and share with family and friends to increase your sales.
+**Deliver proof galleries that convert** - Share password-protected galleries with expiration dates that create urgency and encourage clients to purchase before time runs out. Your clients can easily browse, select favorites, and share with family and friends to increase your sales.
 
-**💰 Sell photos with zero commissions** - Keep 100% of your profits. Unlike other platforms that take 15-30% of every sale, Sunshine Photo Cart charges no commissions, no monthly fees, and no hidden costs. You own your client galleries and your revenue.
+**Sell photos with zero commissions** - Keep 100% of your profits. Unlike other platforms that take 15-30% of every sale, Sunshine Photo Cart charges no commissions, no monthly fees, and no hidden costs. You own your client galleries and your revenue.
 
-**🚀 Set up in minutes, not hours** - Create your first client photo gallery in under 5 minutes. Upload images via FTP or drag-and-drop, set your products and pricing, and start sharing galleries with clients immediately.
+**Set up in minutes, not hours** - Create your first client photo gallery in under 5 minutes. Upload images via FTP or drag-and-drop, set your products and pricing, and start sharing galleries with clients immediately.
 
-**🔒 Professional security built-in** - Protect your images with automatic watermarking, password protection, and private gallery access. Your photos stay secure while clients enjoy a seamless viewing experience.
+**Professional security built-in** - Protect your images with automatic watermarking, password protection, and private gallery access. Your photos stay secure while clients enjoy a seamless viewing experience.
 
-**📱 Works beautifully on any device** - Your clients can browse galleries, select favorites, and purchase photos from their phone, tablet, or computer. Responsive design means your client photo galleries look perfect everywhere.
+**Works beautifully on any device** - Your clients can browse galleries, select favorites, and purchase photos from their phone, tablet, or computer. Responsive design means your client photo galleries look perfect everywhere.
 
-**🌍 Sell to clients worldwide** - Support for all currencies and translations in German, French, Spanish, Dutch, Finnish, Portuguese, British English, Norwegian, and more. [Learn more about translations](https://www.sunshinephotocart.com/docs/translations/)
+**Sell to clients worldwide** - Support for all currencies and translations in German, French, Spanish, Dutch, Finnish, Portuguese, British English, Norwegian, and more. [Learn more about translations](https://www.sunshinephotocart.com/docs/translations/)
 
-**🎨 Works with any WordPress theme** - Sunshine Photo Cart seamlessly integrates with all WordPress themes and popular page builders. Your client photo galleries automatically match your website's design, or choose from our custom design layouts for a dedicated gallery experience.
+**Works with any WordPress theme** - Sunshine Photo Cart seamlessly integrates with all WordPress themes and popular page builders. Your client photo galleries automatically match your website's design, or choose one of the built-in gallery designs for a dedicated gallery look.
 
 ## What You Get with Your Free Client Photo Gallery Plugin
 
@@ -85,7 +85,7 @@ This free version is fully functional and includes everything you need to start 
 
 ### Design & Integration
 
-* **Theme integration** - Automatically integrates with your WordPress theme or choose from our beautiful design layouts
+* **Theme integration** - Automatically integrates with your WordPress theme or choose one of the built-in gallery designs
 * **FTP upload support** - Upload hundreds of images quickly via FTP or use the convenient browser upload
 * **Mobile-responsive** - Your client photo galleries look perfect on phones, tablets, and desktops
 
@@ -93,39 +93,40 @@ This free version is fully functional and includes everything you need to start 
 
 ## Take Your Client Photo Galleries to the Next Level
 
-The free core plugin offers everything you need to get started, but you can unlock even more powerful features with our add-ons. [View all pricing plans](https://www.sunshinephotocart.com/pricing/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme)
+The free core plugin offers everything you need to get started, but you can unlock even more features with add-ons. [View all pricing plans](https://www.sunshinephotocart.com/pricing/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme)
 
 ### Essential Add-ons for Photo Sales
 
-* [Digital Downloads](https://www.sunshinephotocart.com/addon/digital-downloads/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 📥 - Sell digital files at any size with instant, secure download access for your clients
-* [Discount Codes](https://www.sunshinephotocart.com/addon/discounts/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 🎟️ - Boost sales with flexible discount codes that encourage larger purchases
-* [Lightbox](https://www.sunshinephotocart.com/addon/lightbox/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 🖼️ - Deliver a premium browsing experience with beautiful lightboxes and slideshows for your client photo galleries
-* [Price Levels](https://www.sunshinephotocart.com/addon/price-levels/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 💰 - Set unique prices per gallery for complete pricing control and maximum profits
-* [Packages](https://www.sunshinephotocart.com/addon/packages/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 📦 - Bundle products together to encourage larger orders and increase average order value
-* [Product Options](https://www.sunshinephotocart.com/addon/product-options/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) ⚙️ - Offer customizable options like frames, paper types, and finishes to increase sales
-* [Advanced Analytics](https://www.sunshinephotocart.com/addon/analytics/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 📊 - Understand what sells best with detailed gallery analytics, best sellers, and profit insights
-* [Multi Image Products](https://www.sunshinephotocart.com/addon/multi-image-products/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 🖼️ - Sell products like photo boxes or albums where clients select multiple photos
-* [Automated Emails](https://www.sunshinephotocart.com/addon/automated-email-marketing/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 📧 - Send automated emails based on client gallery interactions to nurture relationships and drive sales
-* [Client Messaging](https://www.sunshinephotocart.com/addon/messaging/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 💬 - Simplify gallery invitations with professional message templates
-* [Session Fees](https://www.sunshinephotocart.com/addon/session-fees/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 📅 - Offer bookable time slots with online payments and include products with your session fees
-* [Volume Galleries](https://www.sunshinephotocart.com/addon/volume-galleries/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 📚 - Build hundreds of galleries in a quick, easy workflow perfect for school photographers and high-volume events
-* [Cloud Storage](https://www.sunshinephotocart.com/addon/cloud-storage/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) ☁️ - Offload images to Amazon S3, Google Cloud, or DigitalOcean Spaces for unlimited storage and faster delivery
-* [Gift Cards](https://www.sunshinephotocart.com/addon/gift-cards/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 🎁 - Sell gift cards that clients can redeem for prints and products in any gallery
-* [Minimum Order](https://www.sunshinephotocart.com/addon/minimum-order/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 🛒 - Set minimum order amounts to ensure every sale is worth your time
-* [Price List](https://www.sunshinephotocart.com/addon/price-list/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 📋 - Display your product pricing anywhere on your site with a simple shortcode
-* [Quantity Discounts](https://www.sunshinephotocart.com/addon/tiered-pricing/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 📉 - Reward bulk purchases with automatic volume discounts to increase order sizes
-* [Sell Anything](https://www.sunshinephotocart.com/addon/sell-anything/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 🛍️ - Sell products that don't require a photo selection, like gift prints or studio merchandise
-* [Video Sales](https://www.sunshinephotocart.com/addon/video-sales/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 🎬 - Sell video clips and slideshows alongside your photo galleries
-* [Exports](https://www.sunshinephotocart.com/addon/exports/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) 📤 - Simplify financial reporting and order fulfillment with effortless CSV exports of order data
+* [Digital Downloads](https://www.sunshinephotocart.com/addon/digital-downloads/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Sell digital files at any size with instant, secure download access for your clients
+* [Discount Codes](https://www.sunshinephotocart.com/addon/discounts/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Boost sales with flexible discount codes that encourage larger purchases
+* [Lightbox](https://www.sunshinephotocart.com/addon/lightbox/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Deliver a premium browsing experience with beautiful lightboxes and slideshows for your client photo galleries
+* [Price Levels](https://www.sunshinephotocart.com/addon/price-levels/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Set unique prices per gallery for complete pricing control and maximum profits
+* [Packages](https://www.sunshinephotocart.com/addon/packages/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Bundle products together to encourage larger orders and increase average order value
+* [Crop & Wall Preview](https://www.sunshinephotocart.com/addon/crop-wall-preview/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Let clients pick the exact crop for every print and see it hanging on a wall at real size before they buy
+* [Product Options](https://www.sunshinephotocart.com/addon/product-options/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Offer customizable options like frames, paper types, and finishes to increase sales
+* [Advanced Analytics](https://www.sunshinephotocart.com/addon/analytics/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Understand what sells best with detailed gallery analytics, best sellers, and profit insights
+* [Multi Image Products](https://www.sunshinephotocart.com/addon/multi-image-products/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Sell products like photo boxes or albums where clients select multiple photos
+* [Automated Emails](https://www.sunshinephotocart.com/addon/automated-email-marketing/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Send automated emails based on client gallery interactions to nurture relationships and drive sales
+* [Client Messaging](https://www.sunshinephotocart.com/addon/messaging/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Simplify gallery invitations with professional message templates
+* [Session Fees](https://www.sunshinephotocart.com/addon/session-fees/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Offer bookable time slots with online payments and include products with your session fees
+* [Volume Galleries](https://www.sunshinephotocart.com/addon/bulk-galleries/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Build hundreds of galleries in a quick, easy workflow perfect for school photographers and high-volume events
+* [Cloud Storage](https://www.sunshinephotocart.com/addon/cloud-storage/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Move your photos to Amazon S3, Backblaze B2, Bunny, Cloudflare R2, DigitalOcean Spaces, Google Cloud or Wasabi for more storage space and faster loading
+* [Gift Cards](https://www.sunshinephotocart.com/addon/gift-cards/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Sell gift cards that clients can redeem for prints and products in any gallery
+* [Minimum Order](https://www.sunshinephotocart.com/addon/minimum-order/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Set minimum order amounts to ensure every sale is worth your time
+* [Price List](https://www.sunshinephotocart.com/addon/price-list/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Display your product pricing anywhere on your site with a simple shortcode
+* [Quantity Discounts](https://www.sunshinephotocart.com/addon/quantity-discounts/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Reward bulk purchases with automatic volume discounts to increase order sizes
+* [Sell Anything](https://www.sunshinephotocart.com/addon/sell-anything/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Sell products that don't require a photo selection, like gift prints or studio merchandise
+* [Video Sales](https://www.sunshinephotocart.com/addon/video-sales/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Sell video clips and slideshows alongside your photo galleries
+* [Exports](https://www.sunshinephotocart.com/addon/exports/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Simplify financial reporting and order fulfillment with effortless CSV exports of order data
 
 ### Payment Gateways
 
 **Included Free:**
-* **PayPal** 💳 - Fully included in the free core plugin with no platform fees or add-on required!
+* **PayPal** - Fully included in the free core plugin with no platform fees or add-on required!
 
 **Available in Free Version (with 5% platform fee):**
-* **Stripe** 💳 - Accept credit cards and all Stripe-supported payment methods. [Upgrade to remove platform fees](https://www.sunshinephotocart.com/addon/stripe/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme)
-* **Square** 💳 - Accept payments in-person or online. [Upgrade to remove platform fees](https://www.sunshinephotocart.com/addon/square/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme)
+* **Stripe** - Accept credit cards and all Stripe-supported payment methods. [Upgrade to remove platform fees](https://www.sunshinephotocart.com/addon/stripe/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme)
+* **Square** - Accept payments in-person or online. [Upgrade to remove platform fees](https://www.sunshinephotocart.com/addon/square/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme)
 
 **Available with Add-ons (Pro/Plus plans):**
 * [Authorize.net](https://www.sunshinephotocart.com/addon/authorize-net/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) - Enterprise payment processing for businesses
@@ -157,9 +158,9 @@ Get your client photo gallery up and running in 5 minutes:
 2. **Configure settings** - Go to Sunshine > Settings to set up your business information, payment methods, and shipping options
 3. **Create products** - Add your print products (e.g., 8x10, 11x14, 16x20) or digital download options
 4. **Create your first gallery** - Upload images and create your first client photo gallery
-5. **Start selling** - Share your gallery with clients and start accepting orders with zero commissions! 💰
+5. **Start selling** - Share your gallery with clients and start accepting orders with zero commissions!
 
-[Watch our video tutorial](https://www.sunshinephotocart.com/docs/getting-started/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) or [try our live demo](http://demo.sunshinephotocart.com) to see Sunshine Photo Cart in action.
+[Read the setup guide](https://www.sunshinephotocart.com/docs/setup-guide/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) or [try the live demo](http://demo.sunshinephotocart.com) to see Sunshine Photo Cart in action.
 
 == Frequently Asked Questions ==
 
@@ -181,7 +182,7 @@ Sunshine Photo Cart supports multiple payment methods. **PayPal is included free
 
 = Are there any limits on galleries, images, or products? =
 
-No! Sunshine Photo Cart has no limits on galleries, images, products, or orders. You can create unlimited client photo galleries, upload unlimited images, and sell unlimited products. The only limitation is your web hosting storage space. If you need more storage, Sunshine integrates with Amazon S3 via the [WP Offload S3 plugin](https://wordpress.org/plugins/amazon-s3-and-cloudfront/) for unlimited cloud storage.
+No! Sunshine Photo Cart has no limits on galleries, images, products, or orders. You can create unlimited client photo galleries, upload unlimited images, and sell unlimited products. The only limit is your web hosting storage space. If you need more room, the [Cloud Storage add-on](https://www.sunshinephotocart.com/addon/cloud-storage/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) moves your photos to Amazon S3, Backblaze B2, Bunny, Cloudflare R2, DigitalOcean Spaces, Google Cloud or Wasabi.
 
 = Can I password protect my client photo galleries? =
 
@@ -197,7 +198,7 @@ Yes, with the [Digital Downloads add-on](https://www.sunshinephotocart.com/addon
 
 = Is there a demo I can try? =
 
-Yes! You can [try our live demo](http://demo.sunshinephotocart.com) to see how client photo galleries work, or [create your own sandbox environment](https://www.sunshinephotocart.com/sandbox/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) with full admin access to test all features.
+Yes! You can [try the live demo](http://demo.sunshinephotocart.com) to see how client photo galleries work, or [create your own sandbox environment](https://www.sunshinephotocart.com/sandbox/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) with full admin access to test all features.
 
 = What types of photographers use Sunshine Photo Cart? =
 
@@ -205,7 +206,7 @@ Sunshine Photo Cart is used by wedding photographers, portrait photographers, sc
 
 = Does Sunshine Photo Cart work with my WordPress theme? =
 
-Yes! Sunshine Photo Cart works with any WordPress theme and popular page builders. The plugin automatically integrates with your existing WordPress theme, using your theme's styling and layout so your client photo galleries seamlessly match your website's design. You can also choose from our custom design layouts if you prefer a dedicated gallery look. No technical expertise required—it just works!
+Yes! Sunshine Photo Cart works with any WordPress theme and popular page builders. The plugin automatically integrates with your existing WordPress theme, using your theme's styling and layout so your client photo galleries seamlessly match your website's design. You can also choose one of the built-in gallery designs if you prefer a dedicated gallery look. No technical expertise required—it just works!
 
 = Can I use this for client proofing without selling photos? =
 
@@ -213,7 +214,7 @@ Yes! While Sunshine Photo Cart includes powerful e-commerce features, you can al
 
 = Where can I get help or support? =
 
-We offer comprehensive support through our [support documentation](https://www.sunshinephotocart.com/support/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) and [support forums](https://www.sunshinephotocart.com/support/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme). Our team is here to help you succeed with your client photo galleries.
+Help is available through the [support documentation](https://www.sunshinephotocart.com/support/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) and [support forums](https://www.sunshinephotocart.com/support/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme). Support is handled directly by the developer of Sunshine Photo Cart.
 
 = Does this work with any currency? =
 
@@ -221,11 +222,11 @@ Yes! Sunshine Photo Cart supports all currencies worldwide. Set your currency in
 
 = Can I help translate Sunshine Photo Cart? =
 
-Yes! We welcome translation contributions. [Visit our translation site](https://www.sunshinephotocart.com/docs/translations/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) to see active translations, help refine existing translations, or start a new translation.
+Yes! Translation help is always welcome. [Visit the translations page](https://www.sunshinephotocart.com/docs/translations/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) to see active translations, help refine existing translations, or start a new translation.
 
 = How do I report security vulnerabilities? =
 
-Security is important to us. Please report security bugs through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/sunshine-photo-cart). The Patchstack team helps validate, triage, and handle security vulnerabilities responsibly.
+Please report security bugs through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/sunshine-photo-cart). The Patchstack team helps validate, triage, and handle security vulnerabilities responsibly.
 
 == Screenshots ==
 
