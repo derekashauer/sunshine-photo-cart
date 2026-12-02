@@ -860,8 +860,8 @@ function sunshine_updated_page() {
 				<?php
 				$readme        = file_get_contents( SUNSHINE_PHOTO_CART_PATH . '/readme.txt' );
 				$readme_pieces = explode( '== Changelog ==', $readme );
-				$changelog     = nl2br( htmlspecialchars( trim( $readme_pieces[1] ) ) );
-				$changelog     = str_replace( array( ' =', '= ' ), array( '</h3>', '<h3>' ), $changelog );
+				$changelog     = htmlspecialchars( trim( $readme_pieces[1] ) );
+				$changelog     = nl2br( preg_replace( '/^= (.+) =\s*$/m', '<h3>$1</h3>', $changelog ) );
 				$nth           = nth_strpos( $changelog, '<h3>', 7, true );
 				if ( $nth !== false ) {
 					$changelog = substr( $changelog, 0, $nth );
