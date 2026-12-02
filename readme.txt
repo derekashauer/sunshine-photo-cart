@@ -247,6 +247,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 = 3.8.4 =
 * Security: Visitors can no longer read private posts by pointing a fake comment at a photo in a private gallery
+* Security: Photo comments can only be added through the gallery's comment box, so gallery access and the approval setting always apply
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule
