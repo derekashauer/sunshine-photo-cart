@@ -248,10 +248,12 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 = 3.8.4 =
 * Security: Visitors can no longer read private posts by pointing a fake comment at a photo in a private gallery
 * Security: Photo comments can only be added through the gallery's comment box, so gallery access and the approval setting always apply
+* Security: The photo comment box turns away repeat comments and disallowed words, holds comments with moderation words, checks with Akismet, and limits how many one visitor can post in an hour
 * Fix: Image Protection blocks dragging a photo out of the gallery grid again
 * Fix: Customer page lists screenshot, save and print attempts and gallery terms agreements made as a guest with the same email
 * Fix: Screenshot, Save and Print Attempts table on the customer page has normal cell spacing
 * Fix: Order emails have space between the Shipping and Billing addresses, and the Track package link is underlined
+* Fix: Guests need to give a name to comment on a photo
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule
