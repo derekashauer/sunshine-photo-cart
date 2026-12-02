@@ -246,6 +246,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = 3.8.4 =
+* Security: Visitors can no longer read private posts by pointing a fake comment at a photo in a private gallery
 * Fix: Image Protection blocks dragging a photo out of the gallery grid again
 * Fix: Customer page lists screenshot, save and print attempts and gallery terms agreements made as a guest with the same email
 * Fix: Screenshot, Save and Print Attempts table on the customer page has normal cell spacing
