@@ -768,7 +768,7 @@ class SPC_Gallery extends Sunshine_Data {
 		$people = array();
 		$add    = function ( $email_address, $user_id, $source ) use ( &$people ) {
 			$email_address = strtolower( trim( (string) $email_address ) );
-			if ( ! is_email( $email_address ) ) {
+			if ( '' === $email_address ) {
 				return;
 			}
 			if ( ! isset( $people[ $email_address ] ) ) {
