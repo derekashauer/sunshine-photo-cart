@@ -246,7 +246,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = 3.8.4 =
-* Security: Logged-out visitors can no longer read private posts and pages by pointing a fake comment at a photo in a private gallery
+* Security: Visitors can no longer read private posts by pointing a fake comment at a photo in a private gallery
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule
