@@ -35,7 +35,7 @@ add_action( 'wp_ajax_nopriv_sunshine_modal_add_comment', 'sunshine_modal_add_com
 add_action( 'wp_ajax_sunshine_modal_add_comment', 'sunshine_modal_add_comment' );
 function sunshine_modal_add_comment() {
 
-	if ( ! wp_verify_nonce( $_POST['security'], 'sunshine_image_comment_nonce' ) ) {
+	if ( empty( $_POST['security'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['security'] ) ), 'sunshine_image_comment_nonce' ) ) {
 		SPC()->log( 'Add comment failed nonce' );
 		wp_send_json_error( __( 'Invalid comment submission - failed security check', 'sunshine-photo-cart' ) );
 	}
@@ -47,7 +47,7 @@ function sunshine_modal_add_comment() {
 
 	$image_id = intval( $_POST['image_id'] );
 	$image = sunshine_get_image( $image_id );
-	if ( empty( $image ) ) {
+	if ( empty( $image ) || empty( $image->get_id() ) ) {
 		SPC()->log( 'Add comment failed: No image found' );
 		wp_send_json_error( __( 'Invalid comment submission - no image found', 'sunshine-photo-cart' ) );
 	}
@@ -66,9 +66,15 @@ function sunshine_modal_add_comment() {
 	$content = sanitize_textarea_field( $_POST['content'] );
 
 	$args = array(
-		'comment_post_ID'  => intval( $image_id ),
-		'comment_approved' => ( $image->comments_require_approval() ) ? 0 : 1,
-		'comment_content'  => $content,
+		'comment_post_ID'    => intval( $image_id ),
+		'comment_approved'   => ( $image->comments_require_approval() ) ? 0 : 1,
+		'comment_content'    => $content,
+		'comment_author_IP'  => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+		'comment_agent'      => isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 254 ) : '',
+		'comment_author_url' => '',
+		'comment_parent'     => 0,
+		'comment_type'       => 'comment',
+		'user_id'            => 0,
 	);
 
 	if ( is_user_logged_in() ) {
@@ -76,8 +82,12 @@ function sunshine_modal_add_comment() {
 		$args['comment_author_email'] = SPC()->customer->get_email();
 		$args['user_id']              = SPC()->customer->get_id();
 	} else {
-		$name = sanitize_text_field( $_POST['name'] );
-		$email = sanitize_email( $_POST['email'] );
+		$name  = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+		$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+		if ( '' === $name ) {
+			SPC()->log( 'Add comment failed: No name' );
+			wp_send_json_error( __( 'Please enter your name', 'sunshine-photo-cart' ) );
+		}
 		if ( ! is_email( $email ) ) {
 			SPC()->log( 'Add comment failed: Not valid email address' );
 			wp_send_json_error( __( 'Invalid comment submission - invalid email address', 'sunshine-photo-cart' ) );
@@ -85,6 +95,22 @@ function sunshine_modal_add_comment() {
 		$args['comment_author']       = $name;
 		$args['comment_author_email'] = $email;
 		// Not tied to an account even when the email matches one: anyone can type any email here.
+	}
+
+	// WordPress's own checks: the same comment twice, comments too close together, disallowed
+	// words, and spam plugins such as Akismet. Its approval rules are left out: the gallery's
+	// "require approval" setting decides that.
+	$allowed = wp_allow_comment( $args, true );
+	if ( is_wp_error( $allowed ) ) {
+		SPC()->log( 'Add comment failed: ' . $allowed->get_error_code() );
+		wp_send_json_error( wp_strip_all_tags( $allowed->get_error_message() ) );
+	}
+	if ( 'spam' === $allowed || 'trash' === $allowed ) {
+		// Kept as spam or trash so it can be reviewed in Comments, but not shown or emailed.
+		$args['comment_approved'] = $allowed;
+		wp_insert_comment( $args );
+		SPC()->log( 'Add comment held: marked ' . $allowed );
+		wp_send_json_error( __( 'Your comment could not be posted', 'sunshine-photo-cart' ) );
 	}
 
 	$comment_id = wp_insert_comment( $args );
