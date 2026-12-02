@@ -128,7 +128,10 @@ function sunshine_customer_tab_profile( $customer ) {
 	<?php } ?>
 
 	<?php
-	$terms_agreements = sunshine_get_gallery_terms_agreements( array( 'user_id' => $customer->get_id() ) );
+	// By email, so records made as a guest before the account existed show too. An email also
+	// finds every record saved under this account.
+	$records_for      = $customer->get_email() ? array( 'email' => $customer->get_email() ) : array( 'user_id' => $customer->get_id() );
+	$terms_agreements = sunshine_get_gallery_terms_agreements( $records_for );
 	if ( $terms_agreements ) {
 		?>
 		<h3><?php esc_html_e( 'Gallery Terms Agreements', 'sunshine-photo-cart' ); ?></h3>
@@ -136,12 +139,7 @@ function sunshine_customer_tab_profile( $customer ) {
 	<?php } ?>
 
 	<?php
-	$protection_attempts = sunshine_get_protection_attempts(
-		array(
-			'user_id' => $customer->get_id(),
-			'limit'   => 500,
-		)
-	);
+	$protection_attempts = sunshine_get_protection_attempts( array_merge( $records_for, array( 'limit' => 500 ) ) );
 	if ( $protection_attempts ) {
 		?>
 		<h3><?php esc_html_e( 'Screenshot, Save and Print Attempts', 'sunshine-photo-cart' ); ?></h3>
