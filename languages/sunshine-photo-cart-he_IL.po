@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-02T02:22:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T16:27:50+00:00\n"
 "PO-Revision-Date: 2026-03-02 20:27-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -226,7 +226,7 @@ msgstr "תיעוד"
 #: includes/admin/sunshine-gallery.php:2328
 #: includes/class-payment-method.php:407
 #: includes/payment-methods/stripe.php:581 templates/admin/header.php:64
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid "Learn more"
 msgstr "הצג עוד"
 
@@ -2040,7 +2040,9 @@ msgstr "הוסף מוצרים מ-%s"
 msgid ""
 "Open any of %s's products, check what you want to sell, and add everything "
 "you checked at once. Each one becomes a regular product you can change later."
-msgstr "פתח כל אחד מהמוצרים של %s, סמן מה שאתה רוצה למכור והוסף את כל מה שסימנת בבת אחת. כל אחד הופך למוצר רגיל שתוכל לשנות אחר כך."
+msgstr ""
+"פתח כל אחד מהמוצרים של %s, סמן מה שאתה רוצה למכור והוסף את כל מה שסימנת בבת "
+"אחת. כל אחד הופך למוצר רגיל שתוכל לשנות אחר כך."
 
 #: includes/admin/print-lab-products.php:182
 msgid "Print labs"
@@ -2139,7 +2141,8 @@ msgstr "מסומנים"
 msgid ""
 "Customers pay %s's price for the size they pick, plus this. 100%% charges "
 "double."
-msgstr "לקוחות משלמים את המחיר של %s עבור הגודל שבחרו, ועוד זה. 100%% גובה כפול."
+msgstr ""
+"לקוחות משלמים את המחיר של %s עבור הגודל שבחרו, ועוד זה. 100%% גובה כפול."
 
 #: includes/admin/print-lab-products.php:298
 msgid "Cost times"
@@ -2232,7 +2235,7 @@ msgstr "עוד מעבדות הדפסה"
 #: includes/admin/sunshine-product-category.php:169
 #: includes/class-sunshinephotocart.php:434
 #: includes/class-sunshinephotocart.php:446 hooks.php:43 reports.php:4
-#: class-admin-automated-emails.php:136 price-levels.php:48
+#: class-admin-automated-emails.php:83 price-levels.php:48
 #: admin/products.php:54 includes/class-api-webhooks.php:87
 msgid "Products"
 msgstr "מוצרים"
@@ -2241,7 +2244,7 @@ msgstr "מוצרים"
 #: includes/admin/settings-fields.php:1005
 #: includes/admin/sunshine-order.php:428
 #: includes/class-sunshinephotocart.php:382 includes/functions/account.php:475
-#: reports.php:5 class-admin-automated-emails.php:66 hooks.php:764
+#: reports.php:5 class-admin-automated-emails.php:121 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:78
 #: includes/controllers/v1/class-rest-settings-controller.php:500
@@ -2489,7 +2492,7 @@ msgid "Disable promos throughout Sunshine Photo Cart"
 msgstr "השבת מבצעים בכל עגלת התמונות של Sunshine"
 
 #: includes/admin/settings-fields.php:216
-#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:183
+#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:199
 #: class-admin-discounts.php:204 sell-anything.php:39
 #: class-admin-gift-cards.php:64
 #: includes/controllers/v1/class-rest-settings-controller.php:444
@@ -4204,7 +4207,9 @@ msgstr "אין לך הרשאה להעלות קבצים"
 msgid ""
 "The server is still adding this photo from an earlier try. Check the gallery "
 "before sending it again."
-msgstr "השרת עדיין מוסיף את התמונה הזו מניסיון קודם. בדוק את הגלריה לפני שתשלח אותה שוב."
+msgstr ""
+"השרת עדיין מוסיף את התמונה הזו מניסיון קודם. בדוק את הגלריה לפני שתשלח אותה "
+"שוב."
 
 #: includes/admin/sunshine-gallery.php:1398
 msgid "Upload directory is not writable"
@@ -4346,7 +4351,7 @@ msgid "Add gallery name"
 msgstr "הוסף שם גלריה"
 
 #: includes/admin/sunshine-order.php:105 includes/admin/tools.php:80
-#: class-admin-automated-emails.php:123
+#: class-admin-automated-emails.php:108
 msgid "All"
 msgstr "הכל"
 
@@ -14931,7 +14936,8 @@ msgstr "קטגוריות נפרדות עם פסיקים"
 msgid "Choose from the most used categories"
 msgstr "בחר מתוך הקטגוריות הנפוצות ביותר"
 
-#: includes/class-sunshinephotocart.php:512 class-admin-automated-emails.php:95
+#: includes/class-sunshinephotocart.php:512
+#: class-admin-automated-emails.php:150
 msgid "Price Levels"
 msgstr "רמות מחירים"
 
@@ -18505,7 +18511,7 @@ msgstr "השם שלך"
 msgid "Your Email"
 msgstr "האימייל שלך"
 
-#: templates/favorites/share.php:15 class-admin-automated-emails.php:118
+#: templates/favorites/share.php:15 class-admin-automated-emails.php:103
 msgid "Recipients"
 msgstr "נמענים"
 
@@ -18757,7 +18763,7 @@ msgstr "ניתן להוסיף רק (%1$s) %2$s לעגלה"
 msgid "Cover Theme Options"
 msgstr "אפשרויות ערכת נושא"
 
-#: themes/cover/header.php:31 templates/email/download-ready.php:43
+#: themes/cover/header.php:31 templates/email/download-ready.php:44
 msgid "View gallery"
 msgstr "הצג את כל תמונות הפרוייקט"
 
@@ -19569,12 +19575,74 @@ msgstr "תגיות תבנית"
 msgid "Trigger"
 msgstr "טריגר"
 
-#: class-admin-automated-emails.php:69 hooks.php:157
+#: class-admin-automated-emails.php:66
+msgid "Number of tries"
+msgstr "מספר ניסיונות"
+
+#: class-admin-automated-emails.php:71
+msgid ""
+"Send once someone reaches this many tries in a gallery. Each person gets it "
+"once per gallery. Needs Record attempts turned on in Image Protection "
+"settings."
+msgstr "נשלח כשמישהו מגיע למספר הזה של ניסיונות בגלריה. כל אחד מקבל אותו פעם אחת לכל גלריה. צריך להפעיל את תעד ניסיונות בהגדרות הגנת תמונות."
+
+#: class-admin-automated-emails.php:85
+msgid ""
+"Only send this email when the order has one of these. Leave empty to send "
+"for any order."
+msgstr ""
+"שלח את האימייל הזה רק כשההזמנה כוללת אחד מאלה. השאר ריק כדי לשלוח לכל הזמנה."
+
+#: class-admin-automated-emails.php:97 admin/schedule.php:28
+msgid "Time"
+msgstr "זמן"
+
+#: class-admin-automated-emails.php:99
+msgid "How long after/before the trigger should the email be sent?"
+msgstr "כמה זמן אחרי/לפני ההפעלה יש לשלוח את הדוא\"ל?"
+
+#: class-admin-automated-emails.php:109
+msgid "User has favorites"
+msgstr "למשתמש יש מועדפים"
+
+#: class-admin-automated-emails.php:110
+msgid "User has no favorites"
+msgstr "למשתמש אין מועדפים"
+
+#: class-admin-automated-emails.php:111
+msgid "User has items in cart"
+msgstr "למשתמש יש פריטים בעגלה"
+
+#: class-admin-automated-emails.php:112
+msgid "User has no items in cart"
+msgstr "למשתמש אין פריטים בעגלה"
+
+#: class-admin-automated-emails.php:113
+msgid "User has ordered"
+msgstr "המשתמש הזמין"
+
+#: class-admin-automated-emails.php:114
+msgid "User has no orders"
+msgstr "למשתמש אין הזמנות"
+
+#: class-admin-automated-emails.php:115
+msgid "User has not ordered item from gallery"
+msgstr "המשתמש לא הזמין פריט מהגלריה"
+
+#: class-admin-automated-emails.php:117
+msgid "Select user attributes to determine who should receive this email"
+msgstr "בחר מאפייני משתמש כדי לקבוע מי צריך לקבל את האימייל הזה"
+
+#: class-admin-automated-emails.php:117
+msgid "See examples"
+msgstr "ראה דוגמאות"
+
+#: class-admin-automated-emails.php:124 hooks.php:157
 #: class-export-orders.php:653
 msgid "Search for a gallery"
 msgstr "חפש גלריה"
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:125
 msgid ""
 "Only send this email for the selected galleries. Child galleries are "
 "included automatically. Leave empty to send for all galleries."
@@ -19582,7 +19650,7 @@ msgstr ""
 "שלח את המייל הזה רק עבור הגלריות שנבחרו. גלריות בנות נכללות אוטומטית. השאר "
 "ריק כדי לשלוח עבור כל הגלריות."
 
-#: class-admin-automated-emails.php:98
+#: class-admin-automated-emails.php:153
 msgid ""
 "Only send this email for galleries using the selected price levels. Leave "
 "empty to send for all price levels."
@@ -19590,62 +19658,11 @@ msgstr ""
 "שלח את האימייל הזה רק לגלריות שמשתמשות ברמות המחיר שנבחרו. השאר ריק כדי "
 "לשלוח לכל רמות המחיר."
 
-#: class-admin-automated-emails.php:112 admin/schedule.php:28
-msgid "Time"
-msgstr "זמן"
-
-#: class-admin-automated-emails.php:114
-msgid "How long after/before the trigger should the email be sent?"
-msgstr "כמה זמן אחרי/לפני ההפעלה יש לשלוח את הדוא\"ל?"
-
-#: class-admin-automated-emails.php:124
-msgid "User has favorites"
-msgstr "למשתמש יש מועדפים"
-
-#: class-admin-automated-emails.php:125
-msgid "User has no favorites"
-msgstr "למשתמש אין מועדפים"
-
-#: class-admin-automated-emails.php:126
-msgid "User has items in cart"
-msgstr "למשתמש יש פריטים בעגלה"
-
-#: class-admin-automated-emails.php:127
-msgid "User has no items in cart"
-msgstr "למשתמש אין פריטים בעגלה"
-
-#: class-admin-automated-emails.php:128
-msgid "User has ordered"
-msgstr "המשתמש הזמין"
-
-#: class-admin-automated-emails.php:129
-msgid "User has no orders"
-msgstr "למשתמש אין הזמנות"
-
-#: class-admin-automated-emails.php:130
-msgid "User has not ordered item from gallery"
-msgstr "המשתמש לא הזמין פריט מהגלריה"
-
-#: class-admin-automated-emails.php:132
-msgid "Select user attributes to determine who should receive this email"
-msgstr "בחר מאפייני משתמש כדי לקבוע מי צריך לקבל את האימייל הזה"
-
-#: class-admin-automated-emails.php:132
-msgid "See examples"
-msgstr "ראה דוגמאות"
-
-#: class-admin-automated-emails.php:138
-msgid ""
-"Only send this email when the order has one of these. Leave empty to send "
-"for any order."
-msgstr ""
-"שלח את האימייל הזה רק כשההזמנה כוללת אחד מאלה. השאר ריק כדי לשלוח לכל הזמנה."
-
-#: class-admin-automated-emails.php:152
+#: class-admin-automated-emails.php:168
 msgid "Discount (optional)"
 msgstr "הנחה (לא חובה)"
 
-#: class-admin-automated-emails.php:154
+#: class-admin-automated-emails.php:170
 msgid ""
 "A unique coupon code will be generated based on the settings of the selected "
 "coupon and assigned to the specific user being emailed"
@@ -19653,11 +19670,11 @@ msgstr ""
 "קוד קופון ייחודי ייווצר בהתבסס על ההגדרות של הקופון הנבחר ויוקצה למשתמש "
 "הספציפי שנשלח אליו בדוא\"ל"
 
-#: class-admin-automated-emails.php:158
+#: class-admin-automated-emails.php:174
 msgid "Discount Expiration (Optional)"
 msgstr "תפוגת הנחה (אופציונלי)"
 
-#: class-admin-automated-emails.php:160
+#: class-admin-automated-emails.php:176
 msgid ""
 "How long should the coupon code be valid for after being created? This will "
 "override any expiration date settings of the selected discount code"
@@ -19665,11 +19682,11 @@ msgstr ""
 "לכמה זמן קוד הקופון אמור להיות תקף לאחר יצירתו? זה יבטל את כל הגדרות תאריך "
 "התפוגה של קוד ההנחה שנבחר"
 
-#: class-admin-automated-emails.php:166
+#: class-admin-automated-emails.php:182
 msgid "Notice, not marketing"
 msgstr "הודעה, לא שיווק"
 
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid ""
 "For reminders that do not sell anything. No unsubscribe link, and "
 "unsubscribed customers still get it."
@@ -19678,28 +19695,28 @@ msgstr ""
 "עדיין יקבלו אותו."
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:235
+#: class-admin-automated-emails.php:251
 #, php-format
 msgid "All %s"
 msgstr "הכול: %s"
 
-#: class-admin-automated-emails.php:266
+#: class-admin-automated-emails.php:282
 msgid "Deleted product"
 msgstr "מוצר שנמחק"
 
-#: class-admin-automated-emails.php:269
+#: class-admin-automated-emails.php:285
 msgid "Deleted category"
 msgstr "קטגוריה שנמחקה"
 
-#: class-admin-automated-emails.php:275
+#: class-admin-automated-emails.php:291
 msgid "Any product"
 msgstr "כל מוצר"
 
-#: class-admin-automated-emails.php:315
+#: class-admin-automated-emails.php:331
 msgid "Gallery tags"
 msgstr "תגיות גלריה"
 
-#: class-admin-automated-emails.php:324
+#: class-admin-automated-emails.php:340
 msgid "Order tags"
 msgstr "תגיות הזמנה"
 
@@ -19849,13 +19866,17 @@ msgstr "המשתמש שהוקצה עדיין לא ביקר בגלריה"
 msgid "After gallery is published"
 msgstr "אחרי פרסום הגלריה"
 
+#: common.php:138
+msgid "After tries to screenshot or save photos"
+msgstr "אחרי ניסיונות לצלם מסך או לשמור תמונות"
+
 #. translators: %1$s: email name, %2$s: recipient email address
-#: common.php:372
+#: common.php:376
 #, php-format
 msgid "%1$s for %2$s"
 msgstr "%1$s עבור %2$s"
 
-#: common.php:445
+#: common.php:449
 msgid "Queue processed!"
 msgstr "התור עובד!"
 
@@ -20617,9 +20638,9 @@ msgstr "לא ניתן לעבד את ההורדה. ייתכן שהקובץ המב
 #: class-download.php:1182 class-download.php:1202 class-download.php:1689
 #: class-download.php:1739 frontend.php:308 frontend.php:342 frontend.php:438
 #: frontend.php:554 frontend.php:919 frontend.php:927
-#: includes/download-handler.php:99 includes/download-handler.php:107
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189 includes/download-handler.php:215
+#: includes/download-handler.php:99 includes/download-handler.php:142
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224 includes/download-handler.php:250
 msgid "Download Error"
 msgstr "שגיאת הורדה"
 
@@ -20770,7 +20791,7 @@ msgid "Sorry, your download link has expired. Please go back and try again."
 msgstr "מצטערים, תוקף קישור ההורדה שלך פג. חזור ונסה שוב."
 
 #: frontend.php:342 frontend.php:927 frontend.php:1282
-#: includes/download-handler.php:215
+#: includes/download-handler.php:250
 msgid "You do not have permission to download this file"
 msgstr "אין לך הרשאה להורדת קובץ זה"
 
@@ -20806,20 +20827,24 @@ msgstr "כתובת דוא\"ל נדרשת להורדת רקעים"
 msgid "Download link has expired"
 msgstr "קישור ההורדה פג תוקף"
 
-#: includes/download-handler.php:107
+#: includes/download-handler.php:116
+msgid ""
+"This download link has expired. You can download your photos again from this "
+"order."
+msgstr "קישור ההורדה הזה פג תוקף. אפשר להוריד שוב את התמונות שלך מההזמנה הזו."
+
+#: includes/download-handler.php:118
+msgid ""
+"This download link has expired. You can request a new download from this "
+"gallery."
+msgstr "קישור ההורדה הזה פג תוקף. אפשר לבקש הורדה חדשה מהגלריה הזו."
+
+#: includes/download-handler.php:142
 msgid "Invalid download link"
 msgstr "קישור הורדה לא חוקי"
 
-#: includes/download-handler.php:115
-msgid "Download link has expired. Please request a new download."
-msgstr "קישור ההורדה פג תוקף. אנא בקש הורדה חדשה."
-
-#: includes/download-handler.php:115
-msgid "Download Expired"
-msgstr "הורדה פג תוקף"
-
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224
 msgid "Download file not found"
 msgstr "הקובץ להורדה לא נמצא"
 
@@ -20971,21 +20996,19 @@ msgstr "ההורדה שלך מוכנה!"
 msgid "Download files"
 msgstr "להוריד קבצים"
 
-#. translators: %s: date and time the download link stops working
-#: templates/email/download-ready.php:31
-#, php-format
-msgid ""
-"This link works until %s. After that, you can download your photos again any "
-"time from your order."
-msgstr "הקישור הזה עובד עד %s. אחרי זה תוכל להוריד את התמונות שלך שוב בכל זמן מההזמנה שלך."
+#: templates/email/download-ready.php:28
+msgid "You can download your photos again any time from your order."
+msgstr "אפשר להוריד שוב את התמונות שלך בכל זמן מההזמנה שלך."
 
 #. translators: %s: date and time the download link stops working
 #: templates/email/download-ready.php:34
 #, php-format
-msgid "This link works until %s."
-msgstr "הקישור הזה עובד עד %s."
+msgid ""
+"This download link works until %s. After that, you can request a new "
+"download from the gallery."
+msgstr "קישור ההורדה הזה עובד עד %s. אחרי זה אפשר לבקש הורדה חדשה מהגלריה."
 
-#: templates/email/download-ready.php:41
+#: templates/email/download-ready.php:42
 #: templates/email/order-files-notify.php:18
 msgid "View order details"
 msgstr "הצג את פרטי הזמנה"
@@ -25150,8 +25173,16 @@ msgid_plural ""
 "copies on this server couldn't be deleted and are still using disk space. "
 "Your host's file permissions or another plugin is blocking the delete. Once "
 "that's fixed, %4$sReclaim Local Storage%5$s removes them."
-msgstr[0] "%1$sSunshine Cloud Storage:%2$s %3$d תמונה נמצאת באחסון הענן, אבל העותק שלה בשרת הזה לא ניתן היה למחוק והוא עדיין תופס מקום בדיסק. הרשאות הקבצים של האחסון שלך או תוסף אחר חוסמים את המחיקה. אחרי שזה יתוקן, %4$sשחרור שטח אחסון מקומי%5$s יסיר אותו."
-msgstr[1] "%1$sSunshine Cloud Storage:%2$s %3$d תמונות נמצאות באחסון הענן, אבל העותקים שלהן בשרת הזה לא ניתן היה למחוק והם עדיין תופסים מקום בדיסק. הרשאות הקבצים של האחסון שלך או תוסף אחר חוסמים את המחיקה. אחרי שזה יתוקן, %4$sשחרור שטח אחסון מקומי%5$s יסיר אותם."
+msgstr[0] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d תמונה נמצאת באחסון הענן, אבל העותק שלה "
+"בשרת הזה לא ניתן היה למחוק והוא עדיין תופס מקום בדיסק. הרשאות הקבצים של "
+"האחסון שלך או תוסף אחר חוסמים את המחיקה. אחרי שזה יתוקן, %4$sשחרור שטח אחסון "
+"מקומי%5$s יסיר אותו."
+msgstr[1] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d תמונות נמצאות באחסון הענן, אבל העותקים "
+"שלהן בשרת הזה לא ניתן היה למחוק והם עדיין תופסים מקום בדיסק. הרשאות הקבצים "
+"של האחסון שלך או תוסף אחר חוסמים את המחיקה. אחרי שזה יתוקן, %4$sשחרור שטח "
+"אחסון מקומי%5$s יסיר אותם."
 
 #: admin/tools.php:2176
 msgid "Record Image Locations"
@@ -28895,6 +28926,13 @@ msgstr ""
 "Crop & Wall Preview: חיתוך על ידי הלקוחות דורש Sunshine Photo Cart 3.8.2 "
 "ומעלה. עדכן את Sunshine Photo Cart כדי להפעיל אותו. התצוגה על הקיר עובדת כבר "
 "עכשיו."
+
+#~ msgid "Download Expired"
+#~ msgstr "הורדה פג תוקף"
+
+#, php-format
+#~ msgid "This link works until %s."
+#~ msgstr "הקישור הזה עובד עד %s."
 
 #~ msgid "Invalid request type"
 #~ msgstr "סוג בקשה לא חוקי"

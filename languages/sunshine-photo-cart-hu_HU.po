@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-02T02:22:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T16:27:50+00:00\n"
 "PO-Revision-Date: 2026-03-02 20:27-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -228,7 +228,7 @@ msgstr "Dokumentáció"
 #: includes/admin/sunshine-gallery.php:2328
 #: includes/class-payment-method.php:407
 #: includes/payment-methods/stripe.php:581 templates/admin/header.php:64
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid "Learn more"
 msgstr "További információk"
 
@@ -2060,7 +2060,8 @@ msgstr "Termékeid megtekintése"
 #: includes/admin/print-lab-products.php:135
 #, php-format
 msgid "%1$d added, %2$d could not be added. Their rows say why."
-msgstr "%1$d hozzáadva, %2$d nem sikerült hozzáadni. A soraikban látod az okot."
+msgstr ""
+"%1$d hozzáadva, %2$d nem sikerült hozzáadni. A soraikban látod az okot."
 
 #: includes/admin/print-lab-products.php:162
 msgid "Size"
@@ -2078,7 +2079,10 @@ msgstr "Termékek hozzáadása innen: %s"
 msgid ""
 "Open any of %s's products, check what you want to sell, and add everything "
 "you checked at once. Each one becomes a regular product you can change later."
-msgstr "Nyisd meg a(z) %s bármelyik termékét, jelöld ki, amit el szeretnél adni, és add hozzá az összeset egyszerre. Mindegyikből egy szokásos termék lesz, amelyet később módosíthatsz."
+msgstr ""
+"Nyisd meg a(z) %s bármelyik termékét, jelöld ki, amit el szeretnél adni, és "
+"add hozzá az összeset egyszerre. Mindegyikből egy szokásos termék lesz, "
+"amelyet később módosíthatsz."
 
 #: includes/admin/print-lab-products.php:182
 msgid "Print labs"
@@ -2177,7 +2181,9 @@ msgstr "kijelölve"
 msgid ""
 "Customers pay %s's price for the size they pick, plus this. 100%% charges "
 "double."
-msgstr "A vásárlók a(z) %s árát fizetik a kiválasztott méretért, plusz ezt. A 100%% dupla árat jelent."
+msgstr ""
+"A vásárlók a(z) %s árát fizetik a kiválasztott méretért, plusz ezt. A 100%% "
+"dupla árat jelent."
 
 #: includes/admin/print-lab-products.php:298
 msgid "Cost times"
@@ -2203,7 +2209,9 @@ msgstr "A lista bármelyik árát módosíthatod."
 msgid ""
 "Every price level gets the same amount. Change it for each level on the "
 "product later."
-msgstr "Minden árszint ugyanazt az összeget kapja. Később szintenként módosíthatod a terméken."
+msgstr ""
+"Minden árszint ugyanazt az összeget kapja. Később szintenként módosíthatod a "
+"terméken."
 
 #: includes/admin/print-lab-products.php:316
 msgid "Charge tax on these products"
@@ -2270,7 +2278,7 @@ msgstr "További nyomtatási laborok"
 #: includes/admin/sunshine-product-category.php:169
 #: includes/class-sunshinephotocart.php:434
 #: includes/class-sunshinephotocart.php:446 hooks.php:43 reports.php:4
-#: class-admin-automated-emails.php:136 price-levels.php:48
+#: class-admin-automated-emails.php:83 price-levels.php:48
 #: admin/products.php:54 includes/class-api-webhooks.php:87
 msgid "Products"
 msgstr "Termékek"
@@ -2279,7 +2287,7 @@ msgstr "Termékek"
 #: includes/admin/settings-fields.php:1005
 #: includes/admin/sunshine-order.php:428
 #: includes/class-sunshinephotocart.php:382 includes/functions/account.php:475
-#: reports.php:5 class-admin-automated-emails.php:66 hooks.php:764
+#: reports.php:5 class-admin-automated-emails.php:121 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:78
 #: includes/controllers/v1/class-rest-settings-controller.php:500
@@ -2531,7 +2539,7 @@ msgid "Disable promos throughout Sunshine Photo Cart"
 msgstr "Promók letiltása az egész Sunshine Photo Cart-ban"
 
 #: includes/admin/settings-fields.php:216
-#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:183
+#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:199
 #: class-admin-discounts.php:204 sell-anything.php:39
 #: class-admin-gift-cards.php:64
 #: includes/controllers/v1/class-rest-settings-controller.php:444
@@ -4306,7 +4314,9 @@ msgstr "Nincs jogosultságod fájlokat feltölteni"
 msgid ""
 "The server is still adding this photo from an earlier try. Check the gallery "
 "before sending it again."
-msgstr "A szerver még egy korábbi próbálkozásból adja hozzá ezt a fotót. Mielőtt újra elküldöd, nézd meg a galériát."
+msgstr ""
+"A szerver még egy korábbi próbálkozásból adja hozzá ezt a fotót. Mielőtt "
+"újra elküldöd, nézd meg a galériát."
 
 #: includes/admin/sunshine-gallery.php:1398
 msgid "Upload directory is not writable"
@@ -4318,7 +4328,9 @@ msgstr "A feltöltési könyvtár nem írható"
 msgid ""
 "%s was saved with this gallery's files. It is not a photo, so it is not "
 "shown with the photos."
-msgstr "A(z) %s mentve lett a galéria fájljai közé. Nem fotó, ezért nem jelenik meg a fotók között."
+msgstr ""
+"A(z) %s mentve lett a galéria fájljai közé. Nem fotó, ezért nem jelenik meg "
+"a fotók között."
 
 #. translators: %d: number of photos in the folder
 #. translators: %d is the number of images
@@ -4456,7 +4468,7 @@ msgid "Add gallery name"
 msgstr "Galéria nevének hozzáadása"
 
 #: includes/admin/sunshine-order.php:105 includes/admin/tools.php:80
-#: class-admin-automated-emails.php:123
+#: class-admin-automated-emails.php:108
 msgid "All"
 msgstr "Összes"
 
@@ -15091,7 +15103,8 @@ msgstr "A kategóriákatt vesszővel kell elválasztani"
 msgid "Choose from the most used categories"
 msgstr "Válasszon a leggyakrabban használt kategóriák közül"
 
-#: includes/class-sunshinephotocart.php:512 class-admin-automated-emails.php:95
+#: includes/class-sunshinephotocart.php:512
+#: class-admin-automated-emails.php:150
 msgid "Price Levels"
 msgstr "Árszintek"
 
@@ -18776,7 +18789,7 @@ msgstr "A neved"
 msgid "Your Email"
 msgstr "Az e-mail címed"
 
-#: templates/favorites/share.php:15 class-admin-automated-emails.php:118
+#: templates/favorites/share.php:15 class-admin-automated-emails.php:103
 msgid "Recipients"
 msgstr "Címzettek"
 
@@ -19032,7 +19045,7 @@ msgstr "Csak (%1$s) %2$s darabot tehetsz a kosárba"
 msgid "Cover Theme Options"
 msgstr "Cover téma beállításai"
 
-#: themes/cover/header.php:31 templates/email/download-ready.php:43
+#: themes/cover/header.php:31 templates/email/download-ready.php:44
 msgid "View gallery"
 msgstr "Galéria megtekintése"
 
@@ -19882,12 +19895,77 @@ msgstr "Sabloncímkék"
 msgid "Trigger"
 msgstr "Trigger (Eseményindítók)"
 
-#: class-admin-automated-emails.php:69 hooks.php:157
+#: class-admin-automated-emails.php:66
+msgid "Number of tries"
+msgstr "Kísérletek száma"
+
+#: class-admin-automated-emails.php:71
+msgid ""
+"Send once someone reaches this many tries in a gallery. Each person gets it "
+"once per gallery. Needs Record attempts turned on in Image Protection "
+"settings."
+msgstr "Akkor küldjük, amikor valaki eléri ennyi kísérletet egy galériában. Mindenki galériánként egyszer kapja meg. A Képvédelem beállításaiban be kell kapcsolni a Kísérletek rögzítése opciót."
+
+#: class-admin-automated-emails.php:85
+msgid ""
+"Only send this email when the order has one of these. Leave empty to send "
+"for any order."
+msgstr ""
+"Csak akkor küldd el ezt az e-mailt, ha a rendelés ezek valamelyikével "
+"rendelkezik. Hagyd üresen, ha minden rendeléshez el kell küldeni."
+
+#: class-admin-automated-emails.php:97 admin/schedule.php:28
+msgid "Time"
+msgstr "Idő"
+
+#: class-admin-automated-emails.php:99
+msgid "How long after/before the trigger should the email be sent?"
+msgstr "Mennyi idővel a kiváltás után/előtt kell elküldeni az e-mailt?"
+
+#: class-admin-automated-emails.php:109
+msgid "User has favorites"
+msgstr "A felhasználónak vannak kedvencei"
+
+#: class-admin-automated-emails.php:110
+msgid "User has no favorites"
+msgstr "A felhasználónak nincsenek kedvencei"
+
+#: class-admin-automated-emails.php:111
+msgid "User has items in cart"
+msgstr "A felhasználónak vannak tárgyai a kosárban"
+
+#: class-admin-automated-emails.php:112
+msgid "User has no items in cart"
+msgstr "A felhasználónak nincsenek tételek a kosarában"
+
+#: class-admin-automated-emails.php:113
+msgid "User has ordered"
+msgstr "A felhasználó megrendelte"
+
+#: class-admin-automated-emails.php:114
+msgid "User has no orders"
+msgstr "A felhasználónak nincsenek megrendelései"
+
+#: class-admin-automated-emails.php:115
+msgid "User has not ordered item from gallery"
+msgstr "A felhasználó nem rendelt terméket a galériából"
+
+#: class-admin-automated-emails.php:117
+msgid "Select user attributes to determine who should receive this email"
+msgstr ""
+"Válassza ki a felhasználói attribútumokat annak meghatározásához, hogy ki "
+"kapja meg ezt az e-mailt"
+
+#: class-admin-automated-emails.php:117
+msgid "See examples"
+msgstr "Lásd a példákat"
+
+#: class-admin-automated-emails.php:124 hooks.php:157
 #: class-export-orders.php:653
 msgid "Search for a gallery"
 msgstr "Galéria keresése"
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:125
 msgid ""
 "Only send this email for the selected galleries. Child galleries are "
 "included automatically. Leave empty to send for all galleries."
@@ -19896,7 +19974,7 @@ msgstr ""
 "automatikusan bekerülnek. Hagyd üresen, ha minden galériához el szeretnéd "
 "küldeni."
 
-#: class-admin-automated-emails.php:98
+#: class-admin-automated-emails.php:153
 msgid ""
 "Only send this email for galleries using the selected price levels. Leave "
 "empty to send for all price levels."
@@ -19904,65 +19982,11 @@ msgstr ""
 "Csak a kiválasztott árszinteket használó galériákhoz küldd ezt az e-mailt. "
 "Hagyd üresen, ha minden árszinthez küldeni szeretnéd."
 
-#: class-admin-automated-emails.php:112 admin/schedule.php:28
-msgid "Time"
-msgstr "Idő"
-
-#: class-admin-automated-emails.php:114
-msgid "How long after/before the trigger should the email be sent?"
-msgstr "Mennyi idővel a kiváltás után/előtt kell elküldeni az e-mailt?"
-
-#: class-admin-automated-emails.php:124
-msgid "User has favorites"
-msgstr "A felhasználónak vannak kedvencei"
-
-#: class-admin-automated-emails.php:125
-msgid "User has no favorites"
-msgstr "A felhasználónak nincsenek kedvencei"
-
-#: class-admin-automated-emails.php:126
-msgid "User has items in cart"
-msgstr "A felhasználónak vannak tárgyai a kosárban"
-
-#: class-admin-automated-emails.php:127
-msgid "User has no items in cart"
-msgstr "A felhasználónak nincsenek tételek a kosarában"
-
-#: class-admin-automated-emails.php:128
-msgid "User has ordered"
-msgstr "A felhasználó megrendelte"
-
-#: class-admin-automated-emails.php:129
-msgid "User has no orders"
-msgstr "A felhasználónak nincsenek megrendelései"
-
-#: class-admin-automated-emails.php:130
-msgid "User has not ordered item from gallery"
-msgstr "A felhasználó nem rendelt terméket a galériából"
-
-#: class-admin-automated-emails.php:132
-msgid "Select user attributes to determine who should receive this email"
-msgstr ""
-"Válassza ki a felhasználói attribútumokat annak meghatározásához, hogy ki "
-"kapja meg ezt az e-mailt"
-
-#: class-admin-automated-emails.php:132
-msgid "See examples"
-msgstr "Lásd a példákat"
-
-#: class-admin-automated-emails.php:138
-msgid ""
-"Only send this email when the order has one of these. Leave empty to send "
-"for any order."
-msgstr ""
-"Csak akkor küldd el ezt az e-mailt, ha a rendelés ezek valamelyikével "
-"rendelkezik. Hagyd üresen, ha minden rendeléshez el kell küldeni."
-
-#: class-admin-automated-emails.php:152
+#: class-admin-automated-emails.php:168
 msgid "Discount (optional)"
 msgstr "Kedvezmény (nem kötelező)"
 
-#: class-admin-automated-emails.php:154
+#: class-admin-automated-emails.php:170
 msgid ""
 "A unique coupon code will be generated based on the settings of the selected "
 "coupon and assigned to the specific user being emailed"
@@ -19970,11 +19994,11 @@ msgstr ""
 "A kiválasztott kupon beállításai alapján egyedi kuponkódot generálnak, és "
 "hozzárendelik az adott felhasználóhoz, akinek az e-mailt küldik"
 
-#: class-admin-automated-emails.php:158
+#: class-admin-automated-emails.php:174
 msgid "Discount Expiration (Optional)"
 msgstr "Kedvezmény lejárta (nem kötelező)"
 
-#: class-admin-automated-emails.php:160
+#: class-admin-automated-emails.php:176
 msgid ""
 "How long should the coupon code be valid for after being created? This will "
 "override any expiration date settings of the selected discount code"
@@ -19982,11 +20006,11 @@ msgstr ""
 "Mennyi ideig legyen érvényes a kuponkód a létrehozás után? Ez felülírja a "
 "kiválasztott kedvezménykód lejárati dátumának beállításait"
 
-#: class-admin-automated-emails.php:166
+#: class-admin-automated-emails.php:182
 msgid "Notice, not marketing"
 msgstr "Értesítés, nem marketing"
 
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid ""
 "For reminders that do not sell anything. No unsubscribe link, and "
 "unsubscribed customers still get it."
@@ -19995,28 +20019,28 @@ msgstr ""
 "és a leiratkozott vásárlók is megkapják."
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:235
+#: class-admin-automated-emails.php:251
 #, php-format
 msgid "All %s"
 msgstr "Mind: %s"
 
-#: class-admin-automated-emails.php:266
+#: class-admin-automated-emails.php:282
 msgid "Deleted product"
 msgstr "Törölt termék"
 
-#: class-admin-automated-emails.php:269
+#: class-admin-automated-emails.php:285
 msgid "Deleted category"
 msgstr "Törölt kategória"
 
-#: class-admin-automated-emails.php:275
+#: class-admin-automated-emails.php:291
 msgid "Any product"
 msgstr "Bármely termék"
 
-#: class-admin-automated-emails.php:315
+#: class-admin-automated-emails.php:331
 msgid "Gallery tags"
 msgstr "Galéria címkék"
 
-#: class-admin-automated-emails.php:324
+#: class-admin-automated-emails.php:340
 msgid "Order tags"
 msgstr "Rendelés címkék"
 
@@ -20169,13 +20193,17 @@ msgstr "A kijelölt felhasználó még nem látogatta meg a galériát."
 msgid "After gallery is published"
 msgstr "A galéria közzététele után"
 
+#: common.php:138
+msgid "After tries to screenshot or save photos"
+msgstr "Képernyőkép készítésére vagy fotók mentésére tett kísérletek után"
+
 #. translators: %1$s: email name, %2$s: recipient email address
-#: common.php:372
+#: common.php:376
 #, php-format
 msgid "%1$s for %2$s"
 msgstr "%1$s - %2$s"
 
-#: common.php:445
+#: common.php:449
 msgid "Queue processed!"
 msgstr "Sorban állás feldolgozva!"
 
@@ -20972,9 +21000,9 @@ msgstr "A letöltés nem feldolgozható. Lehet, hogy a kért fájl nem érhető 
 #: class-download.php:1182 class-download.php:1202 class-download.php:1689
 #: class-download.php:1739 frontend.php:308 frontend.php:342 frontend.php:438
 #: frontend.php:554 frontend.php:919 frontend.php:927
-#: includes/download-handler.php:99 includes/download-handler.php:107
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189 includes/download-handler.php:215
+#: includes/download-handler.php:99 includes/download-handler.php:142
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224 includes/download-handler.php:250
 msgid "Download Error"
 msgstr "Letöltési hiba"
 
@@ -21140,7 +21168,7 @@ msgid "Sorry, your download link has expired. Please go back and try again."
 msgstr "Sajnos a letöltési linked lejárt. Menj vissza, és próbáld meg újra."
 
 #: frontend.php:342 frontend.php:927 frontend.php:1282
-#: includes/download-handler.php:215
+#: includes/download-handler.php:250
 msgid "You do not have permission to download this file"
 msgstr "Nincs jogosultságod a fájl letöltéséhez"
 
@@ -21176,20 +21204,24 @@ msgstr "A háttérletöltéshez e-mail cím szükséges."
 msgid "Download link has expired"
 msgstr "A letöltési link lejárt"
 
-#: includes/download-handler.php:107
+#: includes/download-handler.php:116
+msgid ""
+"This download link has expired. You can download your photos again from this "
+"order."
+msgstr "Ez a letöltési link lejárt. A fotóidat újra letöltheted ebből a rendelésből."
+
+#: includes/download-handler.php:118
+msgid ""
+"This download link has expired. You can request a new download from this "
+"gallery."
+msgstr "Ez a letöltési link lejárt. Ebben a galériában új letöltést kérhetsz."
+
+#: includes/download-handler.php:142
 msgid "Invalid download link"
 msgstr "Érvénytelen letöltési link"
 
-#: includes/download-handler.php:115
-msgid "Download link has expired. Please request a new download."
-msgstr "A letöltési link lejárt. Kérjen új letöltési linket."
-
-#: includes/download-handler.php:115
-msgid "Download Expired"
-msgstr "Letöltés lejárt"
-
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224
 msgid "Download file not found"
 msgstr "A fájl nem található"
 
@@ -21344,21 +21376,19 @@ msgstr "A letöltés készen áll!"
 msgid "Download files"
 msgstr "Fájlok letöltése"
 
-#. translators: %s: date and time the download link stops working
-#: templates/email/download-ready.php:31
-#, php-format
-msgid ""
-"This link works until %s. After that, you can download your photos again any "
-"time from your order."
-msgstr "Ez a link eddig működik: %s. Utána bármikor újra letöltheted a fotóidat a rendelésedből."
+#: templates/email/download-ready.php:28
+msgid "You can download your photos again any time from your order."
+msgstr "A fotóidat bármikor újra letöltheted a rendelésedből."
 
 #. translators: %s: date and time the download link stops working
 #: templates/email/download-ready.php:34
 #, php-format
-msgid "This link works until %s."
-msgstr "Ez a link eddig működik: %s."
+msgid ""
+"This download link works until %s. After that, you can request a new "
+"download from the gallery."
+msgstr "Ez a letöltési link eddig működik: %s. Utána új letöltést kérhetsz a galériában."
 
-#: templates/email/download-ready.php:41
+#: templates/email/download-ready.php:42
 #: templates/email/order-files-notify.php:18
 msgid "View order details"
 msgstr "Megrendelés részleteinek megtekintése"
@@ -25657,8 +25687,16 @@ msgid_plural ""
 "copies on this server couldn't be deleted and are still using disk space. "
 "Your host's file permissions or another plugin is blocking the delete. Once "
 "that's fixed, %4$sReclaim Local Storage%5$s removes them."
-msgstr[0] "%1$sSunshine Cloud Storage:%2$s %3$d fotó a felhőtárban van, de a szerveren lévő másolatát nem sikerült törölni, és még mindig foglalja a tárhelyet. A tárhelyed fájljogosultságai vagy egy másik bővítmény blokkolja a törlést. Ha ez megoldódott, a(z) %4$sHelyi tárhely felszabadítása%5$s eltávolítja."
-msgstr[1] "%1$sSunshine Cloud Storage:%2$s %3$d fotó a felhőtárban van, de a szerveren lévő másolatát nem sikerült törölni, és még mindig foglalja a tárhelyet. A tárhelyed fájljogosultságai vagy egy másik bővítmény blokkolja a törlést. Ha ez megoldódott, a(z) %4$sHelyi tárhely felszabadítása%5$s eltávolítja."
+msgstr[0] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d fotó a felhőtárban van, de a szerveren "
+"lévő másolatát nem sikerült törölni, és még mindig foglalja a tárhelyet. A "
+"tárhelyed fájljogosultságai vagy egy másik bővítmény blokkolja a törlést. Ha "
+"ez megoldódott, a(z) %4$sHelyi tárhely felszabadítása%5$s eltávolítja."
+msgstr[1] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d fotó a felhőtárban van, de a szerveren "
+"lévő másolatát nem sikerült törölni, és még mindig foglalja a tárhelyet. A "
+"tárhelyed fájljogosultságai vagy egy másik bővítmény blokkolja a törlést. Ha "
+"ez megoldódott, a(z) %4$sHelyi tárhely felszabadítása%5$s eltávolítja."
 
 #: admin/tools.php:2176
 msgid "Record Image Locations"
@@ -29568,6 +29606,13 @@ msgstr ""
 "Crop & Wall Preview: a vásárlói kivágáshoz Sunshine Photo Cart 3.8.2 vagy "
 "újabb kell. Frissítsd a Sunshine Photo Cartot a bekapcsolásához. A falon "
 "való előnézet már most működik."
+
+#~ msgid "Download Expired"
+#~ msgstr "Letöltés lejárt"
+
+#, php-format
+#~ msgid "This link works until %s."
+#~ msgstr "Ez a link eddig működik: %s."
 
 #~ msgid "Invalid request type"
 #~ msgstr "Érvénytelen kérés"

@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-02T02:22:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T16:27:50+00:00\n"
 "PO-Revision-Date: 2026-03-02 21:16-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -230,7 +230,7 @@ msgstr "Dokumentacja"
 #: includes/admin/sunshine-gallery.php:2328
 #: includes/class-payment-method.php:407
 #: includes/payment-methods/stripe.php:581 templates/admin/header.php:64
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid "Learn more"
 msgstr "Dowiedz się więcej"
 
@@ -2100,7 +2100,10 @@ msgstr "Dodaj produkty z: %s"
 msgid ""
 "Open any of %s's products, check what you want to sell, and add everything "
 "you checked at once. Each one becomes a regular product you can change later."
-msgstr "Otwórz dowolny produkt drukarni %s, zaznacz to, co chcesz sprzedawać, i dodaj wszystko naraz. Każdy stanie się zwykłym produktem, który możesz później zmienić."
+msgstr ""
+"Otwórz dowolny produkt drukarni %s, zaznacz to, co chcesz sprzedawać, i "
+"dodaj wszystko naraz. Każdy stanie się zwykłym produktem, który możesz "
+"później zmienić."
 
 #: includes/admin/print-lab-products.php:182
 msgid "Print labs"
@@ -2199,7 +2202,9 @@ msgstr "zaznaczono"
 msgid ""
 "Customers pay %s's price for the size they pick, plus this. 100%% charges "
 "double."
-msgstr "Klienci płacą cenę %s za wybrany rozmiar plus tę kwotę. 100%% oznacza podwójną cenę."
+msgstr ""
+"Klienci płacą cenę %s za wybrany rozmiar plus tę kwotę. 100%% oznacza "
+"podwójną cenę."
 
 #: includes/admin/print-lab-products.php:298
 msgid "Cost times"
@@ -2225,7 +2230,9 @@ msgstr "Możesz zmienić dowolną cenę na liście."
 msgid ""
 "Every price level gets the same amount. Change it for each level on the "
 "product later."
-msgstr "Każdy poziom cen dostaje tę samą kwotę. Później możesz ją zmienić dla każdego poziomu w produkcie."
+msgstr ""
+"Każdy poziom cen dostaje tę samą kwotę. Później możesz ją zmienić dla "
+"każdego poziomu w produkcie."
 
 #: includes/admin/print-lab-products.php:316
 msgid "Charge tax on these products"
@@ -2293,7 +2300,7 @@ msgstr "Więcej drukarni"
 #: includes/admin/sunshine-product-category.php:169
 #: includes/class-sunshinephotocart.php:434
 #: includes/class-sunshinephotocart.php:446 hooks.php:43 reports.php:4
-#: class-admin-automated-emails.php:136 price-levels.php:48
+#: class-admin-automated-emails.php:83 price-levels.php:48
 #: admin/products.php:54 includes/class-api-webhooks.php:87
 msgid "Products"
 msgstr "Produkty"
@@ -2302,7 +2309,7 @@ msgstr "Produkty"
 #: includes/admin/settings-fields.php:1005
 #: includes/admin/sunshine-order.php:428
 #: includes/class-sunshinephotocart.php:382 includes/functions/account.php:475
-#: reports.php:5 class-admin-automated-emails.php:66 hooks.php:764
+#: reports.php:5 class-admin-automated-emails.php:121 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:78
 #: includes/controllers/v1/class-rest-settings-controller.php:500
@@ -2552,7 +2559,7 @@ msgid "Disable promos throughout Sunshine Photo Cart"
 msgstr "Wyłącz promocje w Sunshine Photo Cart"
 
 #: includes/admin/settings-fields.php:216
-#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:183
+#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:199
 #: class-admin-discounts.php:204 sell-anything.php:39
 #: class-admin-gift-cards.php:64
 #: includes/controllers/v1/class-rest-settings-controller.php:444
@@ -4261,7 +4268,9 @@ msgstr "Nowe obrazy zostały dodane, ale nie udało się zapisać ich kolejnośc
 msgid ""
 "%s could not be uploaded: the server sent back an answer that was not "
 "understood."
-msgstr "Nie udało się przesłać pliku %s: serwer odesłał odpowiedź, której nie zrozumiano."
+msgstr ""
+"Nie udało się przesłać pliku %s: serwer odesłał odpowiedź, której nie "
+"zrozumiano."
 
 #: includes/admin/sunshine-gallery.php:922
 msgid "This browser cannot send the file."
@@ -4319,7 +4328,9 @@ msgstr "Nie masz uprawnień do przesyłania plików"
 msgid ""
 "The server is still adding this photo from an earlier try. Check the gallery "
 "before sending it again."
-msgstr "Serwer wciąż dodaje to zdjęcie z poprzedniej próby. Sprawdź galerię, zanim wyślesz je ponownie."
+msgstr ""
+"Serwer wciąż dodaje to zdjęcie z poprzedniej próby. Sprawdź galerię, zanim "
+"wyślesz je ponownie."
 
 #: includes/admin/sunshine-gallery.php:1398
 msgid "Upload directory is not writable"
@@ -4331,7 +4342,9 @@ msgstr "Katalog przesyłania nie jest zapisywalny"
 msgid ""
 "%s was saved with this gallery's files. It is not a photo, so it is not "
 "shown with the photos."
-msgstr "Plik %s został zapisany razem z plikami tej galerii. To nie jest zdjęcie, więc nie pojawia się wśród zdjęć."
+msgstr ""
+"Plik %s został zapisany razem z plikami tej galerii. To nie jest zdjęcie, "
+"więc nie pojawia się wśród zdjęć."
 
 #. translators: %d: number of photos in the folder
 #. translators: %d is the number of images
@@ -4471,7 +4484,7 @@ msgid "Add gallery name"
 msgstr "Dodaj nazwę galerii"
 
 #: includes/admin/sunshine-order.php:105 includes/admin/tools.php:80
-#: class-admin-automated-emails.php:123
+#: class-admin-automated-emails.php:108
 msgid "All"
 msgstr "Wszystkie"
 
@@ -15125,7 +15138,8 @@ msgstr "Oddzielne kategorie przecinkami"
 msgid "Choose from the most used categories"
 msgstr "Wybieraj spośród najczęściej używanych kategorii"
 
-#: includes/class-sunshinephotocart.php:512 class-admin-automated-emails.php:95
+#: includes/class-sunshinephotocart.php:512
+#: class-admin-automated-emails.php:150
 msgid "Price Levels"
 msgstr "Poziomy cen"
 
@@ -18819,7 +18833,7 @@ msgstr "Twoje imię"
 msgid "Your Email"
 msgstr "Twój email"
 
-#: templates/favorites/share.php:15 class-admin-automated-emails.php:118
+#: templates/favorites/share.php:15 class-admin-automated-emails.php:103
 msgid "Recipients"
 msgstr "Odbiorcy"
 
@@ -19075,7 +19089,7 @@ msgstr "Możesz dodać tylko (%1$s) %2$s do koszyka"
 msgid "Cover Theme Options"
 msgstr "Opcje motywu okładki"
 
-#: themes/cover/header.php:31 templates/email/download-ready.php:43
+#: themes/cover/header.php:31 templates/email/download-ready.php:44
 msgid "View gallery"
 msgstr "Pokaż galerię"
 
@@ -19921,75 +19935,18 @@ msgstr "Tagi szablonu"
 msgid "Trigger"
 msgstr "Wyzwalacz"
 
-#: class-admin-automated-emails.php:69 hooks.php:157
-#: class-export-orders.php:653
-msgid "Search for a gallery"
-msgstr "Wyszukiwanie galerii"
+#: class-admin-automated-emails.php:66
+msgid "Number of tries"
+msgstr "Liczba prób"
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:71
 msgid ""
-"Only send this email for the selected galleries. Child galleries are "
-"included automatically. Leave empty to send for all galleries."
-msgstr ""
-"Wysyłaj tę wiadomość tylko dla wybranych galerii. Galerie podrzędne są "
-"uwzględniane automatycznie. Zostaw puste, aby wysyłać dla wszystkich galerii."
+"Send once someone reaches this many tries in a gallery. Each person gets it "
+"once per gallery. Needs Record attempts turned on in Image Protection "
+"settings."
+msgstr "Wysyłany, gdy ktoś osiągnie tyle prób w jednej galerii. Każda osoba dostaje go raz na galerię. Wymaga włączenia opcji Rejestruj próby w ustawieniach Ochrony obrazów."
 
-#: class-admin-automated-emails.php:98
-msgid ""
-"Only send this email for galleries using the selected price levels. Leave "
-"empty to send for all price levels."
-msgstr ""
-"Wysyłaj tego e-maila tylko dla galerii z wybranymi poziomami cen. Zostaw "
-"puste, aby wysyłać dla wszystkich poziomów cen."
-
-#: class-admin-automated-emails.php:112 admin/schedule.php:28
-msgid "Time"
-msgstr "Czas"
-
-#: class-admin-automated-emails.php:114
-msgid "How long after/before the trigger should the email be sent?"
-msgstr ""
-"Jak długo po/przed wyzwoleniem powinna zostać wysłana wiadomość e-mail?"
-
-#: class-admin-automated-emails.php:124
-msgid "User has favorites"
-msgstr "Użytkownik ma ulubione"
-
-#: class-admin-automated-emails.php:125
-msgid "User has no favorites"
-msgstr "Użytkownik nie ma ulubionych"
-
-#: class-admin-automated-emails.php:126
-msgid "User has items in cart"
-msgstr "Użytkownik ma produkty w koszyku"
-
-#: class-admin-automated-emails.php:127
-msgid "User has no items in cart"
-msgstr "Użytkownik nie ma produktów w koszyku"
-
-#: class-admin-automated-emails.php:128
-msgid "User has ordered"
-msgstr "Użytkownik zamówił"
-
-#: class-admin-automated-emails.php:129
-msgid "User has no orders"
-msgstr "Użytkownik nie ma zamówień"
-
-#: class-admin-automated-emails.php:130
-msgid "User has not ordered item from gallery"
-msgstr "Użytkownik nie zamówił produktu z galerii"
-
-#: class-admin-automated-emails.php:132
-msgid "Select user attributes to determine who should receive this email"
-msgstr ""
-"Wybierz atrybuty użytkownika, aby określić, kto powinien otrzymać tę "
-"wiadomość e-mail"
-
-#: class-admin-automated-emails.php:132
-msgid "See examples"
-msgstr "Zobacz przykłady"
-
-#: class-admin-automated-emails.php:138
+#: class-admin-automated-emails.php:85
 msgid ""
 "Only send this email when the order has one of these. Leave empty to send "
 "for any order."
@@ -19997,11 +19954,79 @@ msgstr ""
 "Wysyłaj tego e-maila tylko wtedy, gdy zamówienie ma jedną z tych opcji. "
 "Zostaw puste, aby wysyłać dla każdego zamówienia."
 
-#: class-admin-automated-emails.php:152
+#: class-admin-automated-emails.php:97 admin/schedule.php:28
+msgid "Time"
+msgstr "Czas"
+
+#: class-admin-automated-emails.php:99
+msgid "How long after/before the trigger should the email be sent?"
+msgstr ""
+"Jak długo po/przed wyzwoleniem powinna zostać wysłana wiadomość e-mail?"
+
+#: class-admin-automated-emails.php:109
+msgid "User has favorites"
+msgstr "Użytkownik ma ulubione"
+
+#: class-admin-automated-emails.php:110
+msgid "User has no favorites"
+msgstr "Użytkownik nie ma ulubionych"
+
+#: class-admin-automated-emails.php:111
+msgid "User has items in cart"
+msgstr "Użytkownik ma produkty w koszyku"
+
+#: class-admin-automated-emails.php:112
+msgid "User has no items in cart"
+msgstr "Użytkownik nie ma produktów w koszyku"
+
+#: class-admin-automated-emails.php:113
+msgid "User has ordered"
+msgstr "Użytkownik zamówił"
+
+#: class-admin-automated-emails.php:114
+msgid "User has no orders"
+msgstr "Użytkownik nie ma zamówień"
+
+#: class-admin-automated-emails.php:115
+msgid "User has not ordered item from gallery"
+msgstr "Użytkownik nie zamówił produktu z galerii"
+
+#: class-admin-automated-emails.php:117
+msgid "Select user attributes to determine who should receive this email"
+msgstr ""
+"Wybierz atrybuty użytkownika, aby określić, kto powinien otrzymać tę "
+"wiadomość e-mail"
+
+#: class-admin-automated-emails.php:117
+msgid "See examples"
+msgstr "Zobacz przykłady"
+
+#: class-admin-automated-emails.php:124 hooks.php:157
+#: class-export-orders.php:653
+msgid "Search for a gallery"
+msgstr "Wyszukiwanie galerii"
+
+#: class-admin-automated-emails.php:125
+msgid ""
+"Only send this email for the selected galleries. Child galleries are "
+"included automatically. Leave empty to send for all galleries."
+msgstr ""
+"Wysyłaj tę wiadomość tylko dla wybranych galerii. Galerie podrzędne są "
+"uwzględniane automatycznie. Zostaw puste, aby wysyłać dla wszystkich galerii."
+
+#: class-admin-automated-emails.php:153
+msgid ""
+"Only send this email for galleries using the selected price levels. Leave "
+"empty to send for all price levels."
+msgstr ""
+"Wysyłaj tego e-maila tylko dla galerii z wybranymi poziomami cen. Zostaw "
+"puste, aby wysyłać dla wszystkich poziomów cen."
+
+#: class-admin-automated-emails.php:168
 msgid "Discount (optional)"
 msgstr "Rabat (opcjonalnie)"
 
-#: class-admin-automated-emails.php:154
+#: class-admin-automated-emails.php:170
 msgid ""
 "A unique coupon code will be generated based on the settings of the selected "
 "coupon and assigned to the specific user being emailed"
@@ -20010,11 +20035,11 @@ msgstr ""
 "kuponu i przypisany do konkretnego użytkownika, do którego zostanie wysłany "
 "e-mail"
 
-#: class-admin-automated-emails.php:158
+#: class-admin-automated-emails.php:174
 msgid "Discount Expiration (Optional)"
 msgstr "Wygaśnięcie rabatu (opcjonalnie)"
 
-#: class-admin-automated-emails.php:160
+#: class-admin-automated-emails.php:176
 msgid ""
 "How long should the coupon code be valid for after being created? This will "
 "override any expiration date settings of the selected discount code"
@@ -20022,11 +20047,11 @@ msgstr ""
 "Jak długo kod kuponu powinien być ważny po utworzeniu? Zastąpi to wszelkie "
 "ustawienia daty wygaśnięcia wybranego kodu rabatowego"
 
-#: class-admin-automated-emails.php:166
+#: class-admin-automated-emails.php:182
 msgid "Notice, not marketing"
 msgstr "Powiadomienie, nie marketing"
 
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid ""
 "For reminders that do not sell anything. No unsubscribe link, and "
 "unsubscribed customers still get it."
@@ -20035,28 +20060,28 @@ msgstr ""
 "klienci, którzy się wypisali, nadal go dostają."
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:235
+#: class-admin-automated-emails.php:251
 #, php-format
 msgid "All %s"
 msgstr "Wszystkie: %s"
 
-#: class-admin-automated-emails.php:266
+#: class-admin-automated-emails.php:282
 msgid "Deleted product"
 msgstr "Usunięty produkt"
 
-#: class-admin-automated-emails.php:269
+#: class-admin-automated-emails.php:285
 msgid "Deleted category"
 msgstr "Usunięta kategoria"
 
-#: class-admin-automated-emails.php:275
+#: class-admin-automated-emails.php:291
 msgid "Any product"
 msgstr "Dowolny produkt"
 
-#: class-admin-automated-emails.php:315
+#: class-admin-automated-emails.php:331
 msgid "Gallery tags"
 msgstr "Tagi galerii"
 
-#: class-admin-automated-emails.php:324
+#: class-admin-automated-emails.php:340
 msgid "Order tags"
 msgstr "Tagi zamówień"
 
@@ -20210,13 +20235,17 @@ msgstr "Przypisany użytkownik nie odwiedził jeszcze galerii."
 msgid "After gallery is published"
 msgstr "Po opublikowaniu galerii"
 
+#: common.php:138
+msgid "After tries to screenshot or save photos"
+msgstr "Po próbach zrobienia zrzutu ekranu lub zapisania zdjęć"
+
 #. translators: %1$s: email name, %2$s: recipient email address
-#: common.php:372
+#: common.php:376
 #, php-format
 msgid "%1$s for %2$s"
 msgstr "%1$s dla %2$s"
 
-#: common.php:445
+#: common.php:449
 msgid "Queue processed!"
 msgstr "Kolejka przetworzona!"
 
@@ -21027,9 +21056,9 @@ msgstr "Nie można przetworzyć pobierania. Żądany plik może być niedostępn
 #: class-download.php:1182 class-download.php:1202 class-download.php:1689
 #: class-download.php:1739 frontend.php:308 frontend.php:342 frontend.php:438
 #: frontend.php:554 frontend.php:919 frontend.php:927
-#: includes/download-handler.php:99 includes/download-handler.php:107
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189 includes/download-handler.php:215
+#: includes/download-handler.php:99 includes/download-handler.php:142
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224 includes/download-handler.php:250
 msgid "Download Error"
 msgstr "Błąd pobierania"
 
@@ -21193,7 +21222,7 @@ msgid "Sorry, your download link has expired. Please go back and try again."
 msgstr "Niestety, Twój link do pobrania wygasł. Wróć i spróbuj ponownie."
 
 #: frontend.php:342 frontend.php:927 frontend.php:1282
-#: includes/download-handler.php:215
+#: includes/download-handler.php:250
 msgid "You do not have permission to download this file"
 msgstr "Nie masz uprawnień do pobrania tego pliku."
 
@@ -21229,20 +21258,24 @@ msgstr "Adres e-mail jest wymagany do pobierania plików w tle."
 msgid "Download link has expired"
 msgstr "Link do pobrania wygasł."
 
-#: includes/download-handler.php:107
+#: includes/download-handler.php:116
+msgid ""
+"This download link has expired. You can download your photos again from this "
+"order."
+msgstr "Ten link do pobrania wygasł. Możesz ponownie pobrać swoje zdjęcia z tego zamówienia."
+
+#: includes/download-handler.php:118
+msgid ""
+"This download link has expired. You can request a new download from this "
+"gallery."
+msgstr "Ten link do pobrania wygasł. Możesz poprosić o nowe pobieranie w tej galerii."
+
+#: includes/download-handler.php:142
 msgid "Invalid download link"
 msgstr "Błędny link pobierania"
 
-#: includes/download-handler.php:115
-msgid "Download link has expired. Please request a new download."
-msgstr "Link do pobrania wygasł. Proszę poprosić o nowy link do pobrania."
-
-#: includes/download-handler.php:115
-msgid "Download Expired"
-msgstr "Pobierz Wygasło"
-
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224
 msgid "Download file not found"
 msgstr "Nie znaleziono pliku do pobrania"
 
@@ -21399,21 +21432,19 @@ msgstr "Pobieranie jest już gotowe!"
 msgid "Download files"
 msgstr "Pobieranie plików"
 
-#. translators: %s: date and time the download link stops working
-#: templates/email/download-ready.php:31
-#, php-format
-msgid ""
-"This link works until %s. After that, you can download your photos again any "
-"time from your order."
-msgstr "Ten link działa do %s. Potem możesz w każdej chwili ponownie pobrać swoje zdjęcia ze swojego zamówienia."
+#: templates/email/download-ready.php:28
+msgid "You can download your photos again any time from your order."
+msgstr "Możesz w każdej chwili ponownie pobrać swoje zdjęcia ze swojego zamówienia."
 
 #. translators: %s: date and time the download link stops working
 #: templates/email/download-ready.php:34
 #, php-format
-msgid "This link works until %s."
-msgstr "Ten link działa do %s."
+msgid ""
+"This download link works until %s. After that, you can request a new "
+"download from the gallery."
+msgstr "Ten link do pobrania działa do %s. Potem możesz poprosić o nowe pobieranie w galerii."
 
-#: templates/email/download-ready.php:41
+#: templates/email/download-ready.php:42
 #: templates/email/order-files-notify.php:18
 msgid "View order details"
 msgstr "Wyświetl szczegóły zamówienia"
@@ -25714,9 +25745,21 @@ msgid_plural ""
 "copies on this server couldn't be deleted and are still using disk space. "
 "Your host's file permissions or another plugin is blocking the delete. Once "
 "that's fixed, %4$sReclaim Local Storage%5$s removes them."
-msgstr[0] "%1$sSunshine Cloud Storage:%2$s %3$d zdjęcie jest w chmurze, ale jego kopii na tym serwerze nie udało się usunąć i nadal zajmuje miejsce na dysku. Uprawnienia plików u Twojego hostingu albo inna wtyczka blokują usuwanie. Gdy to naprawisz, %4$sOdzyskaj miejsce lokalne%5$s ją usunie."
-msgstr[1] "%1$sSunshine Cloud Storage:%2$s %3$d zdjęcia są w chmurze, ale ich kopii na tym serwerze nie udało się usunąć i nadal zajmują miejsce na dysku. Uprawnienia plików u Twojego hostingu albo inna wtyczka blokują usuwanie. Gdy to naprawisz, %4$sOdzyskaj miejsce lokalne%5$s usunie je."
-msgstr[2] "%1$sSunshine Cloud Storage:%2$s %3$d zdjęć jest w chmurze, ale ich kopii na tym serwerze nie udało się usunąć i nadal zajmują miejsce na dysku. Uprawnienia plików u Twojego hostingu albo inna wtyczka blokują usuwanie. Gdy to naprawisz, %4$sOdzyskaj miejsce lokalne%5$s usunie je."
+msgstr[0] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d zdjęcie jest w chmurze, ale jego kopii "
+"na tym serwerze nie udało się usunąć i nadal zajmuje miejsce na dysku. "
+"Uprawnienia plików u Twojego hostingu albo inna wtyczka blokują usuwanie. "
+"Gdy to naprawisz, %4$sOdzyskaj miejsce lokalne%5$s ją usunie."
+msgstr[1] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d zdjęcia są w chmurze, ale ich kopii na "
+"tym serwerze nie udało się usunąć i nadal zajmują miejsce na dysku. "
+"Uprawnienia plików u Twojego hostingu albo inna wtyczka blokują usuwanie. "
+"Gdy to naprawisz, %4$sOdzyskaj miejsce lokalne%5$s usunie je."
+msgstr[2] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d zdjęć jest w chmurze, ale ich kopii na "
+"tym serwerze nie udało się usunąć i nadal zajmują miejsce na dysku. "
+"Uprawnienia plików u Twojego hostingu albo inna wtyczka blokują usuwanie. "
+"Gdy to naprawisz, %4$sOdzyskaj miejsce lokalne%5$s usunie je."
 
 #: admin/tools.php:2176
 msgid "Record Image Locations"
@@ -29616,6 +29659,13 @@ msgstr ""
 "Crop & Wall Preview: kadrowanie przez klientów wymaga Sunshine Photo Cart "
 "3.8.2 lub nowszego. Zaktualizuj Sunshine Photo Cart, aby je włączyć. Podgląd "
 "na ścianie działa już teraz."
+
+#~ msgid "Download Expired"
+#~ msgstr "Pobierz Wygasło"
+
+#, php-format
+#~ msgid "This link works until %s."
+#~ msgstr "Ten link działa do %s."
 
 #~ msgid "Invalid request type"
 #~ msgstr "Nieważny typ żądania"

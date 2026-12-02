@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-02T02:22:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T16:27:50+00:00\n"
 "PO-Revision-Date: 2026-02-27 15:48-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -229,7 +229,7 @@ msgstr "Dokumentace"
 #: includes/admin/sunshine-gallery.php:2328
 #: includes/class-payment-method.php:407
 #: includes/payment-methods/stripe.php:581 templates/admin/header.php:64
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid "Learn more"
 msgstr "Zjistit více"
 
@@ -2069,7 +2069,8 @@ msgstr "Zobrazit tvoje produkty"
 #: includes/admin/print-lab-products.php:135
 #, php-format
 msgid "%1$d added, %2$d could not be added. Their rows say why."
-msgstr "Přidáno: %1$d, nepodařilo se přidat: %2$d. Důvod najdeš na jejich řádcích."
+msgstr ""
+"Přidáno: %1$d, nepodařilo se přidat: %2$d. Důvod najdeš na jejich řádcích."
 
 #: includes/admin/print-lab-products.php:162
 msgid "Size"
@@ -2087,7 +2088,10 @@ msgstr "Přidat produkty od %s"
 msgid ""
 "Open any of %s's products, check what you want to sell, and add everything "
 "you checked at once. Each one becomes a regular product you can change later."
-msgstr "Otevři libovolné produkty od %s, zaškrtni, co chceš prodávat, a přidej vše zaškrtnuté najednou. Každý se stane běžným produktem, který můžeš později upravit."
+msgstr ""
+"Otevři libovolné produkty od %s, zaškrtni, co chceš prodávat, a přidej vše "
+"zaškrtnuté najednou. Každý se stane běžným produktem, který můžeš později "
+"upravit."
 
 #: includes/admin/print-lab-products.php:182
 msgid "Print labs"
@@ -2186,7 +2190,9 @@ msgstr "zaškrtnuto"
 msgid ""
 "Customers pay %s's price for the size they pick, plus this. 100%% charges "
 "double."
-msgstr "Zákazníci zaplatí cenu od %s za zvolenou velikost plus tuto přirážku. 100%% znamená dvojnásobek."
+msgstr ""
+"Zákazníci zaplatí cenu od %s za zvolenou velikost plus tuto přirážku. 100%% "
+"znamená dvojnásobek."
 
 #: includes/admin/print-lab-products.php:298
 msgid "Cost times"
@@ -2212,7 +2218,9 @@ msgstr "Každou cenu v seznamu můžeš změnit."
 msgid ""
 "Every price level gets the same amount. Change it for each level on the "
 "product later."
-msgstr "Každá cenová úroveň dostane stejnou částku. Později ji u produktu změníš pro každou úroveň zvlášť."
+msgstr ""
+"Každá cenová úroveň dostane stejnou částku. Později ji u produktu změníš pro "
+"každou úroveň zvlášť."
 
 #: includes/admin/print-lab-products.php:316
 msgid "Charge tax on these products"
@@ -2280,7 +2288,7 @@ msgstr "Další tiskárny"
 #: includes/admin/sunshine-product-category.php:169
 #: includes/class-sunshinephotocart.php:434
 #: includes/class-sunshinephotocart.php:446 hooks.php:43 reports.php:4
-#: class-admin-automated-emails.php:136 price-levels.php:48
+#: class-admin-automated-emails.php:83 price-levels.php:48
 #: admin/products.php:54 includes/class-api-webhooks.php:87
 msgid "Products"
 msgstr "Produkty"
@@ -2289,7 +2297,7 @@ msgstr "Produkty"
 #: includes/admin/settings-fields.php:1005
 #: includes/admin/sunshine-order.php:428
 #: includes/class-sunshinephotocart.php:382 includes/functions/account.php:475
-#: reports.php:5 class-admin-automated-emails.php:66 hooks.php:764
+#: reports.php:5 class-admin-automated-emails.php:121 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:78
 #: includes/controllers/v1/class-rest-settings-controller.php:500
@@ -2538,7 +2546,7 @@ msgid "Disable promos throughout Sunshine Photo Cart"
 msgstr "Zakázat propagační akce v celém Sunshine Photo Cart"
 
 #: includes/admin/settings-fields.php:216
-#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:183
+#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:199
 #: class-admin-discounts.php:204 sell-anything.php:39
 #: class-admin-gift-cards.php:64
 #: includes/controllers/v1/class-rest-settings-controller.php:444
@@ -4292,7 +4300,9 @@ msgstr "Nemáš oprávnění nahrávat soubory"
 msgid ""
 "The server is still adding this photo from an earlier try. Check the gallery "
 "before sending it again."
-msgstr "Server tuto fotku stále přidává z dřívějšího pokusu. Než ji pošleš znovu, zkontroluj galerii."
+msgstr ""
+"Server tuto fotku stále přidává z dřívějšího pokusu. Než ji pošleš znovu, "
+"zkontroluj galerii."
 
 #: includes/admin/sunshine-gallery.php:1398
 msgid "Upload directory is not writable"
@@ -4304,7 +4314,9 @@ msgstr "Do adresáře Upload nelze zapisovat"
 msgid ""
 "%s was saved with this gallery's files. It is not a photo, so it is not "
 "shown with the photos."
-msgstr "%s byl uložen se soubory této galerie. Není to fotka, proto se nezobrazuje mezi fotkami."
+msgstr ""
+"%s byl uložen se soubory této galerie. Není to fotka, proto se nezobrazuje "
+"mezi fotkami."
 
 #. translators: %d: number of photos in the folder
 #. translators: %d is the number of images
@@ -4445,7 +4457,7 @@ msgid "Add gallery name"
 msgstr "Přidání názvu galerie"
 
 #: includes/admin/sunshine-order.php:105 includes/admin/tools.php:80
-#: class-admin-automated-emails.php:123
+#: class-admin-automated-emails.php:108
 msgid "All"
 msgstr "Vše"
 
@@ -15091,7 +15103,8 @@ msgstr "Kategorie oddělte čárkami"
 msgid "Choose from the most used categories"
 msgstr "Vyberte si z nejpoužívanějších kategorií"
 
-#: includes/class-sunshinephotocart.php:512 class-admin-automated-emails.php:95
+#: includes/class-sunshinephotocart.php:512
+#: class-admin-automated-emails.php:150
 msgid "Price Levels"
 msgstr "Cenové úrovně"
 
@@ -18749,7 +18762,7 @@ msgstr "Tvoje jméno"
 msgid "Your Email"
 msgstr "Tvůj email"
 
-#: templates/favorites/share.php:15 class-admin-automated-emails.php:118
+#: templates/favorites/share.php:15 class-admin-automated-emails.php:103
 msgid "Recipients"
 msgstr "Příjemci"
 
@@ -19002,7 +19015,7 @@ msgstr "Do košíku můžete přidat pouze (%1$s) %2$s"
 msgid "Cover Theme Options"
 msgstr "Možnosti tématu obálky"
 
-#: themes/cover/header.php:31 templates/email/download-ready.php:43
+#: themes/cover/header.php:31 templates/email/download-ready.php:44
 msgid "View gallery"
 msgstr "Zobrazit galerii"
 
@@ -19839,72 +19852,18 @@ msgstr "Štítky šablony"
 msgid "Trigger"
 msgstr "Spouštěč"
 
-#: class-admin-automated-emails.php:69 hooks.php:157
-#: class-export-orders.php:653
-msgid "Search for a gallery"
-msgstr "Hledání galerie"
+#: class-admin-automated-emails.php:66
+msgid "Number of tries"
+msgstr "Počet pokusů"
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:71
 msgid ""
-"Only send this email for the selected galleries. Child galleries are "
-"included automatically. Leave empty to send for all galleries."
-msgstr ""
-"Odesílat tento e-mail jen pro vybrané galerie. Podgalerie jsou zahrnuty "
-"automaticky. Nech prázdné, aby se odesílal pro všechny galerie."
+"Send once someone reaches this many tries in a gallery. Each person gets it "
+"once per gallery. Needs Record attempts turned on in Image Protection "
+"settings."
+msgstr "Odešle se, jakmile někdo dosáhne tohoto počtu pokusů v jedné galerii. Každý ho dostane jednou za galerii. Vyžaduje zapnuté Zaznamenávat pokusy v nastavení Ochrany obrázků."
 
-#: class-admin-automated-emails.php:98
-msgid ""
-"Only send this email for galleries using the selected price levels. Leave "
-"empty to send for all price levels."
-msgstr ""
-"Posílej tento e-mail jen pro galerie s vybranými cenovými úrovněmi. Nech "
-"prázdné, pokud ho chceš posílat pro všechny cenové úrovně."
-
-#: class-admin-automated-emails.php:112 admin/schedule.php:28
-msgid "Time"
-msgstr "Čas"
-
-#: class-admin-automated-emails.php:114
-msgid "How long after/before the trigger should the email be sent?"
-msgstr "Jak dlouho po spuštění nebo před ním by měl být e-mail odeslán?"
-
-#: class-admin-automated-emails.php:124
-msgid "User has favorites"
-msgstr "Uživatel má oblíbené položky"
-
-#: class-admin-automated-emails.php:125
-msgid "User has no favorites"
-msgstr "Uživatel nemá žádné oblíbené položky"
-
-#: class-admin-automated-emails.php:126
-msgid "User has items in cart"
-msgstr "Uživatel má položky v košíku"
-
-#: class-admin-automated-emails.php:127
-msgid "User has no items in cart"
-msgstr "Uživatel nemá v košíku žádné položky"
-
-#: class-admin-automated-emails.php:128
-msgid "User has ordered"
-msgstr "Uživatel si objednal"
-
-#: class-admin-automated-emails.php:129
-msgid "User has no orders"
-msgstr "Uživatel nemá žádné objednávky"
-
-#: class-admin-automated-emails.php:130
-msgid "User has not ordered item from gallery"
-msgstr "Uživatel si neobjednal položku z galerie"
-
-#: class-admin-automated-emails.php:132
-msgid "Select user attributes to determine who should receive this email"
-msgstr "Výběrem atributů uživatele určete, kdo má tento e-mail obdržet"
-
-#: class-admin-automated-emails.php:132
-msgid "See examples"
-msgstr "Viz příklady"
-
-#: class-admin-automated-emails.php:138
+#: class-admin-automated-emails.php:85
 msgid ""
 "Only send this email when the order has one of these. Leave empty to send "
 "for any order."
@@ -19912,11 +19871,76 @@ msgstr ""
 "Tento e-mail se pošle jen tehdy, když objednávka obsahuje něco z toho. Nech "
 "prázdné, aby se posílal u každé objednávky."
 
-#: class-admin-automated-emails.php:152
+#: class-admin-automated-emails.php:97 admin/schedule.php:28
+msgid "Time"
+msgstr "Čas"
+
+#: class-admin-automated-emails.php:99
+msgid "How long after/before the trigger should the email be sent?"
+msgstr "Jak dlouho po spuštění nebo před ním by měl být e-mail odeslán?"
+
+#: class-admin-automated-emails.php:109
+msgid "User has favorites"
+msgstr "Uživatel má oblíbené položky"
+
+#: class-admin-automated-emails.php:110
+msgid "User has no favorites"
+msgstr "Uživatel nemá žádné oblíbené položky"
+
+#: class-admin-automated-emails.php:111
+msgid "User has items in cart"
+msgstr "Uživatel má položky v košíku"
+
+#: class-admin-automated-emails.php:112
+msgid "User has no items in cart"
+msgstr "Uživatel nemá v košíku žádné položky"
+
+#: class-admin-automated-emails.php:113
+msgid "User has ordered"
+msgstr "Uživatel si objednal"
+
+#: class-admin-automated-emails.php:114
+msgid "User has no orders"
+msgstr "Uživatel nemá žádné objednávky"
+
+#: class-admin-automated-emails.php:115
+msgid "User has not ordered item from gallery"
+msgstr "Uživatel si neobjednal položku z galerie"
+
+#: class-admin-automated-emails.php:117
+msgid "Select user attributes to determine who should receive this email"
+msgstr "Výběrem atributů uživatele určete, kdo má tento e-mail obdržet"
+
+#: class-admin-automated-emails.php:117
+msgid "See examples"
+msgstr "Viz příklady"
+
+#: class-admin-automated-emails.php:124 hooks.php:157
+#: class-export-orders.php:653
+msgid "Search for a gallery"
+msgstr "Hledání galerie"
+
+#: class-admin-automated-emails.php:125
+msgid ""
+"Only send this email for the selected galleries. Child galleries are "
+"included automatically. Leave empty to send for all galleries."
+msgstr ""
+"Odesílat tento e-mail jen pro vybrané galerie. Podgalerie jsou zahrnuty "
+"automaticky. Nech prázdné, aby se odesílal pro všechny galerie."
+
+#: class-admin-automated-emails.php:153
+msgid ""
+"Only send this email for galleries using the selected price levels. Leave "
+"empty to send for all price levels."
+msgstr ""
+"Posílej tento e-mail jen pro galerie s vybranými cenovými úrovněmi. Nech "
+"prázdné, pokud ho chceš posílat pro všechny cenové úrovně."
+
+#: class-admin-automated-emails.php:168
 msgid "Discount (optional)"
 msgstr "Sleva (volitelná)"
 
-#: class-admin-automated-emails.php:154
+#: class-admin-automated-emails.php:170
 msgid ""
 "A unique coupon code will be generated based on the settings of the selected "
 "coupon and assigned to the specific user being emailed"
@@ -19924,11 +19948,11 @@ msgstr ""
 "Na základě nastavení vybraného kupónu bude vygenerován jedinečný kód kupónu, "
 "který bude přiřazen konkrétnímu uživateli, jemuž bude zaslán e-mail"
 
-#: class-admin-automated-emails.php:158
+#: class-admin-automated-emails.php:174
 msgid "Discount Expiration (Optional)"
 msgstr "Vypršení platnosti slevy (volitelné)"
 
-#: class-admin-automated-emails.php:160
+#: class-admin-automated-emails.php:176
 msgid ""
 "How long should the coupon code be valid for after being created? This will "
 "override any expiration date settings of the selected discount code"
@@ -19936,11 +19960,11 @@ msgstr ""
 "Jak dlouho by měl být kód kupónu platný po jeho vytvoření? Tím se přepíše "
 "nastavení data platnosti vybraného slevového kódu"
 
-#: class-admin-automated-emails.php:166
+#: class-admin-automated-emails.php:182
 msgid "Notice, not marketing"
 msgstr "Oznámení, ne marketing"
 
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid ""
 "For reminders that do not sell anything. No unsubscribe link, and "
 "unsubscribed customers still get it."
@@ -19949,28 +19973,28 @@ msgstr ""
 "ho i odhlášení zákazníci."
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:235
+#: class-admin-automated-emails.php:251
 #, php-format
 msgid "All %s"
 msgstr "Všechny: %s"
 
-#: class-admin-automated-emails.php:266
+#: class-admin-automated-emails.php:282
 msgid "Deleted product"
 msgstr "Smazaný produkt"
 
-#: class-admin-automated-emails.php:269
+#: class-admin-automated-emails.php:285
 msgid "Deleted category"
 msgstr "Smazaná kategorie"
 
-#: class-admin-automated-emails.php:275
+#: class-admin-automated-emails.php:291
 msgid "Any product"
 msgstr "Jakýkoli produkt"
 
-#: class-admin-automated-emails.php:315
+#: class-admin-automated-emails.php:331
 msgid "Gallery tags"
 msgstr "Štítky galerie"
 
-#: class-admin-automated-emails.php:324
+#: class-admin-automated-emails.php:340
 msgid "Order tags"
 msgstr "Štítky objednávky"
 
@@ -20120,13 +20144,17 @@ msgstr "Přiřazený uživatel ještě nenavštívil galerii."
 msgid "After gallery is published"
 msgstr "Po zveřejnění galerie"
 
+#: common.php:138
+msgid "After tries to screenshot or save photos"
+msgstr "Po pokusech o snímek obrazovky nebo uložení fotek"
+
 #. translators: %1$s: email name, %2$s: recipient email address
-#: common.php:372
+#: common.php:376
 #, php-format
 msgid "%1$s for %2$s"
 msgstr "%1$s na %2$s"
 
-#: common.php:445
+#: common.php:449
 msgid "Queue processed!"
 msgstr "Fronta zpracována!"
 
@@ -20923,9 +20951,9 @@ msgstr "Nelze zpracovat stahování. Požadovaný soubor nemusí být k dispozic
 #: class-download.php:1182 class-download.php:1202 class-download.php:1689
 #: class-download.php:1739 frontend.php:308 frontend.php:342 frontend.php:438
 #: frontend.php:554 frontend.php:919 frontend.php:927
-#: includes/download-handler.php:99 includes/download-handler.php:107
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189 includes/download-handler.php:215
+#: includes/download-handler.php:99 includes/download-handler.php:142
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224 includes/download-handler.php:250
 msgid "Download Error"
 msgstr "Chyba stahování"
 
@@ -21089,7 +21117,7 @@ msgid "Sorry, your download link has expired. Please go back and try again."
 msgstr "Bohužel, tvůj odkaz ke stažení vypršel. Vrať se a zkus to znovu."
 
 #: frontend.php:342 frontend.php:927 frontend.php:1282
-#: includes/download-handler.php:215
+#: includes/download-handler.php:250
 msgid "You do not have permission to download this file"
 msgstr "Nemáte oprávnění ke stažení tohoto souboru."
 
@@ -21125,20 +21153,24 @@ msgstr "Pro stahování na pozadí je vyžadována e-mailová adresa."
 msgid "Download link has expired"
 msgstr "Odkaz ke stažení vypršel"
 
-#: includes/download-handler.php:107
+#: includes/download-handler.php:116
+msgid ""
+"This download link has expired. You can download your photos again from this "
+"order."
+msgstr "Tento odkaz ke stažení vypršel. Své fotky si můžeš znovu stáhnout z této objednávky."
+
+#: includes/download-handler.php:118
+msgid ""
+"This download link has expired. You can request a new download from this "
+"gallery."
+msgstr "Tento odkaz ke stažení vypršel. V této galerii si můžeš vyžádat nové stažení."
+
+#: includes/download-handler.php:142
 msgid "Invalid download link"
 msgstr "Neplatný odkaz ke stažení"
 
-#: includes/download-handler.php:115
-msgid "Download link has expired. Please request a new download."
-msgstr "Odkaz ke stažení vypršel. Požádejte o nový odkaz ke stažení."
-
-#: includes/download-handler.php:115
-msgid "Download Expired"
-msgstr "Stáhnout Vypršelo"
-
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224
 msgid "Download file not found"
 msgstr "Soubor ke stažení nebyl nalezen"
 
@@ -21295,21 +21327,19 @@ msgstr "Vaše stažení je nyní připraveno!"
 msgid "Download files"
 msgstr "Soubory ke stažení"
 
-#. translators: %s: date and time the download link stops working
-#: templates/email/download-ready.php:31
-#, php-format
-msgid ""
-"This link works until %s. After that, you can download your photos again any "
-"time from your order."
-msgstr "Tento odkaz funguje do %s. Potom si můžeš fotky kdykoli znovu stáhnout ze své objednávky."
+#: templates/email/download-ready.php:28
+msgid "You can download your photos again any time from your order."
+msgstr "Své fotky si můžeš kdykoli znovu stáhnout ze své objednávky."
 
 #. translators: %s: date and time the download link stops working
 #: templates/email/download-ready.php:34
 #, php-format
-msgid "This link works until %s."
-msgstr "Tento odkaz funguje do %s."
+msgid ""
+"This download link works until %s. After that, you can request a new "
+"download from the gallery."
+msgstr "Tento odkaz ke stažení funguje do %s. Potom si můžeš v galerii vyžádat nové stažení."
 
-#: templates/email/download-ready.php:41
+#: templates/email/download-ready.php:42
 #: templates/email/order-files-notify.php:18
 msgid "View order details"
 msgstr "Zobrazit podrobnosti objednávky"
@@ -25572,9 +25602,21 @@ msgid_plural ""
 "copies on this server couldn't be deleted and are still using disk space. "
 "Your host's file permissions or another plugin is blocking the delete. Once "
 "that's fixed, %4$sReclaim Local Storage%5$s removes them."
-msgstr[0] "%1$sSunshine Cloud Storage:%2$s %3$d fotka je v cloudovém úložišti, ale její kopii na tomto serveru se nepodařilo smazat a pořád zabírá místo na disku. Smazání blokují oprávnění k souborům u tvého hostingu nebo jiný plugin. Až to opravíš, %4$sUvolnit místní úložiště%5$s ji odstraní."
-msgstr[1] "%1$sSunshine Cloud Storage:%2$s %3$d fotky jsou v cloudovém úložišti, ale jejich kopie na tomto serveru se nepodařilo smazat a pořád zabírají místo na disku. Smazání blokují oprávnění k souborům u tvého hostingu nebo jiný plugin. Až to opravíš, %4$sUvolnit místní úložiště%5$s je odstraní."
-msgstr[2] "%1$sSunshine Cloud Storage:%2$s %3$d fotek je v cloudovém úložišti, ale jejich kopie na tomto serveru se nepodařilo smazat a pořád zabírají místo na disku. Smazání blokují oprávnění k souborům u tvého hostingu nebo jiný plugin. Až to opravíš, %4$sUvolnit místní úložiště%5$s je odstraní."
+msgstr[0] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d fotka je v cloudovém úložišti, ale její "
+"kopii na tomto serveru se nepodařilo smazat a pořád zabírá místo na disku. "
+"Smazání blokují oprávnění k souborům u tvého hostingu nebo jiný plugin. Až "
+"to opravíš, %4$sUvolnit místní úložiště%5$s ji odstraní."
+msgstr[1] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d fotky jsou v cloudovém úložišti, ale "
+"jejich kopie na tomto serveru se nepodařilo smazat a pořád zabírají místo na "
+"disku. Smazání blokují oprávnění k souborům u tvého hostingu nebo jiný "
+"plugin. Až to opravíš, %4$sUvolnit místní úložiště%5$s je odstraní."
+msgstr[2] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d fotek je v cloudovém úložišti, ale "
+"jejich kopie na tomto serveru se nepodařilo smazat a pořád zabírají místo na "
+"disku. Smazání blokují oprávnění k souborům u tvého hostingu nebo jiný "
+"plugin. Až to opravíš, %4$sUvolnit místní úložiště%5$s je odstraní."
 
 #: admin/tools.php:2176
 msgid "Record Image Locations"
@@ -29440,6 +29482,13 @@ msgstr ""
 "Crop & Wall Preview: ořezávání zákazníky vyžaduje Sunshine Photo Cart 3.8.2 "
 "nebo novější. Aktualizuj Sunshine Photo Cart, abys ho zapnul/a. Náhled na "
 "zdi funguje už teď."
+
+#~ msgid "Download Expired"
+#~ msgstr "Stáhnout Vypršelo"
+
+#, php-format
+#~ msgid "This link works until %s."
+#~ msgstr "Tento odkaz funguje do %s."
 
 #~ msgid "Invalid request type"
 #~ msgstr "Neplatný typ požadavku"

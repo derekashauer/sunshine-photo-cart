@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-02T02:22:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T16:27:50+00:00\n"
 "PO-Revision-Date: 2026-02-27 15:47-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -229,7 +229,7 @@ msgstr "Документация"
 #: includes/admin/sunshine-gallery.php:2328
 #: includes/class-payment-method.php:407
 #: includes/payment-methods/stripe.php:581 templates/admin/header.php:64
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid "Learn more"
 msgstr "Научете още"
 
@@ -2053,7 +2053,8 @@ msgstr "Виж своите продукти"
 #: includes/admin/print-lab-products.php:135
 #, php-format
 msgid "%1$d added, %2$d could not be added. Their rows say why."
-msgstr "%1$d добавени, %2$d не можаха да бъдат добавени. В редовете им пише защо."
+msgstr ""
+"%1$d добавени, %2$d не можаха да бъдат добавени. В редовете им пише защо."
 
 #: includes/admin/print-lab-products.php:162
 msgid "Size"
@@ -2071,7 +2072,10 @@ msgstr "Добавяне на продукти от %s"
 msgid ""
 "Open any of %s's products, check what you want to sell, and add everything "
 "you checked at once. Each one becomes a regular product you can change later."
-msgstr "Отвори който и да е от продуктите на %s, избери какво искаш да продаваш и добави всичко избрано наведнъж. Всеки става обикновен продукт, който можеш да промениш по-късно."
+msgstr ""
+"Отвори който и да е от продуктите на %s, избери какво искаш да продаваш и "
+"добави всичко избрано наведнъж. Всеки става обикновен продукт, който можеш "
+"да промениш по-късно."
 
 #: includes/admin/print-lab-products.php:182
 msgid "Print labs"
@@ -2170,7 +2174,9 @@ msgstr "избрани"
 msgid ""
 "Customers pay %s's price for the size they pick, plus this. 100%% charges "
 "double."
-msgstr "Клиентите плащат цената на %s за избрания размер плюс тази надценка. 100%% означава двойна цена."
+msgstr ""
+"Клиентите плащат цената на %s за избрания размер плюс тази надценка. 100%% "
+"означава двойна цена."
 
 #: includes/admin/print-lab-products.php:298
 msgid "Cost times"
@@ -2196,7 +2202,9 @@ msgstr "Можеш да промениш всяка цена в списъка."
 msgid ""
 "Every price level gets the same amount. Change it for each level on the "
 "product later."
-msgstr "Всяко ценово ниво получава същата сума. По-късно я промени за всяко ниво в продукта."
+msgstr ""
+"Всяко ценово ниво получава същата сума. По-късно я промени за всяко ниво в "
+"продукта."
 
 #: includes/admin/print-lab-products.php:316
 msgid "Charge tax on these products"
@@ -2263,7 +2271,7 @@ msgstr "Още лаборатории за печат"
 #: includes/admin/sunshine-product-category.php:169
 #: includes/class-sunshinephotocart.php:434
 #: includes/class-sunshinephotocart.php:446 hooks.php:43 reports.php:4
-#: class-admin-automated-emails.php:136 price-levels.php:48
+#: class-admin-automated-emails.php:83 price-levels.php:48
 #: admin/products.php:54 includes/class-api-webhooks.php:87
 msgid "Products"
 msgstr "Продукти"
@@ -2272,7 +2280,7 @@ msgstr "Продукти"
 #: includes/admin/settings-fields.php:1005
 #: includes/admin/sunshine-order.php:428
 #: includes/class-sunshinephotocart.php:382 includes/functions/account.php:475
-#: reports.php:5 class-admin-automated-emails.php:66 hooks.php:764
+#: reports.php:5 class-admin-automated-emails.php:121 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:78
 #: includes/controllers/v1/class-rest-settings-controller.php:500
@@ -2524,7 +2532,7 @@ msgid "Disable promos throughout Sunshine Photo Cart"
 msgstr "Деактивиране на промоциите в цялата кошница за снимки на Sunshine"
 
 #: includes/admin/settings-fields.php:216
-#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:183
+#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:199
 #: class-admin-discounts.php:204 sell-anything.php:39
 #: class-admin-gift-cards.php:64
 #: includes/controllers/v1/class-rest-settings-controller.php:444
@@ -4298,7 +4306,9 @@ msgstr "Нямаш права да качваш файлове"
 msgid ""
 "The server is still adding this photo from an earlier try. Check the gallery "
 "before sending it again."
-msgstr "Сървърът все още добавя тази снимка от предишен опит. Провери галерията, преди да я изпратиш отново."
+msgstr ""
+"Сървърът все още добавя тази снимка от предишен опит. Провери галерията, "
+"преди да я изпратиш отново."
 
 #: includes/admin/sunshine-gallery.php:1398
 msgid "Upload directory is not writable"
@@ -4310,7 +4320,9 @@ msgstr "Директорията за качване не може да се з�
 msgid ""
 "%s was saved with this gallery's files. It is not a photo, so it is not "
 "shown with the photos."
-msgstr "%s беше запазен с файловете на тази галерия. Той не е снимка, затова не се показва със снимките."
+msgstr ""
+"%s беше запазен с файловете на тази галерия. Той не е снимка, затова не се "
+"показва със снимките."
 
 #. translators: %d: number of photos in the folder
 #. translators: %d is the number of images
@@ -4449,7 +4461,7 @@ msgid "Add gallery name"
 msgstr "Добавяне на име на галерията"
 
 #: includes/admin/sunshine-order.php:105 includes/admin/tools.php:80
-#: class-admin-automated-emails.php:123
+#: class-admin-automated-emails.php:108
 msgid "All"
 msgstr "Всички"
 
@@ -15091,7 +15103,8 @@ msgstr "Отделни категории със запетаи"
 msgid "Choose from the most used categories"
 msgstr "Изберете от най-използваните категории"
 
-#: includes/class-sunshinephotocart.php:512 class-admin-automated-emails.php:95
+#: includes/class-sunshinephotocart.php:512
+#: class-admin-automated-emails.php:150
 msgid "Price Levels"
 msgstr "Нива на цените"
 
@@ -18772,7 +18785,7 @@ msgstr "Твоето име"
 msgid "Your Email"
 msgstr "Твоят имейл"
 
-#: templates/favorites/share.php:15 class-admin-automated-emails.php:118
+#: templates/favorites/share.php:15 class-admin-automated-emails.php:103
 msgid "Recipients"
 msgstr "Получатели"
 
@@ -19027,7 +19040,7 @@ msgstr "Можете да добавите само (%1$s) %2$s в количк�
 msgid "Cover Theme Options"
 msgstr "Опции на темата на корицата"
 
-#: themes/cover/header.php:31 templates/email/download-ready.php:43
+#: themes/cover/header.php:31 templates/email/download-ready.php:44
 msgid "View gallery"
 msgstr "Виж галерия"
 
@@ -19869,74 +19882,18 @@ msgstr "Етикети на шаблона"
 msgid "Trigger"
 msgstr "Тригер"
 
-#: class-admin-automated-emails.php:69 hooks.php:157
-#: class-export-orders.php:653
-msgid "Search for a gallery"
-msgstr "Търсене на галерия"
+#: class-admin-automated-emails.php:66
+msgid "Number of tries"
+msgstr "Брой опити"
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:71
 msgid ""
-"Only send this email for the selected galleries. Child galleries are "
-"included automatically. Leave empty to send for all galleries."
-msgstr ""
-"Изпращай този имейл само за избраните галерии. Подгалериите се включват "
-"автоматично. Остави празно, за да се изпраща за всички галерии."
+"Send once someone reaches this many tries in a gallery. Each person gets it "
+"once per gallery. Needs Record attempts turned on in Image Protection "
+"settings."
+msgstr "Изпраща се, когато някой достигне този брой опити в една галерия. Всеки го получава веднъж за галерия. Изисква „Записвай опитите“ да е включено в настройките за защита на изображенията."
 
-#: class-admin-automated-emails.php:98
-msgid ""
-"Only send this email for galleries using the selected price levels. Leave "
-"empty to send for all price levels."
-msgstr ""
-"Изпращай този имейл само за галерии с избраните ценови нива. Остави празно, "
-"за да се изпраща за всички ценови нива."
-
-#: class-admin-automated-emails.php:112 admin/schedule.php:28
-msgid "Time"
-msgstr "Време"
-
-#: class-admin-automated-emails.php:114
-msgid "How long after/before the trigger should the email be sent?"
-msgstr "Колко време след/преди задействането трябва да се изпрати имейлът?"
-
-#: class-admin-automated-emails.php:124
-msgid "User has favorites"
-msgstr "Потребителят има любими"
-
-#: class-admin-automated-emails.php:125
-msgid "User has no favorites"
-msgstr "Потребителят няма любими"
-
-#: class-admin-automated-emails.php:126
-msgid "User has items in cart"
-msgstr "Потребителят има елементи в количката"
-
-#: class-admin-automated-emails.php:127
-msgid "User has no items in cart"
-msgstr "Потребителят няма продукти в количката"
-
-#: class-admin-automated-emails.php:128
-msgid "User has ordered"
-msgstr "Потребителят е поръчал"
-
-#: class-admin-automated-emails.php:129
-msgid "User has no orders"
-msgstr "Потребителят няма поръчки"
-
-#: class-admin-automated-emails.php:130
-msgid "User has not ordered item from gallery"
-msgstr "Потребителят не е поръчал артикул от галерията"
-
-#: class-admin-automated-emails.php:132
-msgid "Select user attributes to determine who should receive this email"
-msgstr ""
-"Изберете атрибути на потребителя, за да определите кой трябва да получи този "
-"имейл"
-
-#: class-admin-automated-emails.php:132
-msgid "See examples"
-msgstr "Вижте примери"
-
-#: class-admin-automated-emails.php:138
+#: class-admin-automated-emails.php:85
 msgid ""
 "Only send this email when the order has one of these. Leave empty to send "
 "for any order."
@@ -19944,11 +19901,78 @@ msgstr ""
 "Изпращай този имейл само когато поръчката има някое от тези. Остави празно, "
 "за да се изпраща за всяка поръчка."
 
-#: class-admin-automated-emails.php:152
+#: class-admin-automated-emails.php:97 admin/schedule.php:28
+msgid "Time"
+msgstr "Време"
+
+#: class-admin-automated-emails.php:99
+msgid "How long after/before the trigger should the email be sent?"
+msgstr "Колко време след/преди задействането трябва да се изпрати имейлът?"
+
+#: class-admin-automated-emails.php:109
+msgid "User has favorites"
+msgstr "Потребителят има любими"
+
+#: class-admin-automated-emails.php:110
+msgid "User has no favorites"
+msgstr "Потребителят няма любими"
+
+#: class-admin-automated-emails.php:111
+msgid "User has items in cart"
+msgstr "Потребителят има елементи в количката"
+
+#: class-admin-automated-emails.php:112
+msgid "User has no items in cart"
+msgstr "Потребителят няма продукти в количката"
+
+#: class-admin-automated-emails.php:113
+msgid "User has ordered"
+msgstr "Потребителят е поръчал"
+
+#: class-admin-automated-emails.php:114
+msgid "User has no orders"
+msgstr "Потребителят няма поръчки"
+
+#: class-admin-automated-emails.php:115
+msgid "User has not ordered item from gallery"
+msgstr "Потребителят не е поръчал артикул от галерията"
+
+#: class-admin-automated-emails.php:117
+msgid "Select user attributes to determine who should receive this email"
+msgstr ""
+"Изберете атрибути на потребителя, за да определите кой трябва да получи този "
+"имейл"
+
+#: class-admin-automated-emails.php:117
+msgid "See examples"
+msgstr "Вижте примери"
+
+#: class-admin-automated-emails.php:124 hooks.php:157
+#: class-export-orders.php:653
+msgid "Search for a gallery"
+msgstr "Търсене на галерия"
+
+#: class-admin-automated-emails.php:125
+msgid ""
+"Only send this email for the selected galleries. Child galleries are "
+"included automatically. Leave empty to send for all galleries."
+msgstr ""
+"Изпращай този имейл само за избраните галерии. Подгалериите се включват "
+"автоматично. Остави празно, за да се изпраща за всички галерии."
+
+#: class-admin-automated-emails.php:153
+msgid ""
+"Only send this email for galleries using the selected price levels. Leave "
+"empty to send for all price levels."
+msgstr ""
+"Изпращай този имейл само за галерии с избраните ценови нива. Остави празно, "
+"за да се изпраща за всички ценови нива."
+
+#: class-admin-automated-emails.php:168
 msgid "Discount (optional)"
 msgstr "Отстъпка (по избор)"
 
-#: class-admin-automated-emails.php:154
+#: class-admin-automated-emails.php:170
 msgid ""
 "A unique coupon code will be generated based on the settings of the selected "
 "coupon and assigned to the specific user being emailed"
@@ -19957,11 +19981,11 @@ msgstr ""
 "избрания купон и ще бъде присвоен на конкретния потребител, на когото е "
 "изпратен имейл"
 
-#: class-admin-automated-emails.php:158
+#: class-admin-automated-emails.php:174
 msgid "Discount Expiration (Optional)"
 msgstr "Срок на валидност на отстъпката (по избор)"
 
-#: class-admin-automated-emails.php:160
+#: class-admin-automated-emails.php:176
 msgid ""
 "How long should the coupon code be valid for after being created? This will "
 "override any expiration date settings of the selected discount code"
@@ -19969,11 +19993,11 @@ msgstr ""
 "Колко време трябва да е валиден купонът след създаването му? Това ще замени "
 "всички настройки за срок на валидност на избрания код за отстъпка"
 
-#: class-admin-automated-emails.php:166
+#: class-admin-automated-emails.php:182
 msgid "Notice, not marketing"
 msgstr "Известие, не маркетинг"
 
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid ""
 "For reminders that do not sell anything. No unsubscribe link, and "
 "unsubscribed customers still get it."
@@ -19982,28 +20006,28 @@ msgstr ""
 "клиенти пак го получават."
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:235
+#: class-admin-automated-emails.php:251
 #, php-format
 msgid "All %s"
 msgstr "Всички %s"
 
-#: class-admin-automated-emails.php:266
+#: class-admin-automated-emails.php:282
 msgid "Deleted product"
 msgstr "Изтрит продукт"
 
-#: class-admin-automated-emails.php:269
+#: class-admin-automated-emails.php:285
 msgid "Deleted category"
 msgstr "Изтрита категория"
 
-#: class-admin-automated-emails.php:275
+#: class-admin-automated-emails.php:291
 msgid "Any product"
 msgstr "Всеки продукт"
 
-#: class-admin-automated-emails.php:315
+#: class-admin-automated-emails.php:331
 msgid "Gallery tags"
 msgstr "Етикети на галерията"
 
-#: class-admin-automated-emails.php:324
+#: class-admin-automated-emails.php:340
 msgid "Order tags"
 msgstr "Етикети на поръчката"
 
@@ -20153,13 +20177,17 @@ msgstr "Назначеният потребител все още не е пос
 msgid "After gallery is published"
 msgstr "След публикуване на галерията"
 
+#: common.php:138
+msgid "After tries to screenshot or save photos"
+msgstr "След опити за екранна снимка или запазване на снимки"
+
 #. translators: %1$s: email name, %2$s: recipient email address
-#: common.php:372
+#: common.php:376
 #, php-format
 msgid "%1$s for %2$s"
 msgstr "%1$s за %2$s"
 
-#: common.php:445
+#: common.php:449
 msgid "Queue processed!"
 msgstr "Обработване на опашката!"
 
@@ -20956,9 +20984,9 @@ msgstr ""
 #: class-download.php:1182 class-download.php:1202 class-download.php:1689
 #: class-download.php:1739 frontend.php:308 frontend.php:342 frontend.php:438
 #: frontend.php:554 frontend.php:919 frontend.php:927
-#: includes/download-handler.php:99 includes/download-handler.php:107
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189 includes/download-handler.php:215
+#: includes/download-handler.php:99 includes/download-handler.php:142
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224 includes/download-handler.php:250
 msgid "Download Error"
 msgstr "Грешка при изтегляне"
 
@@ -21120,7 +21148,7 @@ msgid "Sorry, your download link has expired. Please go back and try again."
 msgstr "Съжалявам, линкът ти за изтегляне е изтекъл. Върни се и опитай отново."
 
 #: frontend.php:342 frontend.php:927 frontend.php:1282
-#: includes/download-handler.php:215
+#: includes/download-handler.php:250
 msgid "You do not have permission to download this file"
 msgstr "Нямате разрешение да изтеглите този файл"
 
@@ -21156,21 +21184,24 @@ msgstr "Имейл адресът е необходим за изтегляне 
 msgid "Download link has expired"
 msgstr "Връзката за изтегляне е изтекла"
 
-#: includes/download-handler.php:107
+#: includes/download-handler.php:116
+msgid ""
+"This download link has expired. You can download your photos again from this "
+"order."
+msgstr "Този линк за изтегляне е изтекъл. Можеш да изтеглиш снимките си отново от тази поръчка."
+
+#: includes/download-handler.php:118
+msgid ""
+"This download link has expired. You can request a new download from this "
+"gallery."
+msgstr "Този линк за изтегляне е изтекъл. Можеш да поискаш ново изтегляне от тази галерия."
+
+#: includes/download-handler.php:142
 msgid "Invalid download link"
 msgstr "Невалидна връзка за изтегляне"
 
-#: includes/download-handler.php:115
-msgid "Download link has expired. Please request a new download."
-msgstr ""
-"Връзката за изтегляне е изтекла. Моля, поискайте нова връзка за изтегляне."
-
-#: includes/download-handler.php:115
-msgid "Download Expired"
-msgstr "Изтегляне изтекло"
-
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224
 msgid "Download file not found"
 msgstr "Не е намерен файл за изтегляне"
 
@@ -21325,21 +21356,19 @@ msgstr "Вашето изтегляне е готово!"
 msgid "Download files"
 msgstr "Изтегляне на файлове"
 
-#. translators: %s: date and time the download link stops working
-#: templates/email/download-ready.php:31
-#, php-format
-msgid ""
-"This link works until %s. After that, you can download your photos again any "
-"time from your order."
-msgstr "Тази връзка работи до %s. След това можеш да изтеглиш снимките си отново по всяко време от поръчката си."
+#: templates/email/download-ready.php:28
+msgid "You can download your photos again any time from your order."
+msgstr "Можеш да изтеглиш снимките си отново по всяко време от поръчката си."
 
 #. translators: %s: date and time the download link stops working
 #: templates/email/download-ready.php:34
 #, php-format
-msgid "This link works until %s."
-msgstr "Тази връзка работи до %s."
+msgid ""
+"This download link works until %s. After that, you can request a new "
+"download from the gallery."
+msgstr "Този линк за изтегляне работи до %s. След това можеш да поискаш ново изтегляне от галерията."
 
-#: templates/email/download-ready.php:41
+#: templates/email/download-ready.php:42
 #: templates/email/order-files-notify.php:18
 msgid "View order details"
 msgstr "Преглед на детайлите на поръчката"
@@ -25643,8 +25672,18 @@ msgid_plural ""
 "copies on this server couldn't be deleted and are still using disk space. "
 "Your host's file permissions or another plugin is blocking the delete. Once "
 "that's fixed, %4$sReclaim Local Storage%5$s removes them."
-msgstr[0] "%1$sSunshine Cloud Storage:%2$s %3$d снимка е в облачното хранилище, но копието ѝ на този сървър не можа да бъде изтрито и все още заема място на диска. Правата за файлове на хостинга ти или друг плъгин блокира изтриването. Щом това се оправи, %4$sОсвободи локално пространство%5$s я премахва."
-msgstr[1] "%1$sSunshine Cloud Storage:%2$s %3$d снимки са в облачното хранилище, но копията им на този сървър не можаха да бъдат изтрити и все още заемат място на диска. Правата за файлове на хостинга ти или друг плъгин блокира изтриването. Щом това се оправи, %4$sОсвободи локално пространство%5$s ги премахва."
+msgstr[0] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d снимка е в облачното хранилище, но "
+"копието ѝ на този сървър не можа да бъде изтрито и все още заема място на "
+"диска. Правата за файлове на хостинга ти или друг плъгин блокира "
+"изтриването. Щом това се оправи, %4$sОсвободи локално пространство%5$s я "
+"премахва."
+msgstr[1] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d снимки са в облачното хранилище, но "
+"копията им на този сървър не можаха да бъдат изтрити и все още заемат място "
+"на диска. Правата за файлове на хостинга ти или друг плъгин блокира "
+"изтриването. Щом това се оправи, %4$sОсвободи локално пространство%5$s ги "
+"премахва."
 
 #: admin/tools.php:2176
 msgid "Record Image Locations"
@@ -29534,6 +29573,13 @@ msgstr ""
 "Crop & Wall Preview: изрязването от клиенти изисква Sunshine Photo Cart "
 "3.8.2 или по-нова версия. Обнови Sunshine Photo Cart, за да го включиш. "
 "Прегледът на стена работи още сега."
+
+#~ msgid "Download Expired"
+#~ msgstr "Изтегляне изтекло"
+
+#, php-format
+#~ msgid "This link works until %s."
+#~ msgstr "Тази връзка работи до %s."
 
 #~ msgid "Invalid request type"
 #~ msgstr "Невалиден тип на заявката"

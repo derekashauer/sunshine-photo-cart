@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-02T02:22:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T16:27:50+00:00\n"
 "PO-Revision-Date: 2026-02-27 15:50-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -229,7 +229,7 @@ msgstr "Dokumentaatio"
 #: includes/admin/sunshine-gallery.php:2328
 #: includes/class-payment-method.php:407
 #: includes/payment-methods/stripe.php:581 templates/admin/header.php:64
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid "Learn more"
 msgstr "Lue lisää"
 
@@ -2111,7 +2111,10 @@ msgstr "Lisää tuotteita: %s"
 msgid ""
 "Open any of %s's products, check what you want to sell, and add everything "
 "you checked at once. Each one becomes a regular product you can change later."
-msgstr "Avaa mikä tahansa tuote laboratoriosta %s, valitse mitä haluat myydä ja lisää kaikki valitsemasi kerralla. Jokaisesta tulee tavallinen tuote, jota voit muokata myöhemmin."
+msgstr ""
+"Avaa mikä tahansa tuote laboratoriosta %s, valitse mitä haluat myydä ja "
+"lisää kaikki valitsemasi kerralla. Jokaisesta tulee tavallinen tuote, jota "
+"voit muokata myöhemmin."
 
 #: includes/admin/print-lab-products.php:182
 msgid "Print labs"
@@ -2210,7 +2213,9 @@ msgstr "valittu"
 msgid ""
 "Customers pay %s's price for the size they pick, plus this. 100%% charges "
 "double."
-msgstr "Asiakkaat maksavat laboratorion %s hinnan valitsemastaan koosta plus tämän. 100 %% veloittaa kaksinkertaisen hinnan."
+msgstr ""
+"Asiakkaat maksavat laboratorion %s hinnan valitsemastaan koosta plus tämän. "
+"100 %% veloittaa kaksinkertaisen hinnan."
 
 #: includes/admin/print-lab-products.php:298
 msgid "Cost times"
@@ -2236,7 +2241,9 @@ msgstr "Voit muuttaa mitä tahansa hintaa listassa."
 msgid ""
 "Every price level gets the same amount. Change it for each level on the "
 "product later."
-msgstr "Jokainen hintataso saa saman summan. Muuta se myöhemmin jokaiselle tasolle tuotteessa."
+msgstr ""
+"Jokainen hintataso saa saman summan. Muuta se myöhemmin jokaiselle tasolle "
+"tuotteessa."
 
 #: includes/admin/print-lab-products.php:316
 msgid "Charge tax on these products"
@@ -2303,7 +2310,7 @@ msgstr "Lisää painolaboratorioita"
 #: includes/admin/sunshine-product-category.php:169
 #: includes/class-sunshinephotocart.php:434
 #: includes/class-sunshinephotocart.php:446 hooks.php:43 reports.php:4
-#: class-admin-automated-emails.php:136 price-levels.php:48
+#: class-admin-automated-emails.php:83 price-levels.php:48
 #: admin/products.php:54 includes/class-api-webhooks.php:87
 msgid "Products"
 msgstr "Tuotteet"
@@ -2312,7 +2319,7 @@ msgstr "Tuotteet"
 #: includes/admin/settings-fields.php:1005
 #: includes/admin/sunshine-order.php:428
 #: includes/class-sunshinephotocart.php:382 includes/functions/account.php:475
-#: reports.php:5 class-admin-automated-emails.php:66 hooks.php:764
+#: reports.php:5 class-admin-automated-emails.php:121 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:78
 #: includes/controllers/v1/class-rest-settings-controller.php:500
@@ -2564,7 +2571,7 @@ msgid "Disable promos throughout Sunshine Photo Cart"
 msgstr "Poista promootiot käytöstä koko Sunshine Photo Cart"
 
 #: includes/admin/settings-fields.php:216
-#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:183
+#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:199
 #: class-admin-discounts.php:204 sell-anything.php:39
 #: class-admin-gift-cards.php:64
 #: includes/controllers/v1/class-rest-settings-controller.php:444
@@ -4266,7 +4273,9 @@ msgstr "Uudet kuvat lisättiin, mutta niiden järjestystä ei voitu tallentaa."
 msgid ""
 "%s could not be uploaded: the server sent back an answer that was not "
 "understood."
-msgstr "Tiedostoa %s ei voitu ladata: palvelin lähetti vastauksen, jota ei ymmärretty."
+msgstr ""
+"Tiedostoa %s ei voitu ladata: palvelin lähetti vastauksen, jota ei "
+"ymmärretty."
 
 #: includes/admin/sunshine-gallery.php:922
 msgid "This browser cannot send the file."
@@ -4322,7 +4331,9 @@ msgstr "Sinulla ei ole oikeutta ladata tiedostoja"
 msgid ""
 "The server is still adding this photo from an earlier try. Check the gallery "
 "before sending it again."
-msgstr "Palvelin lisää edelleen tätä kuvaa aiemmasta yrityksestä. Tarkista galleria ennen kuin lähetät sen uudelleen."
+msgstr ""
+"Palvelin lisää edelleen tätä kuvaa aiemmasta yrityksestä. Tarkista galleria "
+"ennen kuin lähetät sen uudelleen."
 
 #: includes/admin/sunshine-gallery.php:1398
 msgid "Upload directory is not writable"
@@ -4334,7 +4345,9 @@ msgstr "Upload-hakemisto ei ole kirjoitettavissa"
 msgid ""
 "%s was saved with this gallery's files. It is not a photo, so it is not "
 "shown with the photos."
-msgstr "Tiedosto %s tallennettiin tämän gallerian tiedostojen mukana. Se ei ole kuva, joten sitä ei näytetä kuvien joukossa."
+msgstr ""
+"Tiedosto %s tallennettiin tämän gallerian tiedostojen mukana. Se ei ole "
+"kuva, joten sitä ei näytetä kuvien joukossa."
 
 #. translators: %d: number of photos in the folder
 #. translators: %d is the number of images
@@ -4474,7 +4487,7 @@ msgid "Add gallery name"
 msgstr "Lisää gallerian nimi"
 
 #: includes/admin/sunshine-order.php:105 includes/admin/tools.php:80
-#: class-admin-automated-emails.php:123
+#: class-admin-automated-emails.php:108
 msgid "All"
 msgstr "Kaikki"
 
@@ -15117,7 +15130,8 @@ msgstr "Erota kategoriat pilkulla"
 msgid "Choose from the most used categories"
 msgstr "Valitse eniten käytetyistä kategorioista"
 
-#: includes/class-sunshinephotocart.php:512 class-admin-automated-emails.php:95
+#: includes/class-sunshinephotocart.php:512
+#: class-admin-automated-emails.php:150
 msgid "Price Levels"
 msgstr "Hintatasot"
 
@@ -18770,7 +18784,7 @@ msgstr "Nimesi"
 msgid "Your Email"
 msgstr "Sähköpostisi"
 
-#: templates/favorites/share.php:15 class-admin-automated-emails.php:118
+#: templates/favorites/share.php:15 class-admin-automated-emails.php:103
 msgid "Recipients"
 msgstr "Vastaanottajat"
 
@@ -19025,7 +19039,7 @@ msgstr "Voit lisätä vain (%1$s) %2$s ostoskoriin"
 msgid "Cover Theme Options"
 msgstr "Cover-teeman asetukset"
 
-#: themes/cover/header.php:31 templates/email/download-ready.php:43
+#: themes/cover/header.php:31 templates/email/download-ready.php:44
 msgid "View gallery"
 msgstr "Katso kuvagalleriaa"
 
@@ -19870,12 +19884,79 @@ msgstr "Mallin tunnisteet"
 msgid "Trigger"
 msgstr "Liipaisin"
 
-#: class-admin-automated-emails.php:69 hooks.php:157
+#: class-admin-automated-emails.php:66
+msgid "Number of tries"
+msgstr "Yritysten määrä"
+
+#: class-admin-automated-emails.php:71
+msgid ""
+"Send once someone reaches this many tries in a gallery. Each person gets it "
+"once per gallery. Needs Record attempts turned on in Image Protection "
+"settings."
+msgstr "Lähetetään, kun joku tekee näin monta yritystä samassa galleriassa. Jokainen saa sen kerran galleriaa kohden. Vaatii, että Tallenna yritykset on päällä Kuvasuojaus-asetuksissa."
+
+#: class-admin-automated-emails.php:85
+msgid ""
+"Only send this email when the order has one of these. Leave empty to send "
+"for any order."
+msgstr ""
+"Lähetä tämä sähköposti vain, kun tilauksessa on jokin näistä. Jätä tyhjäksi, "
+"jos haluat lähettää sen kaikille tilauksille."
+
+#: class-admin-automated-emails.php:97 admin/schedule.php:28
+msgid "Time"
+msgstr "Aika"
+
+#: class-admin-automated-emails.php:99
+msgid "How long after/before the trigger should the email be sent?"
+msgstr ""
+"Kuinka kauan laukaisun jälkeen/ennen laukaisua sähköpostiviesti pitäisi "
+"lähettää?"
+
+#: class-admin-automated-emails.php:109
+msgid "User has favorites"
+msgstr "Käyttäjällä on suosikkeja"
+
+#: class-admin-automated-emails.php:110
+msgid "User has no favorites"
+msgstr "Käyttäjällä ei ole suosikkeja"
+
+#: class-admin-automated-emails.php:111
+msgid "User has items in cart"
+msgstr "Käyttäjällä on tuotteita ostoskorissa"
+
+#: class-admin-automated-emails.php:112
+msgid "User has no items in cart"
+msgstr "Käyttäjällä ei ole tuotteita ostoskorissa"
+
+#: class-admin-automated-emails.php:113
+msgid "User has ordered"
+msgstr "Käyttäjä on tilannut"
+
+#: class-admin-automated-emails.php:114
+msgid "User has no orders"
+msgstr "Käyttäjällä ei ole tilauksia"
+
+#: class-admin-automated-emails.php:115
+msgid "User has not ordered item from gallery"
+msgstr "Käyttäjä ei ole tilannut tuotetta galleriasta"
+
+#: class-admin-automated-emails.php:117
+msgid "Select user attributes to determine who should receive this email"
+msgstr ""
+"Valitse käyttäjäattribuutit määrittääksesi, kenen pitäisi saada tämä "
+"sähköposti"
+
+#: class-admin-automated-emails.php:117
+msgid "See examples"
+msgstr "Katso esimerkkejä"
+
+#: class-admin-automated-emails.php:124 hooks.php:157
 #: class-export-orders.php:653
 msgid "Search for a gallery"
 msgstr "Etsi galleriaa"
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:125
 msgid ""
 "Only send this email for the selected galleries. Child galleries are "
 "included automatically. Leave empty to send for all galleries."
@@ -19884,7 +19965,7 @@ msgstr ""
 "mukaan automaattisesti. Jätä tyhjäksi, jos haluat lähettää sen kaikille "
 "gallerioille."
 
-#: class-admin-automated-emails.php:98
+#: class-admin-automated-emails.php:153
 msgid ""
 "Only send this email for galleries using the selected price levels. Leave "
 "empty to send for all price levels."
@@ -19892,67 +19973,11 @@ msgstr ""
 "Lähetä tämä sähköposti vain gallerioille, jotka käyttävät valittuja "
 "hintatasoja. Jätä tyhjäksi, jos haluat lähettää sen kaikille hintatasoille."
 
-#: class-admin-automated-emails.php:112 admin/schedule.php:28
-msgid "Time"
-msgstr "Aika"
-
-#: class-admin-automated-emails.php:114
-msgid "How long after/before the trigger should the email be sent?"
-msgstr ""
-"Kuinka kauan laukaisun jälkeen/ennen laukaisua sähköpostiviesti pitäisi "
-"lähettää?"
-
-#: class-admin-automated-emails.php:124
-msgid "User has favorites"
-msgstr "Käyttäjällä on suosikkeja"
-
-#: class-admin-automated-emails.php:125
-msgid "User has no favorites"
-msgstr "Käyttäjällä ei ole suosikkeja"
-
-#: class-admin-automated-emails.php:126
-msgid "User has items in cart"
-msgstr "Käyttäjällä on tuotteita ostoskorissa"
-
-#: class-admin-automated-emails.php:127
-msgid "User has no items in cart"
-msgstr "Käyttäjällä ei ole tuotteita ostoskorissa"
-
-#: class-admin-automated-emails.php:128
-msgid "User has ordered"
-msgstr "Käyttäjä on tilannut"
-
-#: class-admin-automated-emails.php:129
-msgid "User has no orders"
-msgstr "Käyttäjällä ei ole tilauksia"
-
-#: class-admin-automated-emails.php:130
-msgid "User has not ordered item from gallery"
-msgstr "Käyttäjä ei ole tilannut tuotetta galleriasta"
-
-#: class-admin-automated-emails.php:132
-msgid "Select user attributes to determine who should receive this email"
-msgstr ""
-"Valitse käyttäjäattribuutit määrittääksesi, kenen pitäisi saada tämä "
-"sähköposti"
-
-#: class-admin-automated-emails.php:132
-msgid "See examples"
-msgstr "Katso esimerkkejä"
-
-#: class-admin-automated-emails.php:138
-msgid ""
-"Only send this email when the order has one of these. Leave empty to send "
-"for any order."
-msgstr ""
-"Lähetä tämä sähköposti vain, kun tilauksessa on jokin näistä. Jätä tyhjäksi, "
-"jos haluat lähettää sen kaikille tilauksille."
-
-#: class-admin-automated-emails.php:152
+#: class-admin-automated-emails.php:168
 msgid "Discount (optional)"
 msgstr "Alennus (valinnainen)"
 
-#: class-admin-automated-emails.php:154
+#: class-admin-automated-emails.php:170
 msgid ""
 "A unique coupon code will be generated based on the settings of the selected "
 "coupon and assigned to the specific user being emailed"
@@ -19960,11 +19985,11 @@ msgstr ""
 "Valitun kupongin asetusten perusteella luodaan yksilöllinen kuponkikoodi, "
 "joka osoitetaan sähköpostitse lähetettävälle käyttäjälle"
 
-#: class-admin-automated-emails.php:158
+#: class-admin-automated-emails.php:174
 msgid "Discount Expiration (Optional)"
 msgstr "Alennuksen päättyminen (valinnainen)"
 
-#: class-admin-automated-emails.php:160
+#: class-admin-automated-emails.php:176
 msgid ""
 "How long should the coupon code be valid for after being created? This will "
 "override any expiration date settings of the selected discount code"
@@ -19972,11 +19997,11 @@ msgstr ""
 "Kuinka kauan kuponkikoodin pitäisi olla voimassa luomisen jälkeen? Tämä "
 "ohittaa valitun alennuskoodin voimassaoloajan asetukset"
 
-#: class-admin-automated-emails.php:166
+#: class-admin-automated-emails.php:182
 msgid "Notice, not marketing"
 msgstr "Ilmoitus, ei markkinointia"
 
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid ""
 "For reminders that do not sell anything. No unsubscribe link, and "
 "unsubscribed customers still get it."
@@ -19985,28 +20010,28 @@ msgstr ""
 "linkkiä, ja viestin saavat myös ne asiakkaat, jotka ovat poistuneet listalta."
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:235
+#: class-admin-automated-emails.php:251
 #, php-format
 msgid "All %s"
 msgstr "Kaikki: %s"
 
-#: class-admin-automated-emails.php:266
+#: class-admin-automated-emails.php:282
 msgid "Deleted product"
 msgstr "Poistettu tuote"
 
-#: class-admin-automated-emails.php:269
+#: class-admin-automated-emails.php:285
 msgid "Deleted category"
 msgstr "Poistettu luokka"
 
-#: class-admin-automated-emails.php:275
+#: class-admin-automated-emails.php:291
 msgid "Any product"
 msgstr "Mikä tahansa tuote"
 
-#: class-admin-automated-emails.php:315
+#: class-admin-automated-emails.php:331
 msgid "Gallery tags"
 msgstr "Gallerian tunnisteet"
 
-#: class-admin-automated-emails.php:324
+#: class-admin-automated-emails.php:340
 msgid "Order tags"
 msgstr "Tilauksen tunnisteet"
 
@@ -20158,13 +20183,17 @@ msgstr "Määritetty käyttäjä ei ole vielä käynyt galleriassa"
 msgid "After gallery is published"
 msgstr "Kun galleria on julkaistu"
 
+#: common.php:138
+msgid "After tries to screenshot or save photos"
+msgstr "Kun kuvia yritetään kaapata kuvakaappauksella tai tallentaa"
+
 #. translators: %1$s: email name, %2$s: recipient email address
-#: common.php:372
+#: common.php:376
 #, php-format
 msgid "%1$s for %2$s"
 msgstr "%1$s - %2$s"
 
-#: common.php:445
+#: common.php:449
 msgid "Queue processed!"
 msgstr "Jono käsitelty!"
 
@@ -20950,9 +20979,9 @@ msgstr ""
 #: class-download.php:1182 class-download.php:1202 class-download.php:1689
 #: class-download.php:1739 frontend.php:308 frontend.php:342 frontend.php:438
 #: frontend.php:554 frontend.php:919 frontend.php:927
-#: includes/download-handler.php:99 includes/download-handler.php:107
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189 includes/download-handler.php:215
+#: includes/download-handler.php:99 includes/download-handler.php:142
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224 includes/download-handler.php:250
 msgid "Download Error"
 msgstr "Latausvirhe"
 
@@ -21116,7 +21145,7 @@ msgstr ""
 "uudelleen."
 
 #: frontend.php:342 frontend.php:927 frontend.php:1282
-#: includes/download-handler.php:215
+#: includes/download-handler.php:250
 msgid "You do not have permission to download this file"
 msgstr "Sinulla ei ole lupaa ladata tätä tiedostoa."
 
@@ -21152,20 +21181,24 @@ msgstr "Sähköpostiosoite vaaditaan taustalatauksia varten"
 msgid "Download link has expired"
 msgstr "Latauslinkki on vanhentunut"
 
-#: includes/download-handler.php:107
+#: includes/download-handler.php:116
+msgid ""
+"This download link has expired. You can download your photos again from this "
+"order."
+msgstr "Tämä latauslinkki on vanhentunut. Voit ladata kuvasi uudelleen tästä tilauksesta."
+
+#: includes/download-handler.php:118
+msgid ""
+"This download link has expired. You can request a new download from this "
+"gallery."
+msgstr "Tämä latauslinkki on vanhentunut. Voit pyytää uuden latauksen tästä galleriasta."
+
+#: includes/download-handler.php:142
 msgid "Invalid download link"
 msgstr "Virheellinen latauslinkki"
 
-#: includes/download-handler.php:115
-msgid "Download link has expired. Please request a new download."
-msgstr "Latauslinkki on vanhentunut. Pyydä uusi latauslinkki."
-
-#: includes/download-handler.php:115
-msgid "Download Expired"
-msgstr "Lataa vanhentunut"
-
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224
 msgid "Download file not found"
 msgstr "Lataustiedostoa ei löydy"
 
@@ -21320,21 +21353,19 @@ msgstr "Lataus on nyt valmis!"
 msgid "Download files"
 msgstr "Lataa tiedostot"
 
-#. translators: %s: date and time the download link stops working
-#: templates/email/download-ready.php:31
-#, php-format
-msgid ""
-"This link works until %s. After that, you can download your photos again any "
-"time from your order."
-msgstr "Tämä linkki toimii %s asti. Sen jälkeen voit ladata kuvasi uudelleen milloin tahansa tilauksestasi."
+#: templates/email/download-ready.php:28
+msgid "You can download your photos again any time from your order."
+msgstr "Voit ladata kuvasi uudelleen milloin tahansa tilauksestasi."
 
 #. translators: %s: date and time the download link stops working
 #: templates/email/download-ready.php:34
 #, php-format
-msgid "This link works until %s."
-msgstr "Tämä linkki toimii %s asti."
+msgid ""
+"This download link works until %s. After that, you can request a new "
+"download from the gallery."
+msgstr "Tämä latauslinkki toimii %s asti. Sen jälkeen voit pyytää uuden latauksen galleriasta."
 
-#: templates/email/download-ready.php:41
+#: templates/email/download-ready.php:42
 #: templates/email/order-files-notify.php:18
 msgid "View order details"
 msgstr "Näytä tilauksen tiedot"
@@ -25618,8 +25649,17 @@ msgid_plural ""
 "copies on this server couldn't be deleted and are still using disk space. "
 "Your host's file permissions or another plugin is blocking the delete. Once "
 "that's fixed, %4$sReclaim Local Storage%5$s removes them."
-msgstr[0] "%1$sSunshine Cloud Storage:%2$s %3$d kuva on pilvitallennuksessa, mutta sen kopiota tällä palvelimella ei voitu poistaa ja se vie edelleen levytilaa. Palveluntarjoajasi tiedostooikeudet tai jokin toinen lisäosa estää poiston. Kun se on korjattu, %4$sVapauta paikallista levytilaa%5$s poistaa sen."
-msgstr[1] "%1$sSunshine Cloud Storage:%2$s %3$d kuvaa on pilvitallennuksessa, mutta niiden kopioita tällä palvelimella ei voitu poistaa ja ne vievät edelleen levytilaa. Palveluntarjoajasi tiedostooikeudet tai jokin toinen lisäosa estää poiston. Kun se on korjattu, %4$sVapauta paikallista levytilaa%5$s poistaa ne."
+msgstr[0] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d kuva on pilvitallennuksessa, mutta sen "
+"kopiota tällä palvelimella ei voitu poistaa ja se vie edelleen levytilaa. "
+"Palveluntarjoajasi tiedostooikeudet tai jokin toinen lisäosa estää poiston. "
+"Kun se on korjattu, %4$sVapauta paikallista levytilaa%5$s poistaa sen."
+msgstr[1] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d kuvaa on pilvitallennuksessa, mutta "
+"niiden kopioita tällä palvelimella ei voitu poistaa ja ne vievät edelleen "
+"levytilaa. Palveluntarjoajasi tiedostooikeudet tai jokin toinen lisäosa "
+"estää poiston. Kun se on korjattu, %4$sVapauta paikallista levytilaa%5$s "
+"poistaa ne."
 
 #: admin/tools.php:2176
 msgid "Record Image Locations"
@@ -29507,6 +29547,13 @@ msgstr ""
 "Crop & Wall Preview: asiakkaan rajaus vaatii Sunshine Photo Cart 3.8.2:n tai "
 "uudemman. Päivitä Sunshine Photo Cart ottaaksesi sen käyttöön. "
 "Seinäesikatselu toimii jo nyt."
+
+#~ msgid "Download Expired"
+#~ msgstr "Lataa vanhentunut"
+
+#, php-format
+#~ msgid "This link works until %s."
+#~ msgstr "Tämä linkki toimii %s asti."
 
 #~ msgid "Invalid request type"
 #~ msgstr "Virheellinen pyyntö tyyppi"

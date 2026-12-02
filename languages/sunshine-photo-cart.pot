@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Sunshine Photo Cart - Crop & Wall Preview plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sunshine Photo Cart - Crop & Wall Preview 3.0\n"
+"Project-Id-Version: Sunshine Photo Cart - Crop & Wall Preview 3.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-wall-preview\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T02:22:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T16:27:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sunshine-photo-cart\n"
@@ -246,7 +246,7 @@ msgstr ""
 #: includes/class-payment-method.php:407
 #: includes/payment-methods/stripe.php:581
 #: templates/admin/header.php:64
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid "Learn more"
 msgstr ""
 
@@ -2238,7 +2238,7 @@ msgstr ""
 #: includes/class-sunshinephotocart.php:446
 #: hooks.php:43
 #: reports.php:4
-#: class-admin-automated-emails.php:136
+#: class-admin-automated-emails.php:83
 #: price-levels.php:48
 #: admin/products.php:54
 #: includes/class-api-webhooks.php:87
@@ -2252,7 +2252,7 @@ msgstr ""
 #: includes/class-sunshinephotocart.php:382
 #: includes/functions/account.php:475
 #: reports.php:5
-#: class-admin-automated-emails.php:66
+#: class-admin-automated-emails.php:121
 #: hooks.php:764
 #: templates/account/downloads.php:30
 #: class-export-galleries.php:11
@@ -2497,7 +2497,7 @@ msgstr ""
 
 #: includes/admin/settings-fields.php:216
 #: includes/admin/sunshine-product.php:103
-#: class-admin-automated-emails.php:183
+#: class-admin-automated-emails.php:199
 #: class-admin-discounts.php:204
 #: sell-anything.php:39
 #: class-admin-gift-cards.php:64
@@ -4154,7 +4154,7 @@ msgstr ""
 
 #: includes/admin/sunshine-order.php:105
 #: includes/admin/tools.php:80
-#: class-admin-automated-emails.php:123
+#: class-admin-automated-emails.php:108
 msgid "All"
 msgstr ""
 
@@ -14810,7 +14810,7 @@ msgid "Choose from the most used categories"
 msgstr ""
 
 #: includes/class-sunshinephotocart.php:512
-#: class-admin-automated-emails.php:95
+#: class-admin-automated-emails.php:150
 msgid "Price Levels"
 msgstr ""
 
@@ -18175,7 +18175,7 @@ msgid "Your Email"
 msgstr ""
 
 #: templates/favorites/share.php:15
-#: class-admin-automated-emails.php:118
+#: class-admin-automated-emails.php:103
 msgid "Recipients"
 msgstr ""
 
@@ -18431,7 +18431,7 @@ msgid "Cover Theme Options"
 msgstr ""
 
 #: themes/cover/header.php:31
-#: templates/email/download-ready.php:43
+#: templates/email/download-ready.php:44
 msgid "View gallery"
 msgstr ""
 
@@ -19170,116 +19170,124 @@ msgstr ""
 msgid "Trigger"
 msgstr ""
 
-#: class-admin-automated-emails.php:69
+#: class-admin-automated-emails.php:66
+msgid "Number of tries"
+msgstr ""
+
+#: class-admin-automated-emails.php:71
+msgid "Send once someone reaches this many tries in a gallery. Each person gets it once per gallery. Needs Record attempts turned on in Image Protection settings."
+msgstr ""
+
+#: class-admin-automated-emails.php:85
+msgid "Only send this email when the order has one of these. Leave empty to send for any order."
+msgstr ""
+
+#: class-admin-automated-emails.php:97
+#: admin/schedule.php:28
+msgid "Time"
+msgstr ""
+
+#: class-admin-automated-emails.php:99
+msgid "How long after/before the trigger should the email be sent?"
+msgstr ""
+
+#: class-admin-automated-emails.php:109
+msgid "User has favorites"
+msgstr ""
+
+#: class-admin-automated-emails.php:110
+msgid "User has no favorites"
+msgstr ""
+
+#: class-admin-automated-emails.php:111
+msgid "User has items in cart"
+msgstr ""
+
+#: class-admin-automated-emails.php:112
+msgid "User has no items in cart"
+msgstr ""
+
+#: class-admin-automated-emails.php:113
+msgid "User has ordered"
+msgstr ""
+
+#: class-admin-automated-emails.php:114
+msgid "User has no orders"
+msgstr ""
+
+#: class-admin-automated-emails.php:115
+msgid "User has not ordered item from gallery"
+msgstr ""
+
+#: class-admin-automated-emails.php:117
+msgid "Select user attributes to determine who should receive this email"
+msgstr ""
+
+#: class-admin-automated-emails.php:117
+msgid "See examples"
+msgstr ""
+
+#: class-admin-automated-emails.php:124
 #: hooks.php:157
 #: class-export-orders.php:653
 msgid "Search for a gallery"
 msgstr ""
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:125
 msgid "Only send this email for the selected galleries. Child galleries are included automatically. Leave empty to send for all galleries."
 msgstr ""
 
-#: class-admin-automated-emails.php:98
+#: class-admin-automated-emails.php:153
 msgid "Only send this email for galleries using the selected price levels. Leave empty to send for all price levels."
 msgstr ""
 
-#: class-admin-automated-emails.php:112
-#: admin/schedule.php:28
-msgid "Time"
-msgstr ""
-
-#: class-admin-automated-emails.php:114
-msgid "How long after/before the trigger should the email be sent?"
-msgstr ""
-
-#: class-admin-automated-emails.php:124
-msgid "User has favorites"
-msgstr ""
-
-#: class-admin-automated-emails.php:125
-msgid "User has no favorites"
-msgstr ""
-
-#: class-admin-automated-emails.php:126
-msgid "User has items in cart"
-msgstr ""
-
-#: class-admin-automated-emails.php:127
-msgid "User has no items in cart"
-msgstr ""
-
-#: class-admin-automated-emails.php:128
-msgid "User has ordered"
-msgstr ""
-
-#: class-admin-automated-emails.php:129
-msgid "User has no orders"
-msgstr ""
-
-#: class-admin-automated-emails.php:130
-msgid "User has not ordered item from gallery"
-msgstr ""
-
-#: class-admin-automated-emails.php:132
-msgid "Select user attributes to determine who should receive this email"
-msgstr ""
-
-#: class-admin-automated-emails.php:132
-msgid "See examples"
-msgstr ""
-
-#: class-admin-automated-emails.php:138
-msgid "Only send this email when the order has one of these. Leave empty to send for any order."
-msgstr ""
-
-#: class-admin-automated-emails.php:152
+#: class-admin-automated-emails.php:168
 msgid "Discount (optional)"
 msgstr ""
 
-#: class-admin-automated-emails.php:154
+#: class-admin-automated-emails.php:170
 msgid "A unique coupon code will be generated based on the settings of the selected coupon and assigned to the specific user being emailed"
 msgstr ""
 
-#: class-admin-automated-emails.php:158
+#: class-admin-automated-emails.php:174
 msgid "Discount Expiration (Optional)"
 msgstr ""
 
-#: class-admin-automated-emails.php:160
+#: class-admin-automated-emails.php:176
 msgid "How long should the coupon code be valid for after being created? This will override any expiration date settings of the selected discount code"
 msgstr ""
 
-#: class-admin-automated-emails.php:166
+#: class-admin-automated-emails.php:182
 msgid "Notice, not marketing"
 msgstr ""
 
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid "For reminders that do not sell anything. No unsubscribe link, and unsubscribed customers still get it."
 msgstr ""
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:235
+#: class-admin-automated-emails.php:251
 #, php-format
 msgid "All %s"
 msgstr ""
 
-#: class-admin-automated-emails.php:266
+#: class-admin-automated-emails.php:282
 msgid "Deleted product"
 msgstr ""
 
-#: class-admin-automated-emails.php:269
+#: class-admin-automated-emails.php:285
 msgid "Deleted category"
 msgstr ""
 
-#: class-admin-automated-emails.php:275
+#: class-admin-automated-emails.php:291
 msgid "Any product"
 msgstr ""
 
-#: class-admin-automated-emails.php:315
+#: class-admin-automated-emails.php:331
 msgid "Gallery tags"
 msgstr ""
 
-#: class-admin-automated-emails.php:324
+#: class-admin-automated-emails.php:340
 msgid "Order tags"
 msgstr ""
 
@@ -19432,13 +19440,17 @@ msgstr ""
 msgid "After gallery is published"
 msgstr ""
 
+#: common.php:138
+msgid "After tries to screenshot or save photos"
+msgstr ""
+
 #. translators: %1$s: email name, %2$s: recipient email address
-#: common.php:372
+#: common.php:376
 #, php-format
 msgid "%1$s for %2$s"
 msgstr ""
 
-#: common.php:445
+#: common.php:449
 msgid "Queue processed!"
 msgstr ""
 
@@ -20180,11 +20192,11 @@ msgstr ""
 #: frontend.php:919
 #: frontend.php:927
 #: includes/download-handler.php:99
-#: includes/download-handler.php:107
-#: includes/download-handler.php:167
-#: includes/download-handler.php:182
-#: includes/download-handler.php:189
-#: includes/download-handler.php:215
+#: includes/download-handler.php:142
+#: includes/download-handler.php:202
+#: includes/download-handler.php:217
+#: includes/download-handler.php:224
+#: includes/download-handler.php:250
 msgid "Download Error"
 msgstr ""
 
@@ -20331,7 +20343,7 @@ msgstr ""
 #: frontend.php:342
 #: frontend.php:927
 #: frontend.php:1282
-#: includes/download-handler.php:215
+#: includes/download-handler.php:250
 msgid "You do not have permission to download this file"
 msgstr ""
 
@@ -20367,21 +20379,21 @@ msgstr ""
 msgid "Download link has expired"
 msgstr ""
 
-#: includes/download-handler.php:107
+#: includes/download-handler.php:116
+msgid "This download link has expired. You can download your photos again from this order."
+msgstr ""
+
+#: includes/download-handler.php:118
+msgid "This download link has expired. You can request a new download from this gallery."
+msgstr ""
+
+#: includes/download-handler.php:142
 msgid "Invalid download link"
 msgstr ""
 
-#: includes/download-handler.php:115
-msgid "Download link has expired. Please request a new download."
-msgstr ""
-
-#: includes/download-handler.php:115
-msgid "Download Expired"
-msgstr ""
-
-#: includes/download-handler.php:167
-#: includes/download-handler.php:182
-#: includes/download-handler.php:189
+#: includes/download-handler.php:202
+#: includes/download-handler.php:217
+#: includes/download-handler.php:224
 msgid "Download file not found"
 msgstr ""
 
@@ -20540,19 +20552,17 @@ msgstr ""
 msgid "Download files"
 msgstr ""
 
-#. translators: %s: date and time the download link stops working
-#: templates/email/download-ready.php:31
-#, php-format
-msgid "This link works until %s. After that, you can download your photos again any time from your order."
+#: templates/email/download-ready.php:28
+msgid "You can download your photos again any time from your order."
 msgstr ""
 
 #. translators: %s: date and time the download link stops working
 #: templates/email/download-ready.php:34
 #, php-format
-msgid "This link works until %s."
+msgid "This download link works until %s. After that, you can request a new download from the gallery."
 msgstr ""
 
-#: templates/email/download-ready.php:41
+#: templates/email/download-ready.php:42
 #: templates/email/order-files-notify.php:18
 msgid "View order details"
 msgstr ""

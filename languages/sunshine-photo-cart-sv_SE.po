@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-02T02:22:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T16:27:50+00:00\n"
 "PO-Revision-Date: 2026-03-02 21:19-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -231,7 +231,7 @@ msgstr "Dokumentation"
 #: includes/admin/sunshine-gallery.php:2328
 #: includes/class-payment-method.php:407
 #: includes/payment-methods/stripe.php:581 templates/admin/header.php:64
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid "Learn more"
 msgstr "Läs mer"
 
@@ -2071,7 +2071,9 @@ msgstr "Lägg till produkter från %s"
 msgid ""
 "Open any of %s's products, check what you want to sell, and add everything "
 "you checked at once. Each one becomes a regular product you can change later."
-msgstr "Öppna valfri produkt från %s, markera det du vill sälja och lägg till allt du markerat på en gång. Varje blir en vanlig produkt som du kan ändra senare."
+msgstr ""
+"Öppna valfri produkt från %s, markera det du vill sälja och lägg till allt "
+"du markerat på en gång. Varje blir en vanlig produkt som du kan ändra senare."
 
 #: includes/admin/print-lab-products.php:182
 msgid "Print labs"
@@ -2170,7 +2172,9 @@ msgstr "markerade"
 msgid ""
 "Customers pay %s's price for the size they pick, plus this. 100%% charges "
 "double."
-msgstr "Kunderna betalar priset från %s för den storlek de väljer, plus det här. 100%% ger dubbla priset."
+msgstr ""
+"Kunderna betalar priset från %s för den storlek de väljer, plus det här. "
+"100%% ger dubbla priset."
 
 #: includes/admin/print-lab-products.php:298
 msgid "Cost times"
@@ -2196,7 +2200,9 @@ msgstr "Du kan ändra vilket pris som helst i listan."
 msgid ""
 "Every price level gets the same amount. Change it for each level on the "
 "product later."
-msgstr "Varje prisnivå får samma belopp. Ändra det för varje nivå på produkten senare."
+msgstr ""
+"Varje prisnivå får samma belopp. Ändra det för varje nivå på produkten "
+"senare."
 
 #: includes/admin/print-lab-products.php:316
 msgid "Charge tax on these products"
@@ -2263,7 +2269,7 @@ msgstr "Fler fotolabb"
 #: includes/admin/sunshine-product-category.php:169
 #: includes/class-sunshinephotocart.php:434
 #: includes/class-sunshinephotocart.php:446 hooks.php:43 reports.php:4
-#: class-admin-automated-emails.php:136 price-levels.php:48
+#: class-admin-automated-emails.php:83 price-levels.php:48
 #: admin/products.php:54 includes/class-api-webhooks.php:87
 msgid "Products"
 msgstr "Produkter"
@@ -2272,7 +2278,7 @@ msgstr "Produkter"
 #: includes/admin/settings-fields.php:1005
 #: includes/admin/sunshine-order.php:428
 #: includes/class-sunshinephotocart.php:382 includes/functions/account.php:475
-#: reports.php:5 class-admin-automated-emails.php:66 hooks.php:764
+#: reports.php:5 class-admin-automated-emails.php:121 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:78
 #: includes/controllers/v1/class-rest-settings-controller.php:500
@@ -2524,7 +2530,7 @@ msgid "Disable promos throughout Sunshine Photo Cart"
 msgstr "Inaktivera promotion i Sunshine Photo Cart"
 
 #: includes/admin/settings-fields.php:216
-#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:183
+#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:199
 #: class-admin-discounts.php:204 sell-anything.php:39
 #: class-admin-gift-cards.php:64
 #: includes/controllers/v1/class-rest-settings-controller.php:444
@@ -4217,7 +4223,9 @@ msgstr "De nya bilderna lades till, men ordningen kunde inte sparas."
 msgid ""
 "%s could not be uploaded: the server sent back an answer that was not "
 "understood."
-msgstr "%s kunde inte laddas upp: servern skickade tillbaka ett svar som inte gick att tolka."
+msgstr ""
+"%s kunde inte laddas upp: servern skickade tillbaka ett svar som inte gick "
+"att tolka."
 
 #: includes/admin/sunshine-gallery.php:922
 msgid "This browser cannot send the file."
@@ -4274,7 +4282,9 @@ msgstr "Du har inte behörighet att ladda upp filer"
 msgid ""
 "The server is still adding this photo from an earlier try. Check the gallery "
 "before sending it again."
-msgstr "Servern håller fortfarande på att lägga till det här fotot från ett tidigare försök. Kolla galleriet innan du skickar igen."
+msgstr ""
+"Servern håller fortfarande på att lägga till det här fotot från ett tidigare "
+"försök. Kolla galleriet innan du skickar igen."
 
 #: includes/admin/sunshine-gallery.php:1398
 msgid "Upload directory is not writable"
@@ -4286,7 +4296,9 @@ msgstr "Uppladdningskatalogen är inte skrivbar"
 msgid ""
 "%s was saved with this gallery's files. It is not a photo, so it is not "
 "shown with the photos."
-msgstr "%s sparades med det här galleriets filer. Det är inget foto, så det visas inte bland fotona."
+msgstr ""
+"%s sparades med det här galleriets filer. Det är inget foto, så det visas "
+"inte bland fotona."
 
 #. translators: %d: number of photos in the folder
 #. translators: %d is the number of images
@@ -4423,7 +4435,7 @@ msgid "Add gallery name"
 msgstr "Lägg till galleriets namn"
 
 #: includes/admin/sunshine-order.php:105 includes/admin/tools.php:80
-#: class-admin-automated-emails.php:123
+#: class-admin-automated-emails.php:108
 msgid "All"
 msgstr "Alla"
 
@@ -15055,7 +15067,8 @@ msgstr "Avgränsa kategorier med kommatecken"
 msgid "Choose from the most used categories"
 msgstr "Välj bland de mest populära kategorier"
 
-#: includes/class-sunshinephotocart.php:512 class-admin-automated-emails.php:95
+#: includes/class-sunshinephotocart.php:512
+#: class-admin-automated-emails.php:150
 msgid "Price Levels"
 msgstr "Prisnivåer"
 
@@ -18721,7 +18734,7 @@ msgstr "Ditt namn"
 msgid "Your Email"
 msgstr "Din e-post"
 
-#: templates/favorites/share.php:15 class-admin-automated-emails.php:118
+#: templates/favorites/share.php:15 class-admin-automated-emails.php:103
 msgid "Recipients"
 msgstr "Mottagare"
 
@@ -18978,7 +18991,7 @@ msgstr "Du kan bara lägga till (%1$s) %2$s i varukorgen"
 msgid "Cover Theme Options"
 msgstr "Alternativ för omslagstema"
 
-#: themes/cover/header.php:31 templates/email/download-ready.php:43
+#: themes/cover/header.php:31 templates/email/download-ready.php:44
 msgid "View gallery"
 msgstr "Se galleriet"
 
@@ -19822,73 +19835,18 @@ msgstr "Malltaggar"
 msgid "Trigger"
 msgstr "Utlösare"
 
-#: class-admin-automated-emails.php:69 hooks.php:157
-#: class-export-orders.php:653
-msgid "Search for a gallery"
-msgstr "Sök efter ett galleri"
+#: class-admin-automated-emails.php:66
+msgid "Number of tries"
+msgstr "Antal försök"
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:71
 msgid ""
-"Only send this email for the selected galleries. Child galleries are "
-"included automatically. Leave empty to send for all galleries."
-msgstr ""
-"Skicka bara det här mejlet för de valda gallerierna. Undergallerier "
-"inkluderas automatiskt. Lämna tomt för att skicka för alla gallerier."
+"Send once someone reaches this many tries in a gallery. Each person gets it "
+"once per gallery. Needs Record attempts turned on in Image Protection "
+"settings."
+msgstr "Skickas när någon når så många försök i ett galleri. Varje person får det en gång per galleri. Kräver att Registrera försök är på i inställningarna för Bildskydd."
 
-#: class-admin-automated-emails.php:98
-msgid ""
-"Only send this email for galleries using the selected price levels. Leave "
-"empty to send for all price levels."
-msgstr ""
-"Skicka bara det här mejlet för gallerier som använder de valda prisnivåerna. "
-"Lämna tomt för att skicka för alla prisnivåer."
-
-#: class-admin-automated-emails.php:112 admin/schedule.php:28
-msgid "Time"
-msgstr "Tid"
-
-#: class-admin-automated-emails.php:114
-msgid "How long after/before the trigger should the email be sent?"
-msgstr "Hur lång tid efter/innan utlösningen ska e-postmeddelandet skickas?"
-
-#: class-admin-automated-emails.php:124
-msgid "User has favorites"
-msgstr "Användaren har favoriter"
-
-#: class-admin-automated-emails.php:125
-msgid "User has no favorites"
-msgstr "Användaren har inga favoriter"
-
-#: class-admin-automated-emails.php:126
-msgid "User has items in cart"
-msgstr "Användaren har artiklar i varukorgen"
-
-#: class-admin-automated-emails.php:127
-msgid "User has no items in cart"
-msgstr "Användaren har inga artiklar i varukorgen"
-
-#: class-admin-automated-emails.php:128
-msgid "User has ordered"
-msgstr "Användaren har beställt"
-
-#: class-admin-automated-emails.php:129
-msgid "User has no orders"
-msgstr "Användaren har inga order"
-
-#: class-admin-automated-emails.php:130
-msgid "User has not ordered item from gallery"
-msgstr "Användaren har inte beställt något från galleriet"
-
-#: class-admin-automated-emails.php:132
-msgid "Select user attributes to determine who should receive this email"
-msgstr ""
-"Välj användarattribut för att avgöra vem som ska få detta e-postmeddelande"
-
-#: class-admin-automated-emails.php:132
-msgid "See examples"
-msgstr "Se exempel"
-
-#: class-admin-automated-emails.php:138
+#: class-admin-automated-emails.php:85
 msgid ""
 "Only send this email when the order has one of these. Leave empty to send "
 "for any order."
@@ -19896,11 +19854,77 @@ msgstr ""
 "Skicka bara det här mejlet när beställningen har något av dessa. Lämna tomt "
 "för att skicka för alla beställningar."
 
-#: class-admin-automated-emails.php:152
+#: class-admin-automated-emails.php:97 admin/schedule.php:28
+msgid "Time"
+msgstr "Tid"
+
+#: class-admin-automated-emails.php:99
+msgid "How long after/before the trigger should the email be sent?"
+msgstr "Hur lång tid efter/innan utlösningen ska e-postmeddelandet skickas?"
+
+#: class-admin-automated-emails.php:109
+msgid "User has favorites"
+msgstr "Användaren har favoriter"
+
+#: class-admin-automated-emails.php:110
+msgid "User has no favorites"
+msgstr "Användaren har inga favoriter"
+
+#: class-admin-automated-emails.php:111
+msgid "User has items in cart"
+msgstr "Användaren har artiklar i varukorgen"
+
+#: class-admin-automated-emails.php:112
+msgid "User has no items in cart"
+msgstr "Användaren har inga artiklar i varukorgen"
+
+#: class-admin-automated-emails.php:113
+msgid "User has ordered"
+msgstr "Användaren har beställt"
+
+#: class-admin-automated-emails.php:114
+msgid "User has no orders"
+msgstr "Användaren har inga order"
+
+#: class-admin-automated-emails.php:115
+msgid "User has not ordered item from gallery"
+msgstr "Användaren har inte beställt något från galleriet"
+
+#: class-admin-automated-emails.php:117
+msgid "Select user attributes to determine who should receive this email"
+msgstr ""
+"Välj användarattribut för att avgöra vem som ska få detta e-postmeddelande"
+
+#: class-admin-automated-emails.php:117
+msgid "See examples"
+msgstr "Se exempel"
+
+#: class-admin-automated-emails.php:124 hooks.php:157
+#: class-export-orders.php:653
+msgid "Search for a gallery"
+msgstr "Sök efter ett galleri"
+
+#: class-admin-automated-emails.php:125
+msgid ""
+"Only send this email for the selected galleries. Child galleries are "
+"included automatically. Leave empty to send for all galleries."
+msgstr ""
+"Skicka bara det här mejlet för de valda gallerierna. Undergallerier "
+"inkluderas automatiskt. Lämna tomt för att skicka för alla gallerier."
+
+#: class-admin-automated-emails.php:153
+msgid ""
+"Only send this email for galleries using the selected price levels. Leave "
+"empty to send for all price levels."
+msgstr ""
+"Skicka bara det här mejlet för gallerier som använder de valda prisnivåerna. "
+"Lämna tomt för att skicka för alla prisnivåer."
+
+#: class-admin-automated-emails.php:168
 msgid "Discount (optional)"
 msgstr "Rabatt (valfritt)"
 
-#: class-admin-automated-emails.php:154
+#: class-admin-automated-emails.php:170
 msgid ""
 "A unique coupon code will be generated based on the settings of the selected "
 "coupon and assigned to the specific user being emailed"
@@ -19909,11 +19933,11 @@ msgstr ""
 "valda kupongen och tilldelas den specifika användaren som får e-"
 "postmeddelandet"
 
-#: class-admin-automated-emails.php:158
+#: class-admin-automated-emails.php:174
 msgid "Discount Expiration (Optional)"
 msgstr "Utgångsdatum för rabatt (valfritt)"
 
-#: class-admin-automated-emails.php:160
+#: class-admin-automated-emails.php:176
 msgid ""
 "How long should the coupon code be valid for after being created? This will "
 "override any expiration date settings of the selected discount code"
@@ -19922,11 +19946,11 @@ msgstr ""
 "kommer att åsidosätta eventuella inställningar för utgångsdatum för den "
 "valda rabattkoden"
 
-#: class-admin-automated-emails.php:166
+#: class-admin-automated-emails.php:182
 msgid "Notice, not marketing"
 msgstr "Meddelande, inte marknadsföring"
 
-#: class-admin-automated-emails.php:168
+#: class-admin-automated-emails.php:184
 msgid ""
 "For reminders that do not sell anything. No unsubscribe link, and "
 "unsubscribed customers still get it."
@@ -19935,28 +19959,28 @@ msgstr ""
 "kunder som har avprenumererat får det ändå."
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:235
+#: class-admin-automated-emails.php:251
 #, php-format
 msgid "All %s"
 msgstr "Alla %s"
 
-#: class-admin-automated-emails.php:266
+#: class-admin-automated-emails.php:282
 msgid "Deleted product"
 msgstr "Borttagen produkt"
 
-#: class-admin-automated-emails.php:269
+#: class-admin-automated-emails.php:285
 msgid "Deleted category"
 msgstr "Borttagen kategori"
 
-#: class-admin-automated-emails.php:275
+#: class-admin-automated-emails.php:291
 msgid "Any product"
 msgstr "Valfri produkt"
 
-#: class-admin-automated-emails.php:315
+#: class-admin-automated-emails.php:331
 msgid "Gallery tags"
 msgstr "Galleritaggar"
 
-#: class-admin-automated-emails.php:324
+#: class-admin-automated-emails.php:340
 msgid "Order tags"
 msgstr "Beställningstaggar"
 
@@ -20106,13 +20130,17 @@ msgstr "Den tilldelade användaren har ännu inte besökt galleriet."
 msgid "After gallery is published"
 msgstr "Efter att galleriet publicerats"
 
+#: common.php:138
+msgid "After tries to screenshot or save photos"
+msgstr "Efter försök att ta skärmbild av eller spara foton"
+
 #. translators: %1$s: email name, %2$s: recipient email address
-#: common.php:372
+#: common.php:376
 #, php-format
 msgid "%1$s for %2$s"
 msgstr "%1$s för %2$s"
 
-#: common.php:445
+#: common.php:449
 msgid "Queue processed!"
 msgstr "Kö bearbetad!"
 
@@ -20900,9 +20928,9 @@ msgstr ""
 #: class-download.php:1182 class-download.php:1202 class-download.php:1689
 #: class-download.php:1739 frontend.php:308 frontend.php:342 frontend.php:438
 #: frontend.php:554 frontend.php:919 frontend.php:927
-#: includes/download-handler.php:99 includes/download-handler.php:107
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189 includes/download-handler.php:215
+#: includes/download-handler.php:99 includes/download-handler.php:142
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224 includes/download-handler.php:250
 msgid "Download Error"
 msgstr "Nedladdningsfel"
 
@@ -21066,7 +21094,7 @@ msgid "Sorry, your download link has expired. Please go back and try again."
 msgstr "Tyvärr, din nedladdningslänk har gått ut. Gå tillbaka och försök igen."
 
 #: frontend.php:342 frontend.php:927 frontend.php:1282
-#: includes/download-handler.php:215
+#: includes/download-handler.php:250
 msgid "You do not have permission to download this file"
 msgstr "Du har inte tillåtelse att ladda ned den här filen"
 
@@ -21102,20 +21130,24 @@ msgstr "E-postadress krävs för nedladdning av bakgrundsbilder"
 msgid "Download link has expired"
 msgstr "Nedladdningslänken har gått ut"
 
-#: includes/download-handler.php:107
+#: includes/download-handler.php:116
+msgid ""
+"This download link has expired. You can download your photos again from this "
+"order."
+msgstr "Den här nedladdningslänken har gått ut. Du kan ladda ner dina foton igen från den här beställningen."
+
+#: includes/download-handler.php:118
+msgid ""
+"This download link has expired. You can request a new download from this "
+"gallery."
+msgstr "Den här nedladdningslänken har gått ut. Du kan begära en ny nedladdning från det här galleriet."
+
+#: includes/download-handler.php:142
 msgid "Invalid download link"
 msgstr "Ogiltig nedladdningslänk"
 
-#: includes/download-handler.php:115
-msgid "Download link has expired. Please request a new download."
-msgstr "Nedladdningslänken har gått ut. Begär en ny nedladdning."
-
-#: includes/download-handler.php:115
-msgid "Download Expired"
-msgstr "Nedladdning har gått ut"
-
-#: includes/download-handler.php:167 includes/download-handler.php:182
-#: includes/download-handler.php:189
+#: includes/download-handler.php:202 includes/download-handler.php:217
+#: includes/download-handler.php:224
 msgid "Download file not found"
 msgstr "Hämta fil hittades inte"
 
@@ -21272,21 +21304,19 @@ msgstr "Din nedladdning är nu klar!"
 msgid "Download files"
 msgstr "Ladda ned filer"
 
-#. translators: %s: date and time the download link stops working
-#: templates/email/download-ready.php:31
-#, php-format
-msgid ""
-"This link works until %s. After that, you can download your photos again any "
-"time from your order."
-msgstr "Den här länken fungerar till %s. Efter det kan du ladda ner dina foton igen när som helst från din beställning."
+#: templates/email/download-ready.php:28
+msgid "You can download your photos again any time from your order."
+msgstr "Du kan när som helst ladda ner dina foton igen från din beställning."
 
 #. translators: %s: date and time the download link stops working
 #: templates/email/download-ready.php:34
 #, php-format
-msgid "This link works until %s."
-msgstr "Den här länken fungerar till %s."
+msgid ""
+"This download link works until %s. After that, you can request a new "
+"download from the gallery."
+msgstr "Den här nedladdningslänken fungerar till %s. Efter det kan du begära en ny nedladdning från galleriet."
 
-#: templates/email/download-ready.php:41
+#: templates/email/download-ready.php:42
 #: templates/email/order-files-notify.php:18
 msgid "View order details"
 msgstr "Visa orderinformation"
@@ -25561,8 +25591,17 @@ msgid_plural ""
 "copies on this server couldn't be deleted and are still using disk space. "
 "Your host's file permissions or another plugin is blocking the delete. Once "
 "that's fixed, %4$sReclaim Local Storage%5$s removes them."
-msgstr[0] "%1$sSunshine Cloud Storage:%2$s %3$d foto finns i molnlagringen, men kopian på den här servern kunde inte raderas och tar fortfarande upp diskutrymme. Din webbhotells filrättigheter eller ett annat tillägg blockerar raderingen. När det är fixat tar %4$sFrigör lokalt lagringsutrymme%5$s bort den."
-msgstr[1] "%1$sSunshine Cloud Storage:%2$s %3$d foton finns i molnlagringen, men kopiorna på den här servern kunde inte raderas och tar fortfarande upp diskutrymme. Din webbhotells filrättigheter eller ett annat tillägg blockerar raderingen. När det är fixat tar %4$sFrigör lokalt lagringsutrymme%5$s bort dem."
+msgstr[0] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d foto finns i molnlagringen, men kopian "
+"på den här servern kunde inte raderas och tar fortfarande upp diskutrymme. "
+"Din webbhotells filrättigheter eller ett annat tillägg blockerar raderingen. "
+"När det är fixat tar %4$sFrigör lokalt lagringsutrymme%5$s bort den."
+msgstr[1] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d foton finns i molnlagringen, men "
+"kopiorna på den här servern kunde inte raderas och tar fortfarande upp "
+"diskutrymme. Din webbhotells filrättigheter eller ett annat tillägg "
+"blockerar raderingen. När det är fixat tar %4$sFrigör lokalt "
+"lagringsutrymme%5$s bort dem."
 
 #: admin/tools.php:2176
 msgid "Record Image Locations"
@@ -29425,6 +29464,13 @@ msgstr ""
 "Crop & Wall Preview: kundbeskärning kräver Sunshine Photo Cart 3.8.2 eller "
 "senare. Uppdatera Sunshine Photo Cart för att slå på den. "
 "Väggförhandsvisningen fungerar redan nu."
+
+#~ msgid "Download Expired"
+#~ msgstr "Nedladdning har gått ut"
+
+#, php-format
+#~ msgid "This link works until %s."
+#~ msgstr "Den här länken fungerar till %s."
 
 #~ msgid "Invalid request type"
 #~ msgstr "Felaktig typ av begäran"
