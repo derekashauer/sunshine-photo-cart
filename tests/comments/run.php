@@ -292,7 +292,12 @@ $approved = get_comments(
 		'status'  => 'approve',
 	)
 );
+$attempts = (int) get_transient( sunshine_rate_limit_key( 'image_comment' ) );
 $reply    = spc_com_box( $image_id, 'Has spc-blocked-word-' . $run );
+wp_cache_delete( '_transient_' . sunshine_rate_limit_key( 'image_comment' ), 'options' ); // Set by the web request.
+wp_cache_delete( '_transient_timeout_' . sunshine_rate_limit_key( 'image_comment' ), 'options' );
+wp_cache_delete( 'notoptions', 'options' );
+$counted  = (int) get_transient( sunshine_rate_limit_key( 'image_comment' ) ) === $attempts + 1;
 update_option( 'disallowed_keys', $disallowed );
 wp_cache_set_comments_last_changed();
 spc_com_check(
@@ -306,6 +311,7 @@ spc_com_check(
 	),
 	wp_json_encode( $reply )
 );
+spc_com_check( 'a refused comment still counts toward the hourly limit', $counted );
 
 $moderation = get_option( 'moderation_keys' );
 update_option( 'moderation_keys', 'spc-hold-word-' . $run );
@@ -340,6 +346,7 @@ $newest = spc_com_newest( $image_id );
 spc_com_check( 'with approval on in the gallery, it waits for approval', ! empty( $reply['success'] ) && $newest && '0' === $newest[0]->comment_approved, wp_json_encode( $reply ) );
 
 // Clean up.
+delete_transient( sunshine_rate_limit_key( 'image_comment' ) ); // This run's attempts, so later runs start under the limit.
 foreach ( get_comments(
 	array(
 		'post_id' => $image_id,

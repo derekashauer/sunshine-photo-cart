@@ -106,11 +106,13 @@ function sunshine_modal_add_comment() {
 		wp_send_json_error( wp_strip_all_tags( $too_long->get_error_message() ) );
 	}
 
-	// A brake on one visitor posting comment after comment, without blocking quick notes on several photos.
+	// A brake on one visitor sending comment after comment, without blocking quick notes on several photos.
 	if ( sunshine_is_rate_limited( 'image_comment', 50 ) ) {
 		SPC()->log( 'Add comment failed: Too many comments' );
 		wp_send_json_error( __( 'You have posted a lot of comments, please try again later', 'sunshine-photo-cart' ) );
 	}
+	// Counted before the spam checks, so refused and spam comments count too.
+	sunshine_add_rate_limit_attempt( 'image_comment', HOUR_IN_SECONDS );
 
 	// Akismet checks the comment here, the same as it does for WordPress's comment form. Not every
 	// preprocess_comment callback: captcha plugins there expect their own field and stop the request.
@@ -146,7 +148,6 @@ function sunshine_modal_add_comment() {
 
 	$comment_id = wp_insert_comment( $args );
 	if ( $comment_id ) {
-		sunshine_add_rate_limit_attempt( 'image_comment', HOUR_IN_SECONDS );
 		$comment = get_comment( $comment_id );
 		$result  = array(
 			'html'  => sunshine_get_template_html(
