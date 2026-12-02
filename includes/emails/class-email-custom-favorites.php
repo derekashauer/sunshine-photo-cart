@@ -58,8 +58,9 @@ class SPC_Email_Custom_Favorites extends SPC_Email {
 		}
 
 		$search_replace = array(
-			'first_name' => $first_name,
-			'last_name'  => $last_name,
+			'first_name'    => $first_name,
+			'last_name'     => $last_name,
+			'favorites_url' => $args['favorites_url'],
 		);
 		$this->add_search_replace( $search_replace );
 

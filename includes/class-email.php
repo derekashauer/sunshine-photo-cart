@@ -113,9 +113,9 @@ class SPC_Email {
 		if ( empty( $base_path ) ) {
 			$base_path = SUNSHINE_PHOTO_CART_PATH . 'templates/email/';
 		}
-		if ( file_exists( TEMPLATEPATH . '/sunshine/email/' . $template . '.php' ) ) {
-			$template_path = TEMPLATEPATH . '/sunshine/email/' . $template . '.php';
-		} else {
+		// A copy in the theme comes first: the child theme's, then the parent's.
+		$template_path = locate_template( 'sunshine/email/' . $template . '.php' );
+		if ( ! $template_path ) {
 			$template_path = trailingslashit( $base_path ) . $template . '.php';
 		}
 		if ( file_exists( $template_path ) ) {
@@ -229,11 +229,7 @@ class SPC_Email {
 
 		// Check if we are passing a simple template name like "header", if so get it from main email template directory.
 		if ( basename( $template, '.php' ) == $template ) {
-			if ( file_exists( TEMPLATEPATH . '/sunshine/email/' . $template . '.php' ) ) {
-				$template_path = TEMPLATEPATH . '/sunshine/email/' . $template . '.php';
-			} else {
-				$template_path = SUNSHINE_PHOTO_CART_PATH . 'templates/email/' . $template . '.php';
-			}
+			$template_path = sunshine_locate_template( 'email/' . $template );
 		} else {
 			$template_path = $template;
 		}

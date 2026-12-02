@@ -286,6 +286,18 @@ Security is important to us. Please report security bugs through the [Patchstack
 * Fix: When the server is slow to answer and a photo is sent again, it is no longer added to the gallery twice
 * Fix: The Print Labs, Payments and Shipping list pages in Settings no longer show a Save Settings button with nothing to save
 * Fix: Changing the country at checkout no longer clears the name, street and city the customer already typed
+* Fix: Passwords with quotes, backslashes, < or % characters, or two spaces in a row now work in every Sunshine login, signup, password reset and account form, the same as on the WordPress login screen
+* Fix: Prices no longer lose digits when the Decimal Separator setting is empty, so 3000 Ft shows as 3.000 Ft instead of 3.0 Ft
+* Fix: Email templates copied into a child theme's sunshine/email folder are now used. Before, only a copy in the parent theme worked
+* Fix: Every template tag listed for an email now works: [image_name] and [gallery_name] in Image Comment, [comment] in Order Comment and [favorites_url] in Favorites (Custom Recipient). The Customer Order Receipt email now lists [receipt_link], [invoice_url] and [invoice_link]
+* Fix: The Weekly Summary email goes out at 8am in your site's time zone instead of 8am UTC. Sites that already have it set are moved to the new time once
+* Fix: The Order Status Update email no longer shows a View invoice button when invoices are turned off
+* Fix: Uploading a file that isn't a photo to a gallery (like a PDF with Digital Downloads) now says the file was saved and won't show with the photos, instead of showing nothing
+* Fix: A gallery's photo count goes down when one of its photos is deleted somewhere else, like the Media Library or WP-CLI
+* Fix: The remove icon in the cart now takes the color of the text around it instead of the theme's link color, which could hide it, and is a little bigger and easier to tap
+* Fix: After a fresh install, a photo upload or other background request in the admin is no longer sent to the setup screen. The setup screen opens on the next admin page instead
+* Fix: Tools > Site Health > Info now says NULL for a hidden key that isn't set, instead of always saying "Hidden, but present"
+* Fix: The `sunshine_order_statuses_completed` filter now works, and adding a status with the `sunshine_order_statuses_paid` filter no longer adds it to the completed statuses too
 
 = 3.8.2 - November 11, 2026 =
 * New: Gallery terms. Visitors can be asked to agree to your terms before they see a gallery's photos, such as not saving them or removing watermarks (Settings > Galleries > Gallery Terms, and a Terms option on each gallery). Sunshine keeps a record of who agreed, when, and to which wording, on the gallery and the customer's screen. Guests also give their email when they agree, unless you turn that off. This discourages copying, but it can't stop a screenshot

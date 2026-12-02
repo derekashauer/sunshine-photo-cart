@@ -237,7 +237,7 @@ function sunshine_order_payment_problem( $order, $reason, $payment_method_id = '
 }
 
 function sunshine_order_statuses_completed() {
-	return apply_filters( 'sunshine_order_statuses_paid', array( 'pickup', 'shipped' ) );
+	return apply_filters( 'sunshine_order_statuses_completed', array( 'pickup', 'shipped' ) );
 }
 
 /**

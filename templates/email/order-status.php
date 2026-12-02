@@ -13,7 +13,9 @@ if ( ! empty( $message ) ) {
 
 <div id="order-actions">
 	<a href="<?php echo esc_url( $order->get_permalink() ); ?>" class="button"><?php esc_html_e( 'View order', 'sunshine-photo-cart' ); ?></a>
-	<a href="<?php echo esc_url( $order->get_invoice_permalink() ); ?>" class="button"><?php esc_html_e( 'View invoice', 'sunshine-photo-cart' ); ?></a>
+	<?php if ( ! SPC()->get_option( 'disable_invoice' ) ) { ?>
+		<a href="<?php echo esc_url( $order->get_invoice_permalink() ); ?>" class="button"><?php esc_html_e( 'View invoice', 'sunshine-photo-cart' ); ?></a>
+	<?php } ?>
 	<?php do_action( 'sunshine_email_order_status_actions', $order ); ?>
 </div>
 

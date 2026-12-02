@@ -19,6 +19,9 @@ class SPC_Email_Customer_Receipt extends SPC_Email {
 				'last_name'    => '',
 				'status'       => '',
 				'receipt_url'  => '',
+				'receipt_link' => '',
+				'invoice_url'  => '',
+				'invoice_link' => '',
 			)
 		);
 

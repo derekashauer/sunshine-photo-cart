@@ -49,6 +49,7 @@ class SPC_Email_Order_Comment extends SPC_Email {
 				'first_name' => $order->get_customer_first_name(),
 				'last_name'  => $order->get_customer_last_name(),
 				'status'     => $order->get_status_name(),
+				'comment'    => $comment->comment_content,
 			);
 			$this->add_search_replace( $search_replace );
 

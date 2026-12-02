@@ -122,6 +122,21 @@ function sunshine_modal_display_require_login() {
 add_action( 'sunshine_modal_display_require_login', 'sunshine_modal_display_require_login' );
 
 /**
+ * A password from the submitted form, exactly as sent.
+ *
+ * WordPress saves and checks passwords with the backslashes it adds in front of quotes
+ * (wp-login.php passes $_POST['pwd'] straight to wp_signon()). Unslashing or cleaning a password
+ * here would check or save a different password than the one wp-login.php uses.
+ *
+ * @param string $key Form field name.
+ * @return string The password, or '' when none was sent.
+ */
+function sunshine_get_posted_password( $key ) {
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput, WordPress.Security.NonceVerification.Missing -- used as sent, like wp-login.php; callers check the nonce.
+	return ( isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ) ? $_POST[ $key ] : '';
+}
+
+/**
  * Process login request
  *
  * @since  3.0.0
@@ -155,7 +170,7 @@ function sunshine_modal_login() {
 
 	$creds = array(
 		'user_login'    => sanitize_email( $post_data['email'] ),
-		'user_password' => sanitize_text_field( $post_data['password'] ),
+		'user_password' => sunshine_get_posted_password( 'password' ),
 		'remember'      => true,
 	);
 	$login = wp_signon( $creds, is_ssl() );
@@ -262,7 +277,7 @@ function sunshine_modal_signup() {
 		$password        = wp_generate_password();
 		$password_notice = true;
 	} else {
-		$password = sanitize_text_field( $_POST['sunshine_signup_password'] );
+		$password = trim( sunshine_get_posted_password( 'sunshine_signup_password' ) );
 	}
 
 	$first_name = ( ! empty( $_POST['sunshine_signup_first_name'] ) ) ? sanitize_text_field( $_POST['sunshine_signup_first_name'] ) : '';
@@ -384,8 +399,8 @@ function sunshine_password_reset_process() {
 
 	$key              = sanitize_text_field( $_POST['key'] );
 	$login            = sanitize_text_field( $_POST['login'] );
-	$password         = sanitize_text_field( $_POST['sunshine_new_password'] );
-	$password_confirm = sanitize_text_field( $_POST['sunshine_new_password_confirm'] );
+	$password         = trim( sunshine_get_posted_password( 'sunshine_new_password' ) );
+	$password_confirm = trim( sunshine_get_posted_password( 'sunshine_new_password_confirm' ) );
 
 	$user = check_password_reset_key( $key, $login );
 	if ( is_wp_error( $user ) ) {
@@ -536,7 +551,7 @@ function sunshine_login_process() {
 
 	$creds = array(
 		'user_login'    => sanitize_email( $_POST['sunshine_login_email'] ),
-		'user_password' => sanitize_text_field( $_POST['sunshine_login_password'] ),
+		'user_password' => sunshine_get_posted_password( 'sunshine_login_password' ),
 		'remember'      => true,
 	);
 	$login = wp_signon( $creds, is_ssl() );
@@ -626,7 +641,7 @@ function sunshine_save_profile() {
 	// Changing the email address or password needs the current password, so someone using a
 	// logged in session that isn't theirs can't take the account over.
 	$user                     = wp_get_current_user();
-	$current_password_correct = ! empty( $_POST['current_password'] ) && wp_check_password( wp_unslash( $_POST['current_password'] ), $user->user_pass, $user->ID );
+	$current_password_correct = ! empty( $_POST['current_password'] ) && wp_check_password( sunshine_get_posted_password( 'current_password' ), $user->user_pass, $user->ID );
 
 	// Check we have both password fields
 	if ( ! empty( $_POST['current_password'] ) ) {
@@ -637,7 +652,7 @@ function sunshine_save_profile() {
 		} elseif ( $_POST['new_password'] != $_POST['new_password_confirm'] ) {
 			SPC()->notices->add( __( 'New passwords do not match', 'sunshine-photo-cart' ), 'error' );
 		} else {
-			$new_password = sanitize_text_field( $_POST['new_password'] );
+			$new_password = trim( sunshine_get_posted_password( 'new_password' ) );
 			wp_set_password( $new_password, get_current_user_id() );
 			wp_signon(
 				array(
