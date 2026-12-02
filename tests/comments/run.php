@@ -10,8 +10,8 @@
  *   on gallery photos, so they skipped the comment box's gallery access check and approval
  *   setting. A logged-out visitor could comment on a photo in a private gallery.
  * - The comment box saved comments without WordPress's duplicate, "too quickly" and disallowed
- *   word checks (and Akismet, which hooks into them), let guests leave the name empty, and
- *   logged PHP warnings when fields were missing.
+ *   word checks or Akismet, had no limit on how many one visitor could post, let guests leave the
+ *   name empty, and logged PHP warnings when fields were missing.
  *
  * The comment form, private posts and comment box checks are real requests to this site. The REST
  * comment check runs the REST API inside this process as a customer.
@@ -212,16 +212,21 @@ function spc_com_box( $image_id, $content, $change = array() ) {
 }
 
 /**
- * Move a photo's comments back in time, so the next one isn't caught by WordPress's
- * "posting too quickly" check (15 seconds).
+ * The newest comment on a photo, read fresh.
  *
  * @param int $image_id Photo.
- * @param int $seconds  How far back.
+ * @return WP_Comment[] Empty, or the one comment.
  */
-function spc_com_age( $image_id, $seconds = 20 ) {
-	global $wpdb;
-	$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->comments} SET comment_date = DATE_SUB( comment_date, INTERVAL %d SECOND ), comment_date_gmt = DATE_SUB( comment_date_gmt, INTERVAL %d SECOND ) WHERE comment_post_ID = %d", $seconds, $seconds, $image_id ) );
+function spc_com_newest( $image_id ) {
 	wp_cache_set_comments_last_changed();
+	return get_comments(
+		array(
+			'post_id' => $image_id,
+			'status'  => 'all',
+			'number'  => 1,
+			'orderby' => 'comment_ID',
+		)
+	);
 }
 
 /**
@@ -267,9 +272,17 @@ $reply  = spc_com_box( $image_id, 'Box on public ' . $run );
 spc_com_check( 'the same comment twice is refused', empty( $reply['success'] ) && $before === spc_com_count( $image_id ), wp_json_encode( $reply ) );
 
 $reply = spc_com_box( $image_id, 'Second comment right away ' . $run );
-spc_com_check( 'a second comment seconds later is refused', empty( $reply['success'] ) && $before === spc_com_count( $image_id ), wp_json_encode( $reply ) );
+spc_com_check( 'a different comment seconds later goes through (quick notes on several photos)', ! empty( $reply['success'] ) && $before + 1 === spc_com_count( $image_id ), wp_json_encode( $reply ) );
 
-spc_com_age( $image_id );
+// Same visitor key the site uses: the address the comment was saved with.
+$newest                 = spc_com_newest( $image_id );
+$_SERVER['REMOTE_ADDR'] = $newest ? $newest[0]->comment_author_IP : '';
+set_transient( sunshine_rate_limit_key( 'image_comment' ), 50, HOUR_IN_SECONDS );
+$before = spc_com_count( $image_id );
+$reply  = spc_com_box( $image_id, 'Over the limit ' . $run );
+delete_transient( sunshine_rate_limit_key( 'image_comment' ) );
+spc_com_check( 'a visitor who has posted 50 comments in the hour is refused', empty( $reply['success'] ) && $before === spc_com_count( $image_id ), wp_json_encode( $reply ) );
+
 $disallowed = get_option( 'disallowed_keys' );
 update_option( 'disallowed_keys', 'spc-blocked-word-' . $run );
 $approved = get_comments(
@@ -294,22 +307,13 @@ spc_com_check(
 	wp_json_encode( $reply )
 );
 
-spc_com_age( $image_id );
 $moderation = get_option( 'moderation_keys' );
 update_option( 'moderation_keys', 'spc-hold-word-' . $run );
 $reply  = spc_com_box( $image_id, 'Has spc-hold-word-' . $run );
-$newest = get_comments(
-	array(
-		'post_id' => $image_id,
-		'status'  => 'all',
-		'number'  => 1,
-		'orderby' => 'comment_ID',
-	)
-);
+$newest = spc_com_newest( $image_id );
 update_option( 'moderation_keys', $moderation );
 spc_com_check( 'a comment with a word from Settings > Discussion > Comment Moderation waits for approval', ! empty( $reply['success'] ) && $newest && '0' === $newest[0]->comment_approved, wp_json_encode( $reply ) );
 
-spc_com_age( $image_id );
 clearstatcache();
 $log_size = file_exists( spc_com_log() ) ? filesize( spc_com_log() ) : 0;
 $before   = spc_com_count( $image_id );
@@ -326,28 +330,13 @@ spc_com_check( 'bad requests leave no PHP warnings in the debug log', '' === $wa
 
 $reply = spc_com_box( $image_id, 'After an hour ' . $run );
 spc_com_check( 'a new comment later still goes through', ! empty( $reply['success'] ) && $before + 1 === spc_com_count( $image_id ), wp_json_encode( $reply ) );
-$newest = get_comments(
-	array(
-		'post_id' => $image_id,
-		'status'  => 'all',
-		'number'  => 1,
-		'orderby' => 'comment_ID',
-	)
-);
+$newest = spc_com_newest( $image_id );
 // WordPress's own approval rules (like "comment author must have a previously approved comment") don't apply.
 spc_com_check( 'with approval off in the gallery, it is shown right away', $newest && '1' === $newest[0]->comment_approved, $newest ? $newest[0]->comment_approved : 'none' );
 
-spc_com_age( $image_id );
 update_post_meta( $gallery_id, 'image_comments_approval', 1 );
 $reply  = spc_com_box( $image_id, 'Needs approval ' . $run );
-$newest = get_comments(
-	array(
-		'post_id' => $image_id,
-		'status'  => 'all',
-		'number'  => 1,
-		'orderby' => 'comment_ID',
-	)
-);
+$newest = spc_com_newest( $image_id );
 spc_com_check( 'with approval on in the gallery, it waits for approval', ! empty( $reply['success'] ) && $newest && '0' === $newest[0]->comment_approved, wp_json_encode( $reply ) );
 
 // Clean up.

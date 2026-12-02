@@ -69,8 +69,8 @@ function sunshine_modal_add_comment() {
 		'comment_post_ID'    => intval( $image_id ),
 		'comment_approved'   => ( $image->comments_require_approval() ) ? 0 : 1,
 		'comment_content'    => $content,
-		'comment_author_IP'  => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
-		'comment_agent'      => isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 254 ) : '',
+		'comment_author_IP'  => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( $_SERVER['REMOTE_ADDR'] ) : '',
+		'comment_agent'      => isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ), 0, 254 ) : '',
 		'comment_author_url' => '',
 		'comment_parent'     => 0,
 		'comment_type'       => 'comment',
@@ -80,8 +80,9 @@ function sunshine_modal_add_comment() {
 	);
 
 	if ( is_user_logged_in() ) {
-		$args['comment_author']       = SPC()->customer->get_name();
-		$args['comment_author_email'] = SPC()->customer->get_email();
+		// Slashed like the rest of $args, which comes from the request.
+		$args['comment_author']       = wp_slash( SPC()->customer->get_name() );
+		$args['comment_author_email'] = wp_slash( SPC()->customer->get_email() );
 		$args['user_id']              = SPC()->customer->get_id();
 	} else {
 		$name  = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
@@ -101,18 +102,31 @@ function sunshine_modal_add_comment() {
 
 	$too_long = wp_check_comment_data_max_lengths( wp_unslash( $args ) );
 	if ( is_wp_error( $too_long ) ) {
+		SPC()->log( 'Add comment failed: ' . $too_long->get_error_code() );
 		wp_send_json_error( wp_strip_all_tags( $too_long->get_error_message() ) );
 	}
 
-	// Spam plugins such as Akismet check new comments here, the same way WordPress's comment form does.
-	$args = array_merge( (array) apply_filters( 'preprocess_comment', $args ), array_intersect_key( $args, array_flip( array( 'comment_post_ID', 'comment_approved', 'user_id' ) ) ) );
+	// A brake on one visitor posting comment after comment, without blocking quick notes on several photos.
+	if ( sunshine_is_rate_limited( 'image_comment', 50 ) ) {
+		SPC()->log( 'Add comment failed: Too many comments' );
+		wp_send_json_error( __( 'You have posted a lot of comments, please try again later', 'sunshine-photo-cart' ) );
+	}
 
-	// WordPress's own checks: the same comment twice, comments sent too close together, disallowed
-	// words, moderation words and too many links, and the spam plugin's answer. The gallery's
-	// "require approval" setting is used in place of WordPress's site-wide approval rules.
+	// Akismet checks the comment here, the same as it does for WordPress's comment form. Not every
+	// preprocess_comment callback: captcha plugins there expect their own field and stop the request.
+	if ( is_callable( array( 'Akismet', 'auto_check_comment' ) ) ) {
+		$args = array_merge( (array) Akismet::auto_check_comment( $args ), array_intersect_key( $args, array_flip( array( 'comment_post_ID', 'comment_approved', 'user_id' ) ) ) );
+	}
+
+	// WordPress's own checks: the same comment twice, disallowed and moderation words, and
+	// Akismet's answer. Not its "posting too quickly" check, which matches everyone behind one
+	// network address. The gallery's "require approval" setting is used in place of WordPress's
+	// site-wide approval rules.
 	add_filter( 'pre_option_comment_moderation', '__return_zero' );
 	add_filter( 'pre_option_comment_previously_approved', '__return_zero' );
+	remove_action( 'check_comment_flood', 'check_comment_flood_db' );
 	$allowed = wp_allow_comment( $args, true );
+	add_action( 'check_comment_flood', 'check_comment_flood_db', 10, 4 );
 	remove_filter( 'pre_option_comment_moderation', '__return_zero' );
 	remove_filter( 'pre_option_comment_previously_approved', '__return_zero' );
 	if ( is_wp_error( $allowed ) ) {
@@ -127,11 +141,12 @@ function sunshine_modal_add_comment() {
 		wp_send_json_error( __( 'Your comment could not be posted', 'sunshine-photo-cart' ) );
 	}
 	if ( empty( $allowed ) ) {
-		$args['comment_approved'] = 0; // Held by a moderation word or too many links.
+		$args['comment_approved'] = 0; // Held by a moderation word.
 	}
 
 	$comment_id = wp_insert_comment( $args );
 	if ( $comment_id ) {
+		sunshine_add_rate_limit_attempt( 'image_comment', HOUR_IN_SECONDS );
 		$comment = get_comment( $comment_id );
 		$result  = array(
 			'html'  => sunshine_get_template_html(
