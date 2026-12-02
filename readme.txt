@@ -16,7 +16,7 @@ Client photo galleries and photo proofing for photographers. Sell prints and dig
 
 [Sunshine Photo Cart](https://www.sunshinephotocart.com/?utm_source=wordpress.org&utm_medium=link&utm_campaign=readme) is the #1 WordPress plugin for creating **client photo galleries** and **photo proofing** galleries that help photographers sell more photos and grow their business. Join thousands of professional photographers who trust Sunshine to deliver proof galleries, sell prints and digital downloads, and manage client orders—all from their own WordPress website with no monthly fees or commissions. With **100+ 5-star ratings** and proven results, Sunshine Photo Cart is the trusted choice for photographers worldwide.
 
-https://www.youtube.com/watch?v=wNGcKgWCigI
+https://www.youtube.com/watch?v=NnJ_0aV2FJQ
 
 > "I would say my sales went up at least 300% since installing Sunshine Photo Cart."
 > - Edward Amos
