@@ -642,27 +642,6 @@ function sunshine_core_order_statuses() {
 	return array( 'new', 'cancelled', 'pending', 'processing', 'refunded', 'pickup', 'shipped', 'failed' );
 }
 
-/*
-WORKAROUND for WordPress core bug that does not check proper capabilities
-for attachments of private custom post types
-WP will *always* check for 'read_private_posts' when it should check for 'read_private_sunshine_galleries'
-This will give a user the 'read_private_posts' capability when posting to a private sunshine gallery
-*/
-add_filter( 'user_has_cap', 'sunshine_user_has_cap', 9996, 4 );
-function sunshine_user_has_cap( $allcaps, $caps, $args, $user ) {
-	if ( isset( $_POST ) && ! empty( $_POST['comment'] ) && ! is_admin() ) {
-		$image_id = intval( $_POST['comment_post_ID'] );
-		// Get gallery ID
-		$gallery_id = wp_get_post_parent_id( $image_id );
-		// If sunshine gallery and set to private, add 'read_post' to capabilities
-		if ( get_post_type( $gallery_id ) == 'sunshine-gallery' && get_post_status( $gallery_id ) == 'private' ) {
-			$allcaps['read_private_posts'] = 1;
-			// $allcaps['unfiltered_html'] = 1;
-		}
-	}
-	return $allcaps;
-}
-
 /* Prevent order comments/log from appearing in various places */
 add_action( 'pre_get_comments', 'sunshine_hide_comments', 10 );
 function sunshine_hide_comments( $query ) {
