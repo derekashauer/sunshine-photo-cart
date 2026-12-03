@@ -4,12 +4,15 @@ function sunshine_customers_page() {
 	<div class="wrap">
 
 		<?php
+		// Close the wrap before leaving, or the page footer ends up inside it and out of line.
 		if ( isset( $_GET['customer'] ) ) {
 			sunshine_customer_page( sanitize_text_field( $_GET['customer'] ) );
+			echo '</div>';
 			return;
 		}
 		if ( isset( $_GET['guest'] ) ) {
 			sunshine_guest_page( sanitize_text_field( wp_unslash( $_GET['guest'] ) ) );
+			echo '</div>';
 			return;
 		}
 
