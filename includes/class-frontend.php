@@ -1159,6 +1159,8 @@ class SPC_Frontend {
 				$reopened = array();
 			}
 			$reopened[ $gallery->get_id() ] = $token;
+			// New session ID once a link opens something, so an ID known beforehand is worth nothing.
+			SPC()->session->regenerate_id( true );
 			SPC()->session->set( 'reopened_galleries', $reopened );
 		}
 		wp_safe_redirect( $gallery->get_permalink() );

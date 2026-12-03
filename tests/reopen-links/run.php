@@ -173,6 +173,14 @@ spc_reopen_check( 'with the link, the gallery says until when', false !== strpos
 spc_reopen_check( 'with the link, a gallery inside it is open too', ! spc_reopen_shows_expired( spc_reopen_visit( get_permalink( $reception ), $client ) ) );
 spc_reopen_check( 'the visitor without the link still sees it expired', spc_reopen_shows_expired( spc_reopen_visit( $wedding_url, $stranger ) ) );
 
+// Someone who already has a session gets a new session ID when the link is accepted.
+$old_session = $client[ SUNSHINE_SESSION_COOKIE ];
+spc_reopen_visit( add_query_arg( 'sunshine_reopen', $link['token'], $wedding_url ), $client );
+spc_reopen_check( 'accepting the link gives the visitor a new session ID', $old_session->value !== $client[ SUNSHINE_SESSION_COOKIE ]->value, $old_session->value . ' / ' . $client[ SUNSHINE_SESSION_COOKIE ]->value );
+spc_reopen_check( 'with the new session ID, the gallery still opens', ! spc_reopen_shows_expired( spc_reopen_visit( $wedding_url, $client ) ) );
+$old_jar = array( SUNSHINE_SESSION_COOKIE => $old_session );
+spc_reopen_check( 'the old session ID no longer opens the gallery', spc_reopen_shows_expired( spc_reopen_visit( $wedding_url, $old_jar ) ) );
+
 WP_CLI::log( 'A link for one sub-gallery' );
 $sub_link = sunshine_get_gallery( $reception )->add_reopen_link( 3 );
 $guest    = array();
