@@ -724,6 +724,9 @@ table#sunshine-orders-table,
 .sunshine-customer-tab table:not(.widefat) { width: 100%; border-collapse: collapse; }
 #sunshine-orders-table td,
 .sunshine-customer-tab table:not(.widefat) td { padding: 4px 10px 4px 0; border-top: 1px solid #dfdfdf; }
+/* No line above the first row: the heading above already has one. A row under a <thead> keeps it. */
+#sunshine-orders-table > tbody:first-child > tr:first-child > td,
+.sunshine-customer-tab table:not(.widefat) > tbody:first-child > tr:first-child > td { border-top: none; }
 #sunshine-orders-table td:last-child,
 .sunshine-customer-tab table:not(.widefat) td:last-child { padding-right: 0; text-align: right; }
 .sunshine-customer-tab table:not(.widefat) th { text-align: left; padding: 4px 10px 4px 0; }
@@ -750,16 +753,42 @@ table#sunshine-orders-table,
 #sunshine-dashboard-widget-setup li.completed p { color: Green; }
 
 /* CUSTOMERS */
-#sunshine-customer-page { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
-#sunshine-customer-page > .sunshine-customer-tab { background: #FFF; padding: 25px 35px; border-radius: 5px; box-shadow: 0 1px 4px rgb(18 25 97 / 8%); }
-#sunshine-customer-page h2 { font-size: 15px; font-weight: bold; color: var(--strong); margin: -25px -35px 25px -35px; padding: 25px 35px 15px 35px; text-transform: uppercase; border-bottom: 1px solid #EFEFEF; background: #fbfaf9; border-radius: 5px 5px 0 0; }
+/* Customer and guest pages: a narrow column of short facts beside a wide column of lists. Each
+   column stacks on its own, so a long box never stretches the one beside it. */
+#sunshine-customer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px 20px; flex-wrap: wrap; margin: 10px 0 20px; }
+#sunshine-customer-head h1 { margin: 0; padding: 0; }
+#sunshine-customer-meta { margin: 4px 0 0; color: #646970; }
+#sunshine-customer-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 
-#sunshine-customer-order-stats { display: flex; gap: 20px; margin: 0 0 20px 0; }
-#sunshine-customer-order-stats .sunshine-customer-order-stat h3,
-#sunshine-customer-order-stats .sunshine-customer-order-stat p { margin: 0 0 5px 0; }
+#sunshine-customer-stats { display: flex; flex-wrap: wrap; background: #FFF; border-radius: 5px; box-shadow: 0 1px 4px rgb(18 25 97 / 8%); margin: 0 0 20px; }
+.sunshine-customer-stat { flex: 1 1 140px; padding: 15px 25px; border-left: 1px solid #EFEFEF; }
+.sunshine-customer-stat:first-child { border-left: none; }
+.sunshine-customer-stat-label { display: block; font-size: 12px; color: #646970; text-transform: uppercase; letter-spacing: .03em; }
+.sunshine-customer-stat strong { display: block; font-size: 20px; line-height: 1.4; color: var(--strong); }
 
-#sunshine-customer-favorites { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-#sunshine-customer-favorites img { max-width: 100%; height: auto; }
+#sunshine-customer-page { display: flex; gap: 20px; align-items: flex-start; }
+#sunshine-customer-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+#sunshine-customer-side { flex: 0 0 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px; order: -1; }
+@media ( max-width: 960px ) {
+	#sunshine-customer-page { flex-direction: column; align-items: stretch; }
+	#sunshine-customer-side { flex-basis: auto; order: 0; }
+}
+
+#sunshine-customer-page .sunshine-customer-tab { overflow-x: auto; background: #FFF; padding: 20px 25px; border-radius: 5px; box-shadow: 0 1px 4px rgb(18 25 97 / 8%); }
+#sunshine-customer-page h2 { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: bold; color: var(--strong); margin: -20px -25px 18px -25px; padding: 15px 25px 12px; text-transform: uppercase; border-bottom: 1px solid #EFEFEF; background: #fbfaf9; border-radius: 5px 5px 0 0; }
+#sunshine-customer-page h2 .sunshine-customer-tools { display: flex; gap: 8px; align-items: center; text-transform: none; font-weight: normal; }
+#sunshine-customer-page h3 { font-size: 14px; margin: 18px 0 4px; }
+#sunshine-customer-page h2 + h3 { margin-top: 0; }
+#sunshine-customer-page .sunshine-customer-tab > :last-child { margin-bottom: 0; }
+.sunshine-customer-note { color: #646970; }
+.sunshine-customer-field { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sunshine-customer-field input { width: 120px; }
+.sunshine-customer-more { margin: 10px 0 0; }
+
+#sunshine-customer-favorites { display: grid; grid-template-columns: repeat( auto-fill, minmax( 110px, 1fr ) ); gap: 12px; }
+#sunshine-customer-favorites img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; margin: 0 0 3px; }
+#sunshine-customer-favorites span,
+#sunshine-customer-favorites em { display: block; font-size: 11px; line-height: 1.4; color: #646970; overflow-wrap: anywhere; }
 
 .sunshine-customer-timeline { list-style: none; margin: 0; padding: 0; }
 .sunshine-customer-timeline li { border-left: 2px solid var(--light); margin: 0 0 0 15px; padding: 5px 0 15px 30px; position: relative; }
@@ -769,6 +798,12 @@ table#sunshine-orders-table,
 .sunshine-customer-timeline .sunshine-customer-action-time { font-style: italic; color: #999; font-size: 12px; }
 .sunshine-customer-timeline .sunshine-customer-action-description { font-size: 16px; font-weight: bold; margin: 0 0 5px 0; }
 .sunshine-customer-timeline .sunshine-customer-action img { max-width: 75px; height: auto; }
+/* Photo views in a row, shown as one line by the Analytics add-on */
+.sunshine-customer-timeline .sunshine-customer-action-toggle { font-size: 12px; font-weight: normal; margin-left: 6px; }
+.sunshine-customer-timeline .sunshine-customer-action-images { margin: 6px 0 0; padding: 8px 12px; background: #fbfaf9; border-radius: 4px; font-size: 12px; columns: 2 180px; column-gap: 20px; }
+.sunshine-customer-timeline .sunshine-customer-action-images[hidden] { display: none; }
+.sunshine-customer-timeline .sunshine-customer-action-images div { break-inside: avoid; }
+.sunshine-customer-timeline .sunshine-customer-action-images em { color: #999; margin-left: 4px; }
 
 .sunshine-customer-timeline li.sunshine-customer-action-order:before { background-color: var(--strong); color: #FFF; }
 
