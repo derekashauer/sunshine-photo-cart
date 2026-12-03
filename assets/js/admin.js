@@ -141,9 +141,22 @@ jQuery( document ).ready(function($) {
 	// Reopen links: a private link that opens an expired gallery for one person.
 	function sunshine_reopen_copy( button, url ) {
 		var done = function() {
-			var label = button.text();
-			button.text( $( '.sunshine-gallery-reopen' ).data( 'copied' ) );
-			setTimeout( function() { button.text( label ); }, 2000 );
+			var icon = button.find( '.dashicons' );
+			var text = button.find( '.sunshine-gallery-reopen-copy-text' );
+			// The first click remembers how the button looked, so it can go back after 2 seconds.
+			if ( undefined === button.data( 'label' ) ) {
+				button.data( 'label', text.text() );
+				button.data( 'icon-only', text.hasClass( 'screen-reader-text' ) );
+			}
+			clearTimeout( button.data( 'timer' ) );
+			icon.removeClass( 'dashicons-admin-page' ).addClass( 'dashicons-yes' );
+			text.text( $( '.sunshine-gallery-reopen' ).data( 'copied' ) ).removeClass( 'screen-reader-text' );
+			button.addClass( 'is-copied' );
+			button.data( 'timer', setTimeout( function() {
+				icon.removeClass( 'dashicons-yes' ).addClass( 'dashicons-admin-page' );
+				text.text( button.data( 'label' ) ).toggleClass( 'screen-reader-text', button.data( 'icon-only' ) );
+				button.removeClass( 'is-copied' );
+			}, 2000 ) );
 		};
 		if ( navigator.clipboard && window.isSecureContext ) {
 			navigator.clipboard.writeText( url ).then( done );
@@ -179,18 +192,11 @@ jQuery( document ).ready(function($) {
 		form.find( 'input[name="email"]' ).prop( 'required', false );
 		modal.find( '.sunshine-gallery-reopen-result' ).hide();
 
-		// The gallery's allowed customers, if it is private.
-		// Built fresh each time, since Safari shows an empty group even when it's hidden.
-		var users = opener.data( 'users' ) || [];
-		var send_to = form.find( 'select[name="send_to"]' );
-		send_to.find( 'optgroup' ).remove();
-		if ( users.length ) {
-			var group = $( '<optgroup>' ).attr( 'label', send_to.data( 'users-label' ) );
-			$.each( users, function( i, user ) {
-				group.append( $( '<option>' ).val( 'user:' + user.id ).text( user.label ) );
-			});
-			send_to.find( 'option[value="email"]' ).before( group );
-		}
+		// A private gallery's allowed customers are suggested in the email box.
+		var list = form.find( '#sunshine-gallery-reopen-customers' ).empty();
+		$.each( opener.data( 'users' ) || [], function( i, user ) {
+			list.append( $( '<option>' ).val( user.email ).attr( 'label', user.name ).text( user.name ) );
+		});
 
 		var title = $( '<div>' ).text( opener.data( 'name' ) ).html();
 		tb_show( title, '#TB_inline?width=480&height=380&inlineId=sunshine-gallery-reopen-modal' );
@@ -201,10 +207,14 @@ jQuery( document ).ready(function($) {
 		$( this ).siblings( '.sunshine-gallery-reopen-custom-days' ).toggle( 'custom' === $( this ).val() );
 	});
 
-	$( document ).on( 'change', '.sunshine-gallery-reopen-form select[name="send_to"]', function() {
+	$( document ).on( 'change', '.sunshine-gallery-reopen-form input[name="send"]', function() {
+		var send_email = 'email' === $( this ).closest( 'form' ).find( 'input[name="send"]:checked' ).val();
 		var email = $( this ).closest( 'form' ).find( '.sunshine-gallery-reopen-email' );
-		email.toggle( 'email' === $( this ).val() );
-		email.find( 'input' ).prop( 'required', 'email' === $( this ).val() );
+		email.toggle( send_email );
+		email.find( 'input' ).prop( 'required', send_email );
+		if ( send_email ) {
+			email.find( 'input' ).trigger( 'focus' );
+		}
 	});
 
 	$( document ).on( 'submit', '.sunshine-gallery-reopen-form', function( event ) {
@@ -237,7 +247,7 @@ jQuery( document ).ready(function($) {
 
 	$( document ).on( 'click', '.sunshine-gallery-reopen-copy', function() {
 		var button = $( this );
-		var url = button.data( 'url' ) || button.closest( '.sunshine-gallery-reopen-result' ).find( '.sunshine-gallery-reopen-url' ).val();
+		var url = button.data( 'url' ) || button.siblings( '.sunshine-gallery-reopen-url' ).val();
 		sunshine_reopen_copy( button, url );
 	});
 

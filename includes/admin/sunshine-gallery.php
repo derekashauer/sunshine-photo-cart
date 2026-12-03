@@ -2570,7 +2570,7 @@ function sunshine_enhance_image_metadata( $meta, $file, $image_type, $iptc, $exi
  * @return string Escaped HTML.
  */
 function sunshine_gallery_reopen_open_link( $gallery, $label, $classes = '' ) {
-	// Allowed customers of a private gallery are offered as people to email the link to.
+	// Allowed customers of a private gallery are suggested in the popup's email box.
 	$users = array();
 	if ( 'private' === $gallery->get_status() ) {
 		$user_ids = $gallery->get_private_users();
@@ -2580,8 +2580,8 @@ function sunshine_gallery_reopen_open_link( $gallery, $label, $classes = '' ) {
 				$user = get_userdata( $user_id );
 				if ( $user && is_email( $user->user_email ) ) {
 					$users[] = array(
-						'id'    => $user->ID,
-						'label' => $user->display_name . ' (' . $user->user_email . ')',
+						'name'  => $user->display_name,
+						'email' => $user->user_email,
 					);
 				}
 			}
@@ -2611,6 +2611,22 @@ function sunshine_gallery_reopen_field_html( $gallery_id ) {
 }
 
 /**
+ * A copy button: an icon and a label that change to a check mark and "Copied" for a moment
+ * after a click.
+ *
+ * @param string $label     Button text, or the screen reader text when $icon_only.
+ * @param string $url       What it copies. Empty to copy the link field next to it.
+ * @param bool   $icon_only Show only the icon until it's clicked.
+ * @return string Escaped HTML.
+ */
+function sunshine_gallery_reopen_copy_button( $label, $url = '', $icon_only = false ) {
+	return '<button type="button" class="' . ( $icon_only ? 'button-link' : 'button' ) . ' sunshine-gallery-reopen-copy"' . ( $url ? ' data-url="' . esc_attr( $url ) . '"' : '' ) . '>'
+		. '<span class="dashicons dashicons-admin-page" aria-hidden="true"></span>'
+		. '<span class="sunshine-gallery-reopen-copy-text' . ( $icon_only ? ' screen-reader-text' : '' ) . '">' . esc_html( $label ) . '</span>'
+		. '</button>';
+}
+
+/**
  * Table of a gallery's reopen links that still work, with a way to copy or cancel each.
  *
  * @param SPC_Gallery $gallery The gallery.
@@ -2621,24 +2637,29 @@ function sunshine_gallery_reopen_links_list( $gallery ) {
 	if ( empty( $links ) ) {
 		return '';
 	}
-	$html  = '<table class="widefat striped sunshine-gallery-reopen-links">';
-	$html .= '<thead><tr><th>' . esc_html__( 'Reopened for', 'sunshine-photo-cart' ) . '</th><th>' . esc_html__( 'Open until', 'sunshine-photo-cart' ) . '</th><th></th></tr></thead><tbody>';
+	$html  = '<table class="sunshine-gallery-reopen-links">';
+	$html .= '<thead><tr><th>' . esc_html__( 'For', 'sunshine-photo-cart' ) . '</th><th>' . esc_html__( 'Open until', 'sunshine-photo-cart' ) . '</th><th><span class="screen-reader-text">' . esc_html__( 'Actions', 'sunshine-photo-cart' ) . '</span></th></tr></thead><tbody>';
 	foreach ( $links as $link ) {
-		$for = $link['email'];
+		$name  = '';
+		$email = $link['email'];
 		if ( ! empty( $link['user_id'] ) ) {
 			$user = get_userdata( $link['user_id'] );
 			if ( $user ) {
-				$for = $user->display_name . ' (' . $user->user_email . ')';
+				$name = $user->display_name;
 			}
 		}
-		if ( empty( $for ) ) {
-			$for = __( 'Anyone with the link', 'sunshine-photo-cart' );
+		if ( $name ) {
+			$for = esc_html( $name ) . '<span class="description">' . esc_html( $email ) . '</span>';
+		} elseif ( $email ) {
+			$for = esc_html( $email );
+		} else {
+			$for = '<span class="description">' . esc_html__( 'Anyone with the link', 'sunshine-photo-cart' ) . '</span>';
 		}
 		$html .= '<tr>';
-		$html .= '<td>' . esc_html( $for ) . '</td>';
-		$html .= '<td>' . esc_html( wp_date( get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ), $link['end'] ) ) . '</td>';
+		$html .= '<td class="sunshine-gallery-reopen-links-for">' . $for . '</td>';
+		$html .= '<td class="sunshine-gallery-reopen-links-until">' . esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $link['end'] ) ) . '</td>';
 		$html .= '<td class="sunshine-gallery-reopen-links-actions">';
-		$html .= '<button type="button" class="button-link sunshine-gallery-reopen-copy" data-url="' . esc_attr( $gallery->get_reopen_url( $link ) ) . '">' . esc_html__( 'Copy link', 'sunshine-photo-cart' ) . '</button> | ';
+		$html .= sunshine_gallery_reopen_copy_button( __( 'Copy link', 'sunshine-photo-cart' ), $gallery->get_reopen_url( $link ), true );
 		$html .= '<button type="button" class="button-link button-link-delete sunshine-gallery-reopen-cancel" data-token="' . esc_attr( $link['token'] ) . '">' . esc_html__( 'Cancel', 'sunshine-photo-cart' ) . '</button>';
 		$html .= '</td>';
 		$html .= '</tr>';
@@ -2688,16 +2709,15 @@ function sunshine_gallery_reopen_modal() {
 						?>
 					</span>
 				</p>
-				<p>
-					<label for="sunshine-gallery-reopen-send-to"><strong><?php esc_html_e( 'Email the link to', 'sunshine-photo-cart' ); ?></strong></label><br />
-					<select id="sunshine-gallery-reopen-send-to" name="send_to" data-users-label="<?php esc_attr_e( 'Allowed customers', 'sunshine-photo-cart' ); ?>">
-						<option value=""><?php esc_html_e( "Don't email it, I'll copy the link", 'sunshine-photo-cart' ); ?></option>
-						<option value="email"><?php esc_html_e( 'Someone else', 'sunshine-photo-cart' ); ?></option>
-					</select>
-				</p>
+				<fieldset class="sunshine-gallery-reopen-send">
+					<legend><strong><?php esc_html_e( 'Share it by', 'sunshine-photo-cart' ); ?></strong></legend>
+					<label><input type="radio" name="send" value="copy" checked="checked" /> <?php esc_html_e( 'Copy link', 'sunshine-photo-cart' ); ?></label>
+					<label><input type="radio" name="send" value="email" /> <?php esc_html_e( 'Send email', 'sunshine-photo-cart' ); ?></label>
+				</fieldset>
 				<p class="sunshine-gallery-reopen-email" style="display: none;">
 					<label for="sunshine-gallery-reopen-email-input"><strong><?php esc_html_e( 'Email', 'sunshine-photo-cart' ); ?></strong></label><br />
-					<input type="email" id="sunshine-gallery-reopen-email-input" name="email" class="regular-text" />
+					<input type="email" id="sunshine-gallery-reopen-email-input" name="email" class="regular-text" list="sunshine-gallery-reopen-customers" autocomplete="off" />
+					<datalist id="sunshine-gallery-reopen-customers"></datalist>
 				</p>
 				<div class="notice notice-error inline sunshine-gallery-reopen-error" style="display: none;"><p></p></div>
 				<p>
@@ -2707,9 +2727,11 @@ function sunshine_gallery_reopen_modal() {
 			</form>
 			<div class="sunshine-gallery-reopen-result" style="display: none;">
 				<div class="notice notice-success inline"><p class="sunshine-gallery-reopen-message"></p></div>
-				<p><input type="text" readonly="readonly" class="large-text code sunshine-gallery-reopen-url" aria-label="<?php esc_attr_e( 'Reopen link', 'sunshine-photo-cart' ); ?>" /></p>
+				<div class="sunshine-gallery-reopen-copy-field">
+					<input type="text" readonly="readonly" class="code sunshine-gallery-reopen-url" aria-label="<?php esc_attr_e( 'Reopen link', 'sunshine-photo-cart' ); ?>" />
+					<?php echo sunshine_gallery_reopen_copy_button( __( 'Copy', 'sunshine-photo-cart' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the function. ?>
+				</div>
 				<p>
-					<button type="button" class="button button-primary sunshine-gallery-reopen-copy"><?php esc_html_e( 'Copy link', 'sunshine-photo-cart' ); ?></button>
 					<button type="button" class="button sunshine-gallery-reopen-done"><?php esc_html_e( 'Done', 'sunshine-photo-cart' ); ?></button>
 				</p>
 			</div>
@@ -2735,22 +2757,18 @@ function sunshine_gallery_reopen_create() {
 		wp_send_json_error( array( 'error' => __( 'Pick how long the link works, from 1 to 365 days.', 'sunshine-photo-cart' ) ) );
 	}
 
-	// Who to email the link to: nobody, one of the gallery's allowed customers, or a typed address.
-	$send_to = isset( $_POST['send_to'] ) ? sanitize_text_field( wp_unslash( $_POST['send_to'] ) ) : '';
+	// Email the link, or only make it to copy. Who it's for is saved when it's emailed, and the
+	// customer too when the address belongs to one.
 	$email   = '';
 	$user_id = 0;
-	if ( 0 === strpos( $send_to, 'user:' ) ) {
-		$user_id       = absint( substr( $send_to, 5 ) );
-		$allowed_users = ( 'private' === $gallery->get_status() ) ? array_map( 'absint', (array) $gallery->get_private_users() ) : array();
-		$user          = get_userdata( $user_id );
-		if ( ! $user || ! in_array( $user_id, $allowed_users, true ) ) {
-			wp_send_json_error( array( 'error' => __( 'That customer is not allowed in this gallery.', 'sunshine-photo-cart' ) ) );
-		}
-		$email = $user->user_email;
-	} elseif ( 'email' === $send_to ) {
+	if ( isset( $_POST['send'] ) && 'email' === $_POST['send'] ) {
 		$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 		if ( ! is_email( $email ) ) {
 			wp_send_json_error( array( 'error' => __( 'Please enter a valid email address.', 'sunshine-photo-cart' ) ) );
+		}
+		$user = get_user_by( 'email', $email );
+		if ( $user ) {
+			$user_id = $user->ID;
 		}
 	}
 

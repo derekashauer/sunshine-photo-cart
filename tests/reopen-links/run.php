@@ -9,6 +9,8 @@
  * - A cancelled, ended or wrong link opens nothing.
  * - Code with no visitor session (cron, emails) still sees the gallery as expired.
  * - Only someone who can edit the gallery can make or cancel links, and only for an expired gallery.
+ * - A link sent by email saves who it was for, and the customer too when the address has an account.
+ *   The Gallery Reopened email is turned off during that check, so no mail is sent.
  *
  * The gallery pages and admin requests are real requests to this site, as a logged-out visitor.
  *
@@ -323,19 +325,6 @@ $page        = spc_reopen_visit(
 	$ajax,
 	$jar,
 	array(
-		'action'     => 'sunshine_gallery_reopen_create',
-		'security'   => $nonce,
-		'gallery_id' => $ceremony,
-		'length'     => '7',
-		'send_to'    => 'user:' . $customer_id,
-	)
-);
-spc_reopen_check( 'a customer not allowed in the gallery cannot be picked', false !== strpos( $page['body'], '"success":false' ), $page['body'] );
-
-$page = spc_reopen_visit(
-	$ajax,
-	$jar,
-	array(
 		'action'     => 'sunshine_gallery_reopen_cancel',
 		'security'   => $nonce,
 		'gallery_id' => $ceremony,
@@ -343,6 +332,68 @@ $page = spc_reopen_visit(
 	)
 );
 spc_reopen_check( 'the admin cancels the link', array() === spc_reopen_links( $ceremony ), $page['body'] );
+
+$page = spc_reopen_visit(
+	$ajax,
+	$jar,
+	array(
+		'action'     => 'sunshine_gallery_reopen_create',
+		'security'   => $nonce,
+		'gallery_id' => $ceremony,
+		'length'     => '7',
+		'send'       => 'email',
+		'email'      => 'not-an-email',
+	)
+);
+spc_reopen_check( 'a bad email address is refused and makes no link', false !== strpos( $page['body'], '"success":false' ) && array() === spc_reopen_links( $ceremony ), $page['body'] );
+
+// Turn the email off so these requests don't send mail. The link is still made and saved.
+$email_was_on = get_option( 'sunshine_email_gallery-reopened_active' );
+update_option( 'sunshine_email_gallery-reopened_active', '' );
+$page = spc_reopen_visit(
+	$ajax,
+	$jar,
+	array(
+		'action'     => 'sunshine_gallery_reopen_create',
+		'security'   => $nonce,
+		'gallery_id' => $ceremony,
+		'length'     => '7',
+		'send'       => 'email',
+		'email'      => 'spc-reopen-test-customer@example.com',
+	)
+);
+$made = spc_reopen_links( $ceremony );
+spc_reopen_check( 'a link sent to a customer\'s email saves the email and the customer', 1 === count( $made ) && 'spc-reopen-test-customer@example.com' === $made[0]['email'] && $customer_id === (int) $made[0]['user_id'], wp_json_encode( $made ) );
+spc_reopen_check( 'the admin is told the email is turned off', false !== strpos( $page['body'], 'turned off' ), $page['body'] );
+
+$page = spc_reopen_visit(
+	$ajax,
+	$jar,
+	array(
+		'action'     => 'sunshine_gallery_reopen_create',
+		'security'   => $nonce,
+		'gallery_id' => $ceremony,
+		'length'     => '7',
+		'send'       => 'email',
+		'email'      => 'someone-else@example.com',
+	)
+);
+$made = spc_reopen_links( $ceremony );
+spc_reopen_check( 'a link sent to an address with no account saves only the email', 2 === count( $made ) && 'someone-else@example.com' === $made[1]['email'] && 0 === (int) $made[1]['user_id'], wp_json_encode( $made ) );
+update_option( 'sunshine_email_gallery-reopened_active', $email_was_on );
+
+foreach ( $made as $reopen_link ) {
+	spc_reopen_visit(
+		$ajax,
+		$jar,
+		array(
+			'action'     => 'sunshine_gallery_reopen_cancel',
+			'security'   => $nonce,
+			'gallery_id' => $ceremony,
+			'token'      => $reopen_link['token'],
+		)
+	);
+}
 
 // A customer who can't edit galleries.
 $c_token = WP_Session_Tokens::get_instance( $customer_id )->create( $expires );
