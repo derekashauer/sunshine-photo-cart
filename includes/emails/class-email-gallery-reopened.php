@@ -15,6 +15,7 @@ class SPC_Email_Gallery_Reopened extends SPC_Email {
 		$this->add_search_replace(
 			array(
 				'gallery_name' => '',
+				'gallery_url'  => '',
 				'end_date'     => '',
 			)
 		);
@@ -38,10 +39,12 @@ class SPC_Email_Gallery_Reopened extends SPC_Email {
 
 		$end_date = wp_date( get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ), $link['end'] );
 
+		$reopen_url = $gallery->get_reopen_url( $link );
+
 		$this->add_args(
 			array(
 				'gallery'    => $gallery,
-				'reopen_url' => $gallery->get_reopen_url( $link ),
+				'reopen_url' => $reopen_url,
 				'end_date'   => $end_date,
 			)
 		);
@@ -49,6 +52,7 @@ class SPC_Email_Gallery_Reopened extends SPC_Email {
 		$this->add_search_replace(
 			array(
 				'gallery_name' => $gallery->get_name(),
+				'gallery_url'  => $reopen_url,
 				'end_date'     => $end_date,
 			)
 		);

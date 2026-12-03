@@ -458,6 +458,14 @@ update_option( $message_option, 'Your photos from [gallery_name] are back for a 
 $reopen_email->trigger( sunshine_get_gallery( $ceremony ), $test_link, 'spc-reopen-test@example.com' );
 $sent = end( $GLOBALS['spc_reopen_mail'] );
 spc_reopen_check( 'a saved message is used in place of the default', false !== strpos( $sent['message'], 'Your photos from SPC Reopen Test Ceremony are back for a short time.' ) && false === strpos( $sent['message'], 'Good news!' ) );
+spc_reopen_check( 'with a saved message, the end date line and the link are still there', false !== strpos( $sent['message'], 'Use this link each time you visit.' ) && false !== strpos( $sent['message'], '?sunshine_reopen=spcreopentesttoken' ) );
+
+update_option( $message_option, 'Open it here: [gallery_url] until [end_date].' );
+$reopen_email->trigger( sunshine_get_gallery( $ceremony ), $test_link, 'spc-reopen-test@example.com' );
+$sent = end( $GLOBALS['spc_reopen_mail'] );
+spc_reopen_check( 'the [gallery_url] and [end_date] tags are filled in', false !== strpos( $sent['message'], 'Open it here: ' . get_permalink( $ceremony ) . '?sunshine_reopen=spcreopentesttoken until ' . wp_date( get_option( 'date_format' ), $test_link['end'] ) ), $sent['message'] );
+$fields = $reopen_email->default_options( array() );
+spc_reopen_check( 'the settings screen lists [gallery_url] as a template tag', false !== strpos( $fields['1000']['description'], '[gallery_url]' ) );
 
 if ( null === $message_was ) {
 	delete_option( $message_option );
