@@ -111,7 +111,11 @@ class SPC_Customers_Guests_Table extends WP_List_Table {
 		};
 		uasort(
 			$guests,
-			function ( $a, $b ) use ( $value, $asc ) {
+			function ( $a, $b ) use ( $value, $asc, $orderby ) {
+				// Guests with no name (they only gave an email) go after named ones either way.
+				if ( 'name' === $orderby && ( '' === $value( $a ) ) !== ( '' === $value( $b ) ) ) {
+					return '' === $value( $a ) ? 1 : -1;
+				}
 				$result = $value( $a ) <=> $value( $b );
 				if ( 0 === $result ) {
 					return strcmp( $a['email'], $b['email'] );

@@ -741,19 +741,22 @@ class SPC_Customer extends WP_User {
 			),
 		);
 		$query = new WP_Query( $args );
-		$this->set_order_count( $query->found_posts );
 
+		// Only paid orders count, in the number and in what the customer has spent; a pending,
+		// cancelled or refunded one was never paid for.
+		$order_count  = 0;
 		$order_totals = 0;
 		while ( $query->have_posts() ) :
 			$query->the_post();
 			$order = new SPC_Order( get_the_ID() );
-			// Only paid orders count toward what the customer has spent; a cancelled or unpaid one was never paid for.
 			if ( $order->is_paid() ) {
+				++$order_count;
 				$order_totals += $order->get_total_minus_refunds();
 			}
 		endwhile;
 		wp_reset_postdata();
 
+		$this->set_order_count( $order_count );
 		$this->set_order_totals( $order_totals );
 
 		do_action( 'sunshine_customer_recalculate_stats', $this );

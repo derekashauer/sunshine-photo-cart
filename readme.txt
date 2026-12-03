@@ -245,8 +245,9 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 3.9 =
+= 3.8.4 =
 * New: Customers screen has Registered and Guests tabs. Guests lists everyone without an account who ordered, gave their email to get into a gallery or agreed to gallery terms, with their own page showing their galleries, orders and records
+* Fix: Customer order counts include only paid orders, not pending, cancelled or refunded ones
 * Security: Visitors can no longer read private posts by pointing a fake comment at a photo in a private gallery
 * Security: Photo comments can only be added through the gallery's comment box, so gallery access and the approval setting always apply
 * Security: The photo comment box turns away repeat comments and disallowed words, holds comments with moderation words, checks with Akismet, and limits how many one visitor can post in an hour

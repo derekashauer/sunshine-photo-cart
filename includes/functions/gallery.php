@@ -430,7 +430,8 @@ function sunshine_get_gallery_descendant_ids( $gallery_id, $status = 'publish' )
 
 /**
  * Who has paid for an order from a gallery. An order from a gallery below it counts too. Only
- * paid orders count: never pending (unpaid), failed, cancelled, refunded or trashed ones.
+ * paid orders count: never pending (unpaid), failed, cancelled, refunded or trashed ones, and
+ * never test orders.
  *
  * @param int $gallery_id Gallery ID.
  * @return array 'emails' (lowercase) and 'user_ids' of the buyers, and 'orders': order ID =>
@@ -483,6 +484,10 @@ function sunshine_get_gallery_buyers( $gallery_id ) {
 		}
 		$status = get_the_terms( $order_id, 'sunshine-order-status' );
 		if ( empty( $status ) || is_wp_error( $status ) || ! sunshine_order_is_paid( $status[0]->slug ) ) {
+			continue;
+		}
+		// Test orders aren't real sales.
+		if ( 'test' === get_post_meta( $order_id, 'mode', true ) ) {
 			continue;
 		}
 		$email_address = strtolower( trim( (string) get_post_meta( $order_id, 'email', true ) ) );
