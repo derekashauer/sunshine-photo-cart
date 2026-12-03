@@ -104,7 +104,8 @@ class SPC_Gallery extends Sunshine_Data {
 	}
 
 	// This gallery's own access settings, without looking at the galleries above it.
-	public function is_unlocked( $parent = false, $ignore_email_gate = false ) {
+	// $ignore_expiration: leave out the expiration date, for a sub-gallery reopened with its own link.
+	public function is_unlocked( $parent = false, $ignore_email_gate = false, $ignore_expiration = false ) {
 
 		if ( ! $this->can_view( $parent ) ) {
 			return false;
@@ -122,7 +123,7 @@ class SPC_Gallery extends Sunshine_Data {
 			return false;
 		}
 
-		if ( $this->is_expired() ) {
+		if ( ! $ignore_expiration && $this->is_expired() ) {
 			return false;
 		}
 
@@ -140,6 +141,11 @@ class SPC_Gallery extends Sunshine_Data {
 		foreach ( $ancestors as $ancestor_id ) {
 			$ancestor = sunshine_get_gallery( $ancestor_id );
 			if ( $ancestor && $ancestor->get_id() && ! $ancestor->is_unlocked( false, $ignore_email_gate ) ) {
+				// A reopen link for this gallery gets the visitor past galleries above it that expired.
+				// Their other rules, like a password or private access, still apply.
+				if ( $this->get_reopen_end_date() && $ancestor->is_unlocked( false, $ignore_email_gate, true ) ) {
+					continue;
+				}
 				return $ancestor;
 			}
 		}

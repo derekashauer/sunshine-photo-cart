@@ -164,6 +164,7 @@ jQuery( document ).ready(function($) {
 		form.show();
 		form.find( 'input[name="gallery_id"]' ).val( opener.data( 'gallery' ) );
 		form.find( '.sunshine-gallery-reopen-custom-days, .sunshine-gallery-reopen-email, .sunshine-gallery-reopen-error' ).hide();
+		form.find( 'input[name="email"]' ).prop( 'required', false );
 		modal.find( '.sunshine-gallery-reopen-result' ).hide();
 
 		// The gallery's allowed customers, if it is private.
