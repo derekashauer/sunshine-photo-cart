@@ -2747,51 +2747,36 @@ function sunshine_gallery_reopen_create() {
 
 	$gallery = sunshine_admin_gallery_ajax_check( isset( $_POST['gallery_id'] ) ? absint( $_POST['gallery_id'] ) : 0 );
 
-	if ( ! $gallery->has_expiration_passed() ) {
-		wp_send_json_error( array( 'error' => __( 'This gallery has not expired, so everyone can already see it.', 'sunshine-photo-cart' ) ) );
-	}
-
 	$length = isset( $_POST['length'] ) ? sanitize_text_field( wp_unslash( $_POST['length'] ) ) : '';
 	$days   = ( 'custom' === $length && isset( $_POST['custom_days'] ) ) ? absint( $_POST['custom_days'] ) : absint( $length );
-	if ( $days < 1 || $days > 365 ) {
-		wp_send_json_error( array( 'error' => __( 'Pick how long the link works, from 1 to 365 days.', 'sunshine-photo-cart' ) ) );
-	}
 
-	// Email the link, or only make it to copy. Who it's for is saved when it's emailed, and the
-	// customer too when the address belongs to one.
-	$email   = '';
-	$user_id = 0;
+	// Email the link, or only make it to copy.
+	$email = null;
 	if ( isset( $_POST['send'] ) && 'email' === $_POST['send'] ) {
 		$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
-		if ( ! is_email( $email ) ) {
-			wp_send_json_error( array( 'error' => __( 'Please enter a valid email address.', 'sunshine-photo-cart' ) ) );
-		}
-		$user = get_user_by( 'email', $email );
-		if ( $user ) {
-			$user_id = $user->ID;
-		}
 	}
 
-	$link     = $gallery->add_reopen_link( $days, $email, $user_id );
-	$end_date = wp_date( get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ), $link['end'] );
+	$result = $gallery->reopen( $days, $email );
+	if ( is_wp_error( $result ) ) {
+		wp_send_json_error( array( 'error' => $result->get_error_message() ) );
+	}
+
+	$end_date = wp_date( get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ), $result['link']['end'] );
 	/* translators: %s is the date and time the link stops working */
 	$message = sprintf( __( 'Link made. It works until %s.', 'sunshine-photo-cart' ), $end_date );
 
-	if ( $email ) {
-		$email_class = SPC()->emails->get_email_by_id( 'gallery-reopened' );
-		if ( ! $email_class || ! $email_class->is_active() ) {
-			$message .= ' ' . __( 'The Gallery Reopened email is turned off in Settings > Emails, so nothing was sent. Copy the link to send it yourself.', 'sunshine-photo-cart' );
-		} elseif ( $email_class->trigger( $gallery, $link, $email ) ) {
-			/* translators: %s is an email address */
-			$message .= ' ' . sprintf( __( 'Emailed to %s.', 'sunshine-photo-cart' ), $email );
-		} else {
-			$message .= ' ' . __( 'The email could not be sent. Copy the link to send it yourself.', 'sunshine-photo-cart' );
-		}
+	if ( 'off' === $result['emailed'] ) {
+		$message .= ' ' . __( 'The Gallery Reopened email is turned off in Settings > Emails, so nothing was sent. Copy the link to send it yourself.', 'sunshine-photo-cart' );
+	} elseif ( 'sent' === $result['emailed'] ) {
+		/* translators: %s is an email address */
+		$message .= ' ' . sprintf( __( 'Emailed to %s.', 'sunshine-photo-cart' ), $result['link']['email'] );
+	} elseif ( 'failed' === $result['emailed'] ) {
+		$message .= ' ' . __( 'The email could not be sent. Copy the link to send it yourself.', 'sunshine-photo-cart' );
 	}
 
 	wp_send_json_success(
 		array(
-			'url'       => $gallery->get_reopen_url( $link ),
+			'url'       => $result['url'],
 			'message'   => $message,
 			'list_html' => sunshine_gallery_reopen_links_list( $gallery ),
 		)

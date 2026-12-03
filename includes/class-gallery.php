@@ -741,6 +741,55 @@ class SPC_Gallery extends Sunshine_Data {
 	}
 
 	/**
+	 * Reopen this expired gallery for someone: make a reopen link and, when an email address is
+	 * given, email it with the Gallery Reopened email. The gallery screen and Connect both use this.
+	 *
+	 * @param int         $days  How many days the link works, 1 to 365.
+	 * @param string|null $email Email the link here. Null makes the link without emailing it.
+	 * @return array|WP_Error 'link' (from add_reopen_link()), 'url', and 'emailed': 'sent',
+	 *                        'off' (the email is turned off), 'failed', or '' when not emailed.
+	 */
+	public function reopen( $days, $email = null ) {
+		if ( ! $this->has_expiration_passed() ) {
+			return new WP_Error( 'sunshine_gallery_not_expired', __( 'This gallery has not expired, so everyone can already see it.', 'sunshine-photo-cart' ) );
+		}
+		$days = absint( $days );
+		if ( $days < 1 || $days > 365 ) {
+			return new WP_Error( 'sunshine_reopen_invalid_days', __( 'Pick how long the link works, from 1 to 365 days.', 'sunshine-photo-cart' ) );
+		}
+
+		// Who it's for is saved when it's emailed, and the customer too when the address belongs to one.
+		$user_id = 0;
+		if ( null !== $email ) {
+			$email = sanitize_email( $email );
+			if ( ! is_email( $email ) ) {
+				return new WP_Error( 'sunshine_reopen_invalid_email', __( 'Please enter a valid email address.', 'sunshine-photo-cart' ) );
+			}
+			$user = get_user_by( 'email', $email );
+			if ( $user ) {
+				$user_id = $user->ID;
+			}
+		}
+
+		$link    = $this->add_reopen_link( $days, (string) $email, $user_id );
+		$emailed = '';
+		if ( null !== $email ) {
+			$email_class = SPC()->emails->get_email_by_id( 'gallery-reopened' );
+			if ( ! $email_class || ! $email_class->is_active() ) {
+				$emailed = 'off';
+			} else {
+				$emailed = $email_class->trigger( $this, $link, $email ) ? 'sent' : 'failed';
+			}
+		}
+
+		return array(
+			'link'    => $link,
+			'url'     => $this->get_reopen_url( $link ),
+			'emailed' => $emailed,
+		);
+	}
+
+	/**
 	 * The address that opens this gallery with a reopen link.
 	 *
 	 * @param array $link A link from get_reopen_links().
