@@ -20,6 +20,7 @@ class SPC_Email {
 	protected $args           = array(); // Args/variables to pass into the template
 	protected $search_replace = array();
 	protected $reply_to;
+	protected $sent = false; // Did the last send() reach wp_mail() for every recipient.
 
 	public function __construct() {
 
@@ -245,6 +246,8 @@ class SPC_Email {
 
 	public function send() {
 
+		$this->sent = false;
+
 		// Init the custom recipients from admin settings
 		if ( $this->custom_recipients ) {
 			$default_recipients = $this->get_default_recipients();
@@ -352,8 +355,12 @@ class SPC_Email {
 		$attachments = apply_filters( 'sunshine_email_attachments', array(), $this->id, $this->args );
 
 		// Send.
+		$this->sent = true;
 		foreach ( $this->recipients as $email ) {
 			$result = wp_mail( $email, $subject, $content, $headers, $attachments );
+			if ( ! $result ) {
+				$this->sent = false;
+			}
 			if ( $result ) {
 				SPC()->log( 'Email sent to ' . $email . ': ' . $subject );
 			} else {
@@ -375,6 +382,16 @@ class SPC_Email {
 
 		return $content;
 
+	}
+
+	/**
+	 * Did the last send() hand the email to wp_mail() for every recipient. send() itself returns
+	 * the email's content, even when wp_mail() fails.
+	 *
+	 * @return bool
+	 */
+	public function was_sent() {
+		return $this->sent;
 	}
 
 	function reset() {

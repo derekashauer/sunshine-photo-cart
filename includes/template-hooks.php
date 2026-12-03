@@ -80,11 +80,13 @@ function sunshine_show_page_content() {
  *
  * @param SPC_Gallery $gallery     The locked gallery.
  * @param string      $redirect_to Where to send the visitor once it is unlocked.
+ * @param SPC_Gallery $viewing     The gallery the visitor is trying to see, below the locked one.
  * @return bool True when a screen was shown.
  */
-function sunshine_display_locked_gallery( $gallery, $redirect_to ) {
-	// Visitors on their way to a sub-gallery they reopened get the other screens, like the password form.
-	if ( $gallery->is_expired() && ! $gallery->has_reopened_sub_gallery() ) {
+function sunshine_display_locked_gallery( $gallery, $redirect_to, $viewing = null ) {
+	// A visitor whose reopen link covers the gallery they're viewing gets past the expired gallery
+	// above it to its other screens, like the password form.
+	if ( $gallery->is_expired() && ! ( $viewing && $viewing->get_reopen_end_date() ) ) {
 		sunshine_get_template( 'gallery/expired', array( 'gallery' => $gallery ) );
 		return true;
 	}
@@ -203,7 +205,7 @@ function sunshine_single_gallery_display( $gallery = '' ) {
 		} else {
 			// Every gallery above this one has to be unlocked too.
 			$locked_ancestor = $gallery->get_locked_ancestor();
-			if ( $locked_ancestor && sunshine_display_locked_gallery( $locked_ancestor, $gallery->get_permalink() ) ) {
+			if ( $locked_ancestor && sunshine_display_locked_gallery( $locked_ancestor, $gallery->get_permalink(), $gallery ) ) {
 				return;
 			}
 		}
@@ -287,7 +289,7 @@ function sunshine_single_image_display() {
 		} else {
 			// Every gallery above this one has to be unlocked too.
 			$locked_ancestor = $gallery->get_locked_ancestor();
-			if ( $locked_ancestor && sunshine_display_locked_gallery( $locked_ancestor, $image->get_permalink() ) ) {
+			if ( $locked_ancestor && sunshine_display_locked_gallery( $locked_ancestor, $image->get_permalink(), $gallery ) ) {
 				return;
 			}
 		}

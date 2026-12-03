@@ -136,6 +136,7 @@ $future                     = current_time( 'timestamp' ) + 2 * DAY_IN_SECONDS; 
 $wedding    = spc_reopen_make( 'SPC Reopen Test Wedding', 0, $past );
 $reception  = spc_reopen_make( 'SPC Reopen Test Reception', $wedding, $past );
 $ceremony   = spc_reopen_make( 'SPC Reopen Test Ceremony', $wedding, $past );
+$portraits  = spc_reopen_make( 'SPC Reopen Test Portraits', $wedding, '' );
 $locked     = spc_reopen_make( 'SPC Reopen Test Locked', 0, $past );
 $locked_sub = spc_reopen_make( 'SPC Reopen Test Locked Sub', $locked, $past );
 $open       = spc_reopen_make( 'SPC Reopen Test Open', 0, $future );
@@ -163,6 +164,7 @@ spc_reopen_check( 'opening the link sends the visitor to the plain gallery addre
 spc_reopen_check( 'opening the link starts a Sunshine session', isset( $client[ SUNSHINE_SESSION_COOKIE ] ) );
 $page = spc_reopen_visit( $wedding_url, $client );
 spc_reopen_check( 'with the link, the gallery is open', ! spc_reopen_shows_expired( $page ) );
+spc_reopen_check( 'with the link, the photos show', false !== strpos( $page['body'], 'id="sunshine--image-items"' ) );
 spc_reopen_check( 'with the link, the gallery says until when', false !== strpos( $page['body'], 'This gallery is open for you until ' . wp_date( get_option( 'date_format' ), $link['end'] ) ) );
 spc_reopen_check( 'with the link, a gallery inside it is open too', ! spc_reopen_shows_expired( spc_reopen_visit( get_permalink( $reception ), $client ) ) );
 spc_reopen_check( 'the visitor without the link still sees it expired', spc_reopen_shows_expired( spc_reopen_visit( $wedding_url, $stranger ) ) );
@@ -174,13 +176,15 @@ spc_reopen_visit( add_query_arg( 'sunshine_reopen', $sub_link['token'], get_perm
 spc_reopen_check( 'the sub-gallery is open', ! spc_reopen_shows_expired( spc_reopen_visit( get_permalink( $reception ), $guest ) ) );
 spc_reopen_check( 'the sub-gallery next to it stays expired', spc_reopen_shows_expired( spc_reopen_visit( get_permalink( $ceremony ), $guest ) ) );
 spc_reopen_check( 'the gallery above it stays expired', spc_reopen_shows_expired( spc_reopen_visit( $wedding_url, $guest ) ) );
+$page = spc_reopen_visit( get_permalink( $portraits ), $guest );
+spc_reopen_check( 'a sub-gallery next to it with no date of its own stays closed', spc_reopen_shows_expired( $page ) && false === strpos( $page['body'], 'id="sunshine--image-items"' ), substr( wp_strip_all_tags( $page['body'] ), 0, 200 ) );
 
 $locked_link = sunshine_get_gallery( $locked_sub )->add_reopen_link( 3 );
 $guest       = array();
 spc_reopen_visit( add_query_arg( 'sunshine_reopen', $locked_link['token'], get_permalink( $locked_sub ) ), $guest );
 $page = spc_reopen_visit( get_permalink( $locked_sub ), $guest );
 spc_reopen_check( 'under an expired gallery with a password, the visitor is asked for the password', ! spc_reopen_shows_expired( $page ) && false !== strpos( $page['body'], 'sunshine_gallery_password' ) );
-spc_reopen_check( 'the password gallery above shows no photos yet', false === strpos( $page['body'], 'sunshine--image--' ) );
+spc_reopen_check( 'the password gallery above shows no photos yet', false === strpos( $page['body'], 'id="sunshine--image-items"' ) );
 preg_match( '/name="sunshine_gallery_access" value="([^"]+)"/', $page['body'], $nonce );
 $page = spc_reopen_visit(
 	get_permalink( $locked_sub ),

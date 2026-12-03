@@ -51,7 +51,8 @@ class SPC_Email_Gallery_Reopened extends SPC_Email {
 			)
 		);
 
-		return (bool) $this->send();
+		$this->send();
+		return $this->was_sent();
 
 	}
 
