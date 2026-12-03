@@ -814,6 +814,8 @@ table#sunshine-orders-table,
 #sunshine-page--nav li#sunshine-page--nav--galleries a:before { content: "\f123"; }
 #sunshine-page--nav li#sunshine-page--nav--images a:before { content: "\f123"; }
 #sunshine-page--nav li#sunshine-page--nav--customers a:before { content: "\f10a"; }
+#sunshine-page--nav li#sunshine-page--nav--registered a:before { content: "\f10a"; }
+#sunshine-page--nav li#sunshine-page--nav--guests a:before { content: "\f126"; }
 #sunshine-page--nav li#sunshine-page--nav--tax a:before { content: "\f12d"; }
 #sunshine-page--nav li#sunshine-page--nav--profits a:before { content: "\f12f"; }
 #sunshine-page--nav li#sunshine-page--nav--image_downloads a:before { content: "\f107"; }

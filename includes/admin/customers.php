@@ -8,22 +8,237 @@ function sunshine_customers_page() {
 			sunshine_customer_page( sanitize_text_field( $_GET['customer'] ) );
 			return;
 		}
+		if ( isset( $_GET['guest'] ) ) {
+			sunshine_guest_page( sanitize_text_field( wp_unslash( $_GET['guest'] ) ) );
+			return;
+		}
+
+		$views = array(
+			'registered' => __( 'Registered', 'sunshine-photo-cart' ),
+			'guests'     => __( 'Guests', 'sunshine-photo-cart' ),
+		);
+		$view  = ( isset( $_GET['view'] ) && 'guests' === $_GET['view'] ) ? 'guests' : 'registered';
 		?>
 
 		<h1><?php esc_html_e( 'Customers', 'sunshine-photo-cart' ); ?></h1>
-		<form id="sunshine-customer-list" method="get" action="<?php echo esc_url( admin_url( 'edit.php?post_type=sunshine-gallery&page=sunshine-customers' ) ); ?>">
-			<input type="hidden" name="post_type" value="sunshine-gallery" />
-			<input type="hidden" name="page" value="sunshine-customers" />
-			<?php
-			$customers_table = new SPC_Customers_Table();
-			$customers_table->prepare_items();
-			$customers_table->views();
-			$customers_table->search_box( esc_html__( 'Search Customers', 'sunshine-photo-cart' ), 'sunshine-customers' );
-			$customers_table->display();
-			?>
-		</form>
+
+		<div id="sunshine-page--main">
+
+			<?php sunshine_admin_page_nav( $views, $view, 'view', array( 's', 'paged', 'orderby', 'order' ) ); ?>
+
+			<div id="sunshine-page--content">
+				<form id="sunshine-customer-list" method="get" action="<?php echo esc_url( admin_url( 'edit.php?post_type=sunshine-gallery&page=sunshine-customers' ) ); ?>">
+					<input type="hidden" name="post_type" value="sunshine-gallery" />
+					<input type="hidden" name="page" value="sunshine-customers" />
+					<input type="hidden" name="view" value="<?php echo esc_attr( $view ); ?>" />
+					<?php
+					if ( 'guests' === $view ) {
+						$customers_table = new SPC_Customers_Guests_Table();
+						$search_label    = __( 'Search Guests', 'sunshine-photo-cart' );
+					} else {
+						$customers_table = new SPC_Customers_Table();
+						$search_label    = __( 'Search Customers', 'sunshine-photo-cart' );
+					}
+					$customers_table->prepare_items();
+					$customers_table->views();
+					$customers_table->search_box( $search_label, 'sunshine-customers' );
+					$customers_table->display();
+					?>
+				</form>
+			</div>
+
+		</div>
 
 	</div>
+	<?php
+}
+
+/**
+ * Address of a guest's page on the Customers screen.
+ *
+ * @param string $email Guest's email.
+ * @return string
+ */
+function sunshine_admin_guest_url( $email ) {
+	return add_query_arg( 'guest', rawurlencode( strtolower( $email ) ), admin_url( 'edit.php?post_type=sunshine-gallery&page=sunshine-customers' ) );
+}
+
+/**
+ * A guest's page: everything saved under their email, laid out like a customer's page.
+ *
+ * @param string $email Guest's email.
+ */
+function sunshine_guest_page( $email ) {
+	$guest = sunshine_get_guest( $email );
+
+	// They made an account since: show that instead.
+	if ( ! $guest ) {
+		$user = get_user_by( 'email', $email );
+		if ( $user ) {
+			sunshine_customer_page( $user->ID );
+			return;
+		}
+	}
+
+	$list_url = admin_url( 'edit.php?post_type=sunshine-gallery&page=sunshine-customers&view=guests' );
+	?>
+	<h1>
+		<a href="<?php echo esc_url( $list_url ); ?>"><?php esc_html_e( 'Customers', 'sunshine-photo-cart' ); ?></a> > <?php echo esc_html( $guest ? $guest['email'] : $email ); ?>
+		<?php if ( $guest ) { ?>
+			<a href="mailto:<?php echo esc_attr( $guest['email'] ); ?>" class="button" style="float:right;"><?php esc_html_e( 'Send Email', 'sunshine-photo-cart' ); ?></a>
+			<a href="<?php echo esc_url( admin_url( 'edit-comments.php?email=' . rawurlencode( $guest['email'] ) ) ); ?>" class="button" style="float:right; margin-right: 10px;"><?php esc_html_e( 'View Comments', 'sunshine-photo-cart' ); ?></a>
+		<?php } ?>
+	</h1>
+
+	<?php
+	if ( ! $guest ) {
+		echo '<p>' . esc_html__( 'No guest found with this email.', 'sunshine-photo-cart' ) . '</p>';
+		return;
+	}
+	?>
+
+	<div id="sunshine-customer-page">
+		<?php
+		$tabs = array(
+			10 => 'galleries',
+			20 => 'orders',
+			30 => 'records',
+		);
+		$tabs = apply_filters( 'sunshine_guest_tabs', $tabs );
+		ksort( $tabs );
+		foreach ( $tabs as $tab ) {
+			// A section with nothing to show leaves out its box.
+			ob_start();
+			do_action( 'sunshine_guest_tab_' . $tab, $guest );
+			$content = trim( ob_get_clean() );
+			if ( '' !== $content ) {
+				echo '<div class="sunshine-customer-tab" id="sunshine-customer-tab-' . esc_attr( $tab ) . '">' . $content . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by each section.
+			}
+		}
+		?>
+	</div>
+	<?php
+}
+
+add_action( 'sunshine_guest_tab_galleries', 'sunshine_guest_tab_galleries' );
+/**
+ * Galleries the guest is tied to, and how.
+ *
+ * @param array $guest Guest from sunshine_get_guests().
+ */
+function sunshine_guest_tab_galleries( $guest ) {
+	$sources   = array(
+		'email'   => __( 'Gave email', 'sunshine-photo-cart' ),
+		'terms'   => __( 'Agreed to terms', 'sunshine-photo-cart' ),
+		'ordered' => __( 'Ordered', 'sunshine-photo-cart' ),
+	);
+	$galleries = $guest['galleries'];
+	krsort( $galleries );
+	?>
+	<h2 id="galleries"><?php esc_html_e( 'Galleries', 'sunshine-photo-cart' ); ?> (<?php echo esc_html( count( $galleries ) ); ?>)</h2>
+	<?php if ( $galleries ) { ?>
+		<table>
+			<?php
+			foreach ( $galleries as $gallery_id => $gallery_sources ) {
+				$gallery = sunshine_get_gallery( $gallery_id );
+				if ( ! $gallery || ! $gallery->get_id() ) {
+					continue;
+				}
+				$how = array();
+				foreach ( $gallery_sources as $source ) {
+					$how[] = $sources[ $source ];
+				}
+				?>
+				<tr>
+					<td><a href="<?php echo esc_url( admin_url( 'post.php?post=' . $gallery->get_id() . '&action=edit' ) ); ?>"><?php echo esc_html( $gallery->get_name() ); ?></a></td>
+					<td><?php echo esc_html( implode( ', ', $how ) ); ?></td>
+					<td><a href="<?php echo esc_url( $gallery->get_permalink() ); ?>" target="_blank"><?php esc_html_e( 'View', 'sunshine-photo-cart' ); ?></a></td>
+				</tr>
+			<?php } ?>
+		</table>
+	<?php } else { ?>
+		<p><?php esc_html_e( 'No galleries', 'sunshine-photo-cart' ); ?></p>
+	<?php } ?>
+	<?php
+}
+
+add_action( 'sunshine_guest_tab_orders', 'sunshine_guest_tab_orders' );
+/**
+ * The guest's orders, with totals from the paid ones.
+ *
+ * @param array $guest Guest from sunshine_get_guests().
+ */
+function sunshine_guest_tab_orders( $guest ) {
+	?>
+	<h2 id="orders"><?php esc_html_e( 'Orders', 'sunshine-photo-cart' ); ?> (<?php echo esc_html( count( $guest['order_ids'] ) ); ?>)</h2>
+
+	<?php if ( $guest['orders'] ) { ?>
+	<div id="sunshine-customer-order-stats">
+		<div class="sunshine-customer-order-stat">
+			<h3><?php esc_html_e( 'Total', 'sunshine-photo-cart' ); ?></h3>
+			<p><?php echo wp_kses_post( sunshine_price( $guest['spent'] ) ); ?></p>
+		</div>
+		<div class="sunshine-customer-order-stat">
+			<h3><?php esc_html_e( 'Avg Order', 'sunshine-photo-cart' ); ?></h3>
+			<p><?php echo wp_kses_post( sunshine_price( $guest['spent'] / $guest['orders'] ) ); ?></p>
+		</div>
+	</div>
+	<?php } ?>
+
+	<?php
+	sunshine_admin_orders_table( array_filter( array_map( 'sunshine_get_order', $guest['order_ids'] ) ) );
+}
+
+add_action( 'sunshine_guest_tab_records', 'sunshine_guest_tab_records' );
+/**
+ * Gallery terms agreements and screenshot attempts saved under the guest's email.
+ *
+ * @param array $guest Guest from sunshine_get_guests().
+ */
+function sunshine_guest_tab_records( $guest ) {
+	$terms_agreements = sunshine_get_gallery_terms_agreements( array( 'email' => $guest['email'] ) );
+	if ( $terms_agreements ) {
+		?>
+		<h2><?php esc_html_e( 'Gallery Terms Agreements', 'sunshine-photo-cart' ); ?></h2>
+		<?php echo wp_kses_post( sunshine_gallery_terms_agreements_table( $terms_agreements, true ) ); ?>
+		<?php
+	}
+
+	$protection_attempts = sunshine_get_protection_attempts(
+		array(
+			'email' => $guest['email'],
+			'limit' => 500,
+		)
+	);
+	if ( $protection_attempts ) {
+		?>
+		<h2><?php esc_html_e( 'Screenshot, Save and Print Attempts', 'sunshine-photo-cart' ); ?></h2>
+		<?php echo wp_kses_post( sunshine_protection_log_table( $protection_attempts, true ) ); ?>
+		<?php
+	}
+}
+
+/**
+ * The list of orders on a customer's or guest's page.
+ *
+ * @param SPC_Order[] $orders Orders, newest first.
+ */
+function sunshine_admin_orders_table( $orders ) {
+	if ( empty( $orders ) ) {
+		echo '<p>' . esc_html__( 'No orders', 'sunshine-photo-cart' ) . '</p>';
+		return;
+	}
+	?>
+	<table id="sunshine-orders-table">
+		<?php foreach ( $orders as $order ) { ?>
+		<tr>
+			<td><a href="<?php echo esc_url( admin_url( 'post.php?action=edit&post=' . $order->get_id() ) ); ?>"><?php echo esc_html( $order->get_name() ); ?></a></td>
+			<td><?php echo esc_html( $order->get_date() ); ?></td>
+			<td><?php echo esc_html( $order->get_status_name() ); ?></td>
+			<td><?php echo wp_kses_post( $order->get_total_formatted() ); ?></td>
+		</tr>
+		<?php } ?>
+	</table>
 	<?php
 }
 
@@ -169,24 +384,7 @@ function sunshine_customer_tab_orders( $customer ) {
 	<?php } ?>
 
 	<?php
-	$orders = $customer->get_orders();
-	if ( ! empty( $orders ) ) {
-		?>
-	<table id="sunshine-orders-table">
-		<?php foreach ( $orders as $order ) { ?>
-		<tr>
-			<td><a href="<?php echo esc_url( admin_url( 'post.php?action=edit&post=' . $order->get_id() ) ); ?>"><?php echo esc_html( $order->get_name() ); ?></a></td>
-			<td><?php echo esc_html( $order->get_date() ); ?></td>
-			<td><?php echo esc_html( $order->get_status_name() ); ?></td>
-			<td><?php echo wp_kses_post( $order->get_total_formatted() ); ?></td>
-		</tr>
-		<?php } ?>
-	</table>
-	<?php } else { ?>
-		<p><?php esc_html_e( 'No orders', 'sunshine-photo-cart' ); ?></p>
-	<?php } ?>
-
-	<?php
+	sunshine_admin_orders_table( $customer->get_orders() );
 }
 
 add_action( 'sunshine_customer_tab_favorites', 'sunshine_customer_tab_favorites' );
