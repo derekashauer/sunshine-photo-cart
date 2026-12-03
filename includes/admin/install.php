@@ -482,27 +482,38 @@ function sunshine_base_install() {
 		SPC()->log( 'Creating default upload directory' );
 	}
 
-	// Enable all emails and set default for them, leaving any already saved alone. Emails that
-	// start off stay off until the store owner turns them on.
-	$emails = SPC()->emails->get_emails();
-	foreach ( $emails as $id => $email ) {
-		if ( ! array_key_exists( 'email_' . $id . '_active', $options ) && $email->is_active_by_default() ) {
-			$options[ 'email_' . $id . '_active' ] = true;
-		}
-		if ( $email->allows_custom_recipients() && ! array_key_exists( 'email_' . $id . '_recipients', $options ) ) {
-			$options[ 'email_' . $id . '_recipients' ] = get_bloginfo( 'admin_email' );
-		}
-	}
-
 	SPC()->log( 'Setting default options' );
 	foreach ( $options as $key => $value ) {
 		update_option( 'sunshine_' . $key, $value, false );
 	}
 
+	sunshine_install_email_defaults();
+
 	sunshine_create_htaccess( true );
 
 	flush_rewrite_rules();
 
+}
+
+/**
+ * Turn on emails and set their default recipients, leaving any already saved alone. Emails that
+ * start off stay off until the store owner turns them on.
+ *
+ * @param array|null $ids Only these emails (an update naming the emails it adds), or every
+ *                        email when null (a new install).
+ */
+function sunshine_install_email_defaults( $ids = null ) {
+	foreach ( SPC()->emails->get_emails() as $id => $email ) {
+		if ( null !== $ids && ! in_array( $id, $ids, true ) ) {
+			continue;
+		}
+		if ( $email->is_active_by_default() && false === get_option( 'sunshine_email_' . $id . '_active' ) ) {
+			update_option( 'sunshine_email_' . $id . '_active', true, false );
+		}
+		if ( $email->allows_custom_recipients() && false === get_option( 'sunshine_email_' . $id . '_recipients' ) ) {
+			update_option( 'sunshine_email_' . $id . '_recipients', get_bloginfo( 'admin_email' ), false );
+		}
+	}
 }
 
 /**
