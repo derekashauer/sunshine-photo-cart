@@ -9,6 +9,8 @@ class SPC_Email_Gallery_Reopened extends SPC_Email {
 		$this->description = __( 'Email sent to a customer with a private link that reopens an expired gallery for them', 'sunshine-photo-cart' );
 		/* translators: %s is the gallery name */
 		$this->subject = sprintf( __( '%s is open for you again', 'sunshine-photo-cart' ), '[gallery_name]' );
+		/* translators: [gallery_name] is a template tag replaced with the gallery's name. Keep it as is. */
+		$this->default_message = __( 'Good news! [gallery_name] has been reopened just for you, so you can take another look and order any photos you\'d like.', 'sunshine-photo-cart' );
 
 		$this->add_search_replace(
 			array(

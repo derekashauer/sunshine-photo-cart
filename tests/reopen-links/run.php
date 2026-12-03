@@ -11,6 +11,8 @@
  * - Only someone who can edit the gallery can make or cancel links, and only for an expired gallery.
  * - A link sent by email saves who it was for, and the customer too when the address has an account.
  *   The Gallery Reopened email is turned off during that check, so no mail is sent.
+ * - The Gallery Reopened email has a default message until one is saved, with the gallery name filled in.
+ *   Mail is caught before it leaves, so nothing is sent.
  *
  * The gallery pages and admin requests are real requests to this site, as a logged-out visitor.
  *
@@ -423,6 +425,54 @@ $page = spc_reopen_visit(
 	)
 );
 spc_reopen_check( 'a customer cannot make a link', array() === spc_reopen_links( $ceremony ) && false !== strpos( $page['body'], '"success":false' ), $page['body'] );
+
+WP_CLI::log( 'The Gallery Reopened email' );
+// Mail is caught here before it leaves, so nothing is sent.
+$GLOBALS['spc_reopen_mail'] = array();
+add_filter(
+	'pre_wp_mail',
+	function ( $mail_return, $atts ) {
+		$GLOBALS['spc_reopen_mail'][] = $atts;
+		return true;
+	},
+	PHP_INT_MAX,
+	2
+);
+$message_option = 'sunshine_email_gallery-reopened_message';
+$message_was    = get_option( $message_option, null );
+$reopen_email   = SPC()->emails->get_email_by_id( 'gallery-reopened' );
+$test_link      = array(
+	'token' => 'spcreopentesttoken',
+	'end'   => time() + DAY_IN_SECONDS,
+);
+
+delete_option( $message_option );
+$fields = $reopen_email->default_options( array() );
+spc_reopen_check( 'never saved: the settings box shows the default message', 'Good news! [gallery_name] has been reopened just for you, so you can take another look and order any photos you\'d like.' === $fields['1300']['default'] );
+$reopen_email->trigger( sunshine_get_gallery( $ceremony ), $test_link, 'spc-reopen-test@example.com' );
+$sent = end( $GLOBALS['spc_reopen_mail'] );
+spc_reopen_check( 'never saved: the email has the default message with the real gallery name', false !== strpos( $sent['message'], 'Good news! SPC Reopen Test Ceremony has been reopened just for you' ) );
+spc_reopen_check( 'the email still has the end date line and the link', false !== strpos( $sent['message'], 'Use this link each time you visit.' ) && false !== strpos( $sent['message'], '?sunshine_reopen=spcreopentesttoken' ) );
+
+update_option( $message_option, 'Your photos from [gallery_name] are back for a short time.' );
+$reopen_email->trigger( sunshine_get_gallery( $ceremony ), $test_link, 'spc-reopen-test@example.com' );
+$sent = end( $GLOBALS['spc_reopen_mail'] );
+spc_reopen_check( 'a saved message is used in place of the default', false !== strpos( $sent['message'], 'Your photos from SPC Reopen Test Ceremony are back for a short time.' ) && false === strpos( $sent['message'], 'Good news!' ) );
+
+if ( null === $message_was ) {
+	delete_option( $message_option );
+} else {
+	update_option( $message_option, $message_was );
+}
+
+$with_default = array();
+foreach ( SPC()->emails->get_emails() as $email_id => $other_email ) {
+	$other_fields = $other_email->default_options( array() );
+	if ( '' !== $other_fields['1300']['default'] ) {
+		$with_default[] = $email_id;
+	}
+}
+spc_reopen_check( 'no other email has a default message', array( 'gallery-reopened' ) === $with_default, implode( ', ', $with_default ) );
 
 // Clean up.
 wp_set_current_user( $admin->ID );

@@ -21,6 +21,7 @@ class SPC_Email {
 	protected $search_replace = array();
 	protected $reply_to;
 	protected $sent = false; // Did the last send() reach wp_mail() for every recipient.
+	protected $default_message = ''; // Used while the Message setting is empty.
 
 	public function __construct() {
 
@@ -78,9 +79,10 @@ class SPC_Email {
 			'placeholder' => $this->subject,
 		);
 		$fields['1300'] = array(
-			'name' => __( 'Message', 'sunshine-photo-cart' ),
-			'id'   => 'email_' . $this->id . '_message',
-			'type' => 'wysiwyg',
+			'name'    => __( 'Message', 'sunshine-photo-cart' ),
+			'id'      => 'email_' . $this->id . '_message',
+			'type'    => 'wysiwyg',
+			'default' => $this->default_message,
 			// 'description' => __( 'Added message to be included within the email template', 'sunshine-photo-cart' ),
 		);
 		return $fields;
@@ -94,8 +96,18 @@ class SPC_Email {
 		return $this->description;
 	}
 
+	/**
+	 * The Message setting, or the email's default message while that setting is empty. The
+	 * settings screen shows the default in an empty box too, so the email matches what's shown.
+	 *
+	 * @return string
+	 */
 	public function get_message() {
-		return SPC()->get_option( 'email_' . $this->id . '_message' );
+		$message = SPC()->get_option( 'email_' . $this->id . '_message' );
+		if ( empty( $message ) ) {
+			$message = $this->default_message;
+		}
+		return $message;
 	}
 
 	public function is_active() {
