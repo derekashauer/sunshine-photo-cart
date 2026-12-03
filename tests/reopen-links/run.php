@@ -139,6 +139,10 @@ $ceremony   = spc_reopen_make( 'SPC Reopen Test Ceremony', $wedding, $past );
 $locked     = spc_reopen_make( 'SPC Reopen Test Locked', 0, $past );
 $locked_sub = spc_reopen_make( 'SPC Reopen Test Locked Sub', $locked, $past );
 $open       = spc_reopen_make( 'SPC Reopen Test Open', 0, $future );
+$terms      = spc_reopen_make( 'SPC Reopen Test Terms', 0, $past );
+$terms_sub  = spc_reopen_make( 'SPC Reopen Test Terms Sub', $terms, $past );
+update_post_meta( $terms, 'terms', 'required' );
+update_post_meta( $terms_sub, 'terms', 'not_required' );
 update_post_meta( $locked, 'status', 'password' );
 update_post_meta( $locked, 'password', 'spc-reopen-secret' );
 
@@ -190,6 +194,27 @@ $page = spc_reopen_visit(
 );
 $page = spc_reopen_visit( get_permalink( $locked_sub ), $guest );
 spc_reopen_check( 'after the password, the reopened sub-gallery is open', ! spc_reopen_shows_expired( $page ) && false === strpos( $page['body'], 'sunshine_gallery_password' ) );
+
+$terms_link = sunshine_get_gallery( $terms_sub )->add_reopen_link( 3 );
+$guest      = array();
+spc_reopen_visit( add_query_arg( 'sunshine_reopen', $terms_link['token'], get_permalink( $terms_sub ) ), $guest );
+$page = spc_reopen_visit( get_permalink( $terms_sub ), $guest );
+spc_reopen_check( 'under an expired gallery with terms, the visitor is asked to agree', ! spc_reopen_shows_expired( $page ) && false !== strpos( $page['body'], 'sunshine_gallery_terms_version' ) );
+preg_match( '/name="sunshine_gallery_access" value="([^"]+)"/', $page['body'], $nonce );
+spc_reopen_visit(
+	get_permalink( $terms_sub ),
+	$guest,
+	array(
+		'sunshine_gallery_access'        => isset( $nonce[1] ) ? $nonce[1] : '',
+		'sunshine_gallery_id'            => $terms,
+		'sunshine_gallery_terms'         => '1',
+		'sunshine_gallery_terms_version' => sunshine_get_gallery_terms_version(),
+		'sunshine_gallery_email'         => 'spc-reopen-terms@example.com',
+		'redirect_to'                    => get_permalink( $terms_sub ),
+	)
+);
+$page = spc_reopen_visit( get_permalink( $terms_sub ), $guest );
+spc_reopen_check( 'after agreeing, the reopened sub-gallery is open', ! spc_reopen_shows_expired( $page ) && false === strpos( $page['body'], 'sunshine_gallery_terms_version' ) );
 
 WP_CLI::log( 'Links that no longer work' );
 sunshine_get_gallery( $wedding )->cancel_reopen_link( $link['token'] );
