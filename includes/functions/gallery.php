@@ -430,8 +430,8 @@ function sunshine_get_gallery_descendant_ids( $gallery_id, $status = 'publish' )
 
 /**
  * Who has paid for an order from a gallery. An order from a gallery below it counts too. Only
- * paid orders count: never pending (unpaid), failed, cancelled, refunded or trashed ones, and
- * never test orders.
+ * orders that count as sales count: paid ones, and refunded ones where some money was kept.
+ * Never pending (unpaid), failed, cancelled, fully refunded or trashed ones, and never test orders.
  *
  * @param int $gallery_id Gallery ID.
  * @return array 'emails' (lowercase) and 'user_ids' of the buyers, and 'orders': order ID =>
@@ -483,7 +483,11 @@ function sunshine_get_gallery_buyers( $gallery_id ) {
 			continue;
 		}
 		$status = get_the_terms( $order_id, 'sunshine-order-status' );
-		if ( empty( $status ) || is_wp_error( $status ) || ! sunshine_order_is_paid( $status[0]->slug ) ) {
+		if ( empty( $status ) || is_wp_error( $status ) ) {
+			continue;
+		}
+		// Paid orders, and refunded ones where some money was kept.
+		if ( ! sunshine_order_is_paid( $status[0]->slug ) && ! sunshine_get_order( $order_id )->counts_in_sales() ) {
 			continue;
 		}
 		// Test orders aren't real sales.
@@ -853,10 +857,9 @@ function sunshine_gallery_terms_ask_email() {
  */
 function sunshine_get_known_visitor_email() {
 	if ( is_user_logged_in() ) {
-		return wp_get_current_user()->user_email;
+		return sunshine_normalize_email( wp_get_current_user()->user_email );
 	}
-	$email = SPC()->session->get( 'email' );
-	return is_email( $email ) ? $email : '';
+	return sunshine_normalize_email( SPC()->session->get( 'email' ) );
 }
 
 /**
@@ -987,6 +990,7 @@ function sunshine_record_gallery_terms_agreement( $gallery, $email = '' ) {
 	);
 
 	$user_id = get_current_user_id();
+	$email   = sunshine_normalize_email( $email );
 	if ( empty( $email ) ) {
 		$email = sunshine_get_known_visitor_email();
 	}

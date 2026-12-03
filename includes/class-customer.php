@@ -742,14 +742,14 @@ class SPC_Customer extends WP_User {
 		);
 		$query = new WP_Query( $args );
 
-		// Only paid orders count, in the number and in what the customer has spent; a pending,
-		// cancelled or refunded one was never paid for.
+		// Orders that count as sales count here too: paid ones, and refunded ones with some money
+		// kept. A pending, cancelled or fully refunded order never does.
 		$order_count  = 0;
 		$order_totals = 0;
 		while ( $query->have_posts() ) :
 			$query->the_post();
 			$order = new SPC_Order( get_the_ID() );
-			if ( $order->is_paid() ) {
+			if ( $order->counts_in_sales() ) {
 				++$order_count;
 				$order_totals += $order->get_total_minus_refunds();
 			}

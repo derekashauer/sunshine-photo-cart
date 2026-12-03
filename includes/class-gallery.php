@@ -913,16 +913,27 @@ class SPC_Gallery extends Sunshine_Data {
 		return $this->get_meta_value( 'emails' );
 	}
 
+	/**
+	 * Add an email to the gallery's list, lowercase, once per person.
+	 *
+	 * @param string $email Email address.
+	 * @return bool True when it was added, false when it's not an email or is already on the list.
+	 */
 	public function add_email( $email ) {
-		if ( ! is_email( $email ) ) {
-			return;
+		$email = sunshine_normalize_email( $email );
+		if ( ! $email ) {
+			return false;
 		}
 		$emails = $this->get_emails();
 		if ( empty( $emails ) || ! is_array( $emails ) ) {
 			$emails = array();
 		}
+		if ( in_array( $email, array_map( 'sunshine_normalize_email', $emails ), true ) ) {
+			return false;
+		}
 		$emails[] = $email;
 		$this->update_meta_value( 'emails', $emails );
+		return true;
 	}
 
 	/**
