@@ -429,11 +429,13 @@ function sunshine_get_gallery_descendant_ids( $gallery_id, $status = 'publish' )
 }
 
 /**
- * Who has ordered from a gallery. An order from a gallery below it counts too. Failed,
- * cancelled, refunded and trashed orders don't count.
+ * Who has paid for an order from a gallery. An order from a gallery below it counts too. Only
+ * paid orders count: never pending (unpaid), failed, cancelled, refunded or trashed ones.
  *
  * @param int $gallery_id Gallery ID.
- * @return array 'emails' (lowercase) and 'user_ids' of the buyers.
+ * @return array 'emails' (lowercase) and 'user_ids' of the buyers, and 'orders': order ID =>
+ *               'email', 'user_id' and 'total', the amount of that order's lines from these
+ *               galleries (before tax and shipping, after discounts, as saved on the order).
  */
 function sunshine_get_gallery_buyers( $gallery_id ) {
 	global $wpdb;
@@ -441,24 +443,46 @@ function sunshine_get_gallery_buyers( $gallery_id ) {
 	$buyers      = array(
 		'emails'   => array(),
 		'user_ids' => array(),
+		'orders'   => array(),
 	);
 	$gallery_ids = array_merge( array( (int) $gallery_id ), array_map( 'intval', sunshine_get_gallery_descendant_ids( $gallery_id, 'any' ) ) );
 
 	$placeholders = implode( ',', array_fill( 0, count( $gallery_ids ), '%d' ) );
-	$order_ids    = $wpdb->get_col(
+	$lines        = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT DISTINCT order_id FROM {$wpdb->prefix}sunshine_order_items WHERE gallery_id IN ($placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			"SELECT oi.order_item_id, oi.order_id, m.meta_value AS line_totals FROM {$wpdb->prefix}sunshine_order_items oi LEFT JOIN {$wpdb->prefix}sunshine_order_itemmeta m ON m.order_item_id = oi.order_item_id AND m.meta_key = 'line_totals' WHERE oi.gallery_id IN ($placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			$gallery_ids
 		)
 	);
 
-	foreach ( $order_ids as $order_id ) {
+	// Each line's total as saved on the order. Orders from before line totals were saved work
+	// it out from the full order line.
+	$totals    = array();
+	$old_lines = array();
+	foreach ( $lines as $line ) {
+		$saved = maybe_unserialize( $line->line_totals );
+		if ( is_array( $saved ) && isset( $saved['total'] ) ) {
+			$line_total = (float) $saved['total'];
+		} else {
+			if ( ! isset( $old_lines[ $line->order_id ] ) ) {
+				$old_lines[ $line->order_id ] = array();
+				foreach ( sunshine_get_order( $line->order_id )->get_items() as $item ) {
+					$old_lines[ $line->order_id ][ (int) $item->get_id() ] = (float) $item->get_total();
+				}
+			}
+			$line_total = isset( $old_lines[ $line->order_id ][ (int) $line->order_item_id ] ) ? $old_lines[ $line->order_id ][ (int) $line->order_item_id ] : 0;
+		}
+		$order_id            = (int) $line->order_id;
+		$totals[ $order_id ] = ( isset( $totals[ $order_id ] ) ? $totals[ $order_id ] : 0 ) + $line_total;
+	}
+
+	foreach ( $totals as $order_id => $total ) {
 		// Trashed orders keep their items until the trash is emptied.
 		if ( 'sunshine-order' !== get_post_type( $order_id ) || 'trash' === get_post_status( $order_id ) ) {
 			continue;
 		}
 		$status = get_the_terms( $order_id, 'sunshine-order-status' );
-		if ( ! empty( $status ) && ! is_wp_error( $status ) && in_array( $status[0]->slug, array( 'failed', 'cancelled', 'refunded' ), true ) ) {
+		if ( empty( $status ) || is_wp_error( $status ) || ! sunshine_order_is_paid( $status[0]->slug ) ) {
 			continue;
 		}
 		$email_address = strtolower( trim( (string) get_post_meta( $order_id, 'email', true ) ) );
@@ -469,6 +493,12 @@ function sunshine_get_gallery_buyers( $gallery_id ) {
 		if ( $user_id ) {
 			$buyers['user_ids'][ $user_id ] = $user_id;
 		}
+
+		$buyers['orders'][ $order_id ] = array(
+			'email'   => $email_address,
+			'user_id' => $user_id,
+			'total'   => sunshine_round_amount( $total ),
+		);
 	}
 
 	$buyers['emails']   = array_values( $buyers['emails'] );
