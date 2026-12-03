@@ -721,15 +721,20 @@ a.view-products:before { content: "\f137"; font-family: "SunshineIcons"; display
 #sunshine-dashboard-widget-recent h3 { font-weight: bold; font-size: 12px; text-transform: uppercase; }
 table#sunshine-orders-table,
 /* Plain lists. Tables with WordPress's own widefat style keep its padding. */
-.sunshine-customer-tab table:not(.widefat) { width: 100%; border-collapse: collapse; }
+.sunshine-customer-tab table:not(.widefat),
+.sunshine-gallery-reopen-links { width: 100%; border-collapse: collapse; }
 #sunshine-orders-table td,
+.sunshine-gallery-reopen-links td,
 .sunshine-customer-tab table:not(.widefat) td { padding: 4px 10px 4px 0; border-top: 1px solid #dfdfdf; }
 /* No line above the first row: the heading above already has one. A row under a <thead> keeps it. */
 #sunshine-orders-table > tbody:first-child > tr:first-child > td,
 .sunshine-customer-tab table:not(.widefat) > tbody:first-child > tr:first-child > td { border-top: none; }
 #sunshine-orders-table td:last-child,
+.sunshine-gallery-reopen-links td:last-child,
 .sunshine-customer-tab table:not(.widefat) td:last-child { padding-right: 0; text-align: right; }
+.sunshine-gallery-reopen-links th,
 .sunshine-customer-tab table:not(.widefat) th { text-align: left; padding: 4px 10px 4px 0; }
+.sunshine-gallery-reopen-links th:last-child,
 .sunshine-customer-tab table:not(.widefat) th:last-child { padding-right: 0; text-align: right; }
 
 #sunshine-dashboard-setup .inside,
@@ -1128,3 +1133,24 @@ a.sunshine-install--continue { text-decoration: none; border: 1px solid #CCC; bo
 .sunshine-segmented button[aria-pressed="true"],
 .wp-core-ui .sunshine-segmented .button.is-active,
 .wp-core-ui .sunshine-segmented .button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 2px rgba(35, 45, 57, .1); color: var(--accent); font-weight: 600; }
+
+/* Reopen links */
+.sunshine-gallery-reopen-links { margin-top: 12px; max-width: 640px; }
+.sunshine-gallery-reopen-links th { font-weight: 600; }
+.sunshine-gallery-reopen-links td { padding-top: 8px; padding-bottom: 8px; vertical-align: top; }
+.sunshine-gallery-reopen-links .description { display: block; font-size: 12px; }
+.sunshine-gallery-reopen-links-until { white-space: nowrap; }
+.sunshine-gallery-reopen-links-actions { white-space: nowrap; }
+.sunshine-gallery-reopen-links-actions .button-link { margin-left: 12px; font-size: 13px; text-decoration: none; vertical-align: middle; }
+.sunshine-gallery-reopen-copy .dashicons,
+.wp-core-ui .sunshine-gallery-reopen-copy.button .dashicons { font-size: 16px; width: 16px; height: 16px; line-height: 16px; vertical-align: middle; }
+.sunshine-gallery-reopen-copy.button { display: inline-flex; align-items: center; gap: 4px; }
+.sunshine-gallery-reopen-copy.is-copied,
+.sunshine-gallery-reopen-copy.is-copied .dashicons { color: #00a32a; }
+.sunshine-gallery-reopen-copy-field { display: flex; margin: 12px 0; }
+.sunshine-gallery-reopen-copy-field input { flex: 1; min-width: 0; margin: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.sunshine-gallery-reopen-copy-field .button { margin: 0 0 0 -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; white-space: nowrap; }
+.sunshine-gallery-reopen-send { margin: 0 0 1em; }
+.sunshine-gallery-reopen-send legend { margin-bottom: 4px; }
+.sunshine-gallery-reopen-send label { margin-right: 16px; }
+.sunshine-gallery-reopen .spinner { float: none; vertical-align: middle; }

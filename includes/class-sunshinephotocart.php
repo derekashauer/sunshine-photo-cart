@@ -133,6 +133,7 @@ final class Sunshine_Photo_Cart {
 		include_once SUNSHINE_PHOTO_CART_PATH . 'includes/class-email.php';
 		include_once SUNSHINE_PHOTO_CART_PATH . 'includes/emails/class-email-signup.php';
 		include_once SUNSHINE_PHOTO_CART_PATH . 'includes/emails/class-email-reset-password.php';
+		include_once SUNSHINE_PHOTO_CART_PATH . 'includes/emails/class-email-gallery-reopened.php';
 		include_once SUNSHINE_PHOTO_CART_PATH . 'includes/emails/class-email-customer-receipt.php';
 		include_once SUNSHINE_PHOTO_CART_PATH . 'includes/emails/class-email-admin-receipt.php';
 		include_once SUNSHINE_PHOTO_CART_PATH . 'includes/emails/class-email-admin-payment-problem.php';

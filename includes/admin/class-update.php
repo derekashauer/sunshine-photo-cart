@@ -151,6 +151,10 @@ class SPC_Update {
 
 		sunshine_set_roles();
 
+		// Emails added in an update start on for existing stores. Only the ones named here, so
+		// add-on emails a store never set up don't turn on by themselves.
+		sunshine_install_email_defaults( array( 'gallery-reopened' ) );
+
 		// Ensure the lab-file signing secret exists (autoloaded) before any
 		// signed URL is minted, so first use never races to create it.
 		if ( function_exists( 'sunshine_get_file_signing_secret' ) ) {

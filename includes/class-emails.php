@@ -22,6 +22,7 @@ class SPC_Emails {
 			'SPC_Email_Signup',
 			'SPC_Email_Admin_Signup',
 			'SPC_Email_Reset_Password',
+			'SPC_Email_Gallery_Reopened',
 		);
 
 		$methods_to_load = apply_filters( 'sunshine_emails', $methods_to_load );
