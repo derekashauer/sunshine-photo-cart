@@ -258,11 +258,19 @@ class SPC_Update {
 			OBJECT_K
 		); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders built from the paid statuses.
 
+		// Write only the counts that change: most stores have few unpaid orders, so this stays
+		// quick even with thousands of customers.
 		$meta_key = SPC()->prefix . 'order_count';
-		$user_ids = array_unique( array_merge( array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key = %s", $meta_key ) ) ), array_map( 'intval', array_keys( $counts ) ) ) );
+		$saved    = $wpdb->get_results( $wpdb->prepare( "SELECT user_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = %s", $meta_key ), OBJECT_K );
+		$user_ids = array_unique( array_merge( array_map( 'intval', array_keys( $saved ) ), array_map( 'intval', array_keys( $counts ) ) ) );
 		foreach ( $user_ids as $user_id ) {
-			if ( $user_id > 0 ) {
-				update_user_meta( $user_id, $meta_key, isset( $counts[ $user_id ] ) ? (int) $counts[ $user_id ]->paid_orders : 0 );
+			if ( $user_id <= 0 ) {
+				continue;
+			}
+			$paid_orders = isset( $counts[ $user_id ] ) ? (int) $counts[ $user_id ]->paid_orders : 0;
+			$old_count   = isset( $saved[ $user_id ] ) ? (int) $saved[ $user_id ]->meta_value : 0;
+			if ( $paid_orders !== $old_count ) {
+				update_user_meta( $user_id, $meta_key, $paid_orders );
 			}
 		}
 	}
