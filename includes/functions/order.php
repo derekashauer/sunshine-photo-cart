@@ -383,10 +383,6 @@ function sunshine_order_status_recalculate_customer( $new_status, $order, $old_s
 	if ( sunshine_order_is_paid( $new_status ) === sunshine_order_is_paid( $old_status ) ) {
 		return;
 	}
-	// During checkout the order is finished right after, and that recounts the customer.
-	if ( ! $order->get_meta_value( 'order_created_done' ) ) {
-		return;
-	}
 	$customer = $order->get_customer();
 	if ( $customer ) {
 		$customer->recalculate_stats();
