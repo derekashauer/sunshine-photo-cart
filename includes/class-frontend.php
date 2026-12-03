@@ -1242,7 +1242,7 @@ class SPC_Frontend {
 		$terms_required = ! empty( $gallery ) && $gallery->terms_required();
 		$terms_email    = '';
 		if ( $terms_required ) {
-			if ( 'publish' !== $gallery->get_data_value( 'post_status' ) || ! $gallery->can_view() || $gallery->is_expired() || ( 'account' === $gallery->get_access_type() && ! is_user_logged_in() ) ) {
+			if ( 'publish' !== $gallery->get_data_value( 'post_status' ) || ! $gallery->can_view() || ( $gallery->is_expired() && ! $gallery->has_reopened_sub_gallery() ) || ( 'account' === $gallery->get_access_type() && ! is_user_logged_in() ) ) {
 				SPC()->notices->add( __( 'Invalid gallery', 'sunshine-photo-cart' ), 'error' );
 				return;
 			}

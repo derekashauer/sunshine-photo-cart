@@ -168,12 +168,17 @@ jQuery( document ).ready(function($) {
 		modal.find( '.sunshine-gallery-reopen-result' ).hide();
 
 		// The gallery's allowed customers, if it is private.
+		// Built fresh each time, since Safari shows an empty group even when it's hidden.
 		var users = opener.data( 'users' ) || [];
-		var group = form.find( '.sunshine-gallery-reopen-users' ).empty();
-		$.each( users, function( i, user ) {
-			group.append( $( '<option>' ).val( 'user:' + user.id ).text( user.label ) );
-		});
-		group.toggle( users.length > 0 );
+		var send_to = form.find( 'select[name="send_to"]' );
+		send_to.find( 'optgroup' ).remove();
+		if ( users.length ) {
+			var group = $( '<optgroup>' ).attr( 'label', send_to.data( 'users-label' ) );
+			$.each( users, function( i, user ) {
+				group.append( $( '<option>' ).val( 'user:' + user.id ).text( user.label ) );
+			});
+			send_to.find( 'option[value="email"]' ).before( group );
+		}
 
 		var title = $( '<div>' ).text( opener.data( 'name' ) ).html();
 		tb_show( title, '#TB_inline?width=480&height=380&inlineId=sunshine-gallery-reopen-modal' );

@@ -83,7 +83,8 @@ function sunshine_show_page_content() {
  * @return bool True when a screen was shown.
  */
 function sunshine_display_locked_gallery( $gallery, $redirect_to ) {
-	if ( $gallery->is_expired() ) {
+	// Visitors on their way to a sub-gallery they reopened get the other screens, like the password form.
+	if ( $gallery->is_expired() && ! $gallery->has_reopened_sub_gallery() ) {
 		sunshine_get_template( 'gallery/expired', array( 'gallery' => $gallery ) );
 		return true;
 	}

@@ -734,14 +734,8 @@ class SPC_Gallery extends Sunshine_Data {
 	 * @return int|false Unix time the link ends, or false.
 	 */
 	public function get_reopen_end_date() {
-		if ( empty( SPC()->session ) ) {
-			return false;
-		}
-		$reopened = SPC()->session->get( 'reopened_galleries' );
-		if ( empty( $reopened ) || ! is_array( $reopened ) ) {
-			return false;
-		}
-		$gallery_ids = array_merge( array( $this->get_id() ), get_ancestors( $this->get_id(), 'sunshine-gallery', 'post_type' ) );
+		$reopened    = $this->get_visitor_reopened_galleries();
+		$gallery_ids = $reopened ? array_merge( array( $this->get_id() ), get_ancestors( $this->get_id(), 'sunshine-gallery', 'post_type' ) ) : array();
 		foreach ( $gallery_ids as $gallery_id ) {
 			if ( empty( $reopened[ $gallery_id ] ) ) {
 				continue;
@@ -753,6 +747,39 @@ class SPC_Gallery extends Sunshine_Data {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Did the current visitor open a working reopen link for a gallery inside this one. Then this
+	 * gallery's expiration doesn't stand in their way on the way to it, though its own page stays
+	 * expired and its other rules, like a password or terms, still apply.
+	 *
+	 * @return bool
+	 */
+	public function has_reopened_sub_gallery() {
+		foreach ( $this->get_visitor_reopened_galleries() as $gallery_id => $token ) {
+			if ( (int) $gallery_id === (int) $this->get_id() || ! in_array( (int) $this->get_id(), array_map( 'intval', get_ancestors( $gallery_id, 'sunshine-gallery', 'post_type' ) ), true ) ) {
+				continue;
+			}
+			$gallery = sunshine_get_gallery( $gallery_id );
+			if ( $gallery && $gallery->get_reopen_link( (string) $token ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * The galleries the current visitor opened reopen links for, from their session.
+	 *
+	 * @return array Token keyed by gallery ID. Empty with no session, like in cron and emails.
+	 */
+	protected function get_visitor_reopened_galleries() {
+		if ( empty( SPC()->session ) ) {
+			return array();
+		}
+		$reopened = SPC()->session->get( 'reopened_galleries' );
+		return is_array( $reopened ) ? $reopened : array();
 	}
 
 	public function allow_comments() {

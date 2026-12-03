@@ -2575,6 +2575,7 @@ function sunshine_gallery_reopen_open_link( $gallery, $label, $classes = '' ) {
 	if ( 'private' === $gallery->get_status() ) {
 		$user_ids = $gallery->get_private_users();
 		if ( ! empty( $user_ids ) && is_array( $user_ids ) ) {
+			cache_users( array_map( 'absint', $user_ids ) );
 			foreach ( $user_ids as $user_id ) {
 				$user = get_userdata( $user_id );
 				if ( $user && is_email( $user->user_email ) ) {
@@ -2681,15 +2682,16 @@ function sunshine_gallery_reopen_modal() {
 						<option value="custom"><?php esc_html_e( 'Custom', 'sunshine-photo-cart' ); ?></option>
 					</select>
 					<span class="sunshine-gallery-reopen-custom-days" style="display: none;">
-						<input type="number" name="custom_days" min="1" max="365" value="7" class="small-text" aria-label="<?php esc_attr_e( 'Number of days', 'sunshine-photo-cart' ); ?>" />
-						<?php esc_html_e( 'days', 'sunshine-photo-cart' ); ?>
+						<?php
+						/* translators: %s is a box to type the number of days in */
+						printf( esc_html__( '%s days', 'sunshine-photo-cart' ), '<input type="number" name="custom_days" min="1" max="365" value="7" class="small-text" aria-label="' . esc_attr__( 'Number of days', 'sunshine-photo-cart' ) . '" />' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The input is built here from escaped parts.
+						?>
 					</span>
 				</p>
 				<p>
 					<label for="sunshine-gallery-reopen-send-to"><strong><?php esc_html_e( 'Email the link to', 'sunshine-photo-cart' ); ?></strong></label><br />
-					<select id="sunshine-gallery-reopen-send-to" name="send_to">
+					<select id="sunshine-gallery-reopen-send-to" name="send_to" data-users-label="<?php esc_attr_e( 'Allowed customers', 'sunshine-photo-cart' ); ?>">
 						<option value=""><?php esc_html_e( "Don't email it, I'll copy the link", 'sunshine-photo-cart' ); ?></option>
-						<optgroup class="sunshine-gallery-reopen-users" label="<?php esc_attr_e( 'Allowed customers', 'sunshine-photo-cart' ); ?>"></optgroup>
 						<option value="email"><?php esc_html_e( 'Someone else', 'sunshine-photo-cart' ); ?></option>
 					</select>
 				</p>
