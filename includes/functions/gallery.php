@@ -433,7 +433,9 @@ function sunshine_get_gallery_descendant_ids( $gallery_id, $status = 'publish' )
  * cancelled, refunded and trashed orders don't count.
  *
  * @param int $gallery_id Gallery ID.
- * @return array 'emails' (lowercase) and 'user_ids' of the buyers.
+ * @return array 'emails' (lowercase) and 'user_ids' of the buyers, and 'orders': order ID =>
+ *               'email', 'user_id' and 'total', the amount of that order's lines from these
+ *               galleries (before tax and shipping, after discounts, as on the order).
  */
 function sunshine_get_gallery_buyers( $gallery_id ) {
 	global $wpdb;
@@ -441,6 +443,7 @@ function sunshine_get_gallery_buyers( $gallery_id ) {
 	$buyers      = array(
 		'emails'   => array(),
 		'user_ids' => array(),
+		'orders'   => array(),
 	);
 	$gallery_ids = array_merge( array( (int) $gallery_id ), array_map( 'intval', sunshine_get_gallery_descendant_ids( $gallery_id, 'any' ) ) );
 
@@ -469,6 +472,18 @@ function sunshine_get_gallery_buyers( $gallery_id ) {
 		if ( $user_id ) {
 			$buyers['user_ids'][ $user_id ] = $user_id;
 		}
+
+		$total = 0;
+		foreach ( sunshine_get_order( $order_id )->get_items() as $item ) {
+			if ( in_array( (int) $item->get_gallery_id(), $gallery_ids, true ) ) {
+				$total += (float) $item->get_total();
+			}
+		}
+		$buyers['orders'][ (int) $order_id ] = array(
+			'email'   => $email_address,
+			'user_id' => $user_id,
+			'total'   => sunshine_round_amount( $total ),
+		);
 	}
 
 	$buyers['emails']   = array_values( $buyers['emails'] );
