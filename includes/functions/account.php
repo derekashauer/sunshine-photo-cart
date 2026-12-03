@@ -779,6 +779,18 @@ function sunshine_new_customer_username( $email ) {
 }
 
 /**
+ * An email address the way Sunshine saves visitor emails: trimmed and lowercase, so
+ * Jane@Example.com and jane@example.com are the same person.
+ *
+ * @param string $email Email address as typed.
+ * @return string Lowercase address, or '' when it isn't one.
+ */
+function sunshine_normalize_email( $email ) {
+	$email = strtolower( trim( sanitize_email( (string) $email ) ) );
+	return is_email( $email ) ? $email : '';
+}
+
+/**
  * People with no account who are tied to the store by their email: they ordered as a guest, gave
  * their email to get into a gallery, or agreed to a gallery's terms. Anyone whose email belongs to
  * an account is left out; they're a registered customer.
@@ -793,9 +805,10 @@ function sunshine_new_customer_username( $email ) {
  *     'last_name'  => string, from the latest order,
  *     'galleries'  => gallery ID => sources ('email', 'terms', 'ordered'),
  *     'order_ids'  => every order, any status, newest first,
- *     'orders'     => how many orders are paid (never pending, failed, cancelled or refunded),
- *     'spent'      => paid orders' totals minus refunds,
- *     'last_order' => date of the latest paid order, or '',
+ *     'orders'     => how many orders count as sales: paid, or refunded with some money kept
+ *                     (never pending, failed, cancelled or fully refunded),
+ *     'spent'      => those orders' totals minus refunds,
+ *     'last_order' => date of the latest of those orders, or '',
  * )
  */
 function sunshine_get_guests( $email = '' ) {
@@ -876,7 +889,7 @@ function sunshine_get_guests( $email = '' ) {
 				}
 			}
 		}
-		if ( empty( $meta['status'] ) || ! sunshine_order_is_paid( $meta['status'] ) ) {
+		if ( empty( $meta['status'] ) ) {
 			continue;
 		}
 		$total = isset( $meta['total'] ) ? floatval( $meta['total'] ) : 0;
@@ -884,6 +897,9 @@ function sunshine_get_guests( $email = '' ) {
 			if ( is_array( $refund ) && isset( $refund['amount'] ) ) {
 				$total -= floatval( $refund['amount'] );
 			}
+		}
+		if ( ! sunshine_order_counts_in_sales( $meta['status'], $total ) ) {
+			continue;
 		}
 		++$guests[ $key ]['orders'];
 		$guests[ $key ]['spent'] += $total;
@@ -894,7 +910,7 @@ function sunshine_get_guests( $email = '' ) {
 	}
 	unset( $orders );
 
-	// Galleries their paid orders came from.
+	// Galleries their counted orders came from.
 	if ( $paid_ids ) {
 		$items = $wpdb->get_results( "SELECT DISTINCT order_id, gallery_id FROM {$wpdb->prefix}sunshine_order_items WHERE gallery_id > 0 AND order_id IN ( " . implode( ',', array_keys( $paid_ids ) ) . ' )' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- integer IDs.
 		foreach ( (array) $items as $item ) {

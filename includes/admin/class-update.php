@@ -240,8 +240,10 @@ class SPC_Update {
 	}
 
 	/**
-	 * Customers' saved order counts used to include every order, paid or not. Count only paid
-	 * ones now, with one query rather than loading each customer's orders.
+	 * Customers' saved order counts used to include every order, paid or not. Count only orders
+	 * that count as sales now (paid, or refunded with some money kept), with one query rather
+	 * than loading each customer's orders. Also saves visitor emails lowercase, so one person
+	 * typed with different capital letters is one person.
 	 */
 	public function update_3_8_4() {
 		global $wpdb;
@@ -262,19 +264,62 @@ class SPC_Update {
 			OBJECT_K
 		); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders built from the paid statuses.
 
+		$order_counts = array();
+		foreach ( $counts as $customer_id => $row ) {
+			$order_counts[ (int) $customer_id ] = (int) $row->paid_orders;
+		}
+		// Refunded orders count while some money was kept. Refunds are a list on each order, so
+		// check those few orders one by one.
+		$refunded = $wpdb->get_results(
+			"SELECT p.ID, cm.meta_value AS customer_id
+			FROM {$wpdb->posts} p
+			INNER JOIN {$wpdb->postmeta} cm ON cm.post_id = p.ID AND cm.meta_key = 'customer_id'
+			INNER JOIN {$wpdb->term_relationships} tr ON tr.object_id = p.ID
+			INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'sunshine-order-status'
+			INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
+			WHERE p.post_type = 'sunshine-order' AND p.post_status = 'publish' AND t.slug = 'refunded'"
+		);
+		foreach ( (array) $refunded as $row ) {
+			if ( sunshine_get_order( (int) $row->ID )->counts_in_sales() ) {
+				$customer_id                  = (int) $row->customer_id;
+				$order_counts[ $customer_id ] = ( isset( $order_counts[ $customer_id ] ) ? $order_counts[ $customer_id ] : 0 ) + 1;
+			}
+		}
+
 		// Write only the counts that change: most stores have few unpaid orders, so this stays
 		// quick even with thousands of customers.
 		$meta_key = SPC()->prefix . 'order_count';
 		$saved    = $wpdb->get_results( $wpdb->prepare( "SELECT user_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = %s", $meta_key ), OBJECT_K );
-		$user_ids = array_unique( array_merge( array_map( 'intval', array_keys( $saved ) ), array_map( 'intval', array_keys( $counts ) ) ) );
+		$user_ids = array_unique( array_merge( array_map( 'intval', array_keys( $saved ) ), array_keys( $order_counts ) ) );
 		foreach ( $user_ids as $user_id ) {
 			if ( $user_id <= 0 ) {
 				continue;
 			}
-			$paid_orders = isset( $counts[ $user_id ] ) ? (int) $counts[ $user_id ]->paid_orders : 0;
+			$order_count = isset( $order_counts[ $user_id ] ) ? $order_counts[ $user_id ] : 0;
 			$old_count   = isset( $saved[ $user_id ] ) ? (int) $saved[ $user_id ]->meta_value : 0;
-			if ( $paid_orders !== $old_count ) {
-				update_user_meta( $user_id, $meta_key, $paid_orders );
+			if ( $order_count !== $old_count ) {
+				update_user_meta( $user_id, $meta_key, $order_count );
+			}
+		}
+
+		// Gallery email lists: lowercase, one entry per person.
+		$lists = $wpdb->get_results( "SELECT pm.post_id, pm.meta_value FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = 'emails' AND p.post_type = 'sunshine-gallery'" );
+		foreach ( (array) $lists as $list ) {
+			$emails = maybe_unserialize( $list->meta_value );
+			if ( ! is_array( $emails ) ) {
+				continue;
+			}
+			$clean = array_values( array_unique( array_filter( array_map( 'sunshine_normalize_email', $emails ) ) ) );
+			if ( array_values( $emails ) !== $clean ) {
+				update_post_meta( (int) $list->post_id, 'emails', $clean );
+			}
+		}
+
+		// Terms agreements and screenshot attempts: lowercase emails.
+		foreach ( array( 'sunshine_terms_agreements', 'sunshine_protection_log' ) as $table ) {
+			$table = $wpdb->prefix . $table;
+			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table ) {
+				$wpdb->query( "UPDATE {$table} SET email = LOWER( TRIM( email ) ) WHERE BINARY email <> BINARY LOWER( TRIM( email ) )" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table names.
 			}
 		}
 	}

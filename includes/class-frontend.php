@@ -1091,31 +1091,6 @@ class SPC_Frontend {
 		return $classes;
 	}
 
-	function check_expirations() {
-
-		if ( ! empty( $this->current_image ) && $this->current_gallery->is_expired() ) { // If looking at image but gallery is expired, redirect to gallery
-			wp_safe_redirect( get_permalink( $this->current_gallery->get_permalink() ) );
-			exit;
-		} elseif ( is_sunshine_page( 'cart' ) ) { // Remove items from cart if gallery is expired
-			$cart          = SPC()->cart->get_cart_items();
-			$removed_items = false;
-			if ( ! empty( $cart ) ) {
-				foreach ( $cart as $key => $item ) {
-					if ( ! empty( $item->gallery ) && ( empty( $item->gallery->get_id() ) || $item->gallery->is_expired() ) ) {
-						SPC()->cart->delete_item( $key );
-						$removed_items = true;
-					}
-				}
-			}
-			if ( $removed_items ) {
-				SPC()->notices->add( __( 'Images in your cart have been removed because they are no longer available', 'sunshine-photo-cart' ) );
-				wp_safe_redirect( get_permalink( SPC()->get_option( 'page_cart' ) ) );
-				exit;
-			}
-		}
-
-	}
-
 	function remove_canonical() {
 		if ( $this->is_gallery() ) {
 			remove_action( 'wp_head', 'rel_canonical' );
@@ -1262,7 +1237,7 @@ class SPC_Frontend {
 				return;
 			}
 			if ( sunshine_gallery_terms_ask_email() && ! sunshine_get_known_visitor_email() ) {
-				$terms_email = isset( $_POST['sunshine_gallery_email'] ) ? sanitize_email( wp_unslash( $_POST['sunshine_gallery_email'] ) ) : '';
+				$terms_email = isset( $_POST['sunshine_gallery_email'] ) ? sunshine_normalize_email( wp_unslash( $_POST['sunshine_gallery_email'] ) ) : '';
 				if ( ! is_email( $terms_email ) ) {
 					SPC()->notices->add( __( 'Not a valid email address', 'sunshine-photo-cart' ), 'error' );
 					return;
@@ -1317,8 +1292,8 @@ class SPC_Frontend {
 			SPC()->session->set( 'email', $terms_email );
 		} elseif ( isset( $_POST['sunshine_gallery_email'] ) ) {
 
-			$email = sanitize_email( $_POST['sunshine_gallery_email'] );
-			if ( is_email( $email ) ) {
+			$email = sunshine_normalize_email( wp_unslash( $_POST['sunshine_gallery_email'] ) );
+			if ( $email ) {
 				$gallery_emails = SPC()->session->get( 'gallery_emails' );
 				if ( empty( $gallery_emails ) ) {
 					$gallery_emails = array();
@@ -1326,16 +1301,15 @@ class SPC_Frontend {
 				$gallery_emails[] = $gallery_id;
 				SPC()->session->set( 'gallery_emails', $gallery_emails );
 				SPC()->session->set( 'email', $email );
-				$existing_emails = $gallery->get_emails();
-				if ( ! is_array( $existing_emails ) || ! in_array( $email, $existing_emails ) ) {
-					$gallery->add_email( $email );
+				// Only a new email (in any capital letters) is added and passed on to add-ons.
+				if ( $gallery->add_email( $email ) ) {
 					SPC()->log( 'Email address provided for ' . $gallery->get_name() . ': ' . $email );
 					do_action( 'sunshine_gallery_email', $email, $gallery_id );
 					$redirect = true;
 				}
 			} else {
 				SPC()->notices->add( __( 'Not a valid email address', 'sunshine-photo-cart' ), 'error' );
-				SPC()->log( 'Invalid email address provided for ' . $gallery->get_name() . ': ' . $email );
+				SPC()->log( 'Invalid email address provided for ' . $gallery->get_name() . ': ' . sanitize_text_field( wp_unslash( $_POST['sunshine_gallery_email'] ) ) );
 			}
 		}
 

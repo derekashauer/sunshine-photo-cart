@@ -349,7 +349,9 @@ function sunshine_order_counts_in_sales( $status, $total_after_refunds ) {
 	if ( sunshine_order_is_paid( $status ) ) {
 		return true;
 	}
-	return ( 'refunded' === $status && $total_after_refunds > 0 );
+	// Refunds made in parts can leave a tiny float left over; payment methods call anything under
+	// half a cent fully refunded, so this does too.
+	return ( 'refunded' === $status && $total_after_refunds >= 0.005 );
 }
 
 /**
@@ -372,15 +374,16 @@ function sunshine_clear_dashboard_stats() {
 }
 add_action( 'sunshine_order_create', 'sunshine_clear_dashboard_stats' );
 /**
- * A customer's order count and totals include only paid orders, so they change when an order
- * becomes paid (an offline payment marked paid by hand) or stops being paid.
+ * A customer's order count and totals include only orders that count as sales, so they change
+ * when an order becomes paid (an offline payment marked paid by hand), stops being paid, or is
+ * refunded (a refunded order still counts while some money was kept).
  *
  * @param string    $new_status New status.
  * @param SPC_Order $order      The order.
  * @param string    $old_status Status before.
  */
 function sunshine_order_status_recalculate_customer( $new_status, $order, $old_status = '' ) {
-	if ( sunshine_order_is_paid( $new_status ) === sunshine_order_is_paid( $old_status ) ) {
+	if ( sunshine_order_is_paid( $new_status ) === sunshine_order_is_paid( $old_status ) && 'refunded' !== $new_status && 'refunded' !== $old_status ) {
 		return;
 	}
 	$customer = $order->get_customer();

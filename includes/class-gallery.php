@@ -624,6 +624,29 @@ class SPC_Gallery extends Sunshine_Data {
 	}
 
 	/**
+	 * Is this gallery closed to the current visitor because it, or a gallery above it, expired.
+	 * A sub-gallery usually has no date of its own and closes with the gallery above it. A reopen
+	 * link for this gallery or one above it lets the visitor in.
+	 *
+	 * @return bool
+	 */
+	public function is_expired_with_parents() {
+		if ( $this->is_expired() ) {
+			return true;
+		}
+		if ( $this->get_reopen_end_date() ) {
+			return false;
+		}
+		foreach ( get_ancestors( $this->get_id(), 'sunshine-gallery', 'post_type' ) as $ancestor_id ) {
+			$ancestor = sunshine_get_gallery( $ancestor_id );
+			if ( $ancestor && $ancestor->get_id() && $ancestor->is_expired() ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Has the expiration date gone by, for everyone. Unlike is_expired(), this ignores who is
 	 * looking, so admin screens can tell a closed gallery from an open one.
 	 *
@@ -913,16 +936,27 @@ class SPC_Gallery extends Sunshine_Data {
 		return $this->get_meta_value( 'emails' );
 	}
 
+	/**
+	 * Add an email to the gallery's list, lowercase, once per person.
+	 *
+	 * @param string $email Email address.
+	 * @return bool True when it was added, false when it's not an email or is already on the list.
+	 */
 	public function add_email( $email ) {
-		if ( ! is_email( $email ) ) {
-			return;
+		$email = sunshine_normalize_email( $email );
+		if ( ! $email ) {
+			return false;
 		}
 		$emails = $this->get_emails();
 		if ( empty( $emails ) || ! is_array( $emails ) ) {
 			$emails = array();
 		}
+		if ( in_array( $email, array_map( 'sunshine_normalize_email', $emails ), true ) ) {
+			return false;
+		}
 		$emails[] = $email;
 		$this->update_meta_value( 'emails', $emails );
+		return true;
 	}
 
 	/**

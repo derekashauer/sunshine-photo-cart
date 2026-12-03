@@ -156,6 +156,15 @@ class SPC_Order extends Sunshine_Data {
 		return sunshine_order_is_paid( $this->get_status() );
 	}
 
+	/**
+	 * Does this order count as a sale: paid, or refunded with some money kept.
+	 *
+	 * @return bool
+	 */
+	public function counts_in_sales() {
+		return sunshine_order_counts_in_sales( $this->get_status(), $this->get_total_minus_refunds() );
+	}
+
 	public function get_order_key() {
 		return $this->get_meta_value( 'order_key' );
 	}
