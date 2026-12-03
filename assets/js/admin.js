@@ -155,6 +155,18 @@ jQuery( document ).ready(function($) {
 		}
 	}
 
+	// Screens with WordPress's media scripts, like the gallery editor, stretch every Thickbox to
+	// nearly the whole screen. Fit it back to this popup.
+	function sunshine_reopen_fit() {
+		var win = $( '#TB_window' ).has( '.sunshine-gallery-reopen' );
+		if ( win.length && win.width() > 520 ) {
+			win.css( { width: 510, height: 'auto', marginLeft: -255 } );
+		}
+	}
+	$( window ).on( 'resize', function() {
+		setTimeout( sunshine_reopen_fit, 0 );
+	});
+
 	$( document ).on( 'click', '.sunshine-gallery-reopen-open', function( event ) {
 		event.preventDefault();
 		var opener = $( this );
@@ -182,6 +194,7 @@ jQuery( document ).ready(function($) {
 
 		var title = $( '<div>' ).text( opener.data( 'name' ) ).html();
 		tb_show( title, '#TB_inline?width=480&height=380&inlineId=sunshine-gallery-reopen-modal' );
+		sunshine_reopen_fit();
 	});
 
 	$( document ).on( 'change', '.sunshine-gallery-reopen-form select[name="length"]', function() {
