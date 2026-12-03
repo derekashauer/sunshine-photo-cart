@@ -824,6 +824,10 @@ table#sunshine-orders-table,
 
 #sunshine-page--content { flex-basis: 80%; flex-grow: 5; }
 
+/* Customers: search sits in the header, so the table starts level with the side menu. Item count and page links stay below the table. */
+#sunshine-customer-list .tablenav.top { display: none; }
+#sunshine-customer-list #sunshine-reports-header--filter .search-box { float: none; margin: 0; }
+
 #sunshine-reports--stats { display: flex; justify-content: space-between; gap: 20px; margin: 0 0 30px 0; }
 #sunshine-reports--stats > div { flex: 1; background: #FFF; padding: 25px 35px; border-radius: 5px; box-shadow: 0 1px 4px rgb(18 25 97 / 8%); }
 #sunshine-reports--stats h3 { font-size: 15px; font-weight: bold; color: #BEBEBE; margin: 0; text-transform: uppercase; }

@@ -20,34 +20,45 @@ function sunshine_customers_page() {
 		$view  = ( isset( $_GET['view'] ) && 'guests' === $_GET['view'] ) ? 'guests' : 'registered';
 		?>
 
-		<h1><?php esc_html_e( 'Customers', 'sunshine-photo-cart' ); ?></h1>
+		<h1></h1>
 
-		<div id="sunshine-page--main">
+		<form id="sunshine-customer-list" method="get" action="<?php echo esc_url( admin_url( 'edit.php?post_type=sunshine-gallery&page=sunshine-customers' ) ); ?>">
+			<input type="hidden" name="post_type" value="sunshine-gallery" />
+			<input type="hidden" name="page" value="sunshine-customers" />
+			<input type="hidden" name="view" value="<?php echo esc_attr( $view ); ?>" />
+			<?php
+			if ( 'guests' === $view ) {
+				$customers_table = new SPC_Customers_Guests_Table();
+				$search_label    = esc_html__( 'Search Guests', 'sunshine-photo-cart' );
+			} else {
+				$customers_table = new SPC_Customers_Table();
+				$search_label    = esc_html__( 'Search Customers', 'sunshine-photo-cart' );
+			}
+			$customers_table->prepare_items();
+			?>
 
-			<?php sunshine_admin_page_nav( $views, $view, 'view', array( 's', 'paged', 'orderby', 'order' ) ); ?>
-
-			<div id="sunshine-page--content">
-				<form id="sunshine-customer-list" method="get" action="<?php echo esc_url( admin_url( 'edit.php?post_type=sunshine-gallery&page=sunshine-customers' ) ); ?>">
-					<input type="hidden" name="post_type" value="sunshine-gallery" />
-					<input type="hidden" name="page" value="sunshine-customers" />
-					<input type="hidden" name="view" value="<?php echo esc_attr( $view ); ?>" />
-					<?php
-					if ( 'guests' === $view ) {
-						$customers_table = new SPC_Customers_Guests_Table();
-						$search_label    = esc_html__( 'Search Guests', 'sunshine-photo-cart' );
-					} else {
-						$customers_table = new SPC_Customers_Table();
-						$search_label    = esc_html__( 'Search Customers', 'sunshine-photo-cart' );
-					}
-					$customers_table->prepare_items();
-					$customers_table->views();
-					$customers_table->search_box( $search_label, 'sunshine-customers' );
-					$customers_table->display();
-					?>
-				</form>
+			<div id="sunshine-reports-header">
+				<div id="sunshine-reports-header--title">
+					<h1><?php esc_html_e( 'Customers', 'sunshine-photo-cart' ); ?></h1>
+				</div>
+				<div id="sunshine-reports-header--filter">
+					<?php $customers_table->search_box( $search_label, 'sunshine-customers' ); ?>
+				</div>
 			</div>
 
-		</div>
+			<div id="sunshine-page--main">
+
+				<?php sunshine_admin_page_nav( $views, $view, 'view', array( 's', 'paged', 'orderby', 'order' ) ); ?>
+
+				<div id="sunshine-page--content">
+					<?php
+					$customers_table->views();
+					$customers_table->display();
+					?>
+				</div>
+
+			</div>
+		</form>
 
 	</div>
 	<?php
