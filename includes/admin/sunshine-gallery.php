@@ -2766,7 +2766,7 @@ function sunshine_gallery_reopen_create() {
 	$message = sprintf( __( 'Link made. It works until %s.', 'sunshine-photo-cart' ), $end_date );
 
 	if ( 'off' === $result['emailed'] ) {
-		$message .= ' ' . __( 'The Gallery Reopened email is turned off in Settings > Emails, so nothing was sent. Copy the link to send it yourself.', 'sunshine-photo-cart' );
+		$message .= ' ' . __( 'The Gallery Reopened email is turned off in Settings > Email, so nothing was sent. Copy the link to send it yourself.', 'sunshine-photo-cart' );
 	} elseif ( 'sent' === $result['emailed'] ) {
 		/* translators: %s is an email address */
 		$message .= ' ' . sprintf( __( 'Emailed to %s.', 'sunshine-photo-cart' ), $result['link']['email'] );

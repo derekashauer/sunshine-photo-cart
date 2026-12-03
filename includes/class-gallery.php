@@ -751,6 +751,12 @@ class SPC_Gallery extends Sunshine_Data {
 	 */
 	public function reopen( $days, $email = null ) {
 		if ( ! $this->has_expiration_passed() ) {
+			foreach ( get_ancestors( $this->get_id(), 'sunshine-gallery', 'post_type' ) as $ancestor_id ) {
+				$ancestor = sunshine_get_gallery( $ancestor_id );
+				if ( $ancestor && $ancestor->has_expiration_passed() ) {
+					return new WP_Error( 'sunshine_gallery_parent_expired', __( 'This gallery is closed because a gallery above it expired. Reopen that gallery instead.', 'sunshine-photo-cart' ) );
+				}
+			}
 			return new WP_Error( 'sunshine_gallery_not_expired', __( 'This gallery has not expired, so everyone can already see it.', 'sunshine-photo-cart' ) );
 		}
 		$days = absint( $days );
