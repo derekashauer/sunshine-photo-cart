@@ -253,7 +253,8 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Security: The photo comment box turns away repeat comments and disallowed words, holds comments with moderation words, checks with Akismet, and limits how many one visitor can post in an hour
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
 * Fix: Customer order counts include paid orders and refunded orders where some money was kept, not pending, cancelled or fully refunded ones
-* Fix: Photos from a gallery that expires after they're added to the cart are taken out of the cart
+* Fix: Photos from a gallery that expires (or closes with the gallery above it) after they're added to the cart are taken out of the cart
+* Fix: An order fully refunded in more than one part no longer counts as a sale on the dashboard, in reports or in customer counts
 * Change: Emails visitors give at a gallery are saved in lowercase, so someone who types theirs with different capital letters counts once
 * Fix: Image Protection blocks dragging a photo out of the gallery grid again
 * Fix: Page footer on a customer's page lines up with the rest of the screen

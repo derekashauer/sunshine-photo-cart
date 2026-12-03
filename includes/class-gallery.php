@@ -624,6 +624,29 @@ class SPC_Gallery extends Sunshine_Data {
 	}
 
 	/**
+	 * Is this gallery closed to the current visitor because it, or a gallery above it, expired.
+	 * A sub-gallery usually has no date of its own and closes with the gallery above it. A reopen
+	 * link for this gallery or one above it lets the visitor in.
+	 *
+	 * @return bool
+	 */
+	public function is_expired_with_parents() {
+		if ( $this->is_expired() ) {
+			return true;
+		}
+		if ( $this->get_reopen_end_date() ) {
+			return false;
+		}
+		foreach ( get_ancestors( $this->get_id(), 'sunshine-gallery', 'post_type' ) as $ancestor_id ) {
+			$ancestor = sunshine_get_gallery( $ancestor_id );
+			if ( $ancestor && $ancestor->get_id() && $ancestor->is_expired() ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Has the expiration date gone by, for everyone. Unlike is_expired(), this ignores who is
 	 * looking, so admin screens can tell a closed gallery from an open one.
 	 *

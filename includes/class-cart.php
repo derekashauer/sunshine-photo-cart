@@ -427,9 +427,10 @@ class SPC_Cart {
 				unset( $this->cart[ $key ] );
 				$this->update_cart();
 				SPC()->notices->add( __( 'An item has been removed from your cart because one of its options is no longer available', 'sunshine-photo-cart' ) );
-			} elseif ( $cart_item->get_gallery() && ( ! $cart_item->get_gallery()->get_id() || $cart_item->get_gallery()->is_expired() ) ) {
-				// The gallery expired (or was deleted) after the photo was added. is_expired() stays
-				// false for admins and for a visitor with a reopen link.
+			} elseif ( $cart_item->get_gallery() && ( ! $cart_item->get_gallery()->get_id() || 'publish' !== $cart_item->get_gallery()->get_data_value( 'post_status' ) || $cart_item->get_gallery()->is_expired_with_parents() ) ) {
+				// The gallery (or one above it) expired, or the gallery was deleted, trashed or
+				// unpublished, after the photo was added. Admins and visitors with a reopen link
+				// keep the item.
 				unset( $this->cart[ $key ] );
 				$this->update_cart();
 				SPC()->notices->add( __( 'An item has been removed from your cart because its gallery is no longer available', 'sunshine-photo-cart' ) );

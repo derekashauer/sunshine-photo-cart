@@ -349,7 +349,9 @@ function sunshine_order_counts_in_sales( $status, $total_after_refunds ) {
 	if ( sunshine_order_is_paid( $status ) ) {
 		return true;
 	}
-	return ( 'refunded' === $status && $total_after_refunds > 0 );
+	// Refunds made in parts can leave a tiny float left over; payment methods call anything under
+	// half a cent fully refunded, so this does too.
+	return ( 'refunded' === $status && $total_after_refunds >= 0.005 );
 }
 
 /**
