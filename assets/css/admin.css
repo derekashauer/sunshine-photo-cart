@@ -784,6 +784,7 @@ table#sunshine-orders-table,
 .sunshine-customer-field { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .sunshine-customer-field input { width: 120px; }
 .sunshine-customer-more { margin: 10px 0 0; }
+.sunshine-customer-default-submit { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 #sunshine-customer-favorites { display: grid; grid-template-columns: repeat( auto-fill, minmax( 110px, 1fr ) ); gap: 12px; }
 #sunshine-customer-favorites img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; margin: 0 0 3px; }

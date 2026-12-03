@@ -377,9 +377,17 @@ function sunshine_get_customer_last_active( $customer ) {
 		$last_active = $last_login - (int) ( (float) get_option( 'gmt_offset' ) * HOUR_IN_SECONDS );
 	}
 
-	$orders = $customer->get_orders();
-	if ( $orders ) {
-		$last_active = max( $last_active, (int) get_post_time( 'U', true, reset( $orders )->get_id() ) );
+	$newest_order = get_posts(
+		array(
+			'post_type'      => 'sunshine-order',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_key'       => 'customer_id',
+			'meta_value'     => $customer->get_id(),
+		)
+	);
+	if ( $newest_order ) {
+		$last_active = max( $last_active, (int) get_post_time( 'U', true, $newest_order[0] ) );
 	}
 
 	return (int) apply_filters( 'sunshine_customer_last_active', $last_active, $customer );
@@ -422,6 +430,8 @@ function sunshine_customer_page( $customer_id ) {
 
 	<form method="post" action="<?php echo esc_url( admin_url( 'edit.php?post_type=sunshine-gallery&page=sunshine-customers&customer=' . $customer->get_id() ) ); ?>">
 
+		<?php // Pressing Enter in a field clicks the form's first button: make that Save, not a button in a box above Credits (Resubscribe). ?>
+		<button type="submit" class="sunshine-customer-default-submit" tabindex="-1" aria-hidden="true"></button>
 		<?php
 		wp_nonce_field( 'sunshine_customer_save', 'sunshine_customer_save' );
 
