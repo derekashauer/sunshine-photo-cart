@@ -604,12 +604,149 @@ class SPC_Gallery extends Sunshine_Data {
 			return false;
 		}
 
+		if ( ! $this->has_expiration_passed() ) {
+			return false;
+		}
+
+		// A reopen link the visitor opened lets them back in until the link ends.
+		if ( $this->get_reopen_end_date() ) {
+			return false;
+		}
+
+		return true;
+
+	}
+
+	/**
+	 * Has the expiration date gone by, for everyone. Unlike is_expired(), this ignores who is
+	 * looking, so admin screens can tell a closed gallery from an open one.
+	 *
+	 * @return bool
+	 */
+	public function has_expiration_passed() {
 		$end_date = $this->get_expiration_date();
-		if ( $end_date && $end_date < current_time( 'timestamp' ) ) {
-			return true;
+		return ( $end_date && $end_date < current_time( 'timestamp' ) );
+	}
+
+	/**
+	 * Reopen links that haven't ended yet. Each one lets whoever opens it back into this
+	 * expired gallery, and the galleries inside it, until its end time.
+	 *
+	 * @return array List of links, each with 'token', 'email', 'user_id', 'end' (Unix time),
+	 *               'created' (Unix time) and 'created_by' (user ID).
+	 */
+	public function get_reopen_links() {
+		$links = get_post_meta( $this->get_id(), 'reopen_links', true );
+		if ( empty( $links ) || ! is_array( $links ) ) {
+			return array();
+		}
+		$now = time();
+		return array_values(
+			array_filter(
+				$links,
+				function ( $link ) use ( $now ) {
+					return is_array( $link ) && ! empty( $link['token'] ) && ! empty( $link['end'] ) && (int) $link['end'] > $now;
+				}
+			)
+		);
+	}
+
+	/**
+	 * The reopen link with this token, if it hasn't ended or been cancelled.
+	 *
+	 * @param string $token Token from the link.
+	 * @return array|false
+	 */
+	public function get_reopen_link( $token ) {
+		if ( ! is_string( $token ) || '' === $token ) {
+			return false;
+		}
+		foreach ( $this->get_reopen_links() as $link ) {
+			if ( hash_equals( (string) $link['token'], $token ) ) {
+				return $link;
+			}
 		}
 		return false;
+	}
 
+	/**
+	 * Make a new reopen link. Links that already ended are cleared out at the same time.
+	 *
+	 * @param int    $days    How many days the link works.
+	 * @param string $email   Who it's for, when known.
+	 * @param int    $user_id The customer it's for, when known.
+	 * @return array The new link.
+	 */
+	public function add_reopen_link( $days, $email = '', $user_id = 0 ) {
+		$now  = time();
+		$link = array(
+			'token'      => wp_generate_password( 32, false ),
+			'email'      => is_email( $email ) ? $email : '',
+			'user_id'    => absint( $user_id ),
+			'end'        => $now + absint( $days ) * DAY_IN_SECONDS,
+			'created'    => $now,
+			'created_by' => get_current_user_id(),
+		);
+		$links   = $this->get_reopen_links();
+		$links[] = $link;
+		update_post_meta( $this->get_id(), 'reopen_links', $links );
+		return $link;
+	}
+
+	/**
+	 * Cancel a reopen link, so it stops working right away, even for people who already opened it.
+	 *
+	 * @param string $token Token of the link to cancel.
+	 * @return bool True when a link was cancelled.
+	 */
+	public function cancel_reopen_link( $token ) {
+		$links = $this->get_reopen_links();
+		foreach ( $links as $key => $link ) {
+			if ( hash_equals( (string) $link['token'], (string) $token ) ) {
+				unset( $links[ $key ] );
+				update_post_meta( $this->get_id(), 'reopen_links', array_values( $links ) );
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * The address that opens this gallery with a reopen link.
+	 *
+	 * @param array $link A link from get_reopen_links().
+	 * @return string
+	 */
+	public function get_reopen_url( $link ) {
+		return add_query_arg( 'sunshine_reopen', rawurlencode( $link['token'] ), $this->get_permalink() );
+	}
+
+	/**
+	 * When the current visitor's reopen link for this gallery, or a gallery above it, ends.
+	 * Only visitors who opened a reopen link have one; cron, emails and admin screens never do.
+	 *
+	 * @return int|false Unix time the link ends, or false.
+	 */
+	public function get_reopen_end_date() {
+		if ( empty( SPC()->session ) ) {
+			return false;
+		}
+		$reopened = SPC()->session->get( 'reopened_galleries' );
+		if ( empty( $reopened ) || ! is_array( $reopened ) ) {
+			return false;
+		}
+		$gallery_ids = array_merge( array( $this->get_id() ), get_ancestors( $this->get_id(), 'sunshine-gallery', 'post_type' ) );
+		foreach ( $gallery_ids as $gallery_id ) {
+			if ( empty( $reopened[ $gallery_id ] ) ) {
+				continue;
+			}
+			$gallery = ( (int) $gallery_id === (int) $this->get_id() ) ? $this : sunshine_get_gallery( $gallery_id );
+			$link    = $gallery ? $gallery->get_reopen_link( (string) $reopened[ $gallery_id ] ) : false;
+			if ( $link ) {
+				return (int) $link['end'];
+			}
+		}
+		return false;
 	}
 
 	public function allow_comments() {

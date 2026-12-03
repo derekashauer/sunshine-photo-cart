@@ -138,4 +138,119 @@ jQuery( document ).ready(function($) {
 	}
 
 
+	// Reopen links: a private link that opens an expired gallery for one person.
+	function sunshine_reopen_copy( button, url ) {
+		var done = function() {
+			var label = button.text();
+			button.text( $( '.sunshine-gallery-reopen' ).data( 'copied' ) );
+			setTimeout( function() { button.text( label ); }, 2000 );
+		};
+		if ( navigator.clipboard && window.isSecureContext ) {
+			navigator.clipboard.writeText( url ).then( done );
+		} else {
+			var field = $( '<input type="text">' ).val( url ).appendTo( 'body' ).select();
+			document.execCommand( 'copy' );
+			field.remove();
+			done();
+		}
+	}
+
+	$( document ).on( 'click', '.sunshine-gallery-reopen-open', function( event ) {
+		event.preventDefault();
+		var opener = $( this );
+		var modal = $( '.sunshine-gallery-reopen' );
+		var form = modal.find( '.sunshine-gallery-reopen-form' );
+		form[0].reset();
+		form.show();
+		form.find( 'input[name="gallery_id"]' ).val( opener.data( 'gallery' ) );
+		form.find( '.sunshine-gallery-reopen-custom-days, .sunshine-gallery-reopen-email, .sunshine-gallery-reopen-error' ).hide();
+		modal.find( '.sunshine-gallery-reopen-result' ).hide();
+
+		// The gallery's allowed customers, if it is private.
+		var users = opener.data( 'users' ) || [];
+		var group = form.find( '.sunshine-gallery-reopen-users' ).empty();
+		$.each( users, function( i, user ) {
+			group.append( $( '<option>' ).val( 'user:' + user.id ).text( user.label ) );
+		});
+		group.toggle( users.length > 0 );
+
+		var title = $( '<div>' ).text( opener.data( 'name' ) ).html();
+		tb_show( title, '#TB_inline?width=480&height=380&inlineId=sunshine-gallery-reopen-modal' );
+	});
+
+	$( document ).on( 'change', '.sunshine-gallery-reopen-form select[name="length"]', function() {
+		$( this ).siblings( '.sunshine-gallery-reopen-custom-days' ).toggle( 'custom' === $( this ).val() );
+	});
+
+	$( document ).on( 'change', '.sunshine-gallery-reopen-form select[name="send_to"]', function() {
+		var email = $( this ).closest( 'form' ).find( '.sunshine-gallery-reopen-email' );
+		email.toggle( 'email' === $( this ).val() );
+		email.find( 'input' ).prop( 'required', 'email' === $( this ).val() );
+	});
+
+	$( document ).on( 'submit', '.sunshine-gallery-reopen-form', function( event ) {
+		event.preventDefault();
+		var form = $( this );
+		var modal = form.closest( '.sunshine-gallery-reopen' );
+		var error = form.find( '.sunshine-gallery-reopen-error' ).hide();
+		var data = form.serializeArray();
+		data.push( { name: 'action', value: 'sunshine_gallery_reopen_create' } );
+		data.push( { name: 'security', value: modal.data( 'security' ) } );
+		form.find( '.spinner' ).addClass( 'is-active' );
+		form.find( 'button[type="submit"]' ).prop( 'disabled', true );
+		$.post( ajaxurl, data ).done( function( response ) {
+			if ( response.success ) {
+				form.hide();
+				var result = modal.find( '.sunshine-gallery-reopen-result' ).show();
+				result.find( '.sunshine-gallery-reopen-message' ).text( response.data.message );
+				result.find( '.sunshine-gallery-reopen-url' ).val( response.data.url );
+				$( '#sunshine-gallery-reopen-links' ).html( response.data.list_html );
+			} else {
+				error.show().find( 'p' ).text( response.data && response.data.error ? response.data.error : modal.data( 'error' ) );
+			}
+		}).fail( function() {
+			error.show().find( 'p' ).text( modal.data( 'error' ) );
+		}).always( function() {
+			form.find( '.spinner' ).removeClass( 'is-active' );
+			form.find( 'button[type="submit"]' ).prop( 'disabled', false );
+		});
+	});
+
+	$( document ).on( 'click', '.sunshine-gallery-reopen-copy', function() {
+		var button = $( this );
+		var url = button.data( 'url' ) || button.closest( '.sunshine-gallery-reopen-result' ).find( '.sunshine-gallery-reopen-url' ).val();
+		sunshine_reopen_copy( button, url );
+	});
+
+	$( document ).on( 'focus', '.sunshine-gallery-reopen-url', function() {
+		$( this ).select();
+	});
+
+	$( document ).on( 'click', '.sunshine-gallery-reopen-done', function() {
+		tb_remove();
+	});
+
+	$( document ).on( 'click', '.sunshine-gallery-reopen-cancel', function() {
+		var modal = $( '.sunshine-gallery-reopen' );
+		if ( ! window.confirm( modal.data( 'confirm-cancel' ) ) ) {
+			return;
+		}
+		var list = $( '#sunshine-gallery-reopen-links' );
+		$.post( ajaxurl, {
+			action: 'sunshine_gallery_reopen_cancel',
+			security: modal.data( 'security' ),
+			gallery_id: list.data( 'gallery' ),
+			token: $( this ).data( 'token' )
+		}).done( function( response ) {
+			if ( response.success ) {
+				list.html( response.data.list_html );
+			} else {
+				window.alert( response.data && response.data.error ? response.data.error : modal.data( 'error' ) );
+			}
+		}).fail( function() {
+			window.alert( modal.data( 'error' ) );
+		});
+	});
+
+
 });

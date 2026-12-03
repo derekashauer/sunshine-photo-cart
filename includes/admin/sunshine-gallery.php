@@ -163,6 +163,7 @@ class Sunshine_Admin_Meta_Boxes_Gallery extends Sunshine_Admin_Meta_Boxes {
 						'id'            => 'end_date',
 						'name'          => __( 'Expiration', 'sunshine-photo-cart' ),
 						'type'          => 'date_time',
+						'after'         => sunshine_gallery_reopen_field_html( isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0 ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 						'description'   => __( 'When will this gallery expire and no longer be accessible', 'sunshine-photo-cart' ),
 						'documentation' => 'https://www.sunshinephotocart.com/docs/gallery-expiration/',
 						'quick_edit'    => true,
@@ -348,8 +349,12 @@ function sunshine_galleries_columns_content( $column, $post_id ) {
 			break;
 		case 'expires':
 			echo wp_kses_post( $gallery->get_expiration_date_formatted() );
-			if ( $gallery->is_expired() ) {
+			// is_expired() is always false for admins, so check the date itself.
+			if ( $gallery->has_expiration_passed() ) {
 				echo ' - <em>' . esc_html__( 'Expired', 'sunshine-photo-cart' ) . '</em>';
+				if ( current_user_can( 'edit_post', $gallery->get_id() ) ) {
+					echo '<br />' . sunshine_gallery_reopen_open_link( $gallery, __( 'Reopen', 'sunshine-photo-cart' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the function.
+				}
 			}
 			break;
 		case 'gallery_date':
@@ -2549,4 +2554,243 @@ function sunshine_enhance_image_metadata( $meta, $file, $image_type, $iptc, $exi
 		}
 	}
 	return $meta;
+}
+
+
+/*
+ * Reopen links: a private link that lets one person back into an expired gallery for a while.
+ */
+
+/**
+ * The "Reopen" link or button that opens the reopen popup for a gallery.
+ *
+ * @param SPC_Gallery $gallery The gallery.
+ * @param string      $label   Link text.
+ * @param string      $class   Extra classes, like "button".
+ * @return string Escaped HTML.
+ */
+function sunshine_gallery_reopen_open_link( $gallery, $label, $class = '' ) {
+	// Allowed customers of a private gallery are offered as people to email the link to.
+	$users = array();
+	if ( 'private' === $gallery->get_status() ) {
+		$user_ids = $gallery->get_private_users();
+		if ( ! empty( $user_ids ) && is_array( $user_ids ) ) {
+			foreach ( $user_ids as $user_id ) {
+				$user = get_userdata( $user_id );
+				if ( $user && is_email( $user->user_email ) ) {
+					$users[] = array(
+						'id'    => $user->ID,
+						'label' => $user->display_name . ' (' . $user->user_email . ')',
+					);
+				}
+			}
+		}
+	}
+	return '<a href="#" class="sunshine-gallery-reopen-open ' . esc_attr( $class ) . '" data-gallery="' . esc_attr( $gallery->get_id() ) . '" data-name="' . esc_attr( $gallery->get_name() ) . '" data-users="' . esc_attr( wp_json_encode( $users ) ) . '">' . esc_html( $label ) . '</a>';
+}
+
+/**
+ * What shows next to the expiration date on the gallery edit screen: the button when the gallery
+ * has expired, and the reopen links still working.
+ *
+ * @param int $gallery_id Gallery ID.
+ * @return string Escaped HTML.
+ */
+function sunshine_gallery_reopen_field_html( $gallery_id ) {
+	if ( ! $gallery_id || 'sunshine-gallery' !== get_post_type( $gallery_id ) ) {
+		return '';
+	}
+	$gallery = sunshine_get_gallery( $gallery_id );
+	$html    = '';
+	if ( $gallery->has_expiration_passed() ) {
+		$html .= ' ' . sunshine_gallery_reopen_open_link( $gallery, __( 'Reopen for someone', 'sunshine-photo-cart' ), 'button' );
+	}
+	$html .= '<div id="sunshine-gallery-reopen-links" data-gallery="' . esc_attr( $gallery_id ) . '">' . sunshine_gallery_reopen_links_list( $gallery ) . '</div>';
+	return $html;
+}
+
+/**
+ * Table of a gallery's reopen links that still work, with a way to copy or cancel each.
+ *
+ * @param SPC_Gallery $gallery The gallery.
+ * @return string Escaped HTML, empty when there are none.
+ */
+function sunshine_gallery_reopen_links_list( $gallery ) {
+	$links = $gallery->get_reopen_links();
+	if ( empty( $links ) ) {
+		return '';
+	}
+	$html  = '<table class="widefat striped sunshine-gallery-reopen-links">';
+	$html .= '<thead><tr><th>' . esc_html__( 'Reopened for', 'sunshine-photo-cart' ) . '</th><th>' . esc_html__( 'Open until', 'sunshine-photo-cart' ) . '</th><th></th></tr></thead><tbody>';
+	foreach ( $links as $link ) {
+		$for = $link['email'];
+		if ( ! empty( $link['user_id'] ) ) {
+			$user = get_userdata( $link['user_id'] );
+			if ( $user ) {
+				$for = $user->display_name . ' (' . $user->user_email . ')';
+			}
+		}
+		if ( empty( $for ) ) {
+			$for = __( 'Anyone with the link', 'sunshine-photo-cart' );
+		}
+		$html .= '<tr>';
+		$html .= '<td>' . esc_html( $for ) . '</td>';
+		$html .= '<td>' . esc_html( wp_date( get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ), $link['end'] ) ) . '</td>';
+		$html .= '<td class="sunshine-gallery-reopen-links-actions">';
+		$html .= '<button type="button" class="button-link sunshine-gallery-reopen-copy" data-url="' . esc_attr( $gallery->get_reopen_url( $link ) ) . '">' . esc_html__( 'Copy link', 'sunshine-photo-cart' ) . '</button> | ';
+		$html .= '<button type="button" class="button-link button-link-delete sunshine-gallery-reopen-cancel" data-token="' . esc_attr( $link['token'] ) . '">' . esc_html__( 'Cancel', 'sunshine-photo-cart' ) . '</button>';
+		$html .= '</td>';
+		$html .= '</tr>';
+	}
+	$html .= '</tbody></table>';
+	return $html;
+}
+
+add_action( 'admin_enqueue_scripts', 'sunshine_gallery_reopen_enqueue' );
+function sunshine_gallery_reopen_enqueue() {
+	$screen = get_current_screen();
+	if ( $screen && 'sunshine-gallery' === $screen->post_type && in_array( $screen->base, array( 'edit', 'post' ), true ) ) {
+		add_thickbox();
+		add_action( 'admin_footer', 'sunshine_gallery_reopen_modal' );
+	}
+}
+
+/**
+ * The reopen popup, shown with Thickbox from the gallery list and the gallery edit screen.
+ */
+function sunshine_gallery_reopen_modal() {
+	$lengths = array(
+		1  => __( '1 day', 'sunshine-photo-cart' ),
+		3  => __( '3 days', 'sunshine-photo-cart' ),
+		7  => __( '1 week', 'sunshine-photo-cart' ),
+		14 => __( '2 weeks', 'sunshine-photo-cart' ),
+		30 => __( '1 month', 'sunshine-photo-cart' ),
+	);
+	?>
+	<div id="sunshine-gallery-reopen-modal" style="display: none;">
+		<div class="sunshine-gallery-reopen" data-security="<?php echo esc_attr( wp_create_nonce( 'sunshine_gallery_reopen' ) ); ?>" data-copied="<?php esc_attr_e( 'Copied', 'sunshine-photo-cart' ); ?>" data-confirm-cancel="<?php esc_attr_e( 'Cancel this link? It stops working right away, even for anyone already using it.', 'sunshine-photo-cart' ); ?>" data-error="<?php esc_attr_e( 'Something went wrong. Please reload the page and try again.', 'sunshine-photo-cart' ); ?>">
+			<form class="sunshine-gallery-reopen-form">
+				<input type="hidden" name="gallery_id" value="" />
+				<p><?php esc_html_e( 'Make a private link that opens this expired gallery again for one person. It stays closed for everyone else.', 'sunshine-photo-cart' ); ?></p>
+				<p>
+					<label for="sunshine-gallery-reopen-length"><strong><?php esc_html_e( 'Open for', 'sunshine-photo-cart' ); ?></strong></label><br />
+					<select id="sunshine-gallery-reopen-length" name="length">
+						<?php foreach ( $lengths as $days => $label ) { ?>
+							<option value="<?php echo esc_attr( $days ); ?>" <?php selected( $days, 7 ); ?>><?php echo esc_html( $label ); ?></option>
+						<?php } ?>
+						<option value="custom"><?php esc_html_e( 'Custom', 'sunshine-photo-cart' ); ?></option>
+					</select>
+					<span class="sunshine-gallery-reopen-custom-days" style="display: none;">
+						<input type="number" name="custom_days" min="1" max="365" value="7" class="small-text" aria-label="<?php esc_attr_e( 'Number of days', 'sunshine-photo-cart' ); ?>" />
+						<?php esc_html_e( 'days', 'sunshine-photo-cart' ); ?>
+					</span>
+				</p>
+				<p>
+					<label for="sunshine-gallery-reopen-send-to"><strong><?php esc_html_e( 'Email the link to', 'sunshine-photo-cart' ); ?></strong></label><br />
+					<select id="sunshine-gallery-reopen-send-to" name="send_to">
+						<option value=""><?php esc_html_e( "Don't email it, I'll copy the link", 'sunshine-photo-cart' ); ?></option>
+						<optgroup class="sunshine-gallery-reopen-users" label="<?php esc_attr_e( 'Allowed customers', 'sunshine-photo-cart' ); ?>"></optgroup>
+						<option value="email"><?php esc_html_e( 'Someone else', 'sunshine-photo-cart' ); ?></option>
+					</select>
+				</p>
+				<p class="sunshine-gallery-reopen-email" style="display: none;">
+					<label for="sunshine-gallery-reopen-email-input"><strong><?php esc_html_e( 'Email', 'sunshine-photo-cart' ); ?></strong></label><br />
+					<input type="email" id="sunshine-gallery-reopen-email-input" name="email" class="regular-text" />
+				</p>
+				<div class="notice notice-error inline sunshine-gallery-reopen-error" style="display: none;"><p></p></div>
+				<p>
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Create link', 'sunshine-photo-cart' ); ?></button>
+					<span class="spinner"></span>
+				</p>
+			</form>
+			<div class="sunshine-gallery-reopen-result" style="display: none;">
+				<div class="notice notice-success inline"><p class="sunshine-gallery-reopen-message"></p></div>
+				<p><input type="text" readonly="readonly" class="large-text code sunshine-gallery-reopen-url" aria-label="<?php esc_attr_e( 'Reopen link', 'sunshine-photo-cart' ); ?>" /></p>
+				<p>
+					<button type="button" class="button button-primary sunshine-gallery-reopen-copy"><?php esc_html_e( 'Copy link', 'sunshine-photo-cart' ); ?></button>
+					<button type="button" class="button sunshine-gallery-reopen-done"><?php esc_html_e( 'Done', 'sunshine-photo-cart' ); ?></button>
+				</p>
+			</div>
+		</div>
+	</div>
+	<?php
+}
+
+add_action( 'wp_ajax_sunshine_gallery_reopen_create', 'sunshine_gallery_reopen_create' );
+function sunshine_gallery_reopen_create() {
+
+	check_ajax_referer( 'sunshine_gallery_reopen', 'security' );
+
+	$gallery = sunshine_admin_gallery_ajax_check( isset( $_POST['gallery_id'] ) ? absint( $_POST['gallery_id'] ) : 0 );
+
+	if ( ! $gallery->has_expiration_passed() ) {
+		wp_send_json_error( array( 'error' => __( 'This gallery has not expired, so everyone can already see it.', 'sunshine-photo-cart' ) ) );
+	}
+
+	$length = isset( $_POST['length'] ) ? sanitize_text_field( wp_unslash( $_POST['length'] ) ) : '';
+	$days   = ( 'custom' === $length && isset( $_POST['custom_days'] ) ) ? absint( $_POST['custom_days'] ) : absint( $length );
+	if ( $days < 1 || $days > 365 ) {
+		wp_send_json_error( array( 'error' => __( 'Pick how long the link works, from 1 to 365 days.', 'sunshine-photo-cart' ) ) );
+	}
+
+	// Who to email the link to: nobody, one of the gallery's allowed customers, or a typed address.
+	$send_to = isset( $_POST['send_to'] ) ? sanitize_text_field( wp_unslash( $_POST['send_to'] ) ) : '';
+	$email   = '';
+	$user_id = 0;
+	if ( 0 === strpos( $send_to, 'user:' ) ) {
+		$user_id       = absint( substr( $send_to, 5 ) );
+		$allowed_users = ( 'private' === $gallery->get_status() ) ? array_map( 'absint', (array) $gallery->get_private_users() ) : array();
+		$user          = get_userdata( $user_id );
+		if ( ! $user || ! in_array( $user_id, $allowed_users, true ) ) {
+			wp_send_json_error( array( 'error' => __( 'That customer is not allowed in this gallery.', 'sunshine-photo-cart' ) ) );
+		}
+		$email = $user->user_email;
+	} elseif ( 'email' === $send_to ) {
+		$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+		if ( ! is_email( $email ) ) {
+			wp_send_json_error( array( 'error' => __( 'Please enter a valid email address.', 'sunshine-photo-cart' ) ) );
+		}
+	}
+
+	$link     = $gallery->add_reopen_link( $days, $email, $user_id );
+	$end_date = wp_date( get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ), $link['end'] );
+	/* translators: %s is the date and time the link stops working */
+	$message = sprintf( __( 'Link made. It works until %s.', 'sunshine-photo-cart' ), $end_date );
+
+	if ( $email ) {
+		$email_class = SPC()->emails->get_email_by_id( 'gallery-reopened' );
+		if ( ! $email_class || ! $email_class->is_active() ) {
+			$message .= ' ' . __( 'The Gallery Reopened email is turned off in Settings > Emails, so nothing was sent. Copy the link to send it yourself.', 'sunshine-photo-cart' );
+		} elseif ( $email_class->trigger( $gallery, $link, $email ) ) {
+			/* translators: %s is an email address */
+			$message .= ' ' . sprintf( __( 'Emailed to %s.', 'sunshine-photo-cart' ), $email );
+		} else {
+			$message .= ' ' . __( 'The email could not be sent. Copy the link to send it yourself.', 'sunshine-photo-cart' );
+		}
+	}
+
+	wp_send_json_success(
+		array(
+			'url'       => $gallery->get_reopen_url( $link ),
+			'message'   => $message,
+			'list_html' => sunshine_gallery_reopen_links_list( $gallery ),
+		)
+	);
+
+}
+
+add_action( 'wp_ajax_sunshine_gallery_reopen_cancel', 'sunshine_gallery_reopen_cancel' );
+function sunshine_gallery_reopen_cancel() {
+
+	check_ajax_referer( 'sunshine_gallery_reopen', 'security' );
+
+	$gallery = sunshine_admin_gallery_ajax_check( isset( $_POST['gallery_id'] ) ? absint( $_POST['gallery_id'] ) : 0 );
+	$token   = isset( $_POST['token'] ) ? sanitize_text_field( wp_unslash( $_POST['token'] ) ) : '';
+
+	if ( ! $gallery->cancel_reopen_link( $token ) ) {
+		wp_send_json_error( array( 'error' => __( 'That link was already cancelled or has ended.', 'sunshine-photo-cart' ) ) );
+	}
+
+	wp_send_json_success( array( 'list_html' => sunshine_gallery_reopen_links_list( $gallery ) ) );
+
 }

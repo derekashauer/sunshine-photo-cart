@@ -145,7 +145,16 @@ function sunshine_single_gallery_display( $gallery = '' ) {
 		sunshine_get_template( 'gallery/special-access' );
 	}
 
-	if ( $gallery->get_expiration_date() ) {
+	$reopen_end_date = $gallery->has_expiration_passed() ? $gallery->get_reopen_end_date() : false;
+	if ( $reopen_end_date ) {
+		sunshine_get_template(
+			'gallery/reopened',
+			array(
+				'gallery'  => $gallery,
+				'end_date' => $reopen_end_date,
+			)
+		);
+	} elseif ( $gallery->get_expiration_date() ) {
 		sunshine_get_template( 'gallery/expires', array( 'gallery' => $gallery ) );
 	}
 

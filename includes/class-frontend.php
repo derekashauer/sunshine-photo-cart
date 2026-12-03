@@ -38,6 +38,7 @@ class SPC_Frontend {
 		add_filter( 'previous_post_link', array( $this, 'disable_prev_next' ), 99, 5 );
 		add_filter( 'next_post_link', array( $this, 'disable_prev_next' ), 99, 5 );
 		add_action( 'template_redirect', array( $this, 'order_invoice_pdf' ), 1 );
+		add_action( 'wp', array( $this, 'process_reopen_link' ), 2 );
 		add_action( 'wp', array( $this, 'process_password' ) );
 		add_action( 'wp', array( $this, 'process_access' ) );
 		add_action( 'wp', array( $this, 'check_account_endpoints' ) );
@@ -1138,6 +1139,29 @@ class SPC_Frontend {
 
 		}
 
+	}
+
+	/**
+	 * A visitor opened a reopen link: remember it for this gallery in their session, then send
+	 * them to the plain gallery address so the link isn't left in the address bar.
+	 * A link that ended, was cancelled or doesn't match just lands on the plain address.
+	 */
+	public function process_reopen_link() {
+		if ( ! isset( $_GET['sunshine_reopen'] ) || ! $this->is_gallery() ) {
+			return;
+		}
+		$gallery = $this->current_gallery;
+		$token   = sanitize_text_field( wp_unslash( $_GET['sunshine_reopen'] ) );
+		if ( $gallery->get_reopen_link( $token ) ) {
+			$reopened = SPC()->session->get( 'reopened_galleries' );
+			if ( ! is_array( $reopened ) ) {
+				$reopened = array();
+			}
+			$reopened[ $gallery->get_id() ] = $token;
+			SPC()->session->set( 'reopened_galleries', $reopened );
+		}
+		wp_safe_redirect( $gallery->get_permalink() );
+		exit;
 	}
 
 	/*

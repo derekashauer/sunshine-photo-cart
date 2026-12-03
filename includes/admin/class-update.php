@@ -150,6 +150,8 @@ class SPC_Update {
 
 		sunshine_set_roles();
 
+		sunshine_install_email_defaults();
+
 		// Ensure the lab-file signing secret exists (autoloaded) before any
 		// signed URL is minted, so first use never races to create it.
 		if ( function_exists( 'sunshine_get_file_signing_secret' ) ) {
