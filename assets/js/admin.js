@@ -168,13 +168,19 @@ jQuery( document ).ready(function($) {
 		}
 	}
 
-	// Screens with WordPress's media scripts, like the gallery editor, stretch every Thickbox to
-	// nearly the whole screen. Fit it back to this popup.
+	// Fit the popup to what it shows now. Thickbox keeps the height it opened with, and screens with
+	// WordPress's media scripts, like the gallery editor, stretch it to nearly the whole screen.
 	function sunshine_reopen_fit() {
 		var win = $( '#TB_window' ).has( '.sunshine-gallery-reopen' );
-		if ( win.length && win.width() > 520 ) {
-			win.css( { width: 510, height: 'auto', marginLeft: -255 } );
+		if ( ! win.length ) {
+			return;
 		}
+		if ( win.width() > 520 ) {
+			win.css( { width: 510, marginLeft: -255 } );
+		}
+		win.find( '#TB_ajaxContent' ).css( 'height', 'auto' );
+		win.css( { height: 'auto', top: '50%' } );
+		win.css( 'margin-top', -Math.round( win.outerHeight() / 2 ) );
 	}
 	$( window ).on( 'resize', function() {
 		setTimeout( sunshine_reopen_fit, 0 );
@@ -205,6 +211,7 @@ jQuery( document ).ready(function($) {
 
 	$( document ).on( 'change', '.sunshine-gallery-reopen-form select[name="length"]', function() {
 		$( this ).siblings( '.sunshine-gallery-reopen-custom-days' ).toggle( 'custom' === $( this ).val() );
+		sunshine_reopen_fit();
 	});
 
 	$( document ).on( 'change', '.sunshine-gallery-reopen-form input[name="send"]', function() {
@@ -212,6 +219,7 @@ jQuery( document ).ready(function($) {
 		var email = $( this ).closest( 'form' ).find( '.sunshine-gallery-reopen-email' );
 		email.toggle( send_email );
 		email.find( 'input' ).prop( 'required', send_email );
+		sunshine_reopen_fit();
 		if ( send_email ) {
 			email.find( 'input' ).trigger( 'focus' );
 		}
@@ -242,6 +250,7 @@ jQuery( document ).ready(function($) {
 		}).always( function() {
 			form.find( '.spinner' ).removeClass( 'is-active' );
 			form.find( 'button[type="submit"]' ).prop( 'disabled', false );
+			sunshine_reopen_fit();
 		});
 	});
 
