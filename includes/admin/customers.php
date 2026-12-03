@@ -108,6 +108,8 @@ function sunshine_guest_page( $email ) {
 	}
 	?>
 
+	<form method="post" action="<?php echo esc_url( sunshine_admin_guest_url( $guest['email'] ) ); ?>">
+	<?php wp_nonce_field( 'sunshine_guest_save', 'sunshine_guest_save' ); ?>
 	<div id="sunshine-customer-page">
 		<?php
 		$tabs = array(
@@ -128,7 +130,27 @@ function sunshine_guest_page( $email ) {
 		}
 		?>
 	</div>
+	</form>
 	<?php
+}
+
+add_action( 'admin_init', 'sunshine_guest_save' );
+/**
+ * Saves a guest's page. Sunshine has nothing to save for a guest itself; add-ons act on
+ * sunshine_guest_save, like Automated Emails resubscribing them.
+ */
+function sunshine_guest_save() {
+	if ( empty( $_POST['sunshine_guest_save'] ) || empty( $_GET['guest'] ) ) {
+		return;
+	}
+	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['sunshine_guest_save'] ) ), 'sunshine_guest_save' ) || ! current_user_can( 'sunshine_customers' ) ) {
+		return;
+	}
+
+	$email = strtolower( trim( sanitize_text_field( wp_unslash( $_GET['guest'] ) ) ) );
+	do_action( 'sunshine_guest_save', wp_unslash( $_POST ), $email );
+
+	SPC()->notices->add_admin( 'guest_update', __( 'Guest has been updated', 'sunshine-photo-cart' ) );
 }
 
 add_action( 'sunshine_guest_tab_galleries', 'sunshine_guest_tab_galleries' );
@@ -180,24 +202,7 @@ add_action( 'sunshine_guest_tab_orders', 'sunshine_guest_tab_orders' );
  * @param array $guest Guest from sunshine_get_guests().
  */
 function sunshine_guest_tab_orders( $guest ) {
-	?>
-	<h2 id="orders"><?php esc_html_e( 'Orders', 'sunshine-photo-cart' ); ?> (<?php echo esc_html( count( $guest['order_ids'] ) ); ?>)</h2>
-
-	<?php if ( $guest['orders'] ) { ?>
-	<div id="sunshine-customer-order-stats">
-		<div class="sunshine-customer-order-stat">
-			<h3><?php esc_html_e( 'Total', 'sunshine-photo-cart' ); ?></h3>
-			<p><?php echo wp_kses_post( sunshine_price( $guest['spent'] ) ); ?></p>
-		</div>
-		<div class="sunshine-customer-order-stat">
-			<h3><?php esc_html_e( 'Avg Order', 'sunshine-photo-cart' ); ?></h3>
-			<p><?php echo wp_kses_post( sunshine_price( $guest['spent'] / $guest['orders'] ) ); ?></p>
-		</div>
-	</div>
-	<?php } ?>
-
-	<?php
-	sunshine_admin_orders_table( array_filter( array_map( 'sunshine_get_order', $guest['order_ids'] ) ) );
+	sunshine_admin_orders_box( array_filter( array_map( 'sunshine_get_order', $guest['order_ids'] ) ), $guest['orders'], $guest['spent'] );
 }
 
 add_action( 'sunshine_guest_tab_records', 'sunshine_guest_tab_records' );
@@ -230,11 +235,31 @@ function sunshine_guest_tab_records( $guest ) {
 }
 
 /**
- * The list of orders on a customer's or guest's page.
+ * The Orders box on a customer's or guest's page: every order, with Total and Avg Order from
+ * the paid ones only.
  *
- * @param SPC_Order[] $orders Orders, newest first.
+ * @param SPC_Order[] $orders     Every order, newest first.
+ * @param int         $paid_count How many are paid.
+ * @param float       $spent      Paid orders' totals less refunds.
  */
-function sunshine_admin_orders_table( $orders ) {
+function sunshine_admin_orders_box( $orders, $paid_count, $spent ) {
+	?>
+	<h2 id="orders"><?php esc_html_e( 'Orders', 'sunshine-photo-cart' ); ?> (<?php echo esc_html( count( $orders ) ); ?>)</h2>
+
+	<?php if ( $paid_count ) { ?>
+	<div id="sunshine-customer-order-stats">
+		<div class="sunshine-customer-order-stat">
+			<h3><?php esc_html_e( 'Total', 'sunshine-photo-cart' ); ?></h3>
+			<p><?php echo wp_kses_post( sunshine_price( $spent ) ); ?></p>
+		</div>
+		<div class="sunshine-customer-order-stat">
+			<h3><?php esc_html_e( 'Avg Order', 'sunshine-photo-cart' ); ?></h3>
+			<p><?php echo wp_kses_post( sunshine_price( $spent / $paid_count ) ); ?></p>
+		</div>
+	</div>
+	<?php } ?>
+
+	<?php
 	if ( empty( $orders ) ) {
 		echo '<p>' . esc_html__( 'No orders', 'sunshine-photo-cart' ) . '</p>';
 		return;
@@ -377,25 +402,7 @@ function sunshine_customer_tab_profile( $customer ) {
 
 add_action( 'sunshine_customer_tab_orders', 'sunshine_customer_tab_orders' );
 function sunshine_customer_tab_orders( $customer ) {
-	?>
-
-	<h2 id="orders"><?php esc_html_e( 'Orders', 'sunshine-photo-cart' ); ?> (<?php echo esc_html( $customer->get_order_count() ); ?>)</h2>
-
-	<?php if ( $customer->get_order_count() ) { ?>
-	<div id="sunshine-customer-order-stats">
-		<div class="sunshine-customer-order-stat">
-			<h3><?php esc_html_e( 'Total', 'sunshine-photo-cart' ); ?></h3>
-			<p><?php echo wp_kses_post( sunshine_price( $customer->get_order_totals() ) ); ?></p>
-		</div>
-		<div class="sunshine-customer-order-stat">
-			<h3><?php esc_html_e( 'Avg Order', 'sunshine-photo-cart' ); ?></h3>
-			<p><?php echo wp_kses_post( sunshine_price( $customer->get_order_totals() / $customer->get_order_count() ) ); ?></p>
-		</div>
-	</div>
-	<?php } ?>
-
-	<?php
-	sunshine_admin_orders_table( $customer->get_orders() );
+	sunshine_admin_orders_box( $customer->get_orders(), (int) $customer->get_order_count(), (float) $customer->get_order_totals() );
 }
 
 add_action( 'sunshine_customer_tab_favorites', 'sunshine_customer_tab_favorites' );

@@ -371,6 +371,25 @@ function sunshine_clear_dashboard_stats() {
 	delete_transient( 'sunshine-dashboard-sales' );
 }
 add_action( 'sunshine_order_create', 'sunshine_clear_dashboard_stats' );
+/**
+ * A customer's order count and totals include only paid orders, so they change when an order
+ * becomes paid (an offline payment marked paid by hand) or stops being paid.
+ *
+ * @param string    $new_status New status.
+ * @param SPC_Order $order      The order.
+ * @param string    $old_status Status before.
+ */
+function sunshine_order_status_recalculate_customer( $new_status, $order, $old_status = '' ) {
+	if ( sunshine_order_is_paid( $new_status ) === sunshine_order_is_paid( $old_status ) ) {
+		return;
+	}
+	$customer = $order->get_customer();
+	if ( $customer ) {
+		$customer->recalculate_stats();
+	}
+}
+add_action( 'sunshine_order_status_change', 'sunshine_order_status_recalculate_customer', 10, 3 );
+
 add_action( 'sunshine_order_status_change', 'sunshine_clear_dashboard_stats' );
 add_action( 'sunshine_order_refund', 'sunshine_clear_dashboard_stats' );
 
