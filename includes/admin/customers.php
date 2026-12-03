@@ -34,10 +34,10 @@ function sunshine_customers_page() {
 					<?php
 					if ( 'guests' === $view ) {
 						$customers_table = new SPC_Customers_Guests_Table();
-						$search_label    = __( 'Search Guests', 'sunshine-photo-cart' );
+						$search_label    = esc_html__( 'Search Guests', 'sunshine-photo-cart' );
 					} else {
 						$customers_table = new SPC_Customers_Table();
-						$search_label    = __( 'Search Customers', 'sunshine-photo-cart' );
+						$search_label    = esc_html__( 'Search Customers', 'sunshine-photo-cart' );
 					}
 					$customers_table->prepare_items();
 					$customers_table->views();

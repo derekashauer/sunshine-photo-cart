@@ -848,10 +848,10 @@ function sunshine_get_guests( $email = '' ) {
 	}
 	// phpcs:disable WordPress.DB.PreparedSQL -- fixed column names and keys; the email part is prepared above.
 	$orders = $wpdb->get_results(
-		'SELECT p.ID, p.post_date, ' . implode( ', ', $columns ) . ",
+		'SELECT p.ID, MAX( p.post_date ) AS post_date, ' . implode( ', ', $columns ) . ",
 			( SELECT t.slug FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'sunshine-order-status' INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id WHERE tr.object_id = p.ID LIMIT 1 ) AS status
 		FROM {$wpdb->posts} p INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key IN ( '" . implode( "','", $keys ) . "' )
-		WHERE $order_where GROUP BY p.ID ORDER BY p.post_date DESC, p.ID DESC",
+		WHERE $order_where GROUP BY p.ID ORDER BY post_date DESC, p.ID DESC",
 		ARRAY_A
 	);
 	// phpcs:enable WordPress.DB.PreparedSQL
@@ -929,6 +929,18 @@ function sunshine_get_guests( $email = '' ) {
 
 	if ( ! $guests ) {
 		return array();
+	}
+
+	// Only galleries that still exist and aren't in the trash, so counts match the lists shown.
+	$gallery_ids = array();
+	foreach ( $guests as $guest ) {
+		$gallery_ids += array_fill_keys( array_keys( $guest['galleries'] ), true );
+	}
+	if ( $gallery_ids ) {
+		$live = array_fill_keys( array_map( 'intval', $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'sunshine-gallery' AND post_status NOT IN ( 'trash', 'auto-draft' ) AND ID IN ( " . implode( ',', array_map( 'intval', array_keys( $gallery_ids ) ) ) . ' )' ) ), true ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- integer IDs.
+		foreach ( $guests as $key => $guest ) {
+			$guests[ $key ]['galleries'] = array_intersect_key( $guest['galleries'], $live );
+		}
 	}
 
 	// Leave out everyone who has an account with that email.
