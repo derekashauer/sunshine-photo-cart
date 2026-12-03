@@ -1147,11 +1147,12 @@ class SPC_Frontend {
 	 * A link that ended, was cancelled or doesn't match just lands on the plain address.
 	 */
 	public function process_reopen_link() {
-		if ( ! isset( $_GET['sunshine_reopen'] ) || ! $this->is_gallery() ) {
+		// A link from an email, so there is no nonce: the token itself is the secret.
+		if ( ! isset( $_GET['sunshine_reopen'] ) || ! $this->is_gallery() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return;
 		}
 		$gallery = $this->current_gallery;
-		$token   = sanitize_text_field( wp_unslash( $_GET['sunshine_reopen'] ) );
+		$token   = sanitize_text_field( wp_unslash( $_GET['sunshine_reopen'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( $gallery->get_reopen_link( $token ) ) {
 			$reopened = SPC()->session->get( 'reopened_galleries' );
 			if ( ! is_array( $reopened ) ) {

@@ -2566,10 +2566,10 @@ function sunshine_enhance_image_metadata( $meta, $file, $image_type, $iptc, $exi
  *
  * @param SPC_Gallery $gallery The gallery.
  * @param string      $label   Link text.
- * @param string      $class   Extra classes, like "button".
+ * @param string      $classes Extra classes, like "button".
  * @return string Escaped HTML.
  */
-function sunshine_gallery_reopen_open_link( $gallery, $label, $class = '' ) {
+function sunshine_gallery_reopen_open_link( $gallery, $label, $classes = '' ) {
 	// Allowed customers of a private gallery are offered as people to email the link to.
 	$users = array();
 	if ( 'private' === $gallery->get_status() ) {
@@ -2586,7 +2586,7 @@ function sunshine_gallery_reopen_open_link( $gallery, $label, $class = '' ) {
 			}
 		}
 	}
-	return '<a href="#" class="sunshine-gallery-reopen-open ' . esc_attr( $class ) . '" data-gallery="' . esc_attr( $gallery->get_id() ) . '" data-name="' . esc_attr( $gallery->get_name() ) . '" data-users="' . esc_attr( wp_json_encode( $users ) ) . '">' . esc_html( $label ) . '</a>';
+	return '<a href="#" class="sunshine-gallery-reopen-open ' . esc_attr( $classes ) . '" data-gallery="' . esc_attr( $gallery->get_id() ) . '" data-name="' . esc_attr( $gallery->get_name() ) . '" data-users="' . esc_attr( wp_json_encode( $users ) ) . '">' . esc_html( $label ) . '</a>';
 }
 
 /**
