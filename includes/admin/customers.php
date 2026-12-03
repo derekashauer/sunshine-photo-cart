@@ -4,12 +4,15 @@ function sunshine_customers_page() {
 	<div class="wrap">
 
 		<?php
+		// A single profile closes the wrap itself, so the Sunshine footer below lines up.
 		if ( isset( $_GET['customer'] ) ) {
 			sunshine_customer_page( sanitize_text_field( $_GET['customer'] ) );
+			echo '</div>';
 			return;
 		}
 		if ( isset( $_GET['guest'] ) ) {
 			sunshine_guest_page( sanitize_text_field( wp_unslash( $_GET['guest'] ) ) );
+			echo '</div>';
 			return;
 		}
 
