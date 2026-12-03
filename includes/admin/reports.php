@@ -1,4 +1,33 @@
 <?php
+/**
+ * The side menu on Sunshine admin screens with sections, like Reports and Customers. Each item
+ * gets an icon from its key: #sunshine-page--nav--<key> in admin.css.
+ *
+ * @param array  $items   Key => label.
+ * @param string $current Key of the section showing.
+ * @param string $param   Address parameter that picks the section.
+ * @param array  $remove  Address parameters to drop when switching sections.
+ */
+function sunshine_admin_page_nav( $items, $current, $param, $remove = array() ) {
+	if ( count( $items ) < 2 ) {
+		return;
+	}
+	?>
+	<nav id="sunshine-page--nav">
+		<ul>
+		<?php foreach ( $items as $key => $label ) { ?>
+			<?php
+			$url = add_query_arg( $_GET );
+			$url = add_query_arg( $param, $key, $url );
+			$url = remove_query_arg( $remove, $url );
+			?>
+			<li id="sunshine-page--nav--<?php echo esc_attr( $key ); ?>" <?php echo ( $key === $current ) ? ' class="sunshine-page--nav--active"' : ''; ?>><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
+		<?php } ?>
+		</ul>
+	</nav>
+	<?php
+}
+
 function sunshine_reports_page() {
 	global $wpdb;
 
@@ -114,20 +143,7 @@ function sunshine_reports_page() {
 
 		<div id="sunshine-page--main">
 
-			<?php if ( count( $available_reports ) > 1 ) { ?>
-				<nav id="sunshine-page--nav">
-					<ul>
-					<?php foreach ( $available_reports as $key => $label ) { ?>
-						<?php
-						$url = add_query_arg( $_GET );
-						$url = add_query_arg( 'report', $key, $url );
-						$url = remove_query_arg( 'refresh', $url );
-						?>
-						<li id="sunshine-page--nav--<?php echo esc_attr( $key ); ?>" <?php echo ( $key === $report ) ? ' class="sunshine-page--nav--active"' : ''; ?>><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
-					<?php } ?>
-					</ul>
-				</nav>
-			<?php } ?>
+			<?php sunshine_admin_page_nav( $available_reports, $report, 'report', array( 'refresh' ) ); ?>
 
 			<div id="sunshine-page--content">
 				<?php do_action( 'sunshine_report_' . $report, $current_duration, $current_after, $current_before ); ?>

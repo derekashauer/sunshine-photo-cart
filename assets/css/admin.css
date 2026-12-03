@@ -814,6 +814,8 @@ table#sunshine-orders-table,
 #sunshine-page--nav li#sunshine-page--nav--galleries a:before { content: "\f123"; }
 #sunshine-page--nav li#sunshine-page--nav--images a:before { content: "\f123"; }
 #sunshine-page--nav li#sunshine-page--nav--customers a:before { content: "\f10a"; }
+#sunshine-page--nav li#sunshine-page--nav--registered a:before { content: "\f10a"; }
+#sunshine-page--nav li#sunshine-page--nav--guests a:before { content: "\f126"; }
 #sunshine-page--nav li#sunshine-page--nav--tax a:before { content: "\f12d"; }
 #sunshine-page--nav li#sunshine-page--nav--profits a:before { content: "\f12f"; }
 #sunshine-page--nav li#sunshine-page--nav--image_downloads a:before { content: "\f107"; }
@@ -821,6 +823,10 @@ table#sunshine-orders-table,
 #sunshine-page--nav li#sunshine-page--nav--history { border-top: 1px solid var(--medium-light); padding-top: 20px; }
 
 #sunshine-page--content { flex-basis: 80%; flex-grow: 5; }
+
+/* Customers: search sits in the header, so the table starts level with the side menu. Item count and page links stay below the table. */
+#sunshine-customer-list .tablenav.top { display: none; }
+#sunshine-customer-list #sunshine-reports-header--filter .search-box { float: none; margin: 0; }
 
 #sunshine-reports--stats { display: flex; justify-content: space-between; gap: 20px; margin: 0 0 30px 0; }
 #sunshine-reports--stats > div { flex: 1; background: #FFF; padding: 25px 35px; border-radius: 5px; box-shadow: 0 1px 4px rgb(18 25 97 / 8%); }

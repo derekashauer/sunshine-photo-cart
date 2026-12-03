@@ -777,3 +777,191 @@ function sunshine_new_customer_username( $email ) {
 	}
 	return apply_filters( 'sunshine_new_customer_username', $username, $email );
 }
+
+/**
+ * People with no account who are tied to the store by their email: they ordered as a guest, gave
+ * their email to get into a gallery, or agreed to a gallery's terms. Anyone whose email belongs to
+ * an account is left out; they're a registered customer.
+ *
+ * Built from a few direct queries rather than loading each order and gallery, so it stays quick
+ * with thousands of guests.
+ *
+ * @param string $email Optional. Only this guest.
+ * @return array Lowercase email => array(
+ *     'email'      => string,
+ *     'first_name' => string, from the latest order,
+ *     'last_name'  => string, from the latest order,
+ *     'galleries'  => gallery ID => sources ('email', 'terms', 'ordered'),
+ *     'order_ids'  => every order, any status, newest first,
+ *     'orders'     => how many orders are paid (never pending, failed, cancelled or refunded),
+ *     'spent'      => paid orders' totals minus refunds,
+ *     'last_order' => date of the latest paid order, or '',
+ * )
+ */
+function sunshine_get_guests( $email = '' ) {
+	global $wpdb;
+
+	$email  = strtolower( trim( (string) $email ) );
+	$guests = array();
+	$add    = function ( $email_address ) use ( &$guests ) {
+		$email_address = strtolower( trim( (string) $email_address ) );
+		if ( '' === $email_address ) {
+			return '';
+		}
+		if ( ! isset( $guests[ $email_address ] ) ) {
+			$guests[ $email_address ] = array(
+				'email'      => $email_address,
+				'first_name' => '',
+				'last_name'  => '',
+				'galleries'  => array(),
+				'order_ids'  => array(),
+				'orders'     => 0,
+				'spent'      => 0,
+				'last_order' => '',
+			);
+		}
+		return $email_address;
+	};
+	$tie    = function ( $email_address, $gallery_id, $source ) use ( &$guests ) {
+		$gallery_id = (int) $gallery_id;
+		if ( ! $gallery_id ) {
+			return;
+		}
+		if ( ! isset( $guests[ $email_address ]['galleries'][ $gallery_id ] ) ) {
+			$guests[ $email_address ]['galleries'][ $gallery_id ] = array();
+		}
+		if ( ! in_array( $source, $guests[ $email_address ]['galleries'][ $gallery_id ], true ) ) {
+			$guests[ $email_address ]['galleries'][ $gallery_id ][] = $source;
+		}
+	};
+
+	// Orders placed without an account: one row per order with the details needed, newest first,
+	// so the first order seen for a guest gives their name.
+	$order_where = "p.post_type = 'sunshine-order' AND p.post_status NOT IN ( 'trash', 'auto-draft' )";
+	if ( $email ) {
+		$order_where .= $wpdb->prepare( " AND p.ID IN ( SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'email' AND meta_value = %s )", $email );
+	}
+	$keys    = array( 'email', 'customer_id', 'total', 'refunds', 'first_name', 'last_name', 'shipping_first_name', 'shipping_last_name', 'billing_first_name', 'billing_last_name' );
+	$columns = array();
+	foreach ( $keys as $meta_key ) {
+		$columns[] = "MAX( CASE WHEN pm.meta_key = '$meta_key' THEN pm.meta_value END ) AS `$meta_key`";
+	}
+	// phpcs:disable WordPress.DB.PreparedSQL -- fixed column names and keys; the email part is prepared above.
+	$orders = $wpdb->get_results(
+		'SELECT p.ID, MAX( p.post_date ) AS post_date, ' . implode( ', ', $columns ) . ",
+			( SELECT t.slug FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'sunshine-order-status' INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id WHERE tr.object_id = p.ID LIMIT 1 ) AS status
+		FROM {$wpdb->posts} p INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key IN ( '" . implode( "','", $keys ) . "' )
+		WHERE $order_where GROUP BY p.ID ORDER BY post_date DESC, p.ID DESC",
+		ARRAY_A
+	);
+	// phpcs:enable WordPress.DB.PreparedSQL
+	$paid_ids = array();
+
+	foreach ( (array) $orders as $meta ) {
+		$order_id = (int) $meta['ID'];
+		if ( ! empty( $meta['customer_id'] ) || empty( $meta['email'] ) ) {
+			continue;
+		}
+		$key = $add( $meta['email'] );
+		if ( ! $key || ( $email && $key !== $email ) ) {
+			continue;
+		}
+		$guests[ $key ]['order_ids'][] = $order_id;
+		if ( '' === $guests[ $key ]['first_name'] && '' === $guests[ $key ]['last_name'] ) {
+			foreach ( array( '', 'shipping_', 'billing_' ) as $prefix ) {
+				if ( ! empty( $meta[ $prefix . 'first_name' ] ) || ! empty( $meta[ $prefix . 'last_name' ] ) ) {
+					$guests[ $key ]['first_name'] = isset( $meta[ $prefix . 'first_name' ] ) ? (string) $meta[ $prefix . 'first_name' ] : '';
+					$guests[ $key ]['last_name']  = isset( $meta[ $prefix . 'last_name' ] ) ? (string) $meta[ $prefix . 'last_name' ] : '';
+					break;
+				}
+			}
+		}
+		if ( empty( $meta['status'] ) || ! sunshine_order_is_paid( $meta['status'] ) ) {
+			continue;
+		}
+		$total = isset( $meta['total'] ) ? floatval( $meta['total'] ) : 0;
+		foreach ( (array) maybe_unserialize( isset( $meta['refunds'] ) ? $meta['refunds'] : '' ) as $refund ) {
+			if ( is_array( $refund ) && isset( $refund['amount'] ) ) {
+				$total -= floatval( $refund['amount'] );
+			}
+		}
+		++$guests[ $key ]['orders'];
+		$guests[ $key ]['spent'] += $total;
+		if ( '' === $guests[ $key ]['last_order'] ) {
+			$guests[ $key ]['last_order'] = $meta['post_date'];
+		}
+		$paid_ids[ $order_id ] = $key;
+	}
+	unset( $orders );
+
+	// Galleries their paid orders came from.
+	if ( $paid_ids ) {
+		$items = $wpdb->get_results( "SELECT DISTINCT order_id, gallery_id FROM {$wpdb->prefix}sunshine_order_items WHERE gallery_id > 0 AND order_id IN ( " . implode( ',', array_keys( $paid_ids ) ) . ' )' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- integer IDs.
+		foreach ( (array) $items as $item ) {
+			$tie( $paid_ids[ (int) $item->order_id ], $item->gallery_id, 'ordered' );
+		}
+	}
+
+	// Emails given to get into a gallery. Each gallery keeps one saved list.
+	$list_where = $email ? $wpdb->prepare( ' AND pm.meta_value LIKE %s', '%' . $wpdb->esc_like( $email ) . '%' ) : '';
+	$lists      = $wpdb->get_results( "SELECT pm.post_id, pm.meta_value FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = 'emails' AND p.post_type = 'sunshine-gallery' AND p.post_status <> 'trash'$list_where" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- prepared above.
+	foreach ( (array) $lists as $list ) {
+		foreach ( (array) maybe_unserialize( $list->meta_value ) as $email_address ) {
+			if ( $email && strtolower( trim( (string) $email_address ) ) !== $email ) {
+				continue;
+			}
+			$key = $add( $email_address );
+			if ( $key ) {
+				$tie( $key, $list->post_id, 'email' );
+			}
+		}
+	}
+
+	// Gallery terms agreed to without an account.
+	$terms_where = $email ? $wpdb->prepare( ' AND email = %s', $email ) : '';
+	$agreements  = $wpdb->get_results( "SELECT DISTINCT email, gallery_id FROM {$wpdb->prefix}sunshine_terms_agreements WHERE user_id = 0 AND email <> ''$terms_where" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- prepared above.
+	foreach ( (array) $agreements as $agreement ) {
+		$key = $add( $agreement->email );
+		if ( $key ) {
+			$tie( $key, $agreement->gallery_id, 'terms' );
+		}
+	}
+
+	if ( ! $guests ) {
+		return array();
+	}
+
+	// Only galleries that still exist and aren't in the trash, so counts match the lists shown.
+	$gallery_ids = array();
+	foreach ( $guests as $guest ) {
+		$gallery_ids += array_fill_keys( array_keys( $guest['galleries'] ), true );
+	}
+	if ( $gallery_ids ) {
+		$live = array_fill_keys( array_map( 'intval', $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'sunshine-gallery' AND post_status NOT IN ( 'trash', 'auto-draft' ) AND ID IN ( " . implode( ',', array_map( 'intval', array_keys( $gallery_ids ) ) ) . ' )' ) ), true ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- integer IDs.
+		foreach ( $guests as $key => $guest ) {
+			$guests[ $key ]['galleries'] = array_intersect_key( $guest['galleries'], $live );
+		}
+	}
+
+	// Leave out everyone who has an account with that email.
+	if ( $email ) {
+		return email_exists( $email ) ? array() : $guests;
+	}
+	foreach ( (array) $wpdb->get_col( "SELECT LOWER( user_email ) FROM {$wpdb->users}" ) as $account_email ) {
+		unset( $guests[ $account_email ] );
+	}
+
+	return $guests;
+}
+
+/**
+ * One guest, or false when nobody without an account has that email.
+ *
+ * @param string $email Email address.
+ * @return array|false See sunshine_get_guests().
+ */
+function sunshine_get_guest( $email ) {
+	$email  = strtolower( trim( (string) $email ) );
+	$guests = $email ? sunshine_get_guests( $email ) : array();
+	return isset( $guests[ $email ] ) ? $guests[ $email ] : false;
+}

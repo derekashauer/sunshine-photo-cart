@@ -230,6 +230,7 @@ final class Sunshine_Photo_Cart {
 
 			include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/customers.php';
 			include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/class-customers-table.php';
+			include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/class-customers-guests-table.php';
 
 			include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/reports.php';
 
