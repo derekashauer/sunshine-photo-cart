@@ -429,14 +429,13 @@ function sunshine_get_gallery_descendant_ids( $gallery_id, $status = 'publish' )
 }
 
 /**
- * Who has ordered from a gallery. An order from a gallery below it counts too. Failed,
- * cancelled, refunded and trashed orders don't count.
+ * Who has paid for an order from a gallery. An order from a gallery below it counts too. Only
+ * paid orders count: never pending (unpaid), failed, cancelled, refunded or trashed ones.
  *
  * @param int $gallery_id Gallery ID.
  * @return array 'emails' (lowercase) and 'user_ids' of the buyers, and 'orders': order ID =>
- *               'email', 'user_id', 'paid' (a paid, live order) and 'total', the amount of that
- *               order's lines from these galleries (before tax and shipping, after discounts, as
- *               saved on the order).
+ *               'email', 'user_id' and 'total', the amount of that order's lines from these
+ *               galleries (before tax and shipping, after discounts, as saved on the order).
  */
 function sunshine_get_gallery_buyers( $gallery_id ) {
 	global $wpdb;
@@ -483,7 +482,7 @@ function sunshine_get_gallery_buyers( $gallery_id ) {
 			continue;
 		}
 		$status = get_the_terms( $order_id, 'sunshine-order-status' );
-		if ( ! empty( $status ) && ! is_wp_error( $status ) && in_array( $status[0]->slug, array( 'failed', 'cancelled', 'refunded' ), true ) ) {
+		if ( empty( $status ) || is_wp_error( $status ) || ! sunshine_order_is_paid( $status[0]->slug ) ) {
 			continue;
 		}
 		$email_address = strtolower( trim( (string) get_post_meta( $order_id, 'email', true ) ) );
@@ -498,7 +497,6 @@ function sunshine_get_gallery_buyers( $gallery_id ) {
 		$buyers['orders'][ $order_id ] = array(
 			'email'   => $email_address,
 			'user_id' => $user_id,
-			'paid'    => ! empty( $status ) && ! is_wp_error( $status ) && sunshine_order_is_paid( $status[0]->slug ) && 'live' === get_post_meta( $order_id, 'mode', true ),
 			'total'   => sunshine_round_amount( $total ),
 		);
 	}
