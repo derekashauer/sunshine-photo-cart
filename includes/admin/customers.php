@@ -200,7 +200,7 @@ function sunshine_guest_page( $email ) {
 	);
 
 	$stats = array(
-		__( 'Orders', 'sunshine-photo-cart' ) => esc_html( count( $guest['order_ids'] ) ),
+		__( 'Orders', 'sunshine-photo-cart' ) => esc_html( $guest['orders'] ),
 	);
 	if ( $guest['orders'] ) {
 		$stats[ __( 'Total', 'sunshine-photo-cart' ) ]     = sunshine_price( $guest['spent'] );
@@ -216,7 +216,33 @@ function sunshine_guest_page( $email ) {
 	);
 	$tabs = apply_filters( 'sunshine_guest_tabs', $tabs );
 	$side = apply_filters( 'sunshine_guest_side_tabs', array( 'galleries' ) );
-	sunshine_admin_customer_boxes( $tabs, $side, 'sunshine_guest_tab_', $guest );
+	?>
+	<form method="post" action="<?php echo esc_url( sunshine_admin_guest_url( $guest['email'] ) ); ?>">
+		<?php
+		wp_nonce_field( 'sunshine_guest_save', 'sunshine_guest_save' );
+		sunshine_admin_customer_boxes( $tabs, $side, 'sunshine_guest_tab_', $guest );
+		?>
+	</form>
+	<?php
+}
+
+add_action( 'admin_init', 'sunshine_guest_save' );
+/**
+ * Saves a guest's page. Sunshine has nothing to save for a guest itself; add-ons act on
+ * sunshine_guest_save, like Automated Emails resubscribing them.
+ */
+function sunshine_guest_save() {
+	if ( empty( $_POST['sunshine_guest_save'] ) || empty( $_GET['guest'] ) ) {
+		return;
+	}
+	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['sunshine_guest_save'] ) ), 'sunshine_guest_save' ) || ! current_user_can( 'sunshine_customers' ) ) {
+		return;
+	}
+
+	$email = strtolower( trim( sanitize_text_field( wp_unslash( $_GET['guest'] ) ) ) );
+	do_action( 'sunshine_guest_save', wp_unslash( $_POST ), $email );
+
+	SPC()->notices->add_admin( 'guest_update', __( 'Guest has been updated', 'sunshine-photo-cart' ) );
 }
 
 add_action( 'sunshine_guest_tab_galleries', 'sunshine_guest_tab_galleries' );
@@ -591,7 +617,7 @@ function sunshine_customer_tab_orders( $customer ) {
 	$orders = $customer->get_orders();
 	?>
 
-	<h2 id="orders"><?php esc_html_e( 'Orders', 'sunshine-photo-cart' ); ?> (<?php echo esc_html( $customer->get_order_count() ); ?>)</h2>
+	<h2 id="orders"><?php esc_html_e( 'Orders', 'sunshine-photo-cart' ); ?> (<?php echo esc_html( count( $orders ) ); ?>)</h2>
 
 	<?php
 	sunshine_admin_orders_table( $orders, 5, admin_url( 'edit.php?post_type=sunshine-order&customer=' . $customer->get_id() ) );

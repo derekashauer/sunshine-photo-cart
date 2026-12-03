@@ -496,12 +496,17 @@ function sunshine_base_install() {
 }
 
 /**
- * Turn on every email and set its default recipients, leaving any already saved alone. Emails
- * that start off stay off until the store owner turns them on. Runs on install and on every
- * update, so an email added in a new version starts on for existing stores too.
+ * Turn on emails and set their default recipients, leaving any already saved alone. Emails that
+ * start off stay off until the store owner turns them on.
+ *
+ * @param array|null $ids Only these emails (an update naming the emails it adds), or every
+ *                        email when null (a new install).
  */
-function sunshine_install_email_defaults() {
+function sunshine_install_email_defaults( $ids = null ) {
 	foreach ( SPC()->emails->get_emails() as $id => $email ) {
+		if ( null !== $ids && ! in_array( $id, $ids, true ) ) {
+			continue;
+		}
 		if ( $email->is_active_by_default() && false === get_option( 'sunshine_email_' . $id . '_active' ) ) {
 			update_option( 'sunshine_email_' . $id . '_active', true, false );
 		}

@@ -15,7 +15,7 @@ class SPC_Update {
 			$this->need_update = true;
 		}
 
-		$this->update_actions = array( '3.0', '3.0.17', '3.0.18', '3.5.6', '3.6.0', '3.6.2', '3.6.3', '3.6.10', '3.6.10.1', '3.6.12' );
+		$this->update_actions = array( '3.0', '3.0.17', '3.0.18', '3.5.6', '3.6.0', '3.6.2', '3.6.3', '3.6.10', '3.6.10.1', '3.6.12', '3.8.4' );
 
 		add_action( 'admin_init', array( $this, 'update_check' ) );
 		add_action( 'admin_menu', array( $this, 'menu' ) );
@@ -43,6 +43,7 @@ class SPC_Update {
 		add_action( 'sunshine_update_3.6.10', array( $this, 'update_3_6_10' ) );
 		add_action( 'sunshine_update_3.6.10.1', array( $this, 'update_3_6_10_1' ) );
 		add_action( 'sunshine_update_3.6.12', array( $this, 'update_3_6_12' ) );
+		add_action( 'sunshine_update_3.8.4', array( $this, 'update_3_8_4' ) );
 
 		add_action( 'activated_plugin', array( $this, 'check_plugin_activation' ), 10, 2 );
 		add_action( 'admin_notices', array( $this, 'show_deactivation_notice' ), 10, 2 );
@@ -150,7 +151,9 @@ class SPC_Update {
 
 		sunshine_set_roles();
 
-		sunshine_install_email_defaults();
+		// Emails added in an update start on for existing stores. Only the ones named here, so
+		// add-on emails a store never set up don't turn on by themselves.
+		sunshine_install_email_defaults( array( 'gallery-reopened' ) );
 
 		// Ensure the lab-file signing secret exists (autoloaded) before any
 		// signed URL is minted, so first use never races to create it.
@@ -234,6 +237,46 @@ class SPC_Update {
 		global $wpdb;
 		// Delete all usermeta with key "sunshine_customer_notes"
 		$wpdb->query( "DELETE FROM {$wpdb->prefix}usermeta WHERE meta_key = 'sunshine_customer_notes'" );
+	}
+
+	/**
+	 * Customers' saved order counts used to include every order, paid or not. Count only paid
+	 * ones now, with one query rather than loading each customer's orders.
+	 */
+	public function update_3_8_4() {
+		global $wpdb;
+
+		$paid   = sunshine_order_statuses_paid();
+		$counts = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT cm.meta_value AS customer_id, COUNT( DISTINCT p.ID ) AS paid_orders
+				FROM {$wpdb->posts} p
+				INNER JOIN {$wpdb->postmeta} cm ON cm.post_id = p.ID AND cm.meta_key = 'customer_id'
+				INNER JOIN {$wpdb->term_relationships} tr ON tr.object_id = p.ID
+				INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'sunshine-order-status'
+				INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
+				WHERE p.post_type = 'sunshine-order' AND p.post_status = 'publish' AND t.slug IN ( " . implode( ',', array_fill( 0, count( $paid ), '%s' ) ) . ' )
+				GROUP BY cm.meta_value',
+				$paid
+			),
+			OBJECT_K
+		); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders built from the paid statuses.
+
+		// Write only the counts that change: most stores have few unpaid orders, so this stays
+		// quick even with thousands of customers.
+		$meta_key = SPC()->prefix . 'order_count';
+		$saved    = $wpdb->get_results( $wpdb->prepare( "SELECT user_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = %s", $meta_key ), OBJECT_K );
+		$user_ids = array_unique( array_merge( array_map( 'intval', array_keys( $saved ) ), array_map( 'intval', array_keys( $counts ) ) ) );
+		foreach ( $user_ids as $user_id ) {
+			if ( $user_id <= 0 ) {
+				continue;
+			}
+			$paid_orders = isset( $counts[ $user_id ] ) ? (int) $counts[ $user_id ]->paid_orders : 0;
+			$old_count   = isset( $saved[ $user_id ] ) ? (int) $saved[ $user_id ]->meta_value : 0;
+			if ( $paid_orders !== $old_count ) {
+				update_user_meta( $user_id, $meta_key, $paid_orders );
+			}
+		}
 	}
 
 	function update_3_6_12() {
