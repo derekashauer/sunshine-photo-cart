@@ -248,11 +248,11 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 = 3.8.4 =
 * New: Customers screen has Registered and Guests tabs. Guests lists everyone without an account who ordered, gave their email to get into a gallery or agreed to gallery terms, with their own page showing their galleries, orders and records
 * New: Reopen an expired gallery for one person with a private link that works for as long as you pick, from the Expires column or the gallery's expiration setting, and optionally email it to them
-* Fix: Customer order counts include only paid orders, not pending, cancelled or refunded ones
 * Security: Visitors can no longer read private posts by pointing a fake comment at a photo in a private gallery
 * Security: Photo comments can only be added through the gallery's comment box, so gallery access and the approval setting always apply
 * Security: The photo comment box turns away repeat comments and disallowed words, holds comments with moderation words, checks with Akismet, and limits how many one visitor can post in an hour
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
+* Fix: Customer order counts include only paid orders, not pending, cancelled or refunded ones
 * Fix: Image Protection blocks dragging a photo out of the gallery grid again
 * Fix: Page footer on a customer's page lines up with the rest of the screen
 * Fix: Customer page lists screenshot, save and print attempts and gallery terms agreements made as a guest with the same email
