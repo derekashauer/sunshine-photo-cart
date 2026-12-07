@@ -858,7 +858,7 @@ class SPC_Admin_Order {
 			<?php if ( $order->get_customer_notes() ) { ?>
 				<div id="sunshine-order-notes">
 					<h3><?php esc_html_e( 'Customer Notes', 'sunshine-photo-cart' ); ?></h3>
-					<?php echo wp_kses_post( $order->get_customer_notes() ); ?>
+					<?php echo esc_html( $order->get_customer_notes() ); ?>
 				</div>
 			<?php } ?>
 
@@ -971,7 +971,7 @@ class SPC_Admin_Order {
 				<td class="sunshine-cart-item-name" data-label="<?php esc_attr_e( 'Product', 'sunshine-photo-cart' ); ?>">
 					<div class="sunshine-cart-item-name-product"><?php echo wp_kses_post( $item->get_name() ); ?></div>
 					<div class="sunshine-cart-item-product-options"><?php echo wp_kses_post( $item->get_options_formatted() ); ?></div>
-					<div class="sunshine-cart-item-comments"><?php echo wp_kses_post( $item->get_comments() ); ?></div>
+					<div class="sunshine-cart-item-comments"><?php echo esc_html( $item->get_comments() ); ?></div>
 					<div class="sunshine-cart-item-extra"><?php echo wp_kses_post( $item->get_extra() ); ?></div>
 				</td>
 				<td class="sunshine-cart-item-qty" data-label="<?php esc_attr_e( 'Qty', 'sunshine-photo-cart' ); ?>">

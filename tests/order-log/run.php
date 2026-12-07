@@ -122,6 +122,25 @@ spc_olog_check( 'the order is marked failed', 'failed' === $order->get_status(),
 spc_olog_check( 'the log says the payment failed', false !== strpos( spc_olog_text( $order ), 'Payment failed' ), spc_olog_text( $order ) );
 spc_olog_check( 'the shopper\'s text is not saved in the log', false === strpos( spc_olog_text( $order ), 'tagsdiv' ), spc_olog_text( $order ) );
 
+WP_CLI::log( 'Stripe reports a payment error from the browser' );
+$stripe = SPC()->payment_methods->get_payment_method_by_id( 'stripe' );
+if ( $stripe ) {
+	wp_set_object_terms( $order_id, 'pending', 'sunshine-order-status' );
+	SPC()->session->set( 'checkout_order_id', $order_id );
+	$_POST = array(
+		'security' => wp_create_nonce( 'sunshine_stripe' ),
+		'result'   => array( 'error' => array( 'message' => 'Your card was declined. <script>alert(1)</script><b>x</b>' ) ),
+	);
+	$stripe->log_payment();
+	$_POST = array();
+	SPC()->session->set( 'checkout_order_id', '' );
+	$text = spc_olog_text( sunshine_get_order( $order_id ) );
+	spc_olog_check( 'Stripe\'s message is still logged', false !== strpos( $text, 'Stripe payment error: Your card was declined.' ), $text );
+	spc_olog_check( 'tags from the browser are not saved', false === strpos( $text, '<script' ) && false === strpos( $text, '<b>' ), $text );
+} else {
+	spc_olog_check( 'the Stripe payment method is loaded', false );
+}
+
 WP_CLI::log( 'The Log tab on the order screen' );
 // Any log text, from any add-on or gateway, must print as plain text. Write the attack straight
 // into the log to check the screen on its own.

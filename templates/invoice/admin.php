@@ -200,7 +200,7 @@
 <?php if ( ! empty( $order->get_customer_notes() ) ) { ?>
 	<div id="sunshine--invoice--notes">
 		<strong><?php esc_html_e( 'Customer Notes', 'sunshine-photo-cart' ); ?></strong><br />
-		<?php echo wp_kses_post( $order->get_customer_notes() ); ?>
+		<?php echo esc_html( $order->get_customer_notes() ); ?>
 	</div>
 <?php } ?>
 
@@ -228,7 +228,7 @@
 			<div class="sunshine--cart-item--product-options"><?php echo wp_kses_post( $cart_item->get_options_formatted() ); ?></div>
 			<div class="sunshine--cart-item--gallery"><?php echo wp_kses_post( $cart_item->get_gallery_hierarchy() ); ?></div>
 			<div class="sunshine--cart-item--image-name"><?php echo wp_kses_post( $cart_item->get_image_name( '' ) ); ?></div>
-			<div class="sunshine--cart-item--comments"><?php echo wp_kses_post( $cart_item->get_comments() ); ?></div>
+			<div class="sunshine--cart-item--comments"><?php echo esc_html( $cart_item->get_comments() ); ?></div>
 			<div class="sunshine--cart-item--extra"><?php echo wp_kses_post( $cart_item->get_extra() ); ?></div>
 			<?php if ( current_user_can( 'sunshine_manage_options' ) && $cart_item->get_file_names() ) { ?>
 				<div class="sunshine--cart-item--filenames">

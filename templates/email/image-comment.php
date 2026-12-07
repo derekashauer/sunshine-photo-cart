@@ -4,7 +4,7 @@
 </div>
 
 <p><strong><?php echo esc_html( $comment->comment_author ); ?></strong> @ <?php echo esc_html( $comment->comment_date ); ?></p>
-<?php echo wp_kses_post( wpautop( $comment->comment_content ) ); ?>
+<?php echo wpautop( esc_html( $comment->comment_content ) ); ?>
 
 <p align="center">
 	<a href="<?php echo esc_url( admin_url( 'edit-comments.php?p=' . $comment->comment_post_ID ) ); ?>" class="button"><?php esc_html_e( 'Manage comments on this image', 'sunshine-photo-cart' ); ?></a>

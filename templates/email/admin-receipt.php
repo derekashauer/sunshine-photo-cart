@@ -28,7 +28,7 @@ if ( ! empty( $message ) ) {
 					<div class="order-item--product-options"><?php echo wp_kses_post( $cart_item->get_options_formatted() ); ?></div>
 					<div class="order-item--gallery"><?php echo wp_kses_post( $cart_item->get_gallery_hierarchy() ); ?></div>
 					<div class="order-item--image-name"><?php echo wp_kses_post( $cart_item->get_image_name( 'filename' ) ); ?></div>
-					<div class="order-item--comments"><?php echo wp_kses_post( $cart_item->get_comments() ); ?></div>
+					<div class="order-item--comments"><?php echo esc_html( $cart_item->get_comments() ); ?></div>
 					<div class="order-item--extra"><?php echo wp_kses_post( $cart_item->get_extra() ); ?></div>
 				</td>
 				<td class="order-item--total">
@@ -143,7 +143,7 @@ if ( ! empty( $message ) ) {
 <?php if ( $order->get_customer_notes() ) { ?>
 	<div id="order-notes">
 		<h3><?php esc_html_e( 'Notes', 'sunshine-photo-cart' ); ?></h3>
-		<?php echo wp_kses_post( $order->get_customer_notes() ); ?>
+		<?php echo esc_html( $order->get_customer_notes() ); ?>
 	</div>
 <?php } ?>
 
