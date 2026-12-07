@@ -943,6 +943,24 @@ function sunshine_image_is_queued_for_processing( $attachment_id ) {
 }
 
 /**
+ * Whether any of these images is still waiting to be processed, so it shows the
+ * processing placeholder. Photos that failed show as missing instead and don't count.
+ *
+ * Reads only the marker already loaded with each image, so it adds no database queries.
+ *
+ * @param Sunshine_Image[] $images Images to check.
+ * @return bool
+ */
+function sunshine_images_still_processing( $images ) {
+	foreach ( (array) $images as $image ) {
+		if ( $image && sunshine_image_is_queued_for_processing( $image->get_id() ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
  * Whether an image is still waiting to be processed.
  *
  * Deliberately keyed off an explicit marker rather than "has no intermediate

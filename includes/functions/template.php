@@ -361,6 +361,27 @@ function sunshine_gallery_pagination( $gallery = '', $echo = true, $class = 'sun
 
 }
 
+/**
+ * The note shown above a gallery's photos when some of them still show the processing
+ * placeholder, so customers know those photos are on their way. Empty when none are.
+ *
+ * @param Sunshine_Gallery $gallery The gallery being shown.
+ * @param Sunshine_Image[] $images  The photos being shown.
+ * @return string
+ */
+function sunshine_gallery_processing_notice_html( $gallery, $images ) {
+	/**
+	 * Whether to explain the placeholder shown for photos that are still being processed.
+	 *
+	 * @param bool             $show    True when one of the photos shown is still processing.
+	 * @param Sunshine_Gallery $gallery The gallery being shown.
+	 */
+	if ( ! apply_filters( 'sunshine_gallery_show_processing_notice', sunshine_images_still_processing( $images ), $gallery ) ) {
+		return '';
+	}
+	return sunshine_get_template_html( 'gallery/processing', array( 'gallery' => $gallery ) );
+}
+
 add_action( 'wp_ajax_sunshine_gallery_pagination', 'sunshine_gallery_pagination_load' );
 add_action( 'wp_ajax_nopriv_sunshine_gallery_pagination', 'sunshine_gallery_pagination_load' );
 function sunshine_gallery_pagination_load() {
@@ -384,7 +405,8 @@ function sunshine_gallery_pagination_load() {
 		}
 		wp_send_json_success(
 			array(
-				'html' => $html,
+				'html'   => $html,
+				'notice' => sunshine_gallery_processing_notice_html( $gallery, $images ),
 			)
 		);
 	}

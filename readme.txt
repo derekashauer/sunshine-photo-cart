@@ -248,7 +248,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 = 3.8.4 =
 * New: Customers screen has Registered and Guests tabs. Guests lists everyone without an account who ordered, gave their email to get into a gallery or agreed to gallery terms, with their own page showing their galleries, orders and records
 * New: Reopen an expired gallery for one person with a private link that works for as long as you pick, from the Expires column or the gallery's expiration setting, and optionally email it to them
-* New: Photos still being processed show a "still processing" picture instead of the broken-image one, and you can upload your own in Settings > Galleries when Delay image processing is on
+* New: Photos still being processed show a "still processing" picture instead of the broken-image one, and you can upload your own in Settings > Galleries when Delay image processing is on. A short note above the photos tells customers some are still being prepared
 * Security: Visitors can no longer read private posts by pointing a fake comment at a photo in a private gallery
 * Security: Photo comments can only be added through the gallery's comment box, so gallery access and the approval setting always apply
 * Security: The photo comment box turns away repeat comments and disallowed words, holds comments with moderation words, checks with Akismet, and limits how many one visitor can post in an hour

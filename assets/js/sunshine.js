@@ -1291,6 +1291,10 @@ jQuery( document ).ready(function($){
                     } else { // All others
                         $( '#sunshine--image-items' ).append( result.data.html );
                     }
+					// Newly loaded photos may still be processing: explain the placeholder once.
+					if ( result.data.notice && ! $( '.sunshine--gallery--processing' ).length ) {
+						$( '#sunshine--image-items' ).before( result.data.notice );
+					}
                 }
             },
             error: function( MLHttpRequest, textStatus, errorThrown ) {
