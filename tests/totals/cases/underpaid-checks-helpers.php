@@ -79,11 +79,12 @@ $underpaid_run = function ( $callback, $reply = null, $label = '' ) {
 	$redirect = null;
 	$http     = function ( $pre, $args, $url ) use ( &$sent, $reply ) {
 		$request = array(
-			'url'    => $url,
-			'host'   => (string) wp_parse_url( $url, PHP_URL_HOST ),
-			'path'   => (string) wp_parse_url( $url, PHP_URL_PATH ),
-			'method' => isset( $args['method'] ) ? strtoupper( $args['method'] ) : 'GET',
-			'body'   => isset( $args['body'] ) ? $args['body'] : null,
+			'url'     => $url,
+			'host'    => (string) wp_parse_url( $url, PHP_URL_HOST ),
+			'path'    => (string) wp_parse_url( $url, PHP_URL_PATH ),
+			'method'  => isset( $args['method'] ) ? strtoupper( $args['method'] ) : 'GET',
+			'body'    => isset( $args['body'] ) ? $args['body'] : null,
+			'headers' => isset( $args['headers'] ) ? (array) $args['headers'] : array(),
 		);
 		$sent[]  = $request;
 		$answer  = $reply ? $reply( $request ) : null;

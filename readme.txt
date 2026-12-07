@@ -266,6 +266,8 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: Order emails have space between the Shipping and Billing addresses, and the Track package link is underlined
 * Fix: Guests need to give a name to comment on a photo
 * Fix: Image Protection keeps photos blurred after Cmd + Space (Spotlight) or a launcher shortcut until the visitor is back on the page, so a screenshot app opened from there can't capture them
+* Fix: A PayPal payment that PayPal is still holding (an eCheck, a payment under review, or a currency your PayPal account doesn't hold yet) keeps the order on Pending Payment with no receipt yet. Sunshine checks with PayPal every hour and completes the order once the money arrives, or marks it Failed if PayPal declines it
+* Fix: A PayPal payment that PayPal declines is no longer marked paid, and an order PayPal took the money for still completes when PayPal's answer to checkout gets lost
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule
