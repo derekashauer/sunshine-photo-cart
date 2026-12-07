@@ -693,7 +693,8 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		// even if PayPal's answer to the capture never arrives.
 		$order->update_meta_value( 'paypal_order_id', $paypal_order_id );
 
-		$paypal_order = $this->capture( $paypal_order_id );
+		$capture      = $this->capture( $paypal_order_id );
+		$paypal_order = $capture['order'];
 		$result       = $this->read_paypal_order( $paypal_order, $order );
 		$captured     = $result['capture'];
 
@@ -713,16 +714,21 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		}
 
 		if ( 'not_paid' === $result['result'] ) {
-			// No answer at all: PayPal may still have taken the money, so keep asking it.
-			if ( empty( $paypal_order ) ) {
+			$reason = ( ! empty( $capture['error']->details[0]->description ) ) ? $capture['error']->details[0]->description : '';
+			if ( $reason ) {
+				// PayPal refused the capture and said why, so no money was taken.
+				/* translators: %s: PayPal's reason, like "The instrument presented was declined." */
+				$error = sprintf( __( 'Failed to capture PayPal payment: %s', 'sunshine-photo-cart' ), $reason );
+			} elseif ( ! $capture['answered'] ) {
+				// No answer or a server error: PayPal may still take the money, so keep asking it,
+				// and warn the customer before they pay again.
 				$this->check_later( $order );
-			}
-			$error = __( 'Failed to capture PayPal payment', 'sunshine-photo-cart' );
-			if ( ! empty( $paypal_order->details ) ) {
-				$error .= ': ' . $paypal_order->details[0]->description;
+				$error = __( 'PayPal did not confirm your payment. Please check your PayPal account before trying again, so you are not charged twice.', 'sunshine-photo-cart' );
+			} else {
+				$error = __( 'Failed to capture PayPal payment', 'sunshine-photo-cart' );
 			}
 			SPC()->cart->add_error( $error );
-			SPC()->log( $error );
+			SPC()->log( 'PayPal capture failed for order ' . $order->get_id() . ': ' . $error );
 			return;
 		}
 
@@ -754,18 +760,38 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 	 * since the money may have been taken anyway.
 	 *
 	 * @param string $paypal_order_id PayPal order ID.
-	 * @return object|false|null PayPal's order (or error), or empty when PayPal could not be reached.
+	 * @return array 'order' is PayPal's order, or null when PayPal never sent it. 'answered' is
+	 *               false when the capture itself got no order back. 'error' is what the capture
+	 *               got instead (PayPal's error, or empty).
 	 */
 	private function capture( $paypal_order_id ) {
 		// The same request ID on a repeat makes PayPal send back the first capture instead of
 		// taking the money twice.
-		$paypal_order = $this->make_request( 'checkout/orders/' . $paypal_order_id . '/capture', '', array( 'PayPal-Request-Id' => 'sunshine-capture-' . $paypal_order_id ) );
-		$already_captured = ( ! empty( $paypal_order->details[0]->issue ) && 'ORDER_ALREADY_CAPTURED' === $paypal_order->details[0]->issue );
-		if ( empty( $paypal_order ) || $already_captured ) {
-			SPC()->log( ( $already_captured ? 'PayPal order ' . $paypal_order_id . ' was already captured' : 'No answer from PayPal capturing order ' . $paypal_order_id ) . ', asking PayPal for the order' );
-			$paypal_order = $this->make_request( 'checkout/orders/' . $paypal_order_id, '', array(), 'GET' );
+		$response = $this->make_request( 'checkout/orders/' . $paypal_order_id . '/capture', '', array( 'PayPal-Request-Id' => 'sunshine-capture-' . $paypal_order_id ) );
+		if ( $this->is_paypal_order( $response ) ) {
+			return array(
+				'order'    => $response,
+				'answered' => true,
+				'error'    => null,
+			);
 		}
-		return $paypal_order;
+		SPC()->log( 'PayPal capture of order ' . $paypal_order_id . ' got no order back (' . wp_json_encode( $response ) . '), asking PayPal for the order' );
+		$paypal_order = $this->make_request( 'checkout/orders/' . $paypal_order_id, '', array(), 'GET' );
+		return array(
+			'order'    => $this->is_paypal_order( $paypal_order ) ? $paypal_order : null,
+			'answered' => false,
+			'error'    => $response,
+		);
+	}
+
+	/**
+	 * Whether a PayPal reply is one of its orders, not an error or nothing.
+	 *
+	 * @param mixed $response Decoded PayPal reply.
+	 * @return bool
+	 */
+	private function is_paypal_order( $response ) {
+		return ! empty( $response->id ) && ! empty( $response->status );
 	}
 
 	/**
@@ -895,6 +921,8 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				'post_status'    => 'any',
 				'posts_per_page' => 50,
 				'fields'         => 'ids',
+				'orderby'        => 'date',
+				'order'          => 'ASC',
 				'meta_query'     => array(
 					array(
 						'key'   => 'paypal_check_payment',
@@ -920,6 +948,16 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 			// Someone settled it another way, like an admin changing the status by hand.
 			if ( 'pending' !== $order->get_status() ) {
 				$order->update_meta_value( 'paypal_check_payment', '' );
+				if ( ! $order->is_paid() ) {
+					/* translators: 1: order status name, e.g. Cancelled, 2: PayPal order ID */
+					$order->add_log( sprintf( __( 'Order is %1$s, so Sunshine stopped checking PayPal for payment. Check PayPal order %2$s in case the money still arrives.', 'sunshine-photo-cart' ), $order->get_status_name(), $order->get_meta_value( 'paypal_order_id' ) ) );
+				}
+				continue;
+			}
+
+			// Paid through the other PayPal account (live or sandbox) than the one set now. Wait
+			// until the setting matches again.
+			if ( $order->get_mode() !== $this->get_mode_value() ) {
 				continue;
 			}
 
@@ -932,8 +970,10 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 
 			$paypal_order_id = $order->get_meta_value( 'paypal_order_id' );
 			$paypal_order    = $this->make_request( 'checkout/orders/' . $paypal_order_id, '', array(), 'GET' );
-			if ( empty( $paypal_order ) ) {
-				continue; // PayPal didn't answer, try again next hour.
+			if ( ! $this->is_paypal_order( $paypal_order ) ) {
+				// No answer, or an error like an expired login or PayPal being down. Try next hour.
+				SPC()->log( 'PayPal check: no order back for ' . $paypal_order_id . ' (' . wp_json_encode( $paypal_order ) . ')' );
+				continue;
 			}
 
 			$result  = $this->read_paypal_order( $paypal_order, $order );

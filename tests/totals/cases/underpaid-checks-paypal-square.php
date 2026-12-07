@@ -430,11 +430,103 @@ $t::test(
 					return array( 504, '' );
 				}
 			);
-			$t::same( true, count( (array) SPC()->cart->get_errors() ) > 0, 'checkout shows an error' );
+			$errors = (array) SPC()->cart->get_errors();
+			$t::same( 1, count( preg_grep( '/check your PayPal account before trying again/', $errors ) ), 'customer is told to check PayPal before paying again: ' . wp_json_encode( $errors ) );
 			$underpaid_paypal_unpaid( $order->get_id() );
 			$saved = $underpaid_fresh( $order->get_id() );
 			$t::same( 'SPCPPORDER', (string) $saved->get_meta_value( 'paypal_order_id' ), 'PayPal order saved on the order' );
 			$t::same( '1', (string) $saved->get_meta_value( 'paypal_check_payment' ), 'order is on the list for the hourly check' );
+		} finally {
+			wp_clear_scheduled_hook( 'sunshine_paypal_check_waiting_payments' );
+		}
+	}
+);
+
+// The capture times out on Sunshine's side, and PayPal still shows the order as approved but not
+// captured when Sunshine looks right away (PayPal finishes the capture a moment later). The order
+// must still be checked later, or that money is never matched to it.
+$t::test(
+	'PayPal: a capture that errors while the order is still approved is checked again later',
+	function () use ( $t, $underpaid_paypal_use, $underpaid_place, $underpaid_paypal_submit, $underpaid_paypal_unpaid, $underpaid_fresh ) {
+		$underpaid_paypal_use();
+		$t::tax( 10 );
+		$t::add( $t::product( 100 ) );
+		$order = $underpaid_place( 'paypal', 110 );
+		wp_clear_scheduled_hook( 'sunshine_paypal_check_waiting_payments' );
+		try {
+			$underpaid_paypal_submit(
+				'SPCPPORDER',
+				null,
+				null,
+				function ( $request ) {
+					if ( '/v2/checkout/orders/SPCPPORDER/capture' === $request['path'] ) {
+						return array( 503, array( 'name' => 'SERVICE_UNAVAILABLE' ) );
+					}
+					if ( '/v2/checkout/orders/SPCPPORDER' === $request['path'] && 'GET' === $request['method'] ) {
+						return array(
+							200,
+							array(
+								'id'     => 'SPCPPORDER',
+								'status' => 'APPROVED',
+							),
+						);
+					}
+					return null;
+				}
+			);
+			$errors = (array) SPC()->cart->get_errors();
+			$t::same( 1, count( preg_grep( '/check your PayPal account before trying again/', $errors ) ), 'customer is told to check PayPal before paying again: ' . wp_json_encode( $errors ) );
+			$underpaid_paypal_unpaid( $order->get_id() );
+			$t::same( '1', (string) $underpaid_fresh( $order->get_id() )->get_meta_value( 'paypal_check_payment' ), 'order is on the list for the hourly check' );
+		} finally {
+			wp_clear_scheduled_hook( 'sunshine_paypal_check_waiting_payments' );
+		}
+	}
+);
+
+// PayPal refuses the capture and says why. The customer sees PayPal's reason in one sentence.
+$t::test(
+	'PayPal: a refused capture shows PayPal\'s reason',
+	function () use ( $t, $underpaid_paypal_use, $underpaid_place, $underpaid_paypal_submit, $underpaid_paypal_unpaid, $underpaid_fresh ) {
+		$underpaid_paypal_use();
+		$t::tax( 10 );
+		$t::add( $t::product( 100 ) );
+		$order = $underpaid_place( 'paypal', 110 );
+		try {
+			$underpaid_paypal_submit(
+				'SPCPPORDER',
+				null,
+				null,
+				function ( $request ) {
+					if ( '/v2/checkout/orders/SPCPPORDER/capture' === $request['path'] ) {
+						return array(
+							422,
+							array(
+								'name'    => 'UNPROCESSABLE_ENTITY',
+								'details' => array(
+									array(
+										'issue'       => 'INSTRUMENT_DECLINED',
+										'description' => 'The instrument presented  was either declined by the processor or bank, or it can\'t be used for this payment.',
+									),
+								),
+							),
+						);
+					}
+					if ( '/v2/checkout/orders/SPCPPORDER' === $request['path'] && 'GET' === $request['method'] ) {
+						return array(
+							200,
+							array(
+								'id'     => 'SPCPPORDER',
+								'status' => 'APPROVED',
+							),
+						);
+					}
+					return null;
+				}
+			);
+			$t::same( array( 'Failed to capture PayPal payment: The instrument presented  was either declined by the processor or bank, or it can\'t be used for this payment.' ), array_values( (array) SPC()->cart->get_errors() ), 'checkout shows PayPal\'s reason' );
+			$underpaid_paypal_unpaid( $order->get_id() );
+			$t::same( '', (string) $underpaid_fresh( $order->get_id() )->get_meta_value( 'paypal_check_payment' ), 'not on the check list, PayPal said no money was taken' );
 		} finally {
 			wp_clear_scheduled_hook( 'sunshine_paypal_check_waiting_payments' );
 		}
@@ -448,7 +540,7 @@ $t::test(
 	function () use ( $t, $underpaid_paypal_use, $underpaid_place, $underpaid_next_order, $underpaid_paypal_capture, $underpaid_run, $underpaid_fresh, $underpaid_finished, $underpaid_paypal_notes ) {
 		$underpaid_paypal_use();
 		$waiting = array();
-		foreach ( array( 'released', 'declined', 'held', 'by_hand' ) as $name ) {
+		foreach ( array( 'released', 'declined', 'held', 'by_hand', 'cancelled', 'error', 'other_mode' ) as $name ) {
 			$underpaid_next_order();
 			$t::add( $t::product( 100, array( 'taxable' => false ) ) );
 			$order = $underpaid_place( 'paypal', 100 );
@@ -459,16 +551,31 @@ $t::test(
 			$waiting[ $name ] = $order;
 		}
 		$waiting['by_hand']->set_status( 'new' );
+		$waiting['cancelled']->set_status( 'cancelled' );
+		// Paid through the live PayPal account, while the store is set to sandbox now.
+		$waiting['other_mode']->set_mode( 'live' );
 
 		$answers = array(
-			'released' => 'COMPLETED',
-			'declined' => 'DECLINED',
-			'held'     => 'PENDING',
-			'by_hand'  => 'PENDING',
+			'released'   => 'COMPLETED',
+			'declined'   => 'DECLINED',
+			'held'       => 'PENDING',
+			'by_hand'    => 'PENDING',
+			'cancelled'  => 'PENDING',
+			'other_mode' => 'COMPLETED',
 		);
 		$reply   = function ( $request ) use ( $waiting, $answers, $underpaid_paypal_capture ) {
 			foreach ( $waiting as $name => $order ) {
 				if ( 'GET' === $request['method'] && '/v2/checkout/orders/SPCPP' . $order->get_id() === $request['path'] ) {
+					if ( 'error' === $name ) {
+						// PayPal refuses the login this hour.
+						return array(
+							401,
+							array(
+								'error'             => 'invalid_token',
+								'error_description' => 'Token signature verification failed',
+							),
+						);
+					}
 					return array( 200, $underpaid_paypal_capture( '100.00', 'USD', $answers[ $name ], 'SPCPP' . $order->get_id(), 'SPCCAP' . $order->get_id() ) );
 				}
 			}
@@ -500,7 +607,7 @@ $t::test(
 				$reply,
 				'PayPal hourly check'
 			);
-			$t::same( 3, count( $run['sent'] ), 'PayPal asked about the three orders still pending' );
+			$t::same( 4, count( $run['sent'] ), 'PayPal asked about the four pending orders paid through this PayPal account' );
 
 			$released = $underpaid_fresh( $waiting['released']->get_id() );
 			$t::same( 'new', $released->get_status(), 'released: order is New' );
@@ -523,9 +630,24 @@ $t::test(
 			$t::same( 'new', $by_hand->get_status(), 'marked paid by hand: status left alone' );
 			$t::same( '', (string) $by_hand->get_meta_value( 'paypal_check_payment' ), 'marked paid by hand: off the check list' );
 
+			$cancelled = $underpaid_fresh( $waiting['cancelled']->get_id() );
+			$t::same( 'cancelled', $cancelled->get_status(), 'cancelled by hand: status left alone' );
+			$t::same( '', (string) $cancelled->get_meta_value( 'paypal_check_payment' ), 'cancelled by hand: off the check list' );
+			$t::same( 1, count( preg_grep( '/stopped checking PayPal for payment\. Check PayPal order SPCPP\d+/', $underpaid_paypal_notes( $cancelled->get_id() ) ) ), 'cancelled by hand: order note says checking stopped and which PayPal order to look at' );
+
+			$error = $underpaid_fresh( $waiting['error']->get_id() );
+			$t::same( 'pending', $error->get_status(), 'PayPal error: order still waits for payment' );
+			$t::same( '1', (string) $error->get_meta_value( 'paypal_check_payment' ), 'PayPal error: still on the check list for next hour' );
+
+			$other_mode = $underpaid_fresh( $waiting['other_mode']->get_id() );
+			$t::same( 'pending', $other_mode->get_status(), 'other PayPal account: order left alone' );
+			$t::same( '1', (string) $other_mode->get_meta_value( 'paypal_check_payment' ), 'other PayPal account: still on the check list' );
+
 			// Nothing left to check: the hourly job stops itself.
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'hourly', 'sunshine_paypal_check_waiting_payments' );
-			$held->update_meta_value( 'paypal_check_payment', '' );
+			foreach ( array( $held, $error, $other_mode ) as $left ) {
+				$left->update_meta_value( 'paypal_check_payment', '' );
+			}
 			$underpaid_run(
 				function () use ( $paypal ) {
 					$paypal->check_waiting_payments();
