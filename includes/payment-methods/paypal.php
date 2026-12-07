@@ -689,6 +689,29 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 			return;
 		}
 
+		// A PayPal order belongs to the first order it was sent for, even when that capture's
+		// outcome is still unknown (the hourly check may finish that order with it).
+		$other_order_ids = get_posts(
+			array(
+				'post_type'      => 'sunshine-order',
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+				'post__not_in'   => array( $order->get_id() ),
+				'meta_query'     => array(
+					array(
+						'key'   => 'paypal_order_id',
+						'value' => $paypal_order_id,
+					),
+				),
+			)
+		);
+		if ( ! empty( $other_order_ids ) ) {
+			SPC()->log( 'PayPal Order ID ' . $paypal_order_id . ' already belongs to order ' . $other_order_ids[0] . ', not using it for order ' . $order->get_id() );
+			SPC()->cart->add_error( __( 'This payment has already been processed for a different order. Please refresh the page and try again.', 'sunshine-photo-cart' ) );
+			return;
+		}
+
 		// Link the PayPal order to this order before taking the money, so the two stay matched
 		// even if PayPal's answer to the capture never arrives.
 		$order->update_meta_value( 'paypal_order_id', $paypal_order_id );
@@ -822,8 +845,10 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 			);
 		}
 
-		// Make sure what PayPal captured is the full order total in the store currency.
-		if ( empty( $capture->amount ) || $capture->amount->currency_code !== SPC()->get_option( 'currency' ) || round( floatval( $capture->amount->value ), 2 ) !== round( $order->get_total(), 2 ) ) {
+		// Make sure what PayPal captured is the full order total in the order's currency (the
+		// store's currency can change while PayPal holds a payment).
+		$currency = $order->get_currency() ? $order->get_currency() : SPC()->get_option( 'currency' );
+		if ( empty( $capture->amount ) || $capture->amount->currency_code !== $currency || round( floatval( $capture->amount->value ), 2 ) !== round( $order->get_total(), 2 ) ) {
 			return array(
 				'result'  => 'mismatch',
 				'capture' => $capture,
@@ -861,7 +886,7 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 	 */
 	private function record_mismatch( $order, $capture ) {
 		$captured_amount = ( ! empty( $capture->amount ) ) ? $capture->amount->value . ' ' . $capture->amount->currency_code : 'unknown';
-		SPC()->log( 'PayPal capture ' . $capture->id . ' amount (' . $captured_amount . ') does not match order total (' . $order->get_total() . ' ' . SPC()->get_option( 'currency' ) . ')' );
+		SPC()->log( 'PayPal capture ' . $capture->id . ' amount (' . $captured_amount . ') does not match order total (' . $order->get_total() . ' ' . ( $order->get_currency() ? $order->get_currency() : SPC()->get_option( 'currency' ) ) . ')' );
 		/* translators: 1: PayPal capture ID, 2: amount captured by PayPal */
 		$note = sprintf( __( 'PayPal capture %1$s for %2$s does not match the order total, order was not completed', 'sunshine-photo-cart' ), $capture->id, $captured_amount );
 		$order->add_log( $note );
@@ -919,7 +944,8 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 			array(
 				'post_type'      => 'sunshine-order',
 				'post_status'    => 'any',
-				'posts_per_page' => 50,
+				// Every waiting order each hour, so ones that stay held can't push newer ones out.
+				'posts_per_page' => -1,
 				'fields'         => 'ids',
 				'orderby'        => 'date',
 				'order'          => 'ASC',
@@ -928,12 +954,31 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 						'key'   => 'paypal_check_payment',
 						'value' => '1',
 					),
+					// Paid through the PayPal account (live or sandbox) set now. Orders from the
+					// other one wait until the setting matches again.
+					array(
+						'key'   => 'mode',
+						'value' => $this->get_mode_value(),
+					),
 				),
 			)
 		);
 
 		if ( empty( $order_ids ) ) {
-			wp_clear_scheduled_hook( 'sunshine_paypal_check_waiting_payments' );
+			// Stop only once nothing waits in either PayPal account.
+			$any_waiting = get_posts(
+				array(
+					'post_type'      => 'sunshine-order',
+					'post_status'    => 'any',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'meta_key'       => 'paypal_check_payment',
+					'meta_value'     => '1',
+				)
+			);
+			if ( empty( $any_waiting ) ) {
+				wp_clear_scheduled_hook( 'sunshine_paypal_check_waiting_payments' );
+			}
 			return;
 		}
 
@@ -955,11 +1000,6 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				continue;
 			}
 
-			// Paid through the other PayPal account (live or sandbox) than the one set now. Wait
-			// until the setting matches again.
-			if ( $order->get_mode() !== $this->get_mode_value() ) {
-				continue;
-			}
 
 			// PayPal settles held payments within days. Past a month, stop asking.
 			if ( strtotime( $order->get_date( 'Y-m-d H:i:s' ) ) < current_time( 'timestamp' ) - MONTH_IN_SECONDS ) {

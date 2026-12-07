@@ -533,6 +533,80 @@ $t::test(
 	}
 );
 
+// PayPal's answer to the capture was lost, so the order waits for the hourly check with this
+// PayPal order saved on it. The customer tries again, which starts a new order, and the same
+// PayPal order is sent for it. It must be refused: the hourly check may finish the first order
+// with that payment, and one payment must never finish two orders.
+$t::test(
+	'PayPal: a PayPal order already saved on another order is not used again',
+	function () use ( $t, $underpaid_paypal_use, $underpaid_place, $underpaid_next_order, $underpaid_paypal_submit, $underpaid_paypal_capture, $underpaid_paypal_unpaid ) {
+		$underpaid_paypal_use();
+		$product = $t::product( 100, array( 'taxable' => false ) );
+		$t::add( $product );
+		$first = $underpaid_place( 'paypal', 100 );
+		$first->update_meta_value( 'paypal_order_id', 'SPCPPORDER' );
+		$first->update_meta_value( 'paypal_check_payment', 1 );
+
+		$underpaid_next_order();
+		$t::add( $product );
+		$second = $underpaid_place( 'paypal', 100 );
+		$run    = $underpaid_paypal_submit( 'SPCPPORDER', $underpaid_paypal_capture( '100.00' ) );
+		$t::same( 0, count( $run['sent'] ), 'nothing sent to PayPal' );
+		$t::same( 1, count( preg_grep( '/already been processed for a different order/', (array) SPC()->cart->get_errors() ) ), 'checkout says the payment belongs to another order: ' . wp_json_encode( SPC()->cart->get_errors() ) );
+		$underpaid_paypal_unpaid( $second->get_id() );
+	}
+);
+
+// The store switched from dollars to euros while PayPal held a dollar payment for a dollar order.
+// When PayPal releases it, it still pays that order: the order's own currency is what counts.
+$t::test(
+	'PayPal: a held payment still completes its order after the store currency changes',
+	function () use ( $t, $underpaid_paypal_use, $underpaid_place, $underpaid_paypal_capture, $underpaid_run, $underpaid_fresh ) {
+		$underpaid_paypal_use();
+		$t::add( $t::product( 100, array( 'taxable' => false ) ) );
+		$order = $underpaid_place( 'paypal', 100 );
+		$order->update_meta_value( 'paypal_order_id', 'SPCPPEURO' );
+		$order->update_meta_value( 'paypal_capture_id', 'SPCCAPEURO' );
+		$order->update_meta_value( 'paypal_capture_status', 'PENDING' );
+		$order->update_meta_value( 'paypal_check_payment', 1 );
+		$t::same( 'USD', (string) $order->get_currency(), 'order was placed in dollars' );
+		$t::option( 'currency', 'EUR' );
+
+		$token  = function () {
+			return 'spctotals-token';
+		};
+		$only   = function ( $query ) use ( $order ) {
+			if ( 'sunshine-order' === $query->get( 'post_type' ) ) {
+				$query->set( 'post__in', array( $order->get_id() ) );
+			}
+		};
+		$paypal = sunshine_get_payment_method_by_id( 'paypal' );
+		add_filter( 'pre_transient_sunshine_paypal_token_test', $token );
+		add_action( 'pre_get_posts', $only );
+		try {
+			$underpaid_run(
+				function () use ( $paypal ) {
+					$paypal->check_waiting_payments();
+				},
+				function ( $request ) use ( $underpaid_paypal_capture ) {
+					if ( 'GET' === $request['method'] && '/v2/checkout/orders/SPCPPEURO' === $request['path'] ) {
+						return array( 200, $underpaid_paypal_capture( '100.00', 'USD', 'COMPLETED', 'SPCPPEURO', 'SPCCAPEURO' ) );
+					}
+					return null;
+				},
+				'PayPal hourly check after a currency change'
+			);
+		} finally {
+			remove_action( 'pre_get_posts', $only );
+			remove_filter( 'pre_transient_sunshine_paypal_token_test', $token );
+			wp_clear_scheduled_hook( 'sunshine_paypal_check_waiting_payments' );
+		}
+		$saved = $underpaid_fresh( $order->get_id() );
+		$t::same( true, $saved->is_paid(), 'order is paid' );
+		$t::same( 'COMPLETED', (string) $saved->get_meta_value( 'paypal_capture_status' ), 'capture saved as taken' );
+	}
+);
+
 // Three orders PayPal was holding the payment for. An hour later PayPal has taken the money for
 // one, turned one down, and still holds the third. A fourth was marked paid by hand meanwhile.
 $t::test(
@@ -643,11 +717,23 @@ $t::test(
 			$t::same( 'pending', $other_mode->get_status(), 'other PayPal account: order left alone' );
 			$t::same( '1', (string) $other_mode->get_meta_value( 'paypal_check_payment' ), 'other PayPal account: still on the check list' );
 
-			// Nothing left to check: the hourly job stops itself.
+			// Only the order from the other PayPal account still waits: the hourly job keeps going,
+			// so it checks that order once the setting is switched back.
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'hourly', 'sunshine_paypal_check_waiting_payments' );
-			foreach ( array( $held, $error, $other_mode ) as $left ) {
+			foreach ( array( $held, $error ) as $left ) {
 				$left->update_meta_value( 'paypal_check_payment', '' );
 			}
+			$underpaid_run(
+				function () use ( $paypal ) {
+					$paypal->check_waiting_payments();
+				},
+				$reply,
+				'PayPal hourly check, only the other account left'
+			);
+			$t::same( true, false !== wp_next_scheduled( 'sunshine_paypal_check_waiting_payments' ), 'hourly check kept while an order from the other PayPal account waits' );
+
+			// Nothing left to check: the hourly job stops itself.
+			$other_mode->update_meta_value( 'paypal_check_payment', '' );
 			$underpaid_run(
 				function () use ( $paypal ) {
 					$paypal->check_waiting_payments();
