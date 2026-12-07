@@ -1040,7 +1040,10 @@ function sunshine_downsize_unprocessed_image( $out, $attachment_id, $size ) {
 
 	list( $width, $height ) = sunshine_unprocessed_image_dimensions( $attachment_id, $size );
 
-	return array( sunshine_image_placeholder_url(), $width, $height, true );
+	// One that failed will never arrive, so it shows as missing rather than on its way.
+	$url = sunshine_image_processing_failed( $attachment_id ) ? sunshine_image_placeholder_url() : sunshine_image_processing_placeholder_url();
+
+	return array( $url, $width, $height, true );
 }
 
 /**

@@ -723,6 +723,28 @@ function sunshine_image_placeholder_url() {
 	return apply_filters( 'sunshine_image_placeholder_url', SUNSHINE_PHOTO_CART_URL . '/assets/images/missing-image.png' );
 }
 
+/**
+ * Image shown in place of a photo that is still waiting to be processed.
+ *
+ * Separate from sunshine_image_placeholder_url(), which means missing or broken,
+ * so clients can tell a photo that is on its way from one that is not there.
+ * Uses the photographer's own image from settings when there is one.
+ *
+ * @return string
+ */
+function sunshine_image_processing_placeholder_url() {
+	$url            = '';
+	$placeholder_id = SPC()->get_option( 'processing_placeholder' );
+	// A picked image still in the queue would ask for a placeholder of its own, forever.
+	if ( $placeholder_id && ! sunshine_image_is_awaiting_processing( $placeholder_id ) ) {
+		$url = wp_get_attachment_image_url( $placeholder_id, 'large' );
+	}
+	if ( ! $url ) {
+		$url = SUNSHINE_PHOTO_CART_URL . 'assets/images/processing-image.png';
+	}
+	return apply_filters( 'sunshine_image_processing_placeholder_url', $url );
+}
+
 function sunshine_image_placeholder_html( $args = array() ) {
 	$atts = '';
 	if ( ! empty( $args ) ) {

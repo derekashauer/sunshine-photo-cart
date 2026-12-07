@@ -429,6 +429,20 @@ function sunshine_get_settings_fields() {
 		'description'   => __( 'When enabled, intermediate image sizes (thumbnails and large) and watermarks will be generated in the background after upload, allowing faster initial uploads. Images may not be immediately available in all sizes until processing completes.', 'sunshine-photo-cart' ),
 		'documentation' => 'https://www.sunshinephotocart.com/docs/delayed-image-processing/',
 	);
+	$galleries_fields['1351'] = array(
+		'name'        => __( 'Processing Image', 'sunshine-photo-cart' ),
+		'id'          => 'processing_placeholder',
+		'type'        => 'image',
+		'description' => __( 'Shown in place of photos that are still being processed. Leave empty to use the default.', 'sunshine-photo-cart' ),
+		'conditions'  => array(
+			array(
+				'compare' => '==',
+				'value'   => '1',
+				'field'   => 'delay_image_processing',
+				'action'  => 'show',
+			),
+		),
+	);
 	/*
 	Can't get it to work with regenerate, so no go yet
 	$galleries_fields['1400'] = array(
