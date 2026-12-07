@@ -315,6 +315,8 @@
 			// reaches the page, so blur while it's held. Nothing is recorded for this.
 			if ( 'Shift' !== event.key ) {
 				modifierAlone = true;
+				// Held again, so the mouse mustn't un-blur the photos until it's let go.
+				waitingForReturn = false;
 				if ( ! isTyping( event.target ) ) {
 					cover( true );
 				}
