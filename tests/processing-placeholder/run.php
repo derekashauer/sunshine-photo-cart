@@ -102,6 +102,10 @@ wp_update_attachment_metadata(
 SPC()->update_option( 'processing_placeholder', $custom_id );
 $src = wp_get_attachment_image_src( $photo_id, 'sunshine-thumbnail' );
 spc_pp_check( 'The image picked in settings is used instead', false !== strpos( $src[0], 'pp-custom-placeholder.png' ), $src );
+update_post_meta( $custom_id, '_sunshine_processing', '1' );
+$src = wp_get_attachment_image_src( $photo_id, 'sunshine-thumbnail' );
+spc_pp_check( 'A picked image that is itself still in the queue is skipped for the default (no endless loop)', false !== strpos( $src[0], '/assets/images/processing-image.png' ), $src );
+delete_post_meta( $custom_id, '_sunshine_processing' );
 SPC()->update_option( 'processing_placeholder', 999999999 );
 $src = wp_get_attachment_image_src( $photo_id, 'sunshine-thumbnail' );
 spc_pp_check( 'If that image was deleted, the default picture comes back', false !== strpos( $src[0], '/assets/images/processing-image.png' ), $src );

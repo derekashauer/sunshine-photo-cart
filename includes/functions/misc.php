@@ -735,7 +735,8 @@ function sunshine_image_placeholder_url() {
 function sunshine_image_processing_placeholder_url() {
 	$url            = '';
 	$placeholder_id = SPC()->get_option( 'processing_placeholder' );
-	if ( $placeholder_id ) {
+	// A picked image still in the queue would ask for a placeholder of its own, forever.
+	if ( $placeholder_id && ! sunshine_image_is_awaiting_processing( $placeholder_id ) ) {
 		$url = wp_get_attachment_image_url( $placeholder_id, 'large' );
 	}
 	if ( ! $url ) {
