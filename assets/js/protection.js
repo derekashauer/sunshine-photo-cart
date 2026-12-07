@@ -194,6 +194,19 @@
 	 */
 	function cover( on ) {
 		root.classList.toggle( 'sunshine--protection-cover', on );
+		if ( ! on ) {
+			waitingForReturn = false;
+		}
+	}
+
+	/**
+	 * The visitor moved the mouse, clicked or pressed a key in the page after a shortcut the
+	 * computer took, so they're back on the page.
+	 */
+	function visitorBack() {
+		if ( waitingForReturn && ( ! notice || ! notice.classList.contains( 'sunshine--open' ) ) ) {
+			cover( false );
+		}
 	}
 
 	if ( notice ) {
@@ -205,13 +218,38 @@
 	} );
 	document.addEventListener( 'pointerdown', function ( event ) {
 		lastPointerType = event.pointerType || '';
+		modifierAlone = false;
+		visitorBack();
 	}, true );
+	// Ctrl and the mouse wheel zooms the page.
+	document.addEventListener( 'wheel', function () {
+		modifierAlone = false;
+	}, { capture: true, passive: true } );
+	// Switching apps with Cmd+Tab or Alt+Tab takes the page out of focus, so the key wasn't let go alone.
+	window.addEventListener( 'blur', function () {
+		modifierAlone = false;
+	} );
+	// Browsers also send a mousemove when the page changes under a pointer that didn't move.
+	var pointerAt = '';
+	document.addEventListener( 'mousemove', function ( event ) {
+		var at = event.screenX + ',' + event.screenY;
+		if ( pointerAt && at !== pointerAt ) {
+			visitorBack();
+		}
+		pointerAt = at;
+	} );
 
 	/* Keys */
 
 	// Cmd+Shift (Mac) or Windows+Shift is held, and the page hasn't seen the next key. The
 	// screenshot keys that follow usually go straight to the computer, so this is all the page gets.
 	var screenshotModifiers = false;
+	// Ctrl, Alt, Windows or Cmd is held and the page hasn't seen another key or a click since.
+	var modifierAlone = false;
+	// That key was let go without the page seeing anything in between, so the computer took the
+	// shortcut. Cmd+Space opens Spotlight without the page losing focus, and the Screenshot app
+	// can be started from there, so the photos stay blurred until the visitor is back on the page.
+	var waitingForReturn = false;
 
 	function isScreenshotKeys( event ) {
 		var code = event.code || '';
@@ -275,12 +313,19 @@
 			// Ctrl, Alt, Windows or Cmd on its own. Screenshot shortcuts start with one of these
 			// (Ctrl+PrtSc, Alt+PrtSc, Windows+Shift+S), and the key that follows often never
 			// reaches the page, so blur while it's held. Nothing is recorded for this.
-			if ( 'Shift' !== event.key && ! isTyping( event.target ) ) {
-				cover( true );
+			if ( 'Shift' !== event.key ) {
+				modifierAlone = true;
+				if ( ! isTyping( event.target ) ) {
+					cover( true );
+				}
 			}
 			return;
 		}
 		screenshotModifiers = false;
+		// Space with Ctrl, Alt or Cmd held opens a launcher like Spotlight, Alfred or Raycast.
+		if ( 'Space' !== event.code ) {
+			modifierAlone = false;
+		}
 		var type = blockedKeysType( event );
 		if ( type ) {
 			event.preventDefault();
@@ -306,11 +351,19 @@
 		}
 		if ( ( 'Meta' === event.key || 'Shift' === event.key ) && screenshotModifiers ) {
 			screenshotModifiers = false;
+			modifierAlone = false;
 			screenshotModifiersReleased();
 			return;
 		}
 		if ( isModifierKey( event.key ) && ! event.ctrlKey && ! event.altKey && ! event.metaKey && ( ! notice || ! notice.classList.contains( 'sunshine--open' ) ) ) {
-			cover( false );
+			if ( modifierAlone ) {
+				// Also in a form field, where nothing blurred while the key was held.
+				modifierAlone = false;
+				cover( true );
+				waitingForReturn = true;
+			} else {
+				cover( false );
+			}
 		}
 	}, true );
 
