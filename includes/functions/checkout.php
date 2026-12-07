@@ -549,7 +549,6 @@ function sunshine_checkout_scripts() {
 										action: 'sunshine_checkout_payment_failed',
 										order_id: event_details.order_id,
 										payment_method: event_details.payment_method,
-										error: 'Payment processing failed',
 										security: "<?php echo esc_js( wp_create_nonce( 'sunshine-checkout-payment-failed' ) ); ?>"
 									},
 									complete: function() {
@@ -1080,7 +1079,6 @@ function sunshine_checkout_payment_failed() {
 
 	$order_id         = isset( $_POST['order_id'] ) ? intval( $_POST['order_id'] ) : 0;
 	$payment_method   = isset( $_POST['payment_method'] ) ? sanitize_text_field( $_POST['payment_method'] ) : '';
-	$error            = isset( $_POST['error'] ) ? sanitize_text_field( $_POST['error'] ) : '';
 	$session_order_id = intval( SPC()->session->get( 'checkout_order_id' ) );
 
 	// A checkout nonce proves the request came from the checkout page; it does not authorize
@@ -1094,7 +1092,8 @@ function sunshine_checkout_payment_failed() {
 	if ( ! $order || ! $order->exists() || $order->is_paid() || 'pending' !== $order->get_status() || $payment_method !== $order->get_payment_method() ) {
 		wp_send_json_error();
 	}
-	$order->set_status( 'failed', __( 'Payment failed', 'sunshine-photo-cart' ) . ': ' . $error );
+	// Log a fixed message. Text from the browser never goes into the order log.
+	$order->set_status( 'failed', __( 'Payment failed', 'sunshine-photo-cart' ) );
 
 	wp_send_json_success();
 }

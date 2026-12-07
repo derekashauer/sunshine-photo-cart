@@ -1271,7 +1271,7 @@ class SPC_Admin_Order {
 		if ( ! empty( $log ) ) {
 			echo '<ol>';
 			foreach ( $log as $entry ) {
-				echo '<li><span class="log-date">' . esc_html( date( get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ), strtotime( $entry->comment_date ) ) ) . '</span> <span class="log-content">' . wp_kses_post( $entry->comment_content ) . '</span></li>';
+				echo '<li><span class="log-date">' . esc_html( date( get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ), strtotime( $entry->comment_date ) ) ) . '</span> <span class="log-content">' . esc_html( wp_strip_all_tags( $entry->comment_content ) ) . '</span></li>';
 			}
 			echo '</ol>';
 		} else {
