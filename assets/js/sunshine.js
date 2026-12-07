@@ -1292,8 +1292,10 @@ jQuery( document ).ready(function($){
                         $( '#sunshine--image-items' ).append( result.data.html );
                     }
 					// Newly loaded photos may still be processing: explain the placeholder once.
-					if ( result.data.notice && ! $( '.sunshine--gallery--processing' ).length ) {
+					// The flag also covers a theme's own note template without our class.
+					if ( result.data.notice && ! $( '.sunshine--gallery--processing' ).length && ! button.data( 'processing-notice' ) ) {
 						$( '#sunshine--image-items' ).before( result.data.notice );
+						button.data( 'processing-notice', true );
 					}
                 }
             },

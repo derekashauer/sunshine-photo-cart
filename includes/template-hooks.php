@@ -237,7 +237,7 @@ function sunshine_single_gallery_display( $gallery = '' ) {
 
 	$images = $gallery->get_images();
 	if ( ! empty( $images ) ) {
-		echo sunshine_gallery_processing_notice_html( $gallery, $images ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- template output, escaped inside.
+		echo sunshine_processing_notice_html( $images, $gallery ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- template output, escaped inside.
 		sunshine_get_template(
 			'gallery/images',
 			array(

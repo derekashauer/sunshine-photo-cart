@@ -25,6 +25,7 @@ if ( ! empty( $images ) ) {
 		<h2><?php esc_html_e( 'Matching Images', 'sunshine-photo-cart' ); ?></h2>
 		<?php
 	}
+	echo sunshine_processing_notice_html( $images ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- template output, escaped inside.
 	sunshine_get_template( 'gallery/images', array( 'images' => $images ) );
 } elseif ( empty( $galleries ) ) {
 	sunshine_get_template( 'search/no-images' );
