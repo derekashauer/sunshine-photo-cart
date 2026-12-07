@@ -196,7 +196,7 @@ if ( ! empty( $file_names ) ) {
 		<tr>
 			<td colspan="2">
 				<h4><?php echo ( SPC()->get_option( 'vat_label' ) ) ? esc_html( SPC()->get_option( 'vat_label' ) ) : esc_html__( 'EU VAT Number', 'sunshine-photo-cart' ); ?></h4>
-				<p><?php echo wp_kses_post( $order->get_vat() ); ?></p>
+				<p><?php echo esc_html( $order->get_vat() ); ?></p>
 			</td>
 		</tr>
 	<?php } ?>

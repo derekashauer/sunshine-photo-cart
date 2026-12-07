@@ -125,18 +125,44 @@ spc_olog_check( 'the shopper\'s text is not saved in the log', false === strpos(
 WP_CLI::log( 'Stripe reports a payment error from the browser' );
 $stripe = SPC()->payment_methods->get_payment_method_by_id( 'stripe' );
 if ( $stripe ) {
+	/**
+	 * Send a Stripe error from the browser for the order in the session.
+	 *
+	 * @param SPC_Payment_Method_Stripe $stripe   Stripe.
+	 * @param int                       $order_id Order in the session.
+	 * @param string                    $message  Error message.
+	 */
+	$stripe_error = function ( $stripe, $order_id, $message ) {
+		SPC()->session->set( 'checkout_order_id', $order_id );
+		$_POST = array(
+			'security' => wp_create_nonce( 'sunshine_stripe' ),
+			'result'   => array( 'error' => array( 'message' => $message ) ),
+		);
+		$stripe->log_payment();
+		$_POST = array();
+		SPC()->session->set( 'checkout_order_id', '' );
+		return sunshine_get_order( $order_id );
+	};
+
+	update_post_meta( $order_id, 'payment_method', 'stripe' );
 	wp_set_object_terms( $order_id, 'pending', 'sunshine-order-status' );
-	SPC()->session->set( 'checkout_order_id', $order_id );
-	$_POST = array(
-		'security' => wp_create_nonce( 'sunshine_stripe' ),
-		'result'   => array( 'error' => array( 'message' => 'Your card was declined. <script>alert(1)</script><b>x</b>' ) ),
-	);
-	$stripe->log_payment();
-	$_POST = array();
-	SPC()->session->set( 'checkout_order_id', '' );
-	$text = spc_olog_text( sunshine_get_order( $order_id ) );
+	$checked = $stripe_error( $stripe, $order_id, 'Your card was declined. <script>alert(1)</script><b>x</b>' );
+	$text    = spc_olog_text( $checked );
 	spc_olog_check( 'Stripe\'s message is still logged', false !== strpos( $text, 'Stripe payment error: Your card was declined.' ), $text );
 	spc_olog_check( 'tags from the browser are not saved', false === strpos( $text, '<script' ) && false === strpos( $text, '<b>' ), $text );
+	spc_olog_check( 'a pending Stripe order is marked failed', 'failed' === $checked->get_status(), $checked->get_status() );
+
+	wp_set_object_terms( $order_id, 'cancelled', 'sunshine-order-status' );
+	$checked = $stripe_error( $stripe, $order_id, 'second try on a cancelled order' );
+	spc_olog_check( 'a cancelled order is not changed', 'cancelled' === $checked->get_status(), $checked->get_status() );
+	spc_olog_check( 'nothing is logged on a cancelled order', false === strpos( spc_olog_text( $checked ), 'second try' ) );
+
+	wp_set_object_terms( $order_id, 'pending', 'sunshine-order-status' );
+	update_post_meta( $order_id, 'payment_method', 'test' );
+	$checked = $stripe_error( $stripe, $order_id, 'third try on another payment method' );
+	spc_olog_check( 'an order paying another way is not changed', 'pending' === $checked->get_status(), $checked->get_status() );
+	spc_olog_check( 'nothing is logged on an order paying another way', false === strpos( spc_olog_text( $checked ), 'third try' ) );
+	$order = $checked;
 } else {
 	spc_olog_check( 'the Stripe payment method is loaded', false );
 }

@@ -479,6 +479,10 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 		}
 
 		$order = sunshine_get_order( $order_id );
+		// Only a Stripe order still waiting for payment can be failed from the browser.
+		if ( ! $order || ! $order->exists() || 'pending' !== $order->get_status() || $this->id !== $order->get_payment_method() ) {
+			return;
+		}
 
 		if ( ! empty( $result['error'] ) ) {
 			SPC()->log( 'Stripe payment error: ' . print_r( $result['error'], true ) );

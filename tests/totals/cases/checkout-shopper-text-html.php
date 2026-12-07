@@ -97,6 +97,38 @@ $t::test(
 			$t::same( false, $has_live_div( $html ), $where . ': shopper text became a live element' );
 			$t::same( true, $shows_text( $html ), $where . ': shopper text shown escaped' );
 		}
+
+		// Name, email, phone and VAT number are typed at checkout too.
+		$fields = array(
+			'first_name' => '< div id="fn" class="tagsdiv">name',
+			'email'      => '< div id="em" class="tagsdiv">email',
+			'phone'      => '< div id="ph" class="tagsdiv">phone',
+			'vat'        => '< div id="vt" class="tagsdiv">vat',
+		);
+		foreach ( $fields as $key => $value ) {
+			update_post_meta( $order->get_id(), $key, $value );
+		}
+		$order = sunshine_get_order( $order->get_id() );
+		foreach ( array( 'invoice/admin', 'email/customer-receipt', 'email/admin-receipt', 'email/order-status' ) as $template ) {
+			$html = sunshine_get_template_html( $template, array( 'order' => $order ) );
+			$t::same( false, false !== strpos( $html, 'class="tagsdiv"' ), $template . ': name, email, phone or VAT became a live element' );
+			if ( 'invoice/admin' === $template ) {
+				foreach ( $fields as $key => $value ) {
+					$t::same( true, false !== strpos( $html, esc_html( $value ) ), $template . ': ' . $key . ' shown escaped' );
+				}
+			}
+		}
+		$t::same( true, false !== strpos( sunshine_get_template_html( 'email/admin-receipt', array( 'order' => $order ) ), esc_html( $fields['vat'] ) ), 'admin receipt: VAT shown escaped' );
+	}
+);
+
+$t::test(
+	'A new customer\'s name prints as text in the signup email',
+	function () use ( $t ) {
+		$id = $t::customer();
+		update_user_meta( $id, 'first_name', '< div id="x" class="tagsdiv">boom' );
+		$html = sunshine_get_template_html( 'email/admin-signup', array( 'customer' => new SPC_Customer( $id ) ) );
+		$t::same( true, false !== strpos( $html, '&lt; div id=&quot;x&quot; class=&quot;tagsdiv&quot;&gt;boom' ), 'name shown escaped' );
 	}
 );
 
@@ -155,5 +187,26 @@ $t::test(
 		}
 		$t::same( true, false !== strpos( $screens['email/custom-favorites'], "boom<br />\nline two" ), 'share note keeps its line break' );
 		$t::same( 1, substr_count( $screens['email/custom-favorites'], '<p>&lt; div' ), 'share note is wrapped in one paragraph, not two' );
+
+		// A reply the photographer writes in wp-admin keeps its link.
+		$admins = get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+				'fields' => 'ID',
+			)
+		);
+		$reply  = new WP_Comment(
+			(object) array(
+				'comment_ID'       => 0,
+				'comment_author'   => 'Photographer',
+				'comment_date'     => current_time( 'mysql' ),
+				'comment_content'  => 'See <a href="https://example.com/">this</a>',
+				'comment_approved' => 1,
+				'comment_post_ID'  => 0,
+				'user_id'          => (int) $admins[0],
+			)
+		);
+		$t::same( true, false !== strpos( sunshine_get_template_html( 'image/comment', array( 'comment' => $reply ) ), '<a href="https://example.com/">this</a>' ), 'photographer reply keeps its link' );
 	}
 );

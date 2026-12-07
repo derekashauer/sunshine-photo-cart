@@ -154,16 +154,16 @@
 			<table>
 				<tr>
 					<th><?php esc_html_e( 'Customer', 'sunshine-photo-cart' ); ?></th>
-					<td><?php echo wp_kses_post( $order->get_customer_name() ); ?></td>
+					<td><?php echo esc_html( $order->get_customer_name() ); ?></td>
 				</tr>
 				<tr>
 					<th><?php esc_html_e( 'Email', 'sunshine-photo-cart' ); ?></th>
-					<td><?php echo wp_kses_post( $order->get_email() ); ?></td>
+					<td><?php echo esc_html( $order->get_email() ); ?></td>
 				</tr>
 				<?php if ( $order->get_phone() ) { ?>
 				<tr>
 					<th><?php esc_html_e( 'Phone', 'sunshine-photo-cart' ); ?></th>
-					<td><?php echo wp_kses_post( $order->get_phone() ); ?></td>
+					<td><?php echo esc_html( $order->get_phone() ); ?></td>
 				</tr>
 				<?php } ?>
 				<tr>
@@ -183,7 +183,7 @@
 				<?php if ( $order->get_vat() ) { ?>
 					<tr>
 						<th><?php echo ( SPC()->get_option( 'vat_label' ) ) ? esc_html( SPC()->get_option( 'vat_label' ) ) : esc_html__( 'EU VAT Number', 'sunshine-photo-cart' ); ?></th>
-						<td><?php echo wp_kses_post( $order->get_vat() ); ?></td>
+						<td><?php echo esc_html( $order->get_vat() ); ?></td>
 					</tr>
 				<?php } ?>
 			</table>
