@@ -98,6 +98,6 @@ $t::test(
 		}
 		$t::same( false, strpos( $html, 'wp-audio-shortcode' ) !== false, 'audio player made from the note' );
 		$t::same( false, strpos( $html, '[audio' ) !== false, 'raw shortcode left in the page' );
-		$t::same( true, strpos( $html, 'audio src="https://example.com/a.mp3"' ) !== false, 'note text still shown' );
+		$t::same( true, strpos( $html, 'audio src=&quot;https://example.com/a.mp3&quot;' ) !== false, 'note text still shown, escaped' );
 	}
 );

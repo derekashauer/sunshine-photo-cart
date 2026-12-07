@@ -90,7 +90,7 @@
 					<?php } ?>
 					<?php if ( $order->get_customer_notes() ) { ?>
 						<dt><?php esc_html_e( 'Customer notes', 'sunshine-photo-cart' ); ?></dt>
-						<dd><?php echo wp_kses_post( $order->get_customer_notes() ); ?></dd>
+						<dd><?php echo esc_html( $order->get_customer_notes() ); ?></dd>
 					<?php } ?>
 				</dl>
 			</div>
@@ -128,7 +128,7 @@
 						<td class="sunshine-cart-product">
 							<div class="sunshine-cart-item-name-product"><?php echo wp_kses_post( $cart_item->get_name() ); ?></div>
 							<?php if ( $cart_item->get_comments() ) { ?>
-								<div class="sunshine-cart-item-comments"><?php echo wp_kses_post( $cart_item->get_comments() ); ?></div>
+								<div class="sunshine-cart-item-comments"><?php echo esc_html( $cart_item->get_comments() ); ?></div>
 							<?php } ?>
 						</td>
 						<td class="sunshine-cart-qty">

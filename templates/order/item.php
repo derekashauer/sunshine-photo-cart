@@ -6,7 +6,7 @@
 		<div class="sunshine--cart-item--product-name"><?php echo wp_kses_post( $item->get_name() ); ?></div>
 		<div class="sunshine--cart-item--product-options"><?php echo wp_kses_post( $item->get_options_formatted() ); ?></div>
 		<div class="sunshine--cart-item--image-name"><?php echo wp_kses_post( $item->get_image_name() ); ?></div>
-		<div class="sunshine--cart-item--comments"><?php echo wp_kses_post( $item->get_comments() ); ?></div>
+		<div class="sunshine--cart-item--comments"><?php echo esc_html( $item->get_comments() ); ?></div>
 		<div class="sunshine--cart-item--extra"><?php echo wp_kses_post( $item->get_extra() ); ?></div>
 	</td>
 	<td class="sunshine--cart-item--qty" data-label="<?php esc_attr_e( 'Qty', 'sunshine-photo-cart' ); ?>">

@@ -251,6 +251,8 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Security: Visitors can no longer read private posts by pointing a fake comment at a photo in a private gallery
 * Security: Photo comments can only be added through the gallery's comment box, so gallery access and the approval setting always apply
 * Security: The photo comment box turns away repeat comments and disallowed words, holds comments with moderation words, checks with Akismet, and limits how many one visitor can post in an hour
+* Security: What customers type (name, email, phone, VAT number, order notes, comments on cart items and photos, the favorites share note) and payment error messages always show as plain text in the admin and in emails, so a visitor can't add code that runs when you open an order
+* Security: A Stripe payment error sent from the browser can only mark an order failed while it's still waiting for a Stripe payment
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
 * Fix: Customer order counts include paid orders and refunded orders where some money was kept, not pending, cancelled or fully refunded ones
 * Fix: Photos from a gallery that expires (or closes with the gallery above it) after they're added to the cart are taken out of the cart

@@ -57,7 +57,7 @@
 	<?php if ( $order->get_customer_notes() ) { ?>
 		<div id="sunshine--order--notes">
 			<h3><?php esc_html_e( 'Notes', 'sunshine-photo-cart' ); ?></h3>
-			<?php echo wp_kses_post( $order->get_customer_notes() ); ?>
+			<?php echo esc_html( $order->get_customer_notes() ); ?>
 		</div>
 	<?php } ?>
 

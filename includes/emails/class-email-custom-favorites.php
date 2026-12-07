@@ -42,7 +42,7 @@ class SPC_Email_Custom_Favorites extends SPC_Email {
 
 		$args = array(
 			'favorites'     => SPC()->customer->get_favorites(),
-			'note'          => wpautop( sanitize_textarea_field( $post_data['note'] ) ),
+			'note'          => sanitize_textarea_field( $post_data['note'] ),
 			'favorites_url' => add_query_arg( 'favorites_key', $share_key, sunshine_get_page_permalink( 'favorites' ) ),
 		);
 		$this->add_args( $args );

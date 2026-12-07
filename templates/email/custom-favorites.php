@@ -8,7 +8,7 @@ if ( ! empty( $message ) ) {
 if ( ! empty( $note ) ) {
 	echo '<div id="custom-note">';
 	echo '<p><strong>' . esc_html__( 'A custom note from the sender:', 'sunshine-photo-cart' ) . '</strong></p>';
-	echo wp_kses_post( wpautop( $note ) );
+	echo wpautop( esc_html( $note ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped before wpautop() adds paragraphs.
 	echo '</div>';
 }
 ?>

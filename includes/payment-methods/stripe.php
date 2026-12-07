@@ -479,10 +479,16 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 		}
 
 		$order = sunshine_get_order( $order_id );
+		// Only a Stripe order still waiting for payment can be failed from the browser.
+		if ( ! $order || ! $order->exists() || 'pending' !== $order->get_status() || $this->id !== $order->get_payment_method() ) {
+			return;
+		}
 
 		if ( ! empty( $result['error'] ) ) {
 			SPC()->log( 'Stripe payment error: ' . print_r( $result['error'], true ) );
-			$order->add_log( 'Stripe payment error: ' . $result['error']['message'] );
+			// The message comes from the browser, so it is saved as plain text only.
+			$message = isset( $result['error']['message'] ) && is_string( $result['error']['message'] ) ? sanitize_text_field( $result['error']['message'] ) : '';
+			$order->add_log( 'Stripe payment error: ' . $message );
 			// A JS error can be transient (e.g. a failed first attempt before a successful retry on
 			// the same intent). Never fail an order the webhook has already marked paid.
 			if ( ! $order->is_paid() ) {

@@ -33,7 +33,7 @@ if ( ! empty( $message ) ) {
 					<div class="order-item--name"><?php echo wp_kses_post( $cart_item->get_name() ); ?> x <?php echo esc_html( $cart_item->get_qty() ); ?></div>
 					<div class="order-item--product-options"><?php echo wp_kses_post( $cart_item->get_options_formatted() ); ?></div>
 					<div class="order-item--image-name"><?php echo wp_kses_post( $cart_item->get_image_name() ); ?></div>
-					<div class="order-item--comments"><?php echo wp_kses_post( $cart_item->get_comments() ); ?></div>
+					<div class="order-item--comments"><?php echo esc_html( $cart_item->get_comments() ); ?></div>
 					<div class="order-item--extra"><?php echo wp_kses_post( $cart_item->get_extra() ); ?></div>
 				</td>
 				<td class="order-item--total">
@@ -117,7 +117,7 @@ if ( ! empty( $message ) ) {
 <?php if ( $order->get_customer_notes() ) { ?>
 	<div id="order-notes">
 		<h3><?php esc_html_e( 'Notes', 'sunshine-photo-cart' ); ?></h3>
-		<?php echo wp_kses_post( $order->get_customer_notes() ); ?>
+		<?php echo esc_html( $order->get_customer_notes() ); ?>
 	</div>
 <?php } ?>
 
@@ -152,7 +152,7 @@ if ( ! empty( $message ) ) {
 		<tr>
 			<td colspan="2">
 				<h4><?php echo ( SPC()->get_option( 'vat_label' ) ) ? esc_html( SPC()->get_option( 'vat_label' ) ) : esc_html__( 'EU VAT Number', 'sunshine-photo-cart' ); ?></h4>
-				<p><?php echo wp_kses_post( $order->get_vat() ); ?></p>
+				<p><?php echo esc_html( $order->get_vat() ); ?></p>
 			</td>
 		</tr>
 	<?php } ?>
