@@ -28,6 +28,8 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		add_action( 'wp_ajax_nopriv_sunshine_checkout_paypal_create_order', array( $this, 'create_order' ) );
 
 		add_action( 'sunshine_checkout_process_payment_paypal', array( $this, 'process_payment' ) );
+		add_filter( 'sunshine_checkout_post_process_order', array( $this, 'checkout_post_process_order' ), 10, 2 );
+		add_action( 'sunshine_paypal_check_waiting_payments', array( $this, 'check_waiting_payments' ) );
 
 		add_filter( 'sunshine_order_transaction_url', array( $this, 'transaction_url' ) );
 
@@ -235,9 +237,10 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 
 	public function create_order_status( $status, $order ) {
 		if ( $order->get_payment_method() == $this->id ) {
-			// Only an order PayPal actually captured money for counts as paid.
-			if ( ! $order->get_meta_value( 'paypal_capture_id' ) ) {
-				SPC()->log( 'Not setting order status to new for PayPal payment, order ' . $order->get_id() . ' has no PayPal capture' );
+			// Only an order PayPal actually has the money for counts as paid. A capture PayPal is
+			// still holding (under review, an eCheck) is not paid yet.
+			if ( ! $order->get_meta_value( 'paypal_capture_id' ) || 'COMPLETED' !== $order->get_meta_value( 'paypal_capture_status' ) ) {
+				SPC()->log( 'Not setting order status to new for PayPal payment, order ' . $order->get_id() . ' has no completed PayPal capture' );
 				return $status;
 			}
 			SPC()->log( 'Setting order status to new for PayPal payment' );
@@ -686,45 +689,284 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 			return;
 		}
 
-		$this->setup();
+		// Link the PayPal order to this order before taking the money, so the two stay matched
+		// even if PayPal's answer to the capture never arrives.
+		$order->update_meta_value( 'paypal_order_id', $paypal_order_id );
 
-		$endpoint = 'checkout/orders/' . $paypal_order_id . '/capture';
-		$capture  = $this->make_request( $endpoint, '', '', 'POST' );
-		if ( empty( $capture->status ) || $capture->status != 'COMPLETED' ) {
+		$paypal_order = $this->capture( $paypal_order_id );
+		$result       = $this->read_paypal_order( $paypal_order, $order );
+		$captured     = $result['capture'];
+
+		if ( 'declined' === $result['result'] ) {
+			/* translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED */
+			$note = sprintf( __( 'PayPal payment %1$s was declined (status %2$s), so the order was not marked paid', 'sunshine-photo-cart' ), $captured->id, $captured->status );
+			$order->add_log( $note );
+			sunshine_order_payment_problem( $order, $note, $this->id, 'declined' );
+			SPC()->cart->add_error( __( 'Your payment was declined. Please try again or use another way to pay.', 'sunshine-photo-cart' ) );
+			return;
+		}
+
+		if ( 'mismatch' === $result['result'] ) {
+			$this->record_mismatch( $order, $captured );
+			SPC()->cart->add_error( __( 'Your payment did not match the order total, please contact the site owner', 'sunshine-photo-cart' ) );
+			return;
+		}
+
+		if ( 'not_paid' === $result['result'] ) {
+			// No answer at all: PayPal may still have taken the money, so keep asking it.
+			if ( empty( $paypal_order ) ) {
+				$this->check_later( $order );
+			}
 			$error = __( 'Failed to capture PayPal payment', 'sunshine-photo-cart' );
-			if ( ! empty( $capture->details ) ) {
-				$error .= ': ' . $capture->details[0]->description;
+			if ( ! empty( $paypal_order->details ) ) {
+				$error .= ': ' . $paypal_order->details[0]->description;
 			}
 			SPC()->cart->add_error( $error );
 			SPC()->log( $error );
 			return;
 		}
 
-		// Make sure what PayPal captured is the full order total in the store currency.
-		$captured = $capture->purchase_units[0]->payments->captures[0];
-		if ( empty( $captured->amount ) || $captured->amount->currency_code !== SPC()->get_option( 'currency' ) || round( floatval( $captured->amount->value ), 2 ) !== round( $order->get_total(), 2 ) ) {
-			$captured_amount = ( ! empty( $captured->amount ) ) ? $captured->amount->value . ' ' . $captured->amount->currency_code : 'unknown';
-			SPC()->log( 'PayPal capture ' . $captured->id . ' amount (' . $captured_amount . ') does not match order total (' . $order->get_total() . ' ' . SPC()->get_option( 'currency' ) . ')' );
-			/* translators: 1: PayPal capture ID, 2: amount captured by PayPal */
-			$note = sprintf( __( 'PayPal capture %1$s for %2$s does not match the order total, order was not completed', 'sunshine-photo-cart' ), $captured->id, $captured_amount );
-			$order->add_log( $note );
-			sunshine_order_payment_problem( $order, $note, $this->id );
-			SPC()->cart->add_error( __( 'Your payment did not match the order total, please contact the site owner', 'sunshine-photo-cart' ) );
+		$this->save_capture( $order, $captured );
+		// This PayPal order now belongs to this order. Forget it so it can't be sent again to pay
+		// for another order.
+		SPC()->session->set( 'paypal_order_id', '' );
+		$order->update_meta_value( 'paypal_payer_id', sanitize_text_field( $_POST['paypal_payer_id'] ) );
+		$order->update_meta_value( 'paypal_payment_source', sanitize_text_field( $_POST['paypal_payment_source'] ) );
+
+		if ( 'waiting' === $result['result'] ) {
+			// PayPal has the payment but is holding it. The order stays Pending Payment, with no
+			// receipt, store credit or discount use, until the hourly check sees the money arrive.
+			$order->add_log( $this->waiting_note( $captured ) );
+			$this->check_later( $order );
+			SPC()->notices->add( __( 'PayPal is still processing your payment. Your order will be confirmed by email once the payment clears.', 'sunshine-photo-cart' ) );
 			return;
 		}
 
-		$order->update_meta_value( 'paypal_capture_id', $capture->purchase_units[0]->payments->captures[0]->id );
-		$order->update_meta_value( 'paypal_order_id', $paypal_order_id );
-		$order->update_meta_value( 'paypal_payer_id', sanitize_text_field( $_POST['paypal_payer_id'] ) );
-		$order->update_meta_value( 'paypal_payment_source', sanitize_text_field( $_POST['paypal_payment_source'] ) );
 		/* translators: %s is the payment method name */
 		$note = sprintf( __( 'Payment processed by %s', 'sunshine-photo-cart' ), $this->name );
 		$order->add_log( $note );
 
-		$payment_breakdown_data = $capture->purchase_units[0]->payments->captures[0]->seller_receivable_breakdown;
-		if ( ! empty( $payment_breakdown_data ) ) {
-			foreach ( $payment_breakdown_data as $key => $data ) {
+	}
+
+	/**
+	 * Take the money for an approved PayPal order. If PayPal's answer gets lost, or PayPal says the
+	 * order was already captured (a repeat after a lost answer), ask PayPal for the order instead,
+	 * since the money may have been taken anyway.
+	 *
+	 * @param string $paypal_order_id PayPal order ID.
+	 * @return object|false|null PayPal's order (or error), or empty when PayPal could not be reached.
+	 */
+	private function capture( $paypal_order_id ) {
+		// The same request ID on a repeat makes PayPal send back the first capture instead of
+		// taking the money twice.
+		$paypal_order = $this->make_request( 'checkout/orders/' . $paypal_order_id . '/capture', '', array( 'PayPal-Request-Id' => 'sunshine-capture-' . $paypal_order_id ) );
+		$already_captured = ( ! empty( $paypal_order->details[0]->issue ) && 'ORDER_ALREADY_CAPTURED' === $paypal_order->details[0]->issue );
+		if ( empty( $paypal_order ) || $already_captured ) {
+			SPC()->log( ( $already_captured ? 'PayPal order ' . $paypal_order_id . ' was already captured' : 'No answer from PayPal capturing order ' . $paypal_order_id ) . ', asking PayPal for the order' );
+			$paypal_order = $this->make_request( 'checkout/orders/' . $paypal_order_id, '', array(), 'GET' );
+		}
+		return $paypal_order;
+	}
+
+	/**
+	 * What PayPal's answer about one of its orders means for a Sunshine order. PayPal marks its
+	 * order COMPLETED as soon as a capture exists, even one it is still holding, so the capture's
+	 * own status is what counts.
+	 *
+	 * @param object|false|null $paypal_order PayPal's order, from a capture or a lookup.
+	 * @param SPC_Order         $order        The Sunshine order.
+	 * @return array 'result' is paid, waiting, declined, mismatch or not_paid; 'capture' is the
+	 *               PayPal capture, or null when there is none.
+	 */
+	private function read_paypal_order( $paypal_order, $order ) {
+		$capture = ( ! empty( $paypal_order->purchase_units[0]->payments->captures[0] ) ) ? $paypal_order->purchase_units[0]->payments->captures[0] : null;
+		$status  = ( ! empty( $capture->status ) ) ? $capture->status : '';
+
+		if ( in_array( $status, array( 'DECLINED', 'FAILED' ), true ) ) {
+			return array(
+				'result'  => 'declined',
+				'capture' => $capture,
+			);
+		}
+
+		if ( ! in_array( $status, array( 'COMPLETED', 'PENDING' ), true ) ) {
+			return array(
+				'result'  => 'not_paid',
+				'capture' => $capture,
+			);
+		}
+
+		// Make sure what PayPal captured is the full order total in the store currency.
+		if ( empty( $capture->amount ) || $capture->amount->currency_code !== SPC()->get_option( 'currency' ) || round( floatval( $capture->amount->value ), 2 ) !== round( $order->get_total(), 2 ) ) {
+			return array(
+				'result'  => 'mismatch',
+				'capture' => $capture,
+			);
+		}
+
+		return array(
+			'result'  => ( 'COMPLETED' === $status ) ? 'paid' : 'waiting',
+			'capture' => $capture,
+		);
+	}
+
+	/**
+	 * Save a capture PayPal accepted (taken or still holding) on the order.
+	 *
+	 * @param SPC_Order $order   The order.
+	 * @param object    $capture The PayPal capture.
+	 */
+	private function save_capture( $order, $capture ) {
+		$order->update_meta_value( 'paypal_capture_id', $capture->id );
+		$order->update_meta_value( 'paypal_capture_status', $capture->status );
+		// PayPal only adds its fee once the money is taken.
+		if ( ! empty( $capture->seller_receivable_breakdown ) ) {
+			foreach ( $capture->seller_receivable_breakdown as $key => $data ) {
 				$order->update_meta_value( $key, $data->value );
+			}
+		}
+	}
+
+	/**
+	 * Note on the order that the capture didn't match it, and tell the store owner.
+	 *
+	 * @param SPC_Order $order   The order.
+	 * @param object    $capture The PayPal capture.
+	 */
+	private function record_mismatch( $order, $capture ) {
+		$captured_amount = ( ! empty( $capture->amount ) ) ? $capture->amount->value . ' ' . $capture->amount->currency_code : 'unknown';
+		SPC()->log( 'PayPal capture ' . $capture->id . ' amount (' . $captured_amount . ') does not match order total (' . $order->get_total() . ' ' . SPC()->get_option( 'currency' ) . ')' );
+		/* translators: 1: PayPal capture ID, 2: amount captured by PayPal */
+		$note = sprintf( __( 'PayPal capture %1$s for %2$s does not match the order total, order was not completed', 'sunshine-photo-cart' ), $capture->id, $captured_amount );
+		$order->add_log( $note );
+		sunshine_order_payment_problem( $order, $note, $this->id );
+	}
+
+	/**
+	 * Order note for a capture PayPal is still holding, with PayPal's reason.
+	 *
+	 * @param object $capture The PayPal capture.
+	 * @return string
+	 */
+	private function waiting_note( $capture ) {
+		$reason = ( ! empty( $capture->status_details->reason ) ) ? $capture->status_details->reason : 'unknown';
+		/* translators: 1: PayPal capture ID, 2: PayPal's reason for holding it, e.g. ECHECK or PENDING_REVIEW */
+		return sprintf( __( 'PayPal is holding payment %1$s (reason: %2$s). The order stays Pending Payment until PayPal releases the money.', 'sunshine-photo-cart' ), $capture->id, $reason );
+	}
+
+	/**
+	 * Have the hourly check ask PayPal about this order until its payment is settled.
+	 *
+	 * @param SPC_Order $order The order.
+	 */
+	private function check_later( $order ) {
+		$order->update_meta_value( 'paypal_check_payment', 1 );
+		if ( ! wp_next_scheduled( 'sunshine_paypal_check_waiting_payments' ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'hourly', 'sunshine_paypal_check_waiting_payments' );
+		}
+	}
+
+	/**
+	 * A PayPal payment that isn't taken yet must not finish the order at checkout: no receipt,
+	 * store credit or discount use until the money arrives.
+	 *
+	 * @param bool      $do_post_process Whether checkout finishes the order now.
+	 * @param SPC_Order $order           The order.
+	 * @return bool
+	 */
+	public function checkout_post_process_order( $do_post_process, $order ) {
+		if ( $order->get_payment_method() === $this->id && 'COMPLETED' !== $order->get_meta_value( 'paypal_capture_status' ) ) {
+			SPC()->log( 'PayPal payment for order ' . $order->get_id() . ' is not taken yet, not finishing the order' );
+			return false;
+		}
+		return $do_post_process;
+	}
+
+	/**
+	 * Hourly: ask PayPal about orders whose payment it was still holding or never answered for.
+	 * Finishes the ones where the money arrived and fails the ones PayPal turned down. Stops
+	 * itself once nothing is left to check.
+	 */
+	public function check_waiting_payments() {
+
+		$order_ids = get_posts(
+			array(
+				'post_type'      => 'sunshine-order',
+				'post_status'    => 'any',
+				'posts_per_page' => 50,
+				'fields'         => 'ids',
+				'meta_query'     => array(
+					array(
+						'key'   => 'paypal_check_payment',
+						'value' => '1',
+					),
+				),
+			)
+		);
+
+		if ( empty( $order_ids ) ) {
+			wp_clear_scheduled_hook( 'sunshine_paypal_check_waiting_payments' );
+			return;
+		}
+
+		SPC()->log( 'PayPal check: ' . count( $order_ids ) . ' order(s) waiting on a payment' );
+
+		foreach ( $order_ids as $order_id ) {
+			$order = sunshine_get_order( $order_id );
+			if ( ! $order || ! $order->exists() ) {
+				continue;
+			}
+
+			// Someone settled it another way, like an admin changing the status by hand.
+			if ( 'pending' !== $order->get_status() ) {
+				$order->update_meta_value( 'paypal_check_payment', '' );
+				continue;
+			}
+
+			// PayPal settles held payments within days. Past a month, stop asking.
+			if ( strtotime( $order->get_date( 'Y-m-d H:i:s' ) ) < current_time( 'timestamp' ) - MONTH_IN_SECONDS ) {
+				$order->update_meta_value( 'paypal_check_payment', '' );
+				$order->add_log( __( 'Stopped checking PayPal for this payment after a month. Check the payment in PayPal.', 'sunshine-photo-cart' ) );
+				continue;
+			}
+
+			$paypal_order_id = $order->get_meta_value( 'paypal_order_id' );
+			$paypal_order    = $this->make_request( 'checkout/orders/' . $paypal_order_id, '', array(), 'GET' );
+			if ( empty( $paypal_order ) ) {
+				continue; // PayPal didn't answer, try again next hour.
+			}
+
+			$result  = $this->read_paypal_order( $paypal_order, $order );
+			$capture = $result['capture'];
+
+			if ( 'waiting' === $result['result'] ) {
+				if ( $order->get_meta_value( 'paypal_capture_id' ) !== $capture->id ) {
+					// Checkout never heard back from PayPal, this is the first word of the capture.
+					$this->save_capture( $order, $capture );
+					$order->add_log( $this->waiting_note( $capture ) );
+				}
+				continue;
+			}
+
+			$order->update_meta_value( 'paypal_check_payment', '' );
+
+			if ( 'paid' === $result['result'] ) {
+				$this->save_capture( $order, $capture );
+				/* translators: %s: PayPal capture ID */
+				$order->add_log( sprintf( __( 'PayPal released payment %s, order completed', 'sunshine-photo-cart' ), $capture->id ) );
+				SPC()->log( 'PayPal check: finishing order ' . $order->get_id() . ' for capture ' . $capture->id );
+				SPC()->cart->post_process_order( $order );
+				$order->update_meta_value( 'paid_date', current_time( 'timestamp' ) );
+			} elseif ( 'declined' === $result['result'] ) {
+				$order->update_meta_value( 'paypal_capture_status', $capture->status );
+				/* translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED */
+				$order->set_status( 'failed', sprintf( __( 'PayPal did not accept payment %1$s (status %2$s)', 'sunshine-photo-cart' ), $capture->id, $capture->status ) );
+			} elseif ( 'mismatch' === $result['result'] ) {
+				$this->record_mismatch( $order, $capture );
+			} else {
+				$paypal_status = ( ! empty( $paypal_order->status ) ) ? $paypal_order->status : 'unknown';
+				/* translators: %s: PayPal's status for its order, e.g. APPROVED */
+				$order->add_log( sprintf( __( 'PayPal has no taken payment for this order (PayPal order status: %s), stopped checking', 'sunshine-photo-cart' ), $paypal_status ) );
 			}
 		}
 
