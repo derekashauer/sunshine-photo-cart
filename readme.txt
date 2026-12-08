@@ -268,7 +268,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: Image Protection keeps photos blurred after Cmd + Space (Spotlight) or a launcher shortcut until the visitor is back on the page, so a screenshot app opened from there can't capture them
 * Fix: A PayPal payment that PayPal is still holding (an eCheck, a payment under review, or a currency your PayPal account doesn't hold yet) keeps the order on Pending Payment with no receipt yet. Sunshine checks with PayPal every hour and completes the order once the money arrives, or marks it Failed if PayPal declines it
 * Fix: A PayPal payment that PayPal declines is no longer marked paid, and an order PayPal took the money for still completes when PayPal's answer to checkout gets lost
-* Fix: Favorites from password-protected galleries no longer disappear when a customer logs in on another browser or device (or you switch into their account). Favorited photos show, open and can be added to the cart without asking for the password again
+* Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule

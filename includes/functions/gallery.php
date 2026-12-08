@@ -1039,7 +1039,7 @@ function sunshine_record_gallery_terms_agreement( $gallery, $email = '' ) {
 /**
  * What the current visitor still has to fill in before entering a gallery.
  *
- * @param SPC_Gallery $gallery    The gallery.
+ * @param SPC_Gallery $gallery          The gallery.
  * @param bool        $already_unlocked Skip the password and email prompts (a favorited image was already reached once).
  * @return array password, email and terms, each true when needed. All false means nothing is needed.
  */

@@ -498,9 +498,6 @@ class SPC_Frontend {
 			// Build favorites data for the tray widget.
 			$favorites_data = array();
 			foreach ( SPC()->customer->get_favorite_ids() as $fav_id ) {
-				if ( ! sunshine_can_favorite_image( $fav_id ) ) {
-					continue;
-				}
 				$src = wp_get_attachment_image_url( $fav_id, 'sunshine-thumbnail' );
 				if ( $src ) {
 					$favorites_data[] = array(
