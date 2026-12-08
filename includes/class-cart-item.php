@@ -340,7 +340,10 @@ class SPC_Cart_Item {
 	public function get_image_html( $size = 'sunshine-thumbnail', $use_placeholder = true, $args = array() ) {
 		$image_url  = $this->get_image_url( $size );
 		$image_name = strip_tags( $this->get_image_name() );
-		$atts       = '';
+		if ( ! empty( $this->image ) ) {
+			$image_name = $this->image->get_alt( $image_name );
+		}
+		$atts = '';
 		if ( ! empty( $args ) ) {
 			foreach ( $args as $key => $value ) {
 				$atts .= ' ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"';

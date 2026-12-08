@@ -64,12 +64,13 @@ class SPC_Image extends Sunshine_Data {
 	 * Alt text for the photo: the alt text saved on it (Media Library or Connect), or its name
 	 * when there is none.
 	 *
+	 * @param string|null $fallback Used when no alt text is saved, in place of the photo's name.
 	 * @return string
 	 */
-	public function get_alt() {
+	public function get_alt( $fallback = null ) {
 		$alt = trim( (string) get_post_meta( $this->get_id(), '_wp_attachment_image_alt', true ) );
 		if ( '' === $alt ) {
-			$alt = $this->get_name();
+			$alt = null === $fallback ? $this->get_name() : $fallback;
 		}
 		return $alt;
 	}

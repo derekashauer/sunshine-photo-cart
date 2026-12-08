@@ -225,7 +225,17 @@ wp_update_post(
 update_post_meta( $image_ids[2], '_wp_attachment_image_alt', 'Rider rounding the second barrel' );
 $photo = sunshine_get_image( $image_ids[2] );
 spc_gal_check( 'saved alt text is used on the photo', false !== strpos( $photo->output( 'sunshine-thumbnail', false ), 'alt="Rider rounding the second barrel"' ), $photo->output( 'sunshine-thumbnail', false ) );
+// The test photos have no files, so give the cart item an image address to print.
+$cart_image_url = function () {
+	return 'https://example.com/photo.jpg';
+};
+add_filter( 'sunshine_cart_item_image_url', $cart_image_url );
+$cart_item = new SPC_Cart_Item( array( 'image_id' => $image_ids[2] ) );
+spc_gal_check( 'the cart and order emails use the saved alt text too', false !== strpos( (string) $cart_item->get_image_html( 'sunshine-thumbnail', false ), 'alt="Rider rounding the second barrel"' ), $cart_item->get_image_html( 'sunshine-thumbnail', false ) );
 delete_post_meta( $image_ids[2], '_wp_attachment_image_alt' );
+$cart_item = new SPC_Cart_Item( array( 'image_id' => $image_ids[2] ) );
+spc_gal_check( 'with no alt text, the cart keeps its old alt (photo name and gallery)', false !== strpos( (string) $cart_item->get_image_html( 'sunshine-thumbnail', false ), 'alt="Barrel Racing 14 &mdash;' ), $cart_item->get_image_html( 'sunshine-thumbnail', false ) );
+remove_filter( 'sunshine_cart_item_image_url', $cart_image_url );
 $photo = sunshine_get_image( $image_ids[2] );
 spc_gal_check( 'with no alt text, the photo\'s title is used, as before', false !== strpos( $photo->output( 'sunshine-thumbnail', false ), 'alt="Barrel Racing 14"' ), $photo->output( 'sunshine-thumbnail', false ) );
 remove_filter( 'pre_option_sunshine_show_image_data', $show_title );
