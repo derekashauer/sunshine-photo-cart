@@ -46,7 +46,7 @@ class SPC_Gallery extends Sunshine_Data {
 
 	// $allow_children: a purchase of the whole gallery (not one photo) is fine when the photos are all in sub-galleries.
 	// Only direct sub-galleries count, the same ones a whole-gallery download includes.
-	public function can_purchase( $ignore_email_gate = false, $allow_children = false ) {
+	public function can_purchase( $already_unlocked = false, $allow_children = false ) {
 		$has_images = $this->has_images();
 		if ( ! $has_images && $allow_children && $this->has_children_galleries() ) {
 			foreach ( $this->get_children_galleries() as $child_gallery ) {
@@ -56,7 +56,7 @@ class SPC_Gallery extends Sunshine_Data {
 				}
 			}
 		}
-		if ( $this->products_disabled() || $this->is_expired() || SPC()->get_option( 'proofing' ) || ! $has_images || ! $this->can_access( false, $ignore_email_gate ) ) {
+		if ( $this->products_disabled() || $this->is_expired() || SPC()->get_option( 'proofing' ) || ! $has_images || ! $this->can_access( false, $already_unlocked ) ) {
 			return false;
 		}
 		return true;
@@ -84,18 +84,18 @@ class SPC_Gallery extends Sunshine_Data {
 	}
 
 	// Just because they can view it does not mean they can access or see the images in it.
-	public function can_access( $parent = false, $ignore_email_gate = false ) {
+	public function can_access( $parent = false, $already_unlocked = false ) {
 
 		if ( $this->get_data_value( 'post_status' ) != 'publish' ) {
 			return false;
 		}
 
-		if ( ! $this->is_unlocked( $parent, $ignore_email_gate ) ) {
+		if ( ! $this->is_unlocked( $parent, $already_unlocked ) ) {
 			return false;
 		}
 
 		// A sub-gallery is only as open as every gallery above it.
-		if ( $this->get_locked_ancestor( $ignore_email_gate ) ) {
+		if ( $this->get_locked_ancestor( $already_unlocked ) ) {
 			return false;
 		}
 
@@ -105,17 +105,19 @@ class SPC_Gallery extends Sunshine_Data {
 
 	// This gallery's own access settings, without looking at the galleries above it.
 	// $ignore_expiration: leave out the expiration date, for a sub-gallery reopened with its own link.
-	public function is_unlocked( $parent = false, $ignore_email_gate = false, $ignore_expiration = false ) {
+	public function is_unlocked( $parent = false, $already_unlocked = false, $ignore_expiration = false ) {
 
 		if ( ! $this->can_view( $parent ) ) {
 			return false;
 		}
 
-		if ( $this->password_required( $parent ) ) {
+		// $already_unlocked: the visitor got past this gallery's password or email prompt before, for example
+		// to favorite a photo in it. Both are remembered only in the browser, so a new login would ask again.
+		if ( ! $already_unlocked && $this->password_required( $parent ) ) {
 			return false;
 		}
 
-		if ( ! $ignore_email_gate && $this->email_required() ) {
+		if ( ! $already_unlocked && $this->email_required() ) {
 			return false;
 		}
 
@@ -136,14 +138,14 @@ class SPC_Gallery extends Sunshine_Data {
 	}
 
 	// The nearest gallery above this one that the current visitor has not unlocked, or false.
-	public function get_locked_ancestor( $ignore_email_gate = false ) {
+	public function get_locked_ancestor( $already_unlocked = false ) {
 		$ancestors = get_ancestors( $this->get_id(), 'sunshine-gallery', 'post_type' );
 		foreach ( $ancestors as $ancestor_id ) {
 			$ancestor = sunshine_get_gallery( $ancestor_id );
-			if ( $ancestor && $ancestor->get_id() && ! $ancestor->is_unlocked( false, $ignore_email_gate ) ) {
+			if ( $ancestor && $ancestor->get_id() && ! $ancestor->is_unlocked( false, $already_unlocked ) ) {
 				// A reopen link for this gallery gets the visitor past galleries above it that expired.
 				// Their other rules, like a password or private access, still apply.
-				if ( $this->get_reopen_end_date() && $ancestor->is_unlocked( false, $ignore_email_gate, true ) ) {
+				if ( $this->get_reopen_end_date() && $ancestor->is_unlocked( false, $already_unlocked, true ) ) {
 					continue;
 				}
 				return $ancestor;

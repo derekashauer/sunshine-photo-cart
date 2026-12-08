@@ -1040,17 +1040,17 @@ function sunshine_record_gallery_terms_agreement( $gallery, $email = '' ) {
  * What the current visitor still has to fill in before entering a gallery.
  *
  * @param SPC_Gallery $gallery    The gallery.
- * @param bool        $skip_email Skip the email gate (a favorited image was already reached once).
+ * @param bool        $already_unlocked Skip the password and email prompts (a favorited image was already reached once).
  * @return array password, email and terms, each true when needed. All false means nothing is needed.
  */
-function sunshine_get_gallery_access_fields( $gallery, $skip_email = false ) {
+function sunshine_get_gallery_access_fields( $gallery, $already_unlocked = false ) {
 	$terms = $gallery->terms_required();
-	$email = ! $skip_email && $gallery->email_required();
+	$email = ! $already_unlocked && $gallery->email_required();
 	if ( $terms && sunshine_gallery_terms_ask_email() && ! sunshine_get_known_visitor_email() ) {
 		$email = true;
 	}
 	return array(
-		'password' => $gallery->password_required(),
+		'password' => ! $already_unlocked && $gallery->password_required(),
 		'email'    => $email,
 		'terms'    => $terms,
 	);

@@ -273,7 +273,7 @@ function sunshine_single_image_display() {
 			);
 			return;
 		}
-		// A favorited image was already reached once, so do not ask for the email again just for that image.
+		// A favorited image was already reached once, so do not ask for the password or email again just for that image.
 		$access_fields = sunshine_get_gallery_access_fields( $gallery, $image->is_favorite() );
 		if ( array_filter( $access_fields ) ) {
 			sunshine_get_template(
@@ -289,7 +289,7 @@ function sunshine_single_image_display() {
 			return;
 		} else {
 			// Every gallery above this one has to be unlocked too.
-			$locked_ancestor = $gallery->get_locked_ancestor();
+			$locked_ancestor = $gallery->get_locked_ancestor( $image->is_favorite() );
 			if ( $locked_ancestor && sunshine_display_locked_gallery( $locked_ancestor, $image->get_permalink(), $gallery ) ) {
 				return;
 			}

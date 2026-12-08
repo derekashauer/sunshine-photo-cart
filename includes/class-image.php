@@ -188,7 +188,7 @@ class SPC_Image extends Sunshine_Data {
 			$this->get_gallery();
 		}
 		if ( $this->gallery ) {
-			// A favorited image was already reached once, so the gallery's email prompt does not apply to it again.
+			// A favorited image was already reached once, so the gallery's password and email prompts do not apply to it again.
 			return $this->gallery->can_access( false, $this->is_favorite() );
 		}
 		return false;
