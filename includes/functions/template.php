@@ -684,7 +684,8 @@ function sunshine_image_nav( $image = '' ) {
 		$image = SPC()->frontend->current_image;
 	}
 
-	if ( ! $image->can_access() ) {
+	// A favorite opens on its own, but the rest of a still-locked gallery stays out of reach.
+	if ( ! $image->can_access() || ! $image->gallery->can_access() ) {
 		return false;
 	}
 	?>
