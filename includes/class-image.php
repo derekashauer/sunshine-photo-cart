@@ -61,6 +61,20 @@ class SPC_Image extends Sunshine_Data {
 	}
 
 	/**
+	 * Alt text for the photo: the alt text saved on it (Media Library or Connect), or its name
+	 * when there is none.
+	 *
+	 * @return string
+	 */
+	public function get_alt() {
+		$alt = trim( (string) get_post_meta( $this->get_id(), '_wp_attachment_image_alt', true ) );
+		if ( '' === $alt ) {
+			$alt = $this->get_name();
+		}
+		return $alt;
+	}
+
+	/**
 	 * Get the image caption (post_excerpt from EXIF metadata).
 	 *
 	 * @return string The image caption or empty string.
@@ -137,7 +151,7 @@ class SPC_Image extends Sunshine_Data {
 		if ( empty( $size ) ) {
 			$size = 'sunshine-thumbnail';
 		}
-		$output = '<img src="' . esc_url( $this->get_image_url( $size ) ) . '" loading="lazy" class="sunshine--image--' . esc_attr( $this->get_id() ) . '" alt="' . esc_attr( $this->get_name() ) . '" />';
+		$output = '<img src="' . esc_url( $this->get_image_url( $size ) ) . '" loading="lazy" class="sunshine--image--' . esc_attr( $this->get_id() ) . '" alt="' . esc_attr( $this->get_alt() ) . '" />';
 		/*
 		$output = wp_get_attachment_image(
 			$this->get_id(),

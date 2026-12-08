@@ -1240,3 +1240,52 @@ function sunshine_gallery_save_post( $post_id, $post = '' ) {
 	wp_update_attachment_metadata( $featured_image_id, $metadata );
 
 }
+
+/**
+ * Gallery statuses that can be picked as a parent gallery in wp-admin. WordPress only offers
+ * published ones, so a tree of draft galleries (an event and its days, kept as drafts until the
+ * photos are ready) couldn't be built on the gallery screen.
+ *
+ * @return string[]
+ */
+function sunshine_gallery_parent_statuses() {
+	return array( 'publish', 'draft', 'pending', 'private', 'future' );
+}
+
+/**
+ * Offer draft, pending, private and scheduled galleries in the Parent dropdown of Quick Edit,
+ * Bulk Edit and the classic editor's Page Attributes box.
+ *
+ * @param array $args Arguments for wp_dropdown_pages().
+ * @return array
+ */
+function sunshine_gallery_parent_dropdown_args( $args ) {
+	if ( isset( $args['post_type'] ) && 'sunshine-gallery' === $args['post_type'] ) {
+		$args['post_status'] = sunshine_gallery_parent_statuses();
+	}
+	return $args;
+}
+add_filter( 'page_attributes_dropdown_pages_args', 'sunshine_gallery_parent_dropdown_args' );
+add_filter( 'quick_edit_dropdown_pages_args', 'sunshine_gallery_parent_dropdown_args' );
+
+/**
+ * The same for the block editor's Parent field, which asks the REST API for galleries with
+ * parent_exclude set. Only that request, and only for someone who can edit galleries; any
+ * request that names its own status is left alone.
+ *
+ * @param array           $args    WP_Query arguments.
+ * @param WP_REST_Request $request The request.
+ * @return array
+ */
+function sunshine_gallery_parent_rest_query( $args, $request ) {
+	$sent = $request->get_query_params();
+	if ( empty( $sent['parent_exclude'] ) || isset( $sent['status'] ) ) {
+		return $args;
+	}
+	$type = get_post_type_object( 'sunshine-gallery' );
+	if ( $type && current_user_can( $type->cap->edit_posts ) ) {
+		$args['post_status'] = sunshine_gallery_parent_statuses();
+	}
+	return $args;
+}
+add_filter( 'rest_sunshine-gallery_query', 'sunshine_gallery_parent_rest_query', 10, 2 );
