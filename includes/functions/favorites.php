@@ -35,6 +35,17 @@ function sunshine_can_favorite_image( $image ) {
 	return ! empty( $image ) && $image->exists() && $image->can_access();
 }
 
+/**
+ * The current customer's favorites they can open right now, for adding to the cart or sharing.
+ * The favorites list itself shows every saved favorite, including ones from galleries that have
+ * since expired or been made private.
+ *
+ * @return SPC_Image[]
+ */
+function sunshine_get_accessible_favorites() {
+	return array_values( array_filter( (array) SPC()->customer->get_favorites(), 'sunshine_can_favorite_image' ) );
+}
+
 function sunshine_delete_session_favorite( $image_id ) {
 	$favorites = sunshine_get_session_favorite_ids();
 	$key       = array_search( intval( $image_id ), $favorites, true );
@@ -140,8 +151,10 @@ function sunshine_add_to_favorites() {
 	}
 
 	$image = sunshine_get_image( $image_id );
-	// can_access() rather than can_view() so a favorite can't be used to skip the gallery's email prompt.
-	if ( ! $image->exists() || ! $image->can_access() ) {
+	// Taking a saved favorite off the list always works, even once its gallery has expired or gone private.
+	// Adding one needs can_access() rather than can_view(), so a favorite can't be used to skip the gallery's email prompt.
+	$is_saved = is_user_logged_in() ? SPC()->customer->has_favorite( $image_id ) : sunshine_has_session_favorite( $image_id );
+	if ( ! $image->exists() || ( ! $is_saved && ! $image->can_access() ) ) {
 		wp_send_json_error( __( 'Could not add image to favorites', 'sunshine-photo-cart' ) );
 	}
 
@@ -353,7 +366,7 @@ function sunshine_favorites_check_availability() {
 add_action( 'sunshine_modal_display_share_favorites', 'sunshine_modal_share_favorites' );
 function sunshine_modal_share_favorites() {
 
-	$images = SPC()->customer->get_favorites();
+	$images = sunshine_get_accessible_favorites();
 	$result = array( 'html' => sunshine_get_template_html( 'favorites/share', array( 'images' => $images ) ) );
 	wp_send_json_success( $result );
 
@@ -368,7 +381,7 @@ function sunshine_modal_favorites_share_process() {
 	$post_data = wp_unslash( $_POST );
 
 	// There has to be something to share.
-	$favorites = array_filter( (array) SPC()->customer->get_favorites(), 'sunshine_can_favorite_image' );
+	$favorites = sunshine_get_accessible_favorites();
 	if ( empty( $favorites ) ) {
 		wp_send_json_error( __( 'You do not have any favorites to share', 'sunshine-photo-cart' ) );
 	}
@@ -444,7 +457,7 @@ function sunshine_delete_favorite( $image_id ) {
  */
 function sunshine_create_favorites_share_key() {
 	$favorite_ids = array();
-	foreach ( array_filter( (array) SPC()->customer->get_favorites(), 'sunshine_can_favorite_image' ) as $image ) {
+	foreach ( sunshine_get_accessible_favorites() as $image ) {
 		$favorite_ids[] = $image->get_id();
 	}
 	if ( empty( $favorite_ids ) ) {

@@ -22,7 +22,8 @@ if ( empty( $id ) ) {
 		<div class="sunshine--multi-image-select--header--action"><button class="button sunshine--button sunshine--multi-image-select--close"><?php esc_html_e( 'Apply selected images', 'sunshine-photo-cart' ); ?></button></div>
 	</div>
 	<?php
-	$favorite_count = SPC()->customer->get_favorite_count();
+	$favorite_images = sunshine_get_accessible_favorites();
+	$favorite_count  = count( $favorite_images );
 	// Start on the customer's favorites when asked to, such as for a package added from "Add all to cart".
 	$start_with_favorites = ( $favorite_count > 0 && ! empty( $default_source ) && 'favorites' === $default_source );
 	if ( count( $sources ) > 1 || $favorite_count > 0 ) {
@@ -62,7 +63,7 @@ if ( empty( $id ) ) {
 		?>
 		<?php if ( $favorite_count > 0 ) { ?>
 			<div id="sunshine--multi-image-select--source-favorites--<?php echo esc_attr( $id ); ?>" class="sunshine--multi-image-select--source--list" data-product-type="<?php echo esc_attr( $product->get_type() ); ?>" <?php echo $start_with_favorites ? '' : 'style="display:none;"'; ?>>
-				<?php foreach ( SPC()->customer->get_favorites() as $image ) { ?>
+				<?php foreach ( $favorite_images as $image ) { ?>
 					<figure class="sunshine--multi-image-select--image sunshine--multi-image-select--source-favorites">
 						<input type="checkbox" required="required" id="image-favorites-<?php echo esc_attr( $image->get_gallery_id() ); ?>-<?php echo esc_attr( $image->get_id() ); ?>-<?php echo esc_attr( $id ); ?>" name="images[]" data-option-id="images" value="<?php echo esc_attr( $image->get_id() ); ?>" data-image-url="<?php echo esc_url( $image->get_image_url() ); ?>" <?php checked( ! empty( $selected ) && in_array( $image->get_id(), $selected ), true ); ?> />
 						<label for="image-favorites-<?php echo esc_attr( $image->get_gallery_id() ); ?>-<?php echo esc_attr( $image->get_id() ); ?>-<?php echo esc_attr( $id ); ?>">

@@ -150,6 +150,19 @@ spc_fav_check( 'the gallery itself still needs the password', ! sunshine_get_gal
 spc_fav_check( 'the gallery page still asks for the password', sunshine_get_gallery_access_fields( sunshine_get_gallery( $locked_id ) )['password'] );
 spc_fav_check( 'a favorite in an expired gallery still shows but can\'t be bought', in_array( $old[0], spc_fav_list(), true ) && ! sunshine_get_gallery( $expired_id )->can_purchase( true ) );
 
+// "Add all favorites to cart", the package photo picker and sharing use only the favorites that
+// can be bought, so an expired one first in the list can't make a package fail.
+$buyable = array_map(
+	function ( $image ) {
+		return $image->get_id();
+	},
+	sunshine_get_accessible_favorites()
+);
+sort( $buyable );
+$expected_buyable = array( $locked[0], $locked[1], $open[0] );
+sort( $expected_buyable );
+spc_fav_check( 'favorites for the cart leave out only the expired one', $buyable === $expected_buyable, wp_json_encode( $buyable ) );
+
 // Clean up.
 wp_set_current_user( 0 );
 require_once ABSPATH . 'wp-admin/includes/user.php';
