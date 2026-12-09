@@ -61,8 +61,8 @@ class SPC_Image extends Sunshine_Data {
 	}
 
 	/**
-	 * Alt text for the photo: the alt text saved on it (Media Library or Connect), or its name
-	 * when there is none.
+	 * Alt text for the photo: WordPress's own alt text field (`_wp_attachment_image_alt`, set
+	 * through Connect), or its name when there is none.
 	 *
 	 * @param string|null $fallback Used when no alt text is saved, in place of the photo's name.
 	 * @return string
