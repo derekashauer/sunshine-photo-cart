@@ -21,7 +21,7 @@ if ( ! empty( $note ) ) {
 			$i++;
 			?>
 			<td>
-				<a href="<?php echo esc_url( $image->get_permalink() ); ?>"><img src="<?php echo esc_url( $image->get_image_url() ); ?>" alt="<?php echo esc_attr( $image->get_name() ); ?>" /></a>
+				<a href="<?php echo esc_url( $image->get_permalink() ); ?>"><img src="<?php echo esc_url( $image->get_image_url() ); ?>" alt="<?php echo esc_attr( $image->get_alt() ); ?>" /></a>
 				<span class="image-name"><?php echo esc_html( $image->get_file_name() ); ?></span>
 			</td>
 			<?php

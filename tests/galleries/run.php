@@ -209,6 +209,129 @@ if ( ! function_exists( 'sunshine_download_supplemental_extensions' ) ) {
 	}
 }
 
+// A photo's alt text on the gallery page (issue: Connect #292). A beta tester set alt text for
+// screen readers and search, but the page always used the photo's title.
+WP_CLI::log( 'Photo alt text' );
+$show_title = function () {
+	return 'title';
+};
+add_filter( 'pre_option_sunshine_show_image_data', $show_title );
+wp_update_post(
+	array(
+		'ID'         => $image_ids[2],
+		'post_title' => 'Barrel Racing 14',
+	)
+);
+update_post_meta( $image_ids[2], '_wp_attachment_image_alt', 'Rider rounding the second barrel' );
+$photo = sunshine_get_image( $image_ids[2] );
+spc_gal_check( 'saved alt text is used on the photo', false !== strpos( $photo->output( 'sunshine-thumbnail', false ), 'alt="Rider rounding the second barrel"' ), $photo->output( 'sunshine-thumbnail', false ) );
+// The test photos have no files, so give the cart item an image address to print.
+$cart_image_url = function () {
+	return 'https://example.com/photo.jpg';
+};
+add_filter( 'sunshine_cart_item_image_url', $cart_image_url );
+$cart_item = new SPC_Cart_Item( array( 'image_id' => $image_ids[2] ) );
+spc_gal_check( 'the cart and order emails use the saved alt text too', false !== strpos( (string) $cart_item->get_image_html( 'sunshine-thumbnail', false ), 'alt="Rider rounding the second barrel"' ), $cart_item->get_image_html( 'sunshine-thumbnail', false ) );
+delete_post_meta( $image_ids[2], '_wp_attachment_image_alt' );
+$cart_item = new SPC_Cart_Item( array( 'image_id' => $image_ids[2] ) );
+spc_gal_check( 'with no alt text, the cart keeps its old alt (photo name and gallery)', false !== strpos( (string) $cart_item->get_image_html( 'sunshine-thumbnail', false ), 'alt="Barrel Racing 14 &mdash;' ), $cart_item->get_image_html( 'sunshine-thumbnail', false ) );
+remove_filter( 'sunshine_cart_item_image_url', $cart_image_url );
+$photo = sunshine_get_image( $image_ids[2] );
+spc_gal_check( 'with no alt text, the photo\'s title is used, as before', false !== strpos( $photo->output( 'sunshine-thumbnail', false ), 'alt="Barrel Racing 14"' ), $photo->output( 'sunshine-thumbnail', false ) );
+remove_filter( 'pre_option_sunshine_show_image_data', $show_title );
+
+// Thumbnail Content set to Nothing hides photo names, so saved alt text stays hidden too (Derek:
+// "if thumbnail content is set to nothing then show nothing").
+$show_nothing = function () {
+	return '';
+};
+add_filter( 'pre_option_sunshine_show_image_data', $show_nothing );
+add_filter( 'sunshine_cart_item_image_url', $cart_image_url );
+update_post_meta( $image_ids[2], '_wp_attachment_image_alt', 'Rider rounding the second barrel' );
+$photo = sunshine_get_image( $image_ids[2] );
+spc_gal_check( 'with Thumbnail Content set to Nothing, saved alt text isn\'t used on the photo', false !== strpos( $photo->output( 'sunshine-thumbnail', false ), 'alt=""' ), $photo->output( 'sunshine-thumbnail', false ) );
+$cart_item = new SPC_Cart_Item( array( 'image_id' => $image_ids[2] ) );
+spc_gal_check( 'with Thumbnail Content set to Nothing, the cart keeps its old alt', false === strpos( (string) $cart_item->get_image_html( 'sunshine-thumbnail', false ), 'Rider rounding' ) && false !== strpos( (string) $cart_item->get_image_html( 'sunshine-thumbnail', false ), 'alt=" &mdash;' ), $cart_item->get_image_html( 'sunshine-thumbnail', false ) );
+delete_post_meta( $image_ids[2], '_wp_attachment_image_alt' );
+remove_filter( 'sunshine_cart_item_image_url', $cart_image_url );
+remove_filter( 'pre_option_sunshine_show_image_data', $show_nothing );
+
+// Draft galleries as parents (issue #143): an event and its day galleries kept as drafts until
+// the photos are ready. WordPress only offers published galleries as a parent.
+WP_CLI::log( 'Draft galleries in the Parent dropdown' );
+$draft_parent = wp_insert_post(
+	array(
+		'post_type'   => 'sunshine-gallery',
+		'post_title'  => 'SPC Draft Rodeo',
+		'post_status' => 'draft',
+	)
+);
+$draft_child  = wp_insert_post(
+	array(
+		'post_type'   => 'sunshine-gallery',
+		'post_title'  => 'SPC Draft Day 1',
+		'post_status' => 'draft',
+		'post_parent' => $draft_parent,
+	)
+);
+require_once ABSPATH . 'wp-admin/includes/template.php';
+$quick = wp_dropdown_pages(
+	apply_filters(
+		'quick_edit_dropdown_pages_args',
+		array(
+			'post_type' => 'sunshine-gallery',
+			'selected'  => $draft_parent,
+			'name'      => 'post_parent',
+			'echo'      => 0,
+		),
+		false
+	)
+);
+spc_gal_check( 'Quick Edit offers the draft gallery and has it picked', false !== strpos( $quick, 'value="' . $draft_parent . '" selected' ), $quick );
+$classic = wp_dropdown_pages(
+	apply_filters(
+		'page_attributes_dropdown_pages_args',
+		array(
+			'post_type'    => 'sunshine-gallery',
+			'exclude_tree' => $draft_child,
+			'selected'     => $draft_parent,
+			'name'         => 'parent_id',
+			'echo'         => 0,
+		),
+		get_post( $draft_child )
+	)
+);
+spc_gal_check( 'the classic Page Attributes box offers it too', false !== strpos( $classic, 'value="' . $draft_parent . '"' ) );
+$editor_list = function () use ( $draft_child ) {
+	$request = new WP_REST_Request( 'GET', '/wp/v2/sunshine-gallery' );
+	$request->set_query_params(
+		array(
+			'per_page'       => 100,
+			'exclude'        => $draft_child,
+			'parent_exclude' => $draft_child,
+			'_fields'        => 'id,title,parent',
+			'context'        => 'edit',
+		)
+	);
+	$response = rest_do_request( $request );
+	// Someone logged out is refused (401), which gives no list at all.
+	return 200 === $response->get_status() ? array_map( 'intval', wp_list_pluck( $response->get_data(), 'id' ) ) : array();
+};
+spc_gal_check( 'the block editor\'s Parent field offers it', in_array( $draft_parent, $editor_list(), true ) );
+wp_set_current_user( 0 );
+spc_gal_check( 'someone logged out never gets draft galleries from that request', ! in_array( $draft_parent, $editor_list(), true ) );
+wp_set_current_user( $admin->ID );
+$plain = new WP_REST_Request( 'GET', '/wp/v2/sunshine-gallery' );
+$plain->set_query_params(
+	array(
+		'per_page' => 100,
+		'context'  => 'edit',
+	)
+);
+spc_gal_check( 'a normal gallery list still has only published galleries', ! in_array( $draft_parent, array_map( 'intval', wp_list_pluck( (array) rest_do_request( $plain )->get_data(), 'id' ) ), true ) );
+wp_delete_post( $draft_child, true );
+wp_delete_post( $draft_parent, true );
+
 // Clean up.
 WP_Session_Tokens::get_instance( $admin->ID )->destroy( $token );
 unset( $_COOKIE[ LOGGED_IN_COOKIE ] );
