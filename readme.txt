@@ -256,7 +256,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Security: A Stripe payment error sent from the browser can only mark an order failed while it's still waiting for a Stripe payment
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
 * Enhancement: Draft, pending, private and scheduled galleries can be picked as the parent gallery, in the gallery editor and in Quick Edit
-* Enhancement: Photos use their own alt text when one is saved, in galleries, the cart, checkout and emails, instead of always using the photo's name
+* Enhancement: Photos use their own alt text when one is saved, in galleries, the cart, checkout and emails, instead of the photo's name. With Thumbnail Content set to Nothing, no alt text shows, as before
 * Fix: Customer order counts include paid orders and refunded orders where some money was kept, not pending, cancelled or fully refunded ones
 * Fix: Photos from a gallery that expires (or closes with the gallery above it) after they're added to the cart are taken out of the cart
 * Fix: An order fully refunded in more than one part no longer counts as a sale on the dashboard, in reports or in customer counts

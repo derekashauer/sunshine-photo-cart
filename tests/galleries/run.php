@@ -240,6 +240,22 @@ $photo = sunshine_get_image( $image_ids[2] );
 spc_gal_check( 'with no alt text, the photo\'s title is used, as before', false !== strpos( $photo->output( 'sunshine-thumbnail', false ), 'alt="Barrel Racing 14"' ), $photo->output( 'sunshine-thumbnail', false ) );
 remove_filter( 'pre_option_sunshine_show_image_data', $show_title );
 
+// Thumbnail Content set to Nothing hides photo names, so saved alt text stays hidden too (Derek:
+// "if thumbnail content is set to nothing then show nothing").
+$show_nothing = function () {
+	return '';
+};
+add_filter( 'pre_option_sunshine_show_image_data', $show_nothing );
+add_filter( 'sunshine_cart_item_image_url', $cart_image_url );
+update_post_meta( $image_ids[2], '_wp_attachment_image_alt', 'Rider rounding the second barrel' );
+$photo = sunshine_get_image( $image_ids[2] );
+spc_gal_check( 'with Thumbnail Content set to Nothing, saved alt text isn\'t used on the photo', false !== strpos( $photo->output( 'sunshine-thumbnail', false ), 'alt=""' ), $photo->output( 'sunshine-thumbnail', false ) );
+$cart_item = new SPC_Cart_Item( array( 'image_id' => $image_ids[2] ) );
+spc_gal_check( 'with Thumbnail Content set to Nothing, the cart keeps its old alt', false === strpos( (string) $cart_item->get_image_html( 'sunshine-thumbnail', false ), 'Rider rounding' ) && false !== strpos( (string) $cart_item->get_image_html( 'sunshine-thumbnail', false ), 'alt=" &mdash;' ), $cart_item->get_image_html( 'sunshine-thumbnail', false ) );
+delete_post_meta( $image_ids[2], '_wp_attachment_image_alt' );
+remove_filter( 'sunshine_cart_item_image_url', $cart_image_url );
+remove_filter( 'pre_option_sunshine_show_image_data', $show_nothing );
+
 // Draft galleries as parents (issue #143): an event and its day galleries kept as drafts until
 // the photos are ready. WordPress only offers published galleries as a parent.
 WP_CLI::log( 'Draft galleries in the Parent dropdown' );

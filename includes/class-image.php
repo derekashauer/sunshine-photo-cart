@@ -62,13 +62,17 @@ class SPC_Image extends Sunshine_Data {
 
 	/**
 	 * Alt text for the photo: WordPress's own alt text field (`_wp_attachment_image_alt`, set
-	 * through Connect), or its name when there is none.
+	 * through Connect), or its name when there is none. When Thumbnail Content is set to Nothing,
+	 * saved alt text isn't used either, so nothing about the photo shows.
 	 *
 	 * @param string|null $fallback Used when no alt text is saved, in place of the photo's name.
 	 * @return string
 	 */
 	public function get_alt( $fallback = null ) {
-		$alt = trim( (string) get_post_meta( $this->get_id(), '_wp_attachment_image_alt', true ) );
+		$alt = '';
+		if ( SPC()->get_option( 'show_image_data' ) ) {
+			$alt = trim( (string) get_post_meta( $this->get_id(), '_wp_attachment_image_alt', true ) );
+		}
 		if ( '' === $alt ) {
 			$alt = null === $fallback ? $this->get_name() : $fallback;
 		}
