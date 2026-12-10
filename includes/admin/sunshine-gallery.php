@@ -247,6 +247,8 @@ class Sunshine_Admin_Meta_Boxes_Gallery extends Sunshine_Admin_Meta_Boxes {
 						'name'          => __( 'Price Level', 'sunshine-photo-cart' ),
 						'type'          => 'select',
 						'options'       => $price_levels,
+						// What a gallery with no level saved uses, see SPC_Gallery::get_price_level().
+						'default'       => sunshine_get_default_price_level_id(),
 						'documentation' => 'https://www.sunshinephotocart.com/docs/setting-up-price-levels/',
 						'quick_edit'    => true,
 						'bulk_edit'     => true,

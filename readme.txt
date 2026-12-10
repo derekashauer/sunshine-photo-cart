@@ -273,6 +273,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
 * Fix: A photo's files no longer stay on the server when your host stops a slow delete partway, and the gallery screen says how many photos couldn't be deleted so you can try again
 * Fix: Order images shot uses the time on the camera's clock for every photo, so photos no longer land hours out of place. Photos already in a gallery keep their dates until you click Refresh photo details on it
+* Fix: A gallery that never had a price level picked shows the level it really uses, on the edit screen and in Quick Edit. Saving one no longer switches it to the first level in the list
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule

@@ -13,14 +13,16 @@
  *   them by (issue #71).
  * - "Order images shot" skipped the camera's capture time, and mixed dates with and without a time
  *   zone (issue #86).
+ * - A gallery with no price level saved showed the first level in the list, not the one it was
+ *   priced from, and saving the gallery switched it to that level (issue #39).
  *
  * The Media Library delete and the upload are real requests to this site.
  *
  * Run on a test site, never a live store:
  *   wp eval-file wp-content/plugins/sunshine-photo-cart/tests/galleries/run.php
  *
- * Makes two galleries and some photo records (no files), uploads one small PDF, and deletes them
- * all at the end. The upload check is skipped when Digital Downloads is not active. Needs an
+ * Makes two galleries, some photo records, a few tiny files and two price levels, uploads one small
+ * PDF, and deletes them all at the end. The upload check is skipped when Digital Downloads is not active. Needs an
  * administrator account.
  *
  * @package SunshinePhotoCart
@@ -489,6 +491,52 @@ $dated = array(
 foreach ( $dated as $what => $pair ) {
 	spc_gal_check( $what, $pair[0] === $pair[1], wp_json_encode( $pair ) );
 }
+
+// Price Level on a gallery that never had one saved (issue #39). The gallery is priced from the level
+// marked default, but the edit screen showed the first level by name, and saving the gallery then
+// moved it to that one. Both screens must show the level that is used.
+WP_CLI::log( 'Price level of a gallery with none saved' );
+$marked     = get_terms(
+	array(
+		'taxonomy'   => 'sunshine-product-price-level',
+		'hide_empty' => false,
+		'fields'     => 'ids',
+		'meta_key'   => 'default',
+		'meta_value' => '1',
+	)
+);
+$first_term = wp_insert_term( '000 SPC First Level', 'sunshine-product-price-level' );
+$last_term  = wp_insert_term( 'ZZZ SPC Default Level', 'sunshine-product-price-level' );
+// A test site may have no level marked default. Then ours is.
+if ( ! $marked ) {
+	update_term_meta( $last_term['term_id'], 'default', 1 );
+}
+$used   = $marked ? (int) $marked[0] : (int) $last_term['term_id'];
+$screen = function ( $path ) use ( $jar ) {
+	return wp_remote_retrieve_body(
+		wp_remote_get(
+			admin_url( $path ),
+			array(
+				'sslverify' => false,
+				'timeout'   => 60,
+				'cookies'   => $jar,
+			)
+		)
+	);
+};
+spc_gal_check( 'the gallery has no level saved', '' === get_post_meta( $gallery_id, 'price_level', true ) );
+spc_gal_check( 'it is priced from the level marked default', $used === (int) sunshine_get_gallery( $gallery_id )->get_price_level() );
+preg_match( '/<select[^>]*name="price_level".*?<\/select>/s', $screen( 'post.php?action=edit&post=' . $gallery_id ), $select );
+preg_match_all( '/<option\s+selected=.selected.\s+value="(\d+)"/', isset( $select[0] ) ? $select[0] : '', $picked );
+spc_gal_check( 'the edit screen shows that level', array( (string) $used ) === $picked[1], isset( $select[0] ) ? $select[0] : 'no Price Level field' );
+preg_match( '/id="post-' . $gallery_id . '".*?data-field="price_level" data-value="(\d*)"/s', $screen( 'edit.php?post_type=sunshine-gallery&s=SPC+Count+Test+Gallery' ), $quick_level );
+spc_gal_check( 'Quick Edit shows that level', isset( $quick_level[1] ) && (string) $used === $quick_level[1], wp_json_encode( array_slice( $quick_level, 1 ) ) );
+update_post_meta( $gallery_id, 'price_level', $first_term['term_id'] );
+preg_match( '/<select[^>]*name="price_level".*?<\/select>/s', $screen( 'post.php?action=edit&post=' . $gallery_id ), $select );
+preg_match_all( '/<option\s+selected=.selected.\s+value="(\d+)"/', isset( $select[0] ) ? $select[0] : '', $picked );
+spc_gal_check( 'a level that was saved still shows', array( (string) $first_term['term_id'] ) === $picked[1], wp_json_encode( $picked[1] ) );
+wp_delete_term( $first_term['term_id'], 'sunshine-product-price-level' );
+wp_delete_term( $last_term['term_id'], 'sunshine-product-price-level' );
 
 // Clean up.
 WP_Session_Tokens::get_instance( $admin->ID )->destroy( $token );

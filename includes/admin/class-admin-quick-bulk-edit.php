@@ -124,6 +124,11 @@ class Sunshine_Admin_Quick_Bulk_Edit {
 			$value = get_post_meta( $post_id, $field['id'], true );
 			$type  = $field['type'];
 
+			// Nothing saved: show the default, the same as the full edit screen.
+			if ( empty( $value ) && isset( $field['default'] ) ) {
+				$value = $field['default'];
+			}
+
 			if ( 'price' === $type ) {
 				if ( ! is_array( $value ) ) {
 					$value = array();
