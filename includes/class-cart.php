@@ -2873,9 +2873,11 @@ class SPC_Cart {
 
 			SPC()->log( 'Order initialized and saved: ' . $order->get_id() );
 
-			do_action( 'sunshine_checkout_init_order_success', $order );
-
+			// Set first: a payment method or add-on can stop the order in the action below, and the
+			// customer's next try has to use this order again, not leave it behind.
 			SPC()->session->set( 'checkout_order_id', $order->get_id() );
+
+			do_action( 'sunshine_checkout_init_order_success', $order );
 
 			$order_data = array(
 				'checkout_data' => SPC()->cart->get_checkout_data(),
