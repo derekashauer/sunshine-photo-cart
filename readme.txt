@@ -275,6 +275,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: Lines of gallery terms text have normal space between them
 * Fix: The favorites selection tray no longer shows on the cart, checkout, account and order pages, where it covered the totals
 * Fix: Screen readers read the right label for the plus and minus quantity buttons in the gallery store
+* Fix: The All count on the Orders screen no longer includes orders in the trash
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule
