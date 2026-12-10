@@ -272,6 +272,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: A PayPal payment that PayPal declines is no longer marked paid, and an order PayPal took the money for still completes when PayPal's answer to checkout gets lost
 * Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
 * Fix: Text boxes on checkout, account, gallery access, comments and in pop-up windows use your theme's font. The checkout Notes box no longer shows a typewriter font
+* Fix: Lines of gallery terms text have normal space between them
 * Fix: Screen readers read the right label for the plus and minus quantity buttons in the gallery store
 
 = 3.8.3 - December 1, 2026 =
