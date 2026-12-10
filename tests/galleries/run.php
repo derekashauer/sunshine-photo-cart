@@ -15,6 +15,8 @@
  *   zone (issue #86).
  * - A gallery with no price level saved showed the first level in the list, not the one it was
  *   priced from, and saving the gallery switched it to that level (issue #39).
+ * - Regenerate left a few photos with their old look and didn't say which (issue #85). It could also
+ *   delete another photo's original: smith-alex.jpg when it redid smith.jpg.
  *
  * The Media Library delete and the upload are real requests to this site.
  *
@@ -537,6 +539,103 @@ preg_match_all( '/<option\s+selected=.selected.\s+value="(\d+)"/', isset( $selec
 spc_gal_check( 'a level that was saved still shows', array( (string) $first_term['term_id'] ) === $picked[1], wp_json_encode( $picked[1] ) );
 wp_delete_term( $first_term['term_id'], 'sunshine-product-price-level' );
 wp_delete_term( $last_term['term_id'], 'sunshine-product-price-level' );
+
+// Regenerate Images (issue #85). "There are always a few that do not get updated", and the screen
+// didn't say which. Looking into it showed something worse: before remaking a photo's sizes it
+// deleted every file that started with the photo's name and had an x in it, so redoing smith.jpg
+// deleted smith-alex.jpg, the original of another photo.
+WP_CLI::log( 'Regenerate Images' );
+$regen_id  = wp_insert_post(
+	array(
+		'post_type'   => 'sunshine-gallery',
+		'post_title'  => 'SPC Regenerate Test Gallery',
+		'post_status' => 'publish',
+	)
+);
+$regen_dir = wp_upload_dir()['basedir'] . '/sunshine/' . $regen_id;
+wp_mkdir_p( $regen_dir );
+$regen_ids = array();
+foreach ( array( 'smith', 'smith-alex', 'smith-1200x900', 'smith-gone' ) as $name ) {
+	$image = imagecreatetruecolor( 1200, 900 );
+	imagejpeg( $image, "$regen_dir/$name.jpg" );
+	$regen_ids[ $name ] = wp_insert_attachment(
+		array(
+			'post_title'     => $name,
+			'post_mime_type' => 'image/jpeg',
+			'post_status'    => 'inherit',
+		),
+		"$regen_dir/$name.jpg",
+		$regen_id
+	);
+	update_post_meta( $regen_ids[ $name ], 'sunshine_file_name', "$name.jpg" );
+	update_post_meta( $regen_ids[ $name ], 'sunshine_watermark', 0 );
+}
+sunshine_get_gallery( $regen_id )->set_image_ids( array_values( $regen_ids ) );
+unlink( "$regen_dir/smith-gone.jpg" );
+// A size of smith.jpg left from an old setting. This one should go.
+file_put_contents( "$regen_dir/smith-77x55.jpg", 'old size' );
+
+// Thumbnail Content set to Nothing hides photo names on the site. This screen still needs them.
+add_filter( 'pre_option_sunshine_show_image_data', $show_nothing );
+$regenerate = new SPC_Tool_Regenerate();
+$redo       = function ( $position ) use ( $regenerate, $regen_id ) {
+	return $regenerate->process_batch(
+		1,
+		array(
+			'gallery_id' => $regen_id,
+			'offset'     => $position,
+		)
+	);
+};
+$first      = $redo( 0 );
+clearstatcache();
+spc_gal_check( 'smith.jpg is redone and named', isset( $first['log'][0]['file'] ) && 'smith' === $first['log'][0]['file'], wp_json_encode( $first ) );
+spc_gal_check( 'the original of smith-alex.jpg is still there', file_exists( "$regen_dir/smith-alex.jpg" ) );
+spc_gal_check( 'so is an original whose own name ends in a size', file_exists( "$regen_dir/smith-1200x900.jpg" ) );
+spc_gal_check( 'an old size of smith.jpg is removed', ! file_exists( "$regen_dir/smith-77x55.jpg" ) );
+$gone = $redo( 3 );
+spc_gal_check( 'a photo that can\'t be redone is named', isset( $gone['errors'][0]['file'] ) && 'smith-gone' === $gone['errors'][0]['file'], wp_json_encode( $gone ) );
+
+// The watermark file is missing on the server: the sizes get made, with no watermark on them.
+$no_watermark_file = function () use ( $regen_ids ) {
+	return $regen_ids['smith-gone'];
+};
+add_filter( 'pre_option_sunshine_watermark_image', $no_watermark_file );
+update_post_meta( $regen_ids['smith-alex'], 'sunshine_watermark', 1 );
+$plain = $redo( 1 );
+spc_gal_check( 'a photo that should have a watermark and didn\'t get one is named', isset( $plain['errors'][0]['file'] ) && 'smith-alex' === $plain['errors'][0]['file'], wp_json_encode( $plain ) );
+update_post_meta( $regen_ids['smith-alex'], 'sunshine_watermark', 0 );
+$plain = $redo( 1 );
+spc_gal_check( 'one set to have no watermark is fine without it', array() === $plain['errors'], wp_json_encode( $plain ) );
+remove_filter( 'pre_option_sunshine_watermark_image', $no_watermark_file );
+remove_filter( 'pre_option_sunshine_show_image_data', $show_nothing );
+
+// The screen asks this when a photo's own request died.
+$response = wp_remote_post(
+	admin_url( 'admin-ajax.php' ),
+	array(
+		'sslverify' => false,
+		'timeout'   => 60,
+		'cookies'   => $jar,
+		'body'      => array(
+			'action'      => 'sunshine_regenerate_image',
+			'name_only'   => 1,
+			'gallery'     => $regen_id,
+			'item_number' => 2,
+			'security'    => wp_create_nonce( 'sunshine_regenerate_image' ),
+		),
+	)
+);
+$reply    = json_decode( wp_remote_retrieve_body( $response ), true );
+spc_gal_check( 'the screen can find out which photo a stopped request was for', isset( $reply['file'] ) && 'smith-1200x900' === $reply['file'] && $regen_ids['smith-1200x900'] === $reply['image_id'], wp_remote_retrieve_body( $response ) );
+foreach ( $regen_ids as $regen_image_id ) {
+	wp_delete_attachment( $regen_image_id, true );
+}
+wp_delete_post( $regen_id, true );
+array_map( 'unlink', glob( "$regen_dir/*" ) );
+if ( is_dir( $regen_dir ) ) {
+	rmdir( $regen_dir );
+}
 
 // Clean up.
 WP_Session_Tokens::get_instance( $admin->ID )->destroy( $token );
