@@ -81,6 +81,25 @@ $dashboard_summary_remember      = function ( $post_id, $post ) use ( &$dashboar
 };
 add_action( 'wp_insert_post', $dashboard_summary_remember, 10, 2 );
 
+// The dashboard's saved numbers are one copy for the whole site, and every order another group
+// makes deletes it. WordPress then keeps this process's old copy in memory, because it finds
+// nothing to delete. So the saved numbers are held here while this file runs: saving them and
+// deleting them work the same, but only for this process. An empty list means nothing is saved.
+$dashboard_summary_saved       = array();
+$dashboard_summary_saved_get   = function () use ( &$dashboard_summary_saved ) {
+	return $dashboard_summary_saved;
+};
+$dashboard_summary_saved_set   = function ( $value ) use ( &$dashboard_summary_saved ) {
+	$dashboard_summary_saved = $value;
+	return $value;
+};
+$dashboard_summary_saved_clear = function () use ( &$dashboard_summary_saved ) {
+	$dashboard_summary_saved = array();
+};
+add_filter( 'pre_transient_sunshine-dashboard-sales', $dashboard_summary_saved_get );
+add_filter( 'pre_set_transient_sunshine-dashboard-sales', $dashboard_summary_saved_set );
+add_action( 'delete_transient_sunshine-dashboard-sales', $dashboard_summary_saved_clear );
+
 // This site writes PHP warnings to a log file, not the screen. Note every warning, notice and
 // deprecation raised while this file runs, and print them at the end (PHP still logs them too).
 $dashboard_summary_php_notes = array();
@@ -263,7 +282,7 @@ $dashboard_summary_stats = function ( $use_cache = false ) use ( &$dashboard_sum
 	add_filter( 'wp_doing_ajax', $ajax );
 	add_filter( 'wp_die_ajax_handler', $die );
 	if ( ! $use_cache ) {
-		add_filter( 'transient_sunshine-dashboard-sales', '__return_false' );
+		delete_transient( 'sunshine-dashboard-sales' );
 	}
 	ob_start();
 	try {
@@ -275,7 +294,6 @@ $dashboard_summary_stats = function ( $use_cache = false ) use ( &$dashboard_sum
 		remove_filter( 'query', $only_mine );
 		remove_filter( 'wp_doing_ajax', $ajax );
 		remove_filter( 'wp_die_ajax_handler', $die );
-		remove_filter( 'transient_sunshine-dashboard-sales', '__return_false' );
 		$wpdb->query( $wpdb->prepare( 'SET SESSION group_concat_max_len = %d', $old_limit ) );
 		unset( $_REQUEST['security'] );
 		wp_set_current_user( $user );
@@ -897,6 +915,9 @@ remove_filter( 'pre_http_request', $dashboard_summary_offline, PHP_INT_MAX );
 remove_filter( 'pre_wp_mail', $dashboard_summary_no, PHP_INT_MAX );
 remove_filter( 'sunshine_checkout_allow_order_notify', $dashboard_summary_no, PHP_INT_MAX );
 remove_action( 'wp_insert_post', $dashboard_summary_remember, 10 );
+remove_filter( 'pre_transient_sunshine-dashboard-sales', $dashboard_summary_saved_get );
+remove_filter( 'pre_set_transient_sunshine-dashboard-sales', $dashboard_summary_saved_set );
+remove_action( 'delete_transient_sunshine-dashboard-sales', $dashboard_summary_saved_clear );
 if ( false !== $dashboard_summary_auto_hook ) {
 	add_action( 'sunshine_set_discounts', 'sunshine_discounts_set_auto', $dashboard_summary_auto_hook );
 }
