@@ -112,7 +112,7 @@ function sunshine_modal_add_items_to_cart( $product, $product_id, $image_id, $ga
 		foreach ( $image_ids_option as $selected_image_id ) {
 			// Each image uses the price level and gallery assigned to it, not the one the modal was opened from.
 			$selected_image = sunshine_get_image( $selected_image_id );
-			if ( ! $selected_image->exists() || ! $selected_image->can_view() ) {
+			if ( ! $selected_image->exists() || ! $selected_image->can_access() ) {
 				SPC()->log( 'Add to cart - Skipping invalid image ID provided: ' . $selected_image_id );
 				continue;
 			}
@@ -258,7 +258,7 @@ function sunshine_modal_add_item_to_cart() {
 
 	if ( ! empty( $image_id ) ) {
 		$image = sunshine_get_image( $image_id );
-		if ( ! $image->exists() || ! $image->can_view() ) {
+		if ( ! $image->exists() || ! $image->can_access() ) {
 			SPC()->log( 'Add to cart - Invalid image ID provided: ' . $image_id );
 			wp_send_json_error( array( 'message' => __( 'Invalid image provided', 'sunshine-photo-cart' ) ) );
 		}
@@ -347,7 +347,7 @@ function sunshine_modal_add_favorites_to_cart() {
 		$images    = array();
 		foreach ( $image_ids as $image_id ) {
 			$image = sunshine_get_image( $image_id );
-			if ( $image && $image->can_view() ) {
+			if ( $image->can_access() ) {
 				$images[] = $image;
 			}
 		}
