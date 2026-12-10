@@ -60,7 +60,7 @@
 			<li class="completed">Branding</li>
 		<?php } ?>
 
-		<?php if ( ! SPC()->is_pro() ) { ?>
+		<?php if ( ! SPC()->is_pro() && ! SPC()->promos_hidden() ) { ?>
 			<li>
 				<div>
 					<p>Upgrade for more features to help increase revenue</p>

@@ -50,6 +50,10 @@ function sunshine_reports_page() {
 		'profits'   => __( 'Profits', 'sunshine-photo-cart' ),
 		'tax'       => __( 'Tax', 'sunshine-photo-cart' ),
 	);
+	if ( ! is_sunshine_addon_active( 'analytics' ) && SPC()->promos_hidden() ) {
+		// Without the add-on these only show a promo for it.
+		unset( $available_reports['products'], $available_reports['galleries'], $available_reports['images'], $available_reports['customers'], $available_reports['profits'] );
+	}
 	$available_reports = apply_filters( 'sunshine_reports', $available_reports );
 
 	$report = 'orders';
@@ -277,7 +281,7 @@ function sunshine_report_orders_display( $current_duration, $current_after, $cur
 	}
 	?>
 
-	<?php if ( ! SPC()->is_pro() && $data['paid_total'] > 250 ) { ?>
+	<?php if ( ! SPC()->is_pro() && ! SPC()->promos_hidden() && $data['paid_total'] > 250 ) { ?>
 		<div id="celebrate">
 			<h2>Good job money maker!</h2>
 			<p>You have received enough sales in this period to pay for Sunshine Photo Cart Pro!</p>

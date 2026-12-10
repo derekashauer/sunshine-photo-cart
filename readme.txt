@@ -275,6 +275,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: Lines of gallery terms text have normal space between them
 * Fix: The favorites selection tray no longer shows on the cart, checkout, account and order pages, where it covered the totals
 * Fix: Screen readers read the right label for the plus and minus quantity buttons in the gallery store
+* Fix: Hide promos hides every promo, including the footer, Upgrade links, dashboard, reports, customer page and Integrations settings. The setting now says it needs a Basic, Plus or Pro plan
 * Fix: The All count on the Orders screen no longer includes orders in the trash
 * Fix: Reports say Paid Orders instead of Completed Orders, since the number counts every paid order
 
