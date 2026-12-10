@@ -278,6 +278,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: Hide promos hides every promo, including the footer, Upgrade links, dashboard, reports, customer page and Integrations settings. The setting now says it needs a Basic, Plus or Pro plan
 * Fix: The All count on the Orders screen no longer includes orders in the trash
 * Fix: Reports say Paid Orders instead of Completed Orders, since the number counts every paid order
+* Fix: A new tax rate for Canada suggests HST or GST/QST as its name in the provinces that charge it, instead of always GST
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule
