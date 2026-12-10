@@ -2985,13 +2985,13 @@ class SPC_Cart {
 		$already_charged = in_array( $checkout_payment_method, array( 'square', 'mercadopago' ), true ) || ( 'stripe' === $checkout_payment_method && 'hosted' !== SPC()->get_option( 'stripe_checkout_mode' ) );
 		if ( ! $already_charged ) {
 			$this->check_order_still_covered( $order );
+			$minimum_error = $this->get_payment_minimum_error( $order->get_payment_method(), $order->get_total() );
+			if ( $minimum_error ) {
+				SPC()->log( 'Blocked payment: order ' . $order->get_id() . ' total is under the minimum for ' . $order->get_payment_method() );
+				$this->add_error( $minimum_error );
+			}
+			do_action( 'sunshine_checkout_before_payment', $order );
 		}
-		$minimum_error = $this->get_payment_minimum_error( $order->get_payment_method(), $order->get_total() );
-		if ( $minimum_error ) {
-			SPC()->log( 'Blocked payment: order ' . $order->get_id() . ' total is under the minimum for ' . $order->get_payment_method() );
-			$this->add_error( $minimum_error );
-		}
-		do_action( 'sunshine_checkout_before_payment', $order );
 		if ( $this->has_errors() ) {
 			SPC()->log( 'Blocked payment: ' . json_encode( $this->get_errors() ) );
 			sunshine_import_unlock( 'credits_and_codes' );

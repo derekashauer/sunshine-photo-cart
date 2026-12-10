@@ -322,34 +322,53 @@ add_filter(
 		return $stripe_form;
 	}
 );
-$answers = array();
-foreach ( array( 'paypal', 'stripe hosted', 'stripe embedded', 'square', 'mercadopago' ) as $way ) {
-	list( $method, $stripe_form ) = explode( ' ', $way . ' ' );
+$answers = function ( $order_data ) use ( &$stripe_form ) {
+	$answers = array();
+	foreach ( array( 'paypal', 'stripe hosted', 'stripe embedded', 'square', 'mercadopago' ) as $way ) {
+		list( $method, $stripe_form ) = explode( ' ', $way . ' ' );
 
-	// A stand-in for the payment service, which says the payment is fine.
-	remove_all_actions( 'sunshine_checkout_process_payment_' . $method );
-	add_action( 'sunshine_checkout_process_payment_' . $method, '__return_null' );
+		// A stand-in for the payment service, which says the payment is fine.
+		$payment_step = 'sunshine_checkout_process_payment_' . $method;
+		remove_all_actions( $payment_step );
+		add_action( $payment_step, '__return_null' );
+		$before = did_action( $payment_step );
 
-	$code = spc_orders_code( array( 'max_uses' => 1 ) );
-	update_post_meta( $code, 'use_count', 1 );
-	$order_id = spc_orders_order(
-		array(
-			'user'    => spc_orders_customer( 0 ),
-			'credits' => 100,
-			'code'    => $code,
-			'total'   => 40,
-			'method'  => $method,
-		)
-	);
+		SPC()->cart = new SPC_Cart();
+		SPC()->session->set( 'checkout_order_id', spc_orders_order( array( 'method' => $method ) + $order_data ) );
+		SPC()->cart->set_checkout_data_item( 'payment_method', $method );
+		SPC()->cart->process_order();
+		$answers[ $way ] = did_action( $payment_step ) > $before ? 'goes on' : 'stopped';
+	}
+	return $answers;
+};
+// PayPal and Stripe's own page have not charged yet, so the order is stopped. Stripe's form on the
+// page, Square and Mercado Pago have, so it goes on.
+$expected = array(
+	'paypal'          => 'stopped',
+	'stripe hosted'   => 'stopped',
+	'stripe embedded' => 'goes on',
+	'square'          => 'goes on',
+	'mercadopago'     => 'goes on',
+);
 
-	SPC()->cart = new SPC_Cart();
-	SPC()->session->set( 'checkout_order_id', $order_id );
-	SPC()->cart->set_checkout_data_item( 'payment_method', $method );
-	SPC()->cart->process_order();
-	$answers[ $way ] = did_action( 'sunshine_checkout_process_payment_' . $method ) ? 'goes on' : 'stopped';
-}
-spc_orders_same( 'PayPal and Stripe\'s own page have not charged yet, so the order is stopped', array( 'stopped', 'stopped' ), array( $answers['paypal'], $answers['stripe hosted'] ) );
-spc_orders_same( 'Stripe\'s form on the page, Square and Mercado Pago have, so it goes on', array( 'goes on', 'goes on', 'goes on' ), array( $answers['stripe embedded'], $answers['square'], $answers['mercadopago'] ) );
+$code = spc_orders_code( array( 'max_uses' => 1 ) );
+update_post_meta( $code, 'use_count', 1 );
+$used_up = array(
+	'user'    => spc_orders_customer( 0 ),
+	'credits' => 100,
+	'code'    => $code,
+	'total'   => 40,
+);
+spc_orders_same( 'only a customer who has not paid yet is stopped', $expected, $answers( $used_up ) );
+
+WP_CLI::log( 'An item sold out while this customer was at checkout' );
+add_action(
+	'sunshine_checkout_before_payment',
+	function () {
+		SPC()->cart->add_error( 'Sold out' );
+	}
+);
+spc_orders_same( 'only a customer who has not paid yet is stopped', $expected, $answers( array( 'total' => 40 ) ) );
 
 foreach ( $GLOBALS['spc_orders_t']['posts'] as $made ) {
 	wp_delete_post( $made, true );
