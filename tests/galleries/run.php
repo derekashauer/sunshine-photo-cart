@@ -11,6 +11,8 @@
  *   photo of the same name.
  * - A delete the host stopped partway left the photo's files on the server with no record to find
  *   them by (issue #71).
+ * - "Order images shot" skipped the camera's capture time, and mixed dates with and without a time
+ *   zone (issue #86).
  *
  * The Media Library delete and the upload are real requests to this site.
  *
@@ -437,6 +439,55 @@ remove_filter( 'wp_delete_file', $keep_shared );
 array_map( 'unlink', glob( "$files_dir/spc-*.jpg" ) );
 if ( 2 === count( scandir( $files_dir ) ) ) {
 	rmdir( $files_dir );
+}
+
+// "Order images shot" (issue #86). A file with only the camera's capture time got the upload time,
+// and photos taken minutes apart sorted hours apart when one date had a time zone. Every date here
+// is the time on the camera's clock. The files are made by hand, so the dates in them are known.
+WP_CLI::log( 'The date a photo was taken' );
+require_once ABSPATH . 'wp-admin/includes/image.php';
+$dated_photo = function ( $taken, $digitized, $iptc_time ) {
+	$file  = wp_tempnam( 'spc-dated.jpg' );
+	$image = imagecreatetruecolor( 20, 20 );
+	imagejpeg( $image, $file );
+	if ( $iptc_time ) {
+		$iptc = "\x1c\x02\x37" . pack( 'n', 8 ) . '20260512' . "\x1c\x02\x3c" . pack( 'n', strlen( $iptc_time ) ) . $iptc_time;
+		file_put_contents( $file, iptcembed( $iptc, $file ) );
+	}
+	$dates = array_filter(
+		array(
+			0x9003 => $taken,
+			0x9004 => $digitized,
+		)
+	);
+	if ( $dates ) {
+		// One EXIF block: a first list that points to the second, which holds the dates.
+		$list = pack( 'n', count( $dates ) );
+		$text = '';
+		foreach ( $dates as $tag => $date ) {
+			$list .= pack( 'nnNN', $tag, 2, 20, 26 + 2 + 12 * count( $dates ) + 4 + strlen( $text ) );
+			$text .= $date . "\0";
+		}
+		$exif = "Exif\0\0MM\0\x2a" . pack( 'N', 8 ) . pack( 'nnnNNN', 1, 0x8769, 4, 1, 26, 0 ) . $list . pack( 'N', 0 ) . $text;
+		$jpeg = file_get_contents( $file );
+		file_put_contents( $file, substr( $jpeg, 0, 2 ) . "\xff\xe1" . pack( 'n', strlen( $exif ) + 2 ) . $exif . substr( $jpeg, 2 ) );
+	}
+	$meta = wp_read_image_metadata( $file );
+	unlink( $file );
+	return (int) $meta['created_timestamp'];
+};
+// 1778580000 is May 12, 2026, 10:00:00. Each photo below is 10 minutes (600) after the one before.
+$dated = array(
+	'a file with only the capture time uses it'        => array( 1778580000, $dated_photo( '2026:05:12 10:00:00', '', '' ) ),
+	'the capture time wins over the digitized time'    => array( 1778580600, $dated_photo( '2026:05:12 10:10:00', '2026:05:12 15:00:00', '' ) ),
+	'it wins over an IPTC date with a time zone'       => array( 1778581200, $dated_photo( '2026:05:12 10:20:00', '2026:05:12 10:20:00', '102000-0600' ) ),
+	'an IPTC date alone keeps the camera\'s clock time' => array( 1778581800, $dated_photo( '', '', '103000-0600' ) ),
+	'a digitized time alone is used, as before'        => array( 1778582400, $dated_photo( '', '2026:05:12 10:40:00', '' ) ),
+	'a capture time of all zeros is skipped'           => array( 1778583000, $dated_photo( '0000:00:00 00:00:00', '2026:05:12 10:50:00', '' ) ),
+	'a file with no dates gets none, as before'        => array( 0, $dated_photo( '', '', '' ) ),
+);
+foreach ( $dated as $what => $pair ) {
+	spc_gal_check( $what, $pair[0] === $pair[1], wp_json_encode( $pair ) );
 }
 
 // Clean up.

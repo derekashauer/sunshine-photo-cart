@@ -373,21 +373,6 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 			update_attached_file( $image_id, $file_path );
 		}
 
-		$created_timestamp = '';
-		if ( file_exists( $file_path ) && is_readable( $file_path ) ) {
-			$exif_data = @exif_read_data( $file_path, 'EXIF', true );
-
-			if ( ! empty( $exif_data['EXIF']['DateTimeOriginal'] ) ) {
-				$photo_time = $exif_data['EXIF']['DateTimeOriginal'];
-				$timestamp  = strtotime( str_replace( ':', '-', substr( $photo_time, 0, 10 ) ) . substr( $photo_time, 10 ) );
-				if ( $timestamp ) {
-					$created_timestamp          = $timestamp;
-					$readable_created_timestamp = gmdate( 'Y-m-d H:i:s', $created_timestamp );
-					SPC()->log( 'Found EXIF DateTimeOriginal for ' . basename( $file_path ) . ': ' . $readable_created_timestamp );
-				}
-			}
-		}
-
 		// Use the Image Quality setting, the same as an upload does. Covers the sizes
 		// made here and the watermarked thumbnail saved during the hooks below.
 		$image_quality = (int) SPC()->get_option( 'image_quality' );
@@ -415,11 +400,8 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		$new_metadata = sunshine_secure_intermediate_file_names( $new_metadata, $file_path );
 
 		$image_meta   = isset( $new_metadata['image_meta'] ) ? $new_metadata['image_meta'] : array();
-		if ( empty( $created_timestamp ) && ! empty( $image_meta['created_timestamp'] ) ) {
-			$created_timestamp = $image_meta['created_timestamp'];
-		}
-		if ( ! empty( $created_timestamp ) ) {
-			update_post_meta( $image_id, 'created_timestamp', $created_timestamp );
+		if ( ! empty( $image_meta['created_timestamp'] ) ) {
+			update_post_meta( $image_id, 'created_timestamp', $image_meta['created_timestamp'] );
 		}
 
 		// Apply the watermark policy.

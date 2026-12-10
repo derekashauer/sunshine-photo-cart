@@ -2555,20 +2555,6 @@ function sunshine_s3_offload_pre_upload_attachment( $abort, $post_id, $metadata 
 	return $abort;
 }
 
-add_filter( 'wp_read_image_metadata', 'sunshine_enhance_image_metadata', 10, 5 );
-function sunshine_enhance_image_metadata( $meta, $file, $image_type, $iptc, $exif ) {
-	if ( ! empty( $exif['EXIF']['DateTimeOriginal'] ) ) {
-		$photo_time = $exif['EXIF']['DateTimeOriginal'];
-		$timestamp  = strtotime( str_replace( ':', '-', substr( $photo_time, 0, 10 ) ) . substr( $photo_time, 10 ) );
-		if ( $timestamp ) {
-			$meta['created_timestamp'] = $timestamp;
-			SPC()->log( 'Found EXIF DateTimeOriginal for ' . basename( $file ) . ': ' . date( 'Y-m-d H:i:s', $timestamp ) );
-		}
-	}
-	return $meta;
-}
-
-
 /*
  * Reopen links: a private link that lets one person back into an expired gallery for a while.
  */
