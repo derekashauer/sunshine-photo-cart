@@ -2194,8 +2194,11 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 
 		$app_fee = $this->get_app_fee( $order );
 		if ( $app_fee ) {
-			$refund_percent        = $refund_amount / $order->get_total_minus_refunds();
-			$refund_app_fee        = $this->to_square_amount( $app_fee * $refund_percent );
+			// This refund's share of the fee, out of everything that was charged. Worked out from all
+			// refunds so far, so several part refunds never add up to more than the fee itself.
+			$charged               = (float) $order->get_meta_value( 'total' );
+			$refunded              = (float) $order->get_refund_total();
+			$refund_app_fee        = $this->to_square_amount( $app_fee * ( $refunded + $refund_amount ) / $charged ) - $this->to_square_amount( $app_fee * $refunded / $charged );
 			$args['app_fee_money'] = array(
 				'amount'   => $refund_app_fee,
 				'currency' => $order->get_currency(),
@@ -2254,10 +2257,7 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 		/* translators: %s is the refund amount formatted as price */
 		SPC()->notices->add_admin( 'square_refund_success_' . $payment_id, sprintf( __( 'Refund has been processed for %s', 'sunshine-photo-cart' ), sunshine_price( $refund_amount, false, $order->get_currency() ) ) );
 
-		if ( ! empty( $_POST['square_refund_notify'] ) ) {
-			$order->notify( false );
-			SPC()->notices->add_admin( 'square_refund_notify_' . $payment_id, __( 'Customer sent email about refund', 'sunshine-photo-cart' ) );
-		}
+		$this->maybe_notify_refund( $order );
 
 	}
 

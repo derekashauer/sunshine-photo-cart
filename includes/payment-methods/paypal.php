@@ -623,12 +623,16 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				'name'    => array(
 					'full_name' => SPC()->cart->get_checkout_data_item( 'shipping_first_name' ) . ' ' . SPC()->cart->get_checkout_data_item( 'shipping_last_name' ),
 				),
-				'address' => array(
-					'address_line_1' => SPC()->cart->get_checkout_data_item( 'shipping_address1' ),
-					'address_line_2' => SPC()->cart->get_checkout_data_item( 'shipping_address2' ),
-					'admin_area_2'   => SPC()->cart->get_checkout_data_item( 'shipping_city' ),
-					'postal_code'    => SPC()->cart->get_checkout_data_item( 'shipping_postcode' ),
-					'country_code'   => SPC()->cart->get_checkout_data_item( 'shipping_country' ),
+				// An empty field comes back as false, which PayPal shows as the word "false".
+				'address' => array_filter(
+					array(
+						'address_line_1' => SPC()->cart->get_checkout_data_item( 'shipping_address1' ),
+						'address_line_2' => SPC()->cart->get_checkout_data_item( 'shipping_address2' ),
+						'admin_area_2'   => SPC()->cart->get_checkout_data_item( 'shipping_city' ),
+						'admin_area_1'   => SPC()->cart->get_checkout_data_item( 'shipping_state' ),
+						'postal_code'    => SPC()->cart->get_checkout_data_item( 'shipping_postcode' ),
+						'country_code'   => SPC()->cart->get_checkout_data_item( 'shipping_country' ),
+					)
 				),
 				'type'    => 'SHIPPING',
 			);
@@ -1167,11 +1171,13 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				SPC()->notices->add_admin( 'paypal_refund_' . $capture_id, __( 'PayPal refund is pending', 'sunshine-photo-cart' ), 'error' );
 				$order->add_refund( $refund_amount );
 				$this->maybe_mark_refunded( $order );
+				$this->maybe_notify_refund( $order );
 			} elseif ( ! empty( $request->status ) && $request->status == 'COMPLETED' ) {
 				/* translators: %s is the refund amount formatted as price */
 				SPC()->notices->add_admin( 'paypal_refund_' . $capture_id, sprintf( __( 'Refund has been processed for %s', 'sunshine-photo-cart' ), sunshine_price( $refund_amount, false, $order->get_currency() ) ) );
 				$order->add_refund( $refund_amount );
 				$this->maybe_mark_refunded( $order );
+				$this->maybe_notify_refund( $order );
 			} else {
 				// PayPal's own reason, like "You cannot do a refund less than the original capture amount."
 				$reason = '';
