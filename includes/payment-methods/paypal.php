@@ -780,6 +780,7 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		// This PayPal order now belongs to this order. Forget it so it can't be sent again to pay
 		// for another order.
 		SPC()->session->set( 'paypal_order_id', '' );
+		SPC()->session->set( 'paypal_order_amount', '' );
 		$order->update_meta_value( 'paypal_payer_id', sanitize_text_field( $_POST['paypal_payer_id'] ) );
 		$order->update_meta_value( 'paypal_payment_source', sanitize_text_field( $_POST['paypal_payment_source'] ) );
 

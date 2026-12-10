@@ -98,7 +98,6 @@ $underpaid_paypal_submit = function ( $paypal_order_id, $capture, $session_id = 
 		remove_filter( 'pre_transient_sunshine_paypal_token_test', $token );
 		remove_filter( 'pre_transient_sunshine_paypal_token_live', $token );
 		SPC()->session->set( 'paypal_order_id', '' );
-		SPC()->session->set( 'paypal_order_amount', '' );
 	}
 };
 
@@ -187,6 +186,8 @@ $t::test(
 		$t::same( $order->get_id(), $again->get_id(), 'the same order is used' );
 		$underpaid_paypal_submit( 'SPCPPORDER', $underpaid_paypal_capture( '25.30' ) );
 		$t::same( true, $underpaid_fresh( $order->get_id() )->is_paid(), 'order is paid' );
+		// Anything left in a guest's session keeps their cookie, and their pages out of the page cache.
+		$t::same( true, empty( SPC()->session->get( 'paypal_order_amount' ) ), 'the amount is forgotten once paid' );
 	}
 );
 
