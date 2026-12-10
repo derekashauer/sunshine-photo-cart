@@ -2685,10 +2685,12 @@ class SPC_Cart {
 
 		// Store credit, a gift card or a code can be used up while the customer is paying, or the cart
 		// changed in another tab. The open payment is still for the total on this page, so stop here,
-		// before they are charged. The page reloads with the new total.
+		// before they are charged. The page reloads with the new total. Not when this order was paid
+		// already, which spends its credit and codes too: that customer gets a link to it further down.
+		$order_id    = SPC()->session->get( 'checkout_order_id' );
 		$total       = $this->get_total();
 		$total_shown = isset( $_POST['total_shown'] ) ? sanitize_text_field( wp_unslash( $_POST['total_shown'] ) ) : '';
-		if ( is_numeric( $total_shown ) && round( (float) $total_shown, 2 ) !== round( (float) $total, 2 ) ) {
+		if ( is_numeric( $total_shown ) && round( (float) $total_shown, 2 ) !== round( (float) $total, 2 ) && ! ( $order_id && sunshine_get_order( $order_id )->is_paid() ) ) {
 			SPC()->log( 'Blocked order init: total is ' . $total . ' but the customer was shown ' . $total_shown );
 			/* translators: 1: the total the customer saw, 2: the total now */
 			$this->add_error( sprintf( __( 'Your order total changed from %1$s to %2$s, so you were not charged. Please review your order and try again.', 'sunshine-photo-cart' ), sunshine_price( $total_shown ), sunshine_price( $total ) ) );
@@ -2703,7 +2705,6 @@ class SPC_Cart {
 			wp_send_json_error();
 		}
 
-		$order_id = SPC()->session->get( 'checkout_order_id' );
 		if ( $order_id ) {
 			// A pending order whose payment was already started can still have that payment open
 			// on another site (the customer left Mollie's page without coming back, or PayPal's

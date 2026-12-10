@@ -109,3 +109,28 @@ $t::test(
 		$t::same( 30.5, $total_changed_try(), 'order goes through at the new total' );
 	}
 );
+
+$t::test(
+	'The payment went through but the page never heard, and the customer clicks again',
+	function () use ( $t, $total_changed_open_page, $total_changed_try ) {
+		$t::option( 'currency', 'USD' );
+		$user_id = $t::customer();
+		SPC()->customer->update_meta( 'credits', 20 );
+		$t::add( $t::product( 30.5 ) );
+		SPC()->cart->set_use_credits( true );
+		$t::calculate();
+		$total_changed_open_page();
+		$page = $_POST['total_shown'];
+		$t::same( 10.5, $total_changed_try(), 'order is saved' );
+
+		// The payment company's own message marks it paid, which spends the credit.
+		sunshine_get_order( SPC()->session->get( 'checkout_order_id' ) )->set_status( 'new' );
+		update_user_meta( $user_id, 'sunshine_credits', 0 );
+		SPC()->customer = new SPC_Customer( $user_id );
+
+		$_POST['total_shown'] = $page;
+		$message              = $total_changed_try();
+		$t::same( true, false !== strpos( $message, 'your order has already been marked as paid' ), 'they are told it is paid: ' . $message );
+		$t::same( false, strpos( $message, 'you were not charged' ), 'and not that they were not charged' );
+	}
+);
