@@ -279,6 +279,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: The All count on the Orders screen no longer includes orders in the trash
 * Fix: Reports say Paid Orders instead of Completed Orders, since the number counts every paid order
 * Fix: A new tax rate for Canada suggests HST or GST/QST as its name in the provinces that charge it, instead of always GST
+* Fix: Saving a gallery in the Cover design no longer tries to resize a small cover photo every time
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule
