@@ -507,6 +507,8 @@ $dated = array(
 	'a digitized time alone is used, as before'        => array( 1778582400, $dated_photo( '', '2026:05:12 10:40:00', '' ) ),
 	'a capture time of all zeros is skipped'           => array( 1778583000, $dated_photo( '0000:00:00 00:00:00', '2026:05:12 10:50:00', '' ) ),
 	'a capture time left blank is skipped'             => array( 1778583600, $dated_photo( str_repeat( ' ', 19 ), '2026:05:12 11:00:00', '' ) ),
+	'a capture date with no month or day is skipped'   => array( 1778585400, $dated_photo( '2026:00:00 00:00:00', '2026:05:12 11:30:00', '' ) ),
+	'a capture date that does not exist is skipped'    => array( 1778586000, $dated_photo( '2026:02:31 10:00:00', '2026:05:12 11:40:00', '' ) ),
 	'a file with no dates gets none, as before'        => array( 0, $dated_photo( '', '', '' ) ),
 	'a photo read from a temporary copy (cloud storage) uses its capture time too' => array( 1778584200, $dated_photo( '2026:05:12 11:10:00', '2026:05:12 15:00:00', '', '' ) ),
 	// 1778598000 is 15:00:00, the digitized time, which is what WordPress uses.

@@ -493,8 +493,8 @@ function sunshine_enhance_image_metadata( $meta, $file, $image_type, $iptc, $exi
 		return $meta;
 	}
 	$timestamp = false;
-	// A camera whose clock was never set can save zeros or blanks.
-	if ( ! empty( $exif['DateTimeOriginal'] ) && is_string( $exif['DateTimeOriginal'] ) && preg_match( '/^(?!0000)\d{4}\D\d\d\D\d\d\D/', $exif['DateTimeOriginal'] ) ) {
+	// A camera whose clock was never set can save zeros, blanks or a day that doesn't exist.
+	if ( ! empty( $exif['DateTimeOriginal'] ) && is_string( $exif['DateTimeOriginal'] ) && preg_match( '/^(\d{4})\D(\d\d)\D(\d\d)\D/', $exif['DateTimeOriginal'], $date ) && checkdate( $date[2], $date[3], $date[1] ) ) {
 		$photo_time = substr( $exif['DateTimeOriginal'], 0, 19 );
 		$timestamp  = strtotime( str_replace( ':', '-', substr( $photo_time, 0, 10 ) ) . substr( $photo_time, 10 ) );
 	}
