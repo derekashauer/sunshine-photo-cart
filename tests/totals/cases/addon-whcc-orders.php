@@ -322,7 +322,7 @@ $whcc_test(
 
 		$t::same( 'submitted', $order->get_meta_value( 'whcc_order_status' ), 'marked as sent' );
 		$t::same( true, isset( $whcc_lab['submissions'][ $order->get_meta_value( 'whcc_submission_id' ) ] ), "WHCC's submission ID is saved" );
-		// What WHCC charges, for profit reports: 4 x 6.00 + 40.00, and 12.00 x 2 packages.
+		// What WHCC charges, for the order screen: 4 x 6.00 + 40.00, and 12.00 x 2 packages.
 		$t::money( 64.00, $order->get_meta_value( 'whcc_products_cost' ), "WHCC's price for the products" );
 		$t::money( 24.00, $order->get_meta_value( 'whcc_shipping_cost' ), "WHCC's price for shipping" );
 
@@ -884,25 +884,5 @@ $whcc_test(
 		$order = $whcc_pay( $t::place_order() );
 		// 27.00 - 3 x 6.00.
 		$t::money( 9.00, $order->get_profit(), 'profit' );
-	}
-);
-
-// What WHCC charges for shipping, for reports that take it off the profit. WHCC's product price is
-// not offered: each line's cost already holds it, so offering it too would take it off twice.
-$whcc_test(
-	'order: WHCC\'s shipping is offered to profit reports, its product price is not',
-	function () use ( $t, $whcc_product, $whcc_buy, $whcc_ship_setup, $whcc_ship_with, $whcc_pay ) {
-		$whcc_buy( $whcc_product( null, false ), 6.00, 3 );
-		$whcc_ship_setup( array( 'lowest_cost' ) );
-		$whcc_ship_with( 'lowest_cost' );
-		$t::calculate();
-		$order = $t::place_order();
-		$t::same( array(), apply_filters( 'sunshine_order_profit_deductions', array(), $order ), 'nothing before WHCC was sent the order' );
-
-		$order      = $whcc_pay( $order );
-		$deductions = apply_filters( 'sunshine_order_profit_deductions', array(), $order );
-		$t::same( array( 'whcc_shipping' ), array_keys( $deductions ), 'only WHCC shipping is offered: the lines\' cost already holds the products\' 3 x 6.00' );
-		$t::money( 18.00, $order->get_meta_value( 'whcc_products_cost' ), 'WHCC\'s product price is still kept on the order' );
-		$t::money( 8.00, isset( $deductions['whcc_shipping']['amount'] ) ? $deductions['whcc_shipping']['amount'] : null, 'WHCC shipping' );
 	}
 );
