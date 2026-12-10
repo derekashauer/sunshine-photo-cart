@@ -189,6 +189,26 @@ class SPC_Discount extends Sunshine_Data {
 	}
 
 	/**
+	 * Whether this person can't use the code any more: Max Uses or Max Uses Per Person is reached.
+	 * Counted by account and by the email used at checkout, so guests are limited too.
+	 *
+	 * @param int    $customer_id User ID, 0 for a guest.
+	 * @param string $email       Email used at checkout.
+	 * @return bool
+	 */
+	public function is_used_up( $customer_id, $email ) {
+		$max_uses = $this->get_max_uses();
+		if ( $max_uses && $this->get_use_count() >= $max_uses ) {
+			return true;
+		}
+		$max_uses_per_person = $this->get_max_uses_per_person();
+		return $max_uses_per_person && (
+			( $customer_id && $this->get_use_count_by( $customer_id ) >= $max_uses_per_person ) ||
+			( $email && $this->get_use_count_by( $email ) >= $max_uses_per_person )
+		);
+	}
+
+	/**
 	 * Whether a discount code may take money off this cart line at all, before the code's own
 	 * product, category and gallery rules. Gift card purchases never are: a card bought at a
 	 * discount can still be spent at its full value.
@@ -216,24 +236,12 @@ class SPC_Discount extends Sunshine_Data {
 			return false;
 		}
 
-		$max_uses = $this->get_max_uses();
-		if ( $max_uses && $this->get_use_count() >= $max_uses ) {
-			return false;
+		$email = ! empty( SPC()->cart ) ? SPC()->cart->get_checkout_data_item( 'email' ) : '';
+		if ( empty( $email ) && is_user_logged_in() ) {
+			$email = wp_get_current_user()->user_email;
 		}
-
-		// Counted by account and by the email used at checkout, so guests are limited too.
-		$max_uses_per_person = $this->get_max_uses_per_person();
-		if ( $max_uses_per_person ) {
-			if ( is_user_logged_in() && $this->get_use_count_by( get_current_user_id() ) >= $max_uses_per_person ) {
-				return false;
-			}
-			$email = ! empty( SPC()->cart ) ? SPC()->cart->get_checkout_data_item( 'email' ) : '';
-			if ( empty( $email ) && is_user_logged_in() ) {
-				$email = wp_get_current_user()->user_email;
-			}
-			if ( $email && $this->get_use_count_by( $email ) >= $max_uses_per_person ) {
-				return false;
-			}
+		if ( $this->is_used_up( get_current_user_id(), $email ) ) {
+			return false;
 		}
 
 		// When prices include tax, the minimum is checked against the subtotal the customer sees,

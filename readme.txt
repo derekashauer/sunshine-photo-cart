@@ -256,6 +256,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Security: A Stripe payment error sent from the browser can only mark an order failed while it's still waiting for a Stripe payment
 * Security: Only photos that the visitor can open and that are for sale go in the cart, one by one, with Add all to cart on the favorites page, or picked for a multi-image product or package. The photo picker offers the same ones, from the galleries you allow for that product, and takes only as many as fit
 * Security: Every wrong gallery password, login and download passcode counts toward the limit on attempts
+* Security: Store credit can only be spent once, and a discount code's limits (total uses and uses per person) always hold
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
 * Enhancement: Draft, pending, private and scheduled galleries can be picked as the parent gallery, in the gallery editor and in Quick Edit
 * Enhancement: Photos use their own alt text when one is saved, in galleries, the cart, checkout and emails, instead of the photo's name. With Thumbnail Content set to Nothing, no alt text shows, as before
@@ -272,6 +273,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: Image Protection keeps photos blurred after Cmd + Space (Spotlight) or a launcher shortcut until the visitor is back on the page, so a screenshot app opened from there can't capture them
 * Fix: A PayPal payment that PayPal is still holding (an eCheck, a payment under review, or a currency your PayPal account doesn't hold yet) keeps the order on Pending Payment with no receipt yet. Sunshine checks with PayPal every hour and completes the order once the money arrives, or marks it Failed if PayPal declines it
 * Fix: A PayPal payment that PayPal declines is no longer marked paid, and an order PayPal took the money for still completes when PayPal's answer to checkout gets lost
+* Fix: A customer who has already paid on the checkout page (Stripe, Square, Mercado Pago) gets their receipt instead of a message about their store credit or discount code
 * Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
 
 = 3.8.3 - December 1, 2026 =
