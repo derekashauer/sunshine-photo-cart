@@ -272,6 +272,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: A PayPal payment that PayPal declines is no longer marked paid, and an order PayPal took the money for still completes when PayPal's answer to checkout gets lost
 * Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
 * Fix: The links in the Reset Password and Sign Up emails work when the customer's username has a + or another special character in it
+* Fix: When two emails of the same kind go out together, the second one no longer keeps details or a recipient from the first
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule

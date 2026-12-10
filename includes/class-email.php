@@ -286,6 +286,7 @@ class SPC_Email {
 			SPC()->log( 'Email not sent: ' . $this->template );
 			SPC()->log( 'Recipients: ' . print_r( $this->recipients, 1 ) );
 			SPC()->log( 'Subject: ' . $this->subject );
+			$this->clear_message();
 			return false;
 		}
 
@@ -389,11 +390,20 @@ class SPC_Email {
 			}
 		}
 
-		$this->recipients = array();
-		$this->content    = '';
+		$this->clear_message();
 
 		return $content;
 
+	}
+
+	/**
+	 * Forget who this message was for and what it said, so the next one sent in the same request
+	 * starts clean. reset() can't be used here: it also clears the default subject.
+	 */
+	private function clear_message() {
+		$this->recipients = array();
+		$this->content    = '';
+		$this->args       = array();
 	}
 
 	/**
