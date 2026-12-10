@@ -255,6 +255,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Security: What customers type (name, email, phone, VAT number, order notes, comments on cart items and photos, the favorites share note) and payment error messages always show as plain text in the admin and in emails, so a visitor can't add code that runs when you open an order
 * Security: A Stripe payment error sent from the browser can only mark an order failed while it's still waiting for a Stripe payment
 * Security: Only photos that the visitor can open and that are for sale go in the cart, one by one, with Add all to cart on the favorites page, or picked for a multi-image product or package. The photo picker offers the same ones, from the galleries you allow for that product, and takes only as many as fit
+* Security: Every wrong gallery password, login and download passcode counts toward the limit on attempts
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
 * Enhancement: Draft, pending, private and scheduled galleries can be picked as the parent gallery, in the gallery editor and in Quick Edit
 * Enhancement: Photos use their own alt text when one is saved, in galleries, the cart, checkout and emails, instead of the photo's name. With Thumbnail Content set to Nothing, no alt text shows, as before
