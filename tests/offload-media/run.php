@@ -39,6 +39,7 @@ function as3cf_get_attachment_url() {
 class SPC_OM_Item {
 	public static $items = array();
 	public $file;
+	public $source_path;
 	public $objects = array();
 
 	public static function get_by_source_id( $attachment_id ) {
@@ -52,6 +53,9 @@ class SPC_OM_Item {
 	}
 	public function set_objects( $objects ) {
 		$this->objects = $objects;
+	}
+	public function source_path() {
+		return $this->source_path;
 	}
 	public function offloaded_files() {
 		return array_column( $this->objects, null, 'source_file' );
@@ -96,7 +100,8 @@ add_filter(
 				SPC_OM_Item::$items[ $attachment_id ] = $item;
 			}
 			$was        = $item->offloaded_files();
-			$item->file = wp_basename( get_attached_file( $attachment_id ) );
+			$item->file        = wp_basename( get_attached_file( $attachment_id ) );
+			$item->source_path = get_post_meta( $attachment_id, '_wp_attached_file', true );
 			foreach ( AS3CF_Utils::get_attachment_file_paths( $attachment_id, false, $data ) as $key => $file ) {
 				$item->objects[ $key ] = array( 'source_file' => wp_basename( $file ) );
 			}
@@ -274,6 +279,12 @@ spc_om_check( 'Replace', $photo_id );
 spc_om_result( 3 === count( $old_files ) && $old_files === $GLOBALS['as3cf']->removed, 'Replace: the old original and sizes leave the bucket' );
 // WP Offload Media leaves files alone that another photo uses. It looks for them with this name.
 spc_om_result( $old_file === $GLOBALS['as3cf']->removed_for, 'Replace: they are looked up under the old name' );
+
+// A WPML translation: another photo with the same file.
+$copy_id = wp_insert_attachment( array( 'post_mime_type' => 'image/jpeg' ), get_attached_file( $photo_id ) );
+spc_om_replace( $photo_id );
+spc_om_result( ! $GLOBALS['as3cf']->removed, 'Replace: files another photo uses stay in the bucket' );
+wp_delete_post( $copy_id, true );
 
 $GLOBALS['spc_om_down'] = true;
 spc_om_replace( $photo_id );

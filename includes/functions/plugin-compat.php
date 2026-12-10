@@ -226,8 +226,7 @@ function sunshine_offload_media_send( $attachment_id ) {
 	$items    = 'DeliciousBrains\WP_Offload_Media\Items\Media_Library_Item';
 	$item     = method_exists( $items, 'offloaded_files' ) ? $items::get_by_source_id( $attachment_id ) : false;
 	if ( $item ) {
-		// Sending changes $item. The copy still knows where the old files are, and which other
-		// photos (WPML translations) use them too.
+		// Sending changes $item. The copy still knows where the old files are.
 		$before = clone $item;
 
 		// It never takes a size off its list, so do that for sizes the photo no longer has.
@@ -239,10 +238,13 @@ function sunshine_offload_media_send( $attachment_id ) {
 	wp_update_attachment_metadata( $attachment_id, $metadata );
 
 	// Regenerating or replacing a photo gives its files new names. Take the old ones out of the
-	// bucket once every new one is in it. After a failed upload they're left alone.
+	// bucket once every new one is in it, unless another photo uses them too. WP Offload Media's own
+	// check for that looks at the new name, so it misses them after a replace.
+	// shortcut: after a failed upload the old sizes drop off its list, so the next Regenerate leaves
+	// them in the bucket. They're the same photo, watermarked, linked from nowhere.
 	$new   = array_column( isset( $metadata['sizes'] ) ? $metadata['sizes'] : array(), 'file' );
 	$new[] = wp_basename( get_attached_file( $attachment_id, true ) );
-	if ( $item && ! array_diff( $new, array_keys( $item->offloaded_files() ) ) ) {
+	if ( $item && ! array_diff( $new, array_keys( $item->offloaded_files() ) ) && ! sunshine_file_is_shared( $attachment_id, $before->source_path() ) ) {
 		$old = array_diff_key( $before->offloaded_files(), $item->offloaded_files() );
 		if ( $old ) {
 			$as3cf->get_item_handler( 'remove-provider' )->handle( $before, array( 'offloaded_files' => $old ) );

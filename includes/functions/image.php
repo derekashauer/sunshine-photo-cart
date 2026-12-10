@@ -421,6 +421,20 @@ function sunshine_featured_image_gallery_sizes( $meta_id, $post_id, $meta_key, $
 }
 
 /**
+ * Whether another photo uses this same file, like a WPML translation does.
+ *
+ * Check before deleting a photo's old files, or the other photo loses its picture.
+ *
+ * @param int    $attachment_id The photo.
+ * @param string $file          Its file as WordPress saves it (_wp_attached_file).
+ * @return bool
+ */
+function sunshine_file_is_shared( $attachment_id, $file ) {
+	global $wpdb;
+	return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_wp_attached_file' AND meta_value = %s AND post_id <> %d LIMIT 1", $file, $attachment_id ) );
+}
+
+/**
  * Give each resized copy of a photo its own random file name when secure file names are on.
  *
  * WordPress names resized copies after the original plus "-WxH". With secure file names the
