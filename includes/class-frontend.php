@@ -48,9 +48,14 @@ class SPC_Frontend {
 
 		// Filter the_content for FSE themes since full template_include fails with get_header()
 		// TODO: Somehow create a single-gallery.html FSE template like WooCommerce does
-		if ( ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() && 'theme' == SPC()->get_option( 'theme' ) ) || SPC()->get_option( 'page_builder' ) ) {
+		$is_block_theme = function_exists( 'wp_is_block_theme' ) && wp_is_block_theme();
+		if ( ( $is_block_theme && 'theme' == SPC()->get_option( 'theme' ) ) || SPC()->get_option( 'page_builder' ) ) {
 			add_filter( 'the_content', array( $this, 'the_content' ) );
 			add_filter( 'attachment_template_hierarchy', array( $this, 'skip_theme_photo_templates' ) );
+			if ( $is_block_theme ) {
+				add_filter( 'single_template_hierarchy', array( $this, 'use_page_template' ) );
+				add_filter( 'attachment_template_hierarchy', array( $this, 'use_page_template' ), 11 );
+			}
 		} else {
 			add_filter( 'template_include', array( $this, 'template_include' ), 999 );
 		}
@@ -122,6 +127,23 @@ class SPC_Frontend {
 		if ( $this->is_image() ) {
 			// Not an empty list: block themes would then look for an "attachment" template.
 			return array( 'single.php', 'singular.php' );
+		}
+		return $templates;
+	}
+
+	/**
+	 * In block themes, gallery and photo pages use the theme's page template instead of its single
+	 * post one, which adds blog parts like the author, date, post navigation and "More posts".
+	 * A template made for galleries, or picked for one gallery, is still used first.
+	 *
+	 * @param array $templates Template file names, most specific first.
+	 * @return array
+	 */
+	public function use_page_template( $templates ) {
+		$single = array_search( 'single.php', $templates, true );
+		if ( false !== $single && ( $this->is_gallery() || $this->is_image() ) ) {
+			array_splice( $templates, $single, 0, array( 'page.php', 'singular.php' ) );
+			$templates = array_values( array_unique( $templates ) );
 		}
 		return $templates;
 	}
