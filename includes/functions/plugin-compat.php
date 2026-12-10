@@ -239,8 +239,10 @@ function sunshine_offload_media_send( $attachment_id ) {
 	wp_update_attachment_metadata( $attachment_id, $metadata );
 
 	// Regenerating or replacing a photo gives its files new names. Take the old ones out of the
-	// bucket, unless the new photo didn't get there: then the old files are still the ones shown.
-	if ( $item && isset( $item->objects()[ $items::primary_object_key() ] ) ) {
+	// bucket once every new one is in it. After a failed upload they're left alone.
+	$new   = array_column( isset( $metadata['sizes'] ) ? $metadata['sizes'] : array(), 'file' );
+	$new[] = wp_basename( get_attached_file( $attachment_id, true ) );
+	if ( $item && ! array_diff( $new, array_keys( $item->offloaded_files() ) ) ) {
 		$old = array_diff_key( $before->offloaded_files(), $item->offloaded_files() );
 		if ( $old ) {
 			$as3cf->get_item_handler( 'remove-provider' )->handle( $before, array( 'offloaded_files' => $old ) );

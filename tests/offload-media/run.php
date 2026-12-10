@@ -95,12 +95,19 @@ add_filter(
 				$item                                  = new SPC_OM_Item();
 				SPC_OM_Item::$items[ $attachment_id ] = $item;
 			}
+			$was        = $item->offloaded_files();
 			$item->file = wp_basename( get_attached_file( $attachment_id ) );
 			foreach ( AS3CF_Utils::get_attachment_file_paths( $attachment_id, false, $data ) as $key => $file ) {
 				$item->objects[ $key ] = array( 'source_file' => wp_basename( $file ) );
 			}
+			// A failed upload leaves only the files that were already in the bucket on the list.
 			if ( $GLOBALS['spc_om_down'] ) {
-				$item->objects = array();
+				$item->objects = array_filter(
+					$item->objects,
+					function ( $object ) use ( $was ) {
+						return isset( $was[ $object['source_file'] ] );
+					}
+				);
 			}
 			$files = array();
 			foreach ( $data['sizes'] as $size ) {
@@ -231,6 +238,15 @@ spc_om_check( 'Regenerate Images', $photo_id );
 $removed = $GLOBALS['as3cf']->removed;
 spc_om_result( 3 === count( $removed ) && ! array_diff( $old_sizes, $removed ), 'Regenerate Images: the old sizes leave the bucket, the original stays' );
 spc_om_result( ! isset( $item->objects['medium'] ), 'Regenerate Images: a size the photo no longer has is off the list' );
+
+$GLOBALS['as3cf']->removed = array();
+$GLOBALS['spc_om_down']    = true;
+$regenerate->invoke( new SPC_Tool_Regenerate(), $photo_id );
+spc_om_result( ! $GLOBALS['as3cf']->removed, 'Regenerate Images while the bucket is down: the old sizes stay' );
+$GLOBALS['spc_om_down'] = false;
+$GLOBALS['spc_om_sent'] = array();
+$regenerate->invoke( new SPC_Tool_Regenerate(), $photo_id );
+$GLOBALS['spc_om_sent'] = array();
 
 /**
  * Give the photo another file, the way Connect does.
