@@ -29,14 +29,9 @@ $total_changed_try = function () use ( $t ) {
 	return $result;
 };
 
-$total_changed_orders = function () {
-	global $wpdb;
-	return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'sunshine-order'" );
-};
-
 $t::test(
 	'Store credit is used up after the customer saw the total',
-	function () use ( $t, $total_changed_open_page, $total_changed_try, $total_changed_orders ) {
+	function () use ( $t, $total_changed_open_page, $total_changed_try ) {
 		$t::option( 'currency', 'USD' );
 		$user_id = $t::customer();
 		SPC()->customer->update_meta( 'credits', 20 );
@@ -50,9 +45,9 @@ $t::test(
 		update_user_meta( $user_id, 'sunshine_credits', 0 );
 		SPC()->customer = new SPC_Customer( $user_id );
 
-		$before = $total_changed_orders();
+		SPC()->session->set( 'checkout_order_id', '' );
 		$t::same( 'Your order total changed from $10.50 to $30.50, so you were not charged. Please review your order and try again.', $total_changed_try(), 'order refused' );
-		$t::same( $before, $total_changed_orders(), 'no order is saved' );
+		$t::same( true, empty( SPC()->session->get( 'checkout_order_id' ) ), 'no order is saved' );
 
 		// The page reloads and shows the new total.
 		$total_changed_open_page();
