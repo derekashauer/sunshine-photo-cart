@@ -825,6 +825,13 @@ function sunshine_checkout_scripts() {
 	}
 }
 
+// Every time the order summary is shown, remember its total. SPC_Cart::init_order() won't charge the
+// customer a different one.
+add_action( 'sunshine_template_after_checkout/summary', 'sunshine_checkout_remember_total_shown' );
+function sunshine_checkout_remember_total_shown() {
+	SPC()->session->set( 'checkout_total_shown', SPC()->cart->get_total() );
+}
+
 add_action( 'wp_ajax_sunshine_checkout_update', 'sunshine_checkout_update_summary' );
 add_action( 'wp_ajax_nopriv_sunshine_checkout_update', 'sunshine_checkout_update_summary' );
 function sunshine_checkout_update_summary() {

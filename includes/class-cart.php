@@ -2683,8 +2683,20 @@ class SPC_Cart {
 			wp_send_json_error();
 		}
 
+		// Store credit, a gift card or a code can be used up while the customer is paying. The open
+		// payment is still for the total they were shown, so stop here, before they are charged.
+		// The page reloads with the new total.
+		$total       = $this->get_total();
+		$total_shown = SPC()->session->get( 'checkout_total_shown' );
+		if ( is_numeric( $total_shown ) && round( (float) $total_shown, 2 ) !== round( (float) $total, 2 ) ) {
+			SPC()->log( 'Blocked order init: total is ' . $total . ' but the customer was shown ' . $total_shown );
+			/* translators: 1: the total the customer saw, 2: the total now */
+			$this->add_error( sprintf( __( 'Your order total changed from %1$s to %2$s, so you were not charged. Please review your order and try again.', 'sunshine-photo-cart' ), sunshine_price( $total_shown ), sunshine_price( $total ) ) );
+			wp_send_json_error();
+		}
+
 		// Checked before the order is saved or any payment form takes the customer's money.
-		$minimum_error = $this->get_payment_minimum_error( $payment_method, $this->get_total() );
+		$minimum_error = $this->get_payment_minimum_error( $payment_method, $total );
 		if ( $minimum_error ) {
 			SPC()->log( 'Blocked order init: total is under the minimum for ' . sanitize_key( $payment_method ) );
 			$this->add_error( $minimum_error );

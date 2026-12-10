@@ -121,7 +121,7 @@ class SPC_Totals_Test {
 		wp_set_current_user( 0 );
 		SPC()->customer = new SPC_Customer( 0 );
 
-		foreach ( array( 'cart', 'discounts', 'checkout_data', 'checkout_sections_completed', 'gift_cards', 'gift_cards_applied', 'gift_card_amounts', 'use_credits', 'checkout_order_id', 'paypal_order_id' ) as $key ) {
+		foreach ( array( 'cart', 'discounts', 'checkout_data', 'checkout_sections_completed', 'gift_cards', 'gift_cards_applied', 'gift_card_amounts', 'use_credits', 'checkout_order_id', 'checkout_total_shown', 'paypal_order_id' ) as $key ) {
 			SPC()->session->set( $key, '' );
 		}
 		SPC()->cart = new SPC_Cart();
