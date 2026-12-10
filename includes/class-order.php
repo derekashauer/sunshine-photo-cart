@@ -1051,8 +1051,16 @@ class SPC_Order extends Sunshine_Data {
 		return max( $profit, 0 );
 	}
 
+	/**
+	 * Send the receipt emails.
+	 *
+	 * @param bool $admin Send the admin's too.
+	 * @return bool Whether the customer's went out.
+	 */
 	public function notify( $admin = true ) {
 		do_action( 'sunshine_order_notify', $this, $admin );
+		$email = SPC()->emails->get_email_by_id( 'customer-receipt' );
+		return $email && $this->get_email() && $email->was_sent();
 	}
 
 	/**

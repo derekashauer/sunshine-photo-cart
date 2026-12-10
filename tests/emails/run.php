@@ -354,8 +354,24 @@ spc_mail_check( 'a payment problem email that failed is logged as failed', array
 $log = $new_log( $send_status );
 spc_mail_check( 'a status email that failed is logged as not sent', array( 'Order status notification email was not sent' ) === $log, wp_json_encode( $log ) );
 
+// One of two admin addresses is bad. The other one got the email, so it counts as sent.
 $mail_answer = true;
-$log         = $new_log( $send_receipts );
+$bad_address = function ( $sent, $atts ) {
+	return 'spc-email-test-bad@example.com' === $atts['to'] ? false : $sent;
+};
+add_filter( 'pre_wp_mail', $bad_address, PHP_INT_MAX, 2 );
+spc_mail_option( 'email_admin-payment-problem_recipients', 'spc-email-test-admin@example.com, spc-email-test-bad@example.com' );
+$send_other_problem = function () use ( $log_order ) {
+	sunshine_order_payment_problem( $log_order, 'The currency did not match' );
+};
+$log                = $new_log( $send_other_problem );
+spc_mail_check( 'one bad address does not make it a failed email', array( 'Email sent to admin: Admin Payment Problem' ) === $log, wp_json_encode( $log ) );
+$log = $new_log( $send_other_problem );
+spc_mail_check( 'and the good address does not get it again', array() === $log, wp_json_encode( $log ) );
+remove_filter( 'pre_wp_mail', $bad_address, PHP_INT_MAX );
+spc_mail_option( 'email_admin-payment-problem_recipients', 'spc-email-test-admin@example.com' );
+
+$log = $new_log( $send_receipts );
 spc_mail_check( 'receipts that went out are logged as sent', array( 'Email sent to customer: Customer Order Receipt', 'Email sent to admin: Admin Order Receipt' ) === $log, wp_json_encode( $log ) );
 $log = $new_log( $send_problem );
 spc_mail_check( 'the failed payment problem email goes out on the next try', array( 'Email sent to admin: Admin Payment Problem' ) === $log, wp_json_encode( $log ) );
@@ -405,6 +421,7 @@ $two = new class() extends SPC_Email {
 $two->set_template( 'spc-two', $template_dir );
 $two->add_recipient( 'spc-email-test@example.com' );
 $two->add_args( array( 'order_text' => 'first' ) );
+$two->set_reply_to( 'spc-email-test-first@example.com' );
 $two->send();
 $sent = spc_mail_last();
 spc_mail_check( 'the first email has its own data', false !== strpos( $sent['message'], 'ORDER-first-END' ) );
@@ -412,6 +429,7 @@ $two->add_recipient( 'spc-email-test-second@example.com' );
 $two->send();
 $sent = spc_mail_last();
 spc_mail_check( 'the second email has none of the first one\'s data', false !== strpos( $sent['message'], 'ORDER-none-END' ), wp_strip_all_tags( $sent['message'] ) );
+spc_mail_check( 'replies to the second email do not go to the first customer', false === strpos( implode( "\n", $sent['headers'] ), 'Reply-To' ), wp_json_encode( $sent['headers'] ) );
 spc_mail_check( 'the second email still has the default subject and its own recipient', 'SPC-TWO default subject' === $sent['subject'] && 'spc-email-test-second@example.com' === $sent['to'] );
 
 // Clean up.

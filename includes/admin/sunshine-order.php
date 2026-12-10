@@ -1367,9 +1367,7 @@ class SPC_Admin_Order {
 	function resend_order_email( $order_id ) {
 
 		$order = new SPC_Order( $order_id );
-		$order->notify( false );
-		$email = SPC()->emails->get_email_by_id( 'customer-receipt' );
-		if ( ! $email || ! $email->was_sent() ) {
+		if ( ! $order->notify( false ) ) {
 			SPC()->notices->add_admin( 'resend_order_email', esc_html__( 'Order email was not sent', 'sunshine-photo-cart' ), 'error' );
 			return;
 		}
