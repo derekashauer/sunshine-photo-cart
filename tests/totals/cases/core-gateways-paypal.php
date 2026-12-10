@@ -396,3 +396,28 @@ $t::test(
 		$gateways_paypal_check( $args, array( 'amount' => $total ), 0 );
 	}
 );
+
+// Checkout gives false for a field the customer left empty, and PayPal filled in the word "false" as
+// the apartment. Without the state, PayPal's card form made the customer pick it again.
+$t::test(
+	'PayPal: shipping address without a second line',
+	function () use ( $t, $gateways_paypal_use, $gateways_paypal_args ) {
+		$t::add( $t::product( 20 ) );
+		$t::flat_shipping( 5 );
+		$t::checkout_address();
+		$gateways_paypal_use();
+		$t::calculate();
+		$args = $gateways_paypal_args();
+		$t::same(
+			array(
+				'address_line_1' => '1 Main St',
+				'admin_area_2'   => 'Denver',
+				'admin_area_1'   => 'CO',
+				'postal_code'    => '80202',
+				'country_code'   => 'US',
+			),
+			$args['purchase_units'][0]['shipping']['address'],
+			'address sent'
+		);
+	}
+);

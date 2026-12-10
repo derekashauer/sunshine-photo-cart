@@ -623,12 +623,16 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				'name'    => array(
 					'full_name' => SPC()->cart->get_checkout_data_item( 'shipping_first_name' ) . ' ' . SPC()->cart->get_checkout_data_item( 'shipping_last_name' ),
 				),
-				'address' => array(
-					'address_line_1' => SPC()->cart->get_checkout_data_item( 'shipping_address1' ),
-					'address_line_2' => SPC()->cart->get_checkout_data_item( 'shipping_address2' ),
-					'admin_area_2'   => SPC()->cart->get_checkout_data_item( 'shipping_city' ),
-					'postal_code'    => SPC()->cart->get_checkout_data_item( 'shipping_postcode' ),
-					'country_code'   => SPC()->cart->get_checkout_data_item( 'shipping_country' ),
+				// An empty field comes back as false, which PayPal shows as the word "false".
+				'address' => array_filter(
+					array(
+						'address_line_1' => SPC()->cart->get_checkout_data_item( 'shipping_address1' ),
+						'address_line_2' => SPC()->cart->get_checkout_data_item( 'shipping_address2' ),
+						'admin_area_2'   => SPC()->cart->get_checkout_data_item( 'shipping_city' ),
+						'admin_area_1'   => SPC()->cart->get_checkout_data_item( 'shipping_state' ),
+						'postal_code'    => SPC()->cart->get_checkout_data_item( 'shipping_postcode' ),
+						'country_code'   => SPC()->cart->get_checkout_data_item( 'shipping_country' ),
+					)
 				),
 				'type'    => 'SHIPPING',
 			);
