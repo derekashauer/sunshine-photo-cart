@@ -29,6 +29,9 @@
 /* Try to override some theme style to work better */
 #sunshine button, #sunshine--modal button { box-shadow: none; }
 
+/* Browsers give text boxes their own font (a typewriter font for textareas), so use the one around them */
+:is(#sunshine, #sunshine--checkout, #sunshine--modal, .sunshine-photo-cart .sunshine--form--field) :is(input:not([type="submit"]), select, textarea) { font-family: inherit; }
+
 #sunshine, #sunshine--main { width: 100%; max-width: 100%; }
 #sunshine .sunshine--container { max-width: 1360px; margin: 0 auto; padding: 0 5%; box-sizing: border-box; }
 #sunshine:after { content: ""; display: table; clear: both; }
