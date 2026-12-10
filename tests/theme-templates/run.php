@@ -5,7 +5,9 @@
  * Galleries and photos used the theme's single post template, so Twenty Twenty-Five put "Written
  * by", post navigation and "More posts" around them (issue #119). They use its page template now.
  * A template the store owner made for galleries, or picked for one gallery, still comes first, and
- * blog posts are not touched.
+ * blog posts are not touched. Sunshine prints its own title, so the theme's title and cover photo are
+ * left out, except in a template made for galleries. With the Cover layout, Sunshine takes over the
+ * whole page, also when only galleries use it or Alternate integration is on.
  *
  * Uses WordPress's own template lookup on the site's active theme. Needs a block theme with page
  * and single templates, like Twenty Twenty-Five.
@@ -78,7 +80,17 @@ function spc_tpl_check( $what, $post_id, $expected ) {
 	if ( ! $is_photo || ! get_attachment_template() ) {
 		get_single_template();
 	}
-	$found = (string) substr( (string) strstr( (string) $_wp_current_template_id, '//' ), 2 );
+	spc_tpl_same( $what, $expected, (string) substr( (string) strstr( (string) $_wp_current_template_id, '//' ), 2 ) );
+}
+
+/**
+ * Compare and count.
+ *
+ * @param string $what     What is checked.
+ * @param string $expected Expected value.
+ * @param string $found    Found value.
+ */
+function spc_tpl_same( $what, $expected, $found ) {
 	if ( $found === $expected ) {
 		++$GLOBALS['spc_tpl_t']['passes'];
 		WP_CLI::log( "  ok    $what" );
@@ -86,6 +98,22 @@ function spc_tpl_check( $what, $post_id, $expected ) {
 		++$GLOBALS['spc_tpl_t']['failures'];
 		WP_CLI::log( "  FAIL  $what (expected $expected, got $found)" );
 	}
+}
+
+/**
+ * Which of the theme's title and cover photo blocks show for the page checked last.
+ *
+ * @param int $post_id The post the blocks are for.
+ * @return string
+ */
+function spc_tpl_header_blocks( $post_id ) {
+	$shown = '';
+	foreach ( array( 'post-title', 'post-featured-image' ) as $name ) {
+		$block          = new WP_Block( array( 'blockName' => 'core/' . $name ) );
+		$block->context = array( 'postId' => $post_id );
+		$shown         .= apply_filters( 'render_block_core/' . $name, $name . ' ', array(), $block );
+	}
+	return trim( $shown );
 }
 
 /**
@@ -140,14 +168,34 @@ $blog_post_id = wp_insert_post(
 
 WP_CLI::log( 'Templates in ' . get_stylesheet() );
 spc_tpl_check( 'a gallery uses the page template', $gallery_id, 'page' );
+spc_tpl_same( 'the theme\'s title and cover photo are left out of a gallery', '', spc_tpl_header_blocks( $gallery_id ) );
+spc_tpl_same( 'the gallery goes in the page content', 'the theme\'s file', apply_filters( 'template_include', 'the theme\'s file' ) );
+
+// Only galleries use Cover, pages use the site's theme. Then the same with Alternate integration on.
+$use_cover = function () {
+	return 'cover';
+};
+add_filter( 'pre_option_sunshine_theme_gallery', $use_cover );
+$cover_file = SUNSHINE_PHOTO_CART_PATH . 'themes/cover/gallery.php';
+spc_tpl_same( 'Cover takes over the whole gallery page', $cover_file, apply_filters( 'template_include', 'the theme\'s file' ) );
+spc_tpl_same( 'Cover leaves the page content alone', 'Description', SPC()->frontend->the_content( 'Description' ) );
+add_filter( 'pre_option_sunshine_page_builder', '__return_true' );
+spc_tpl_same( 'Cover takes over with Alternate integration on', $cover_file, apply_filters( 'template_include', 'the theme\'s file' ) );
+remove_filter( 'pre_option_sunshine_page_builder', '__return_true' );
+remove_filter( 'pre_option_sunshine_theme_gallery', $use_cover );
+
 spc_tpl_check( 'a photo uses the page template', $photo_id, 'page' );
+spc_tpl_same( 'another post listed on a photo page keeps its title and cover photo', 'post-title post-featured-image', spc_tpl_header_blocks( $blog_post_id ) );
+spc_tpl_same( 'the theme\'s title and cover photo are left out of a photo page', '', spc_tpl_header_blocks( $photo_id ) );
 spc_tpl_check( 'a blog post still uses the single template', $blog_post_id, 'single' );
+spc_tpl_same( 'a blog post keeps its title and cover photo', 'post-title post-featured-image', spc_tpl_header_blocks( $blog_post_id ) );
 
 spc_tpl_save( 'attachment' );
 spc_tpl_check( 'a photo skips the theme\'s Attachment template', $photo_id, 'page' );
 
 spc_tpl_save( 'single-sunshine-gallery' );
 spc_tpl_check( 'a template made for galleries is used for a gallery', $gallery_id, 'single-sunshine-gallery' );
+spc_tpl_same( 'a template made for galleries keeps its title and cover photo', 'post-title post-featured-image', spc_tpl_header_blocks( $gallery_id ) );
 spc_tpl_check( 'a photo does not use the one made for galleries', $photo_id, 'page' );
 
 spc_tpl_save( 'spc-template-test-picked' );

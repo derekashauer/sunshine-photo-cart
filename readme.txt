@@ -272,6 +272,8 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: A PayPal payment that PayPal declines is no longer marked paid, and an order PayPal took the money for still completes when PayPal's answer to checkout gets lost
 * Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
 * Fix: In block themes like Twenty Twenty-Five, gallery and photo pages use the theme's page template, so they no longer show blog parts like "Written by", the post date and "More posts". A template you made for galleries is still used
+* Fix: In block themes, a gallery's title no longer shows twice, and the theme's own copy of the cover photo is left out
+* Fix: The Classic and Cover layouts take over the whole gallery page in block themes when only Gallery Theme uses them, and with Alternate integration on
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule

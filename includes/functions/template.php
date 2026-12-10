@@ -28,6 +28,20 @@ function sunshine_get_page_permalink( $page ) {
 	return false;
 }
 
+/**
+ * The layout picked in Settings > Design for the page being shown: 'theme' (the site's own theme),
+ * 'classic' or 'cover'. Galleries can have their own.
+ *
+ * @return string
+ */
+function sunshine_get_current_theme() {
+	$theme = '';
+	if ( ! empty( SPC()->frontend ) && SPC()->frontend->is_gallery() ) {
+		$theme = SPC()->get_option( 'theme_gallery' );
+	}
+	return $theme ? $theme : SPC()->get_option( 'theme', 'theme' );
+}
+
 function sunshine_locate_template( $template, $args = array(), $base = '' ) {
 
 	// See if it is in the WordPress theme
@@ -44,16 +58,7 @@ function sunshine_locate_template( $template, $args = array(), $base = '' ) {
 	}
 
 	// Next try the Sunshine theme.
-	$theme = '';
-	if ( ! empty( SPC()->frontend ) && SPC()->frontend->is_gallery() ) {
-		// Get the gallery theme option.
-		$theme = SPC()->get_option( 'theme_gallery' );
-	}
-	if ( empty( $theme ) ) {
-		// Use the general theme option.
-		$theme = SPC()->get_option( 'theme', 'theme' );
-	}
-	$base          = SUNSHINE_PHOTO_CART_PATH . 'themes/' . $theme;
+	$base          = SUNSHINE_PHOTO_CART_PATH . 'themes/' . sunshine_get_current_theme();
 	$template_path = trailingslashit( $base ) . $template . '.php';
 	if ( file_exists( $template_path ) ) {
 		return $template_path;
