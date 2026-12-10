@@ -128,7 +128,11 @@ class SPC_Cart {
 
 		// Some shipping methods are only allowed when a discount is in the cart (free shipping
 		// "Via Discount"), so the discounts have to be known before the allowed methods are.
+		// Codes already in the cart are loaded first, so anything on the hook can see them.
 		$this->load_discounts();
+		if ( ! $this->is_empty() ) {
+			do_action( 'sunshine_set_discounts' ); // Adds automatic discounts.
+		}
 
 		// Set shipping method. Pickup instances are stored as the shipping method too,
 		// so re-hydrate from saved data regardless of needs_shipping().
@@ -731,7 +735,8 @@ class SPC_Cart {
 			return;
 		}
 
-		// Again, now the shipping is chosen: add-ons on sunshine_set_discounts may need it.
+		// Again, now the shipping is chosen: add-ons on this hook may need it.
+		do_action( 'sunshine_set_discounts' );
 		$this->load_discounts();
 
 		$this->calculate_discount();
@@ -751,9 +756,6 @@ class SPC_Cart {
 		if ( $this->is_empty() ) {
 			return;
 		}
-
-		// Automatic discounts are added to the session here.
-		do_action( 'sunshine_set_discounts' );
 
 		$discounts = SPC()->session->get( 'discounts' );
 		if ( ! empty( $discounts ) && is_array( $discounts ) ) {

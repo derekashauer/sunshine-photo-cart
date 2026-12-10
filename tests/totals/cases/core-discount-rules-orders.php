@@ -470,6 +470,29 @@ $t::test(
 	}
 );
 
+// A store's own code can add a discount only when the customer has not entered one.
+$t::test(
+	'Discount rules: code on sunshine_set_discounts sees the codes already in the cart',
+	function () use ( $t, $discount_rules_orders_make, $discount_rules_orders_enter ) {
+		list( , $entered ) = $discount_rules_orders_make();
+		list( , $welcome ) = $discount_rules_orders_make( array( 'discount_amount' => '20' ) );
+		$t::add( $t::product( 100, array( 'taxable' => false ) ) );
+		$t::calculate();
+		$t::same( true, $discount_rules_orders_enter( $entered ), 'the code is accepted' );
+		$add_welcome = function () use ( $welcome ) {
+			if ( ! SPC()->cart->has_discount_codes() ) {
+				SPC()->cart->add_discount( $welcome );
+			}
+		};
+		add_action( 'sunshine_set_discounts', $add_welcome );
+		try {
+			$t::money( 10, $t::new_request()->get_discount(), 'only the 10% the customer entered' );
+		} finally {
+			remove_action( 'sunshine_set_discounts', $add_welcome );
+		}
+	}
+);
+
 /*
  * Use limits. "Max uses" counts every customer; "Max uses per person" counts one logged in
  * customer. Uses are counted when the order is paid.
