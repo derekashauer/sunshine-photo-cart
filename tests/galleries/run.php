@@ -9,6 +9,8 @@
  *   Digital Downloads add-on allows, so the screen threw a JavaScript error and never said what
  *   happened to the file (issue #87). The file is kept: Digital Downloads sends it along with the
  *   photo of the same name.
+ * - A delete the host stopped partway left the photo's files on the server with no record to find
+ *   them by (issue #71).
  *
  * The Media Library delete and the upload are real requests to this site.
  *
@@ -331,6 +333,111 @@ $plain->set_query_params(
 spc_gal_check( 'a normal gallery list still has only published galleries', ! in_array( $draft_parent, array_map( 'intval', wp_list_pluck( (array) rest_do_request( $plain )->get_data(), 'id' ) ), true ) );
 wp_delete_post( $draft_child, true );
 wp_delete_post( $draft_parent, true );
+
+// A photographer deleted 294 photos at once on a slow host. About 60 files stayed on the server
+// (issue #71): WordPress deletes a photo's record first and its files last, so a request the host
+// stopped in between left files nothing pointed to.
+WP_CLI::log( 'A delete that is stopped partway' );
+$files_dir = wp_upload_dir()['basedir'] . '/sunshine/' . $gallery_id;
+wp_mkdir_p( $files_dir );
+$make_photo = function ( $name ) use ( $gallery_id, $files_dir ) {
+	file_put_contents( "$files_dir/$name.jpg", 'original' );
+	file_put_contents( "$files_dir/$name-400x300.jpg", 'small' );
+	$id = wp_insert_attachment(
+		array(
+			'post_title'     => $name,
+			'post_mime_type' => 'image/jpeg',
+			'post_status'    => 'inherit',
+		),
+		"$files_dir/$name.jpg",
+		$gallery_id
+	);
+	wp_update_attachment_metadata(
+		$id,
+		array(
+			'file'  => "sunshine/$gallery_id/$name.jpg",
+			'sizes' => array( 'sunshine-thumbnail' => array( 'file' => "$name-400x300.jpg" ) ),
+		)
+	);
+	sunshine_get_gallery( $gallery_id )->add_image_id( $id );
+	return $id;
+};
+$files_of   = function ( $name ) use ( $files_dir ) {
+	clearstatcache();
+	return (int) file_exists( "$files_dir/$name.jpg" ) + (int) file_exists( "$files_dir/$name-400x300.jpg" );
+};
+$cut        = $make_photo( 'spc-cut' );
+$seen       = array();
+$at_plugin  = function () use ( &$seen, $cut, $gallery_id, $files_of ) {
+	$seen['other plugins'] = array( $files_of( 'spc-cut' ), in_array( $cut, spc_gal_ids( $gallery_id ), true ) );
+};
+$at_record  = function () use ( &$seen, $files_of ) {
+	$seen['record'] = $files_of( 'spc-cut' );
+};
+add_action( 'delete_attachment', $at_plugin, 500 );
+add_action( 'delete_post', $at_record );
+spc_gal_check( 'the photo starts with 2 files', 2 === $files_of( 'spc-cut' ) );
+wp_delete_attachment( $cut, true );
+remove_action( 'delete_attachment', $at_plugin, 500 );
+remove_action( 'delete_post', $at_record );
+spc_gal_check( 'stopped while another plugin works: the photo is whole and still in the gallery', array( 2, true ) === $seen['other plugins'], wp_json_encode( $seen ) );
+spc_gal_check( 'its files are gone before its record is', 0 === $seen['record'], wp_json_encode( $seen ) );
+
+// Trying again on the gallery screen, after a delete that got past the files.
+$delete_again = function ( $image_id ) use ( $gallery_id, $jar ) {
+	$response = wp_remote_post(
+		admin_url( 'admin-ajax.php' ),
+		array(
+			'sslverify' => false,
+			'timeout'   => 60,
+			'cookies'   => $jar,
+			'body'      => array(
+				'action'     => 'sunshine_gallery_image_delete',
+				'image_id'   => $image_id,
+				'gallery_id' => $gallery_id,
+				'security'   => wp_create_nonce( 'sunshine_gallery_image_delete' ),
+			),
+		)
+	);
+	$reply    = json_decode( wp_remote_retrieve_body( $response ), true );
+	return ! empty( $reply['success'] );
+};
+spc_gal_check( 'trying again when the photo is already gone says it worked', $delete_again( $cut ) );
+$half = $make_photo( 'spc-half' );
+sunshine_get_gallery( $gallery_id )->remove_image_id( $half );
+spc_gal_check( 'trying again when only its record is left says it worked', $delete_again( $half ) );
+clean_post_cache( $half );
+spc_gal_check( 'and the record is gone', null === get_post( $half ) );
+spc_gal_check( 'another gallery\'s photo is still refused', ! $delete_again( $other_ids[0] ) && get_post( $other_ids[0] ) );
+
+// WPML and Polylang give a photo a record per language, all using the same files, and keep the
+// files on wp_delete_file while another record uses them. This stands in for them.
+$original = $make_photo( 'spc-shared' );
+$copy     = wp_insert_attachment(
+	array(
+		'post_title'     => 'spc-shared copy',
+		'post_mime_type' => 'image/jpeg',
+		'post_status'    => 'inherit',
+	),
+	"$files_dir/spc-shared.jpg",
+	$gallery_id
+);
+wp_update_attachment_metadata( $copy, wp_get_attachment_metadata( $original ) );
+$keep_shared = function ( $file ) {
+	global $wpdb;
+	$main = preg_replace( '/-\d+x\d+(\.\w+)$/', '$1', str_replace( wp_upload_dir()['basedir'] . '/', '', $file ) );
+	return $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_wp_attached_file' AND meta_value = %s", $main ) ) ? '' : $file;
+};
+add_filter( 'wp_delete_file', $keep_shared );
+wp_delete_attachment( $copy, true );
+spc_gal_check( 'deleting a translated copy keeps the original\'s files', 2 === $files_of( 'spc-shared' ) );
+wp_delete_attachment( $original, true );
+spc_gal_check( 'deleting the original after it removes them', 0 === $files_of( 'spc-shared' ) );
+remove_filter( 'wp_delete_file', $keep_shared );
+array_map( 'unlink', glob( "$files_dir/spc-*.jpg" ) );
+if ( 2 === count( scandir( $files_dir ) ) ) {
+	rmdir( $files_dir );
+}
 
 // Clean up.
 WP_Session_Tokens::get_instance( $admin->ID )->destroy( $token );
