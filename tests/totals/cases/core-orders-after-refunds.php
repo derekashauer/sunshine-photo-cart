@@ -155,6 +155,41 @@ $t::test(
 	}
 );
 
+// A customer pays by cheque: checkout finishes the order while it is still unpaid, and the
+// photographer marks it paid days later. The customer's profile showed Total 0 for good (issue #122).
+$t::test(
+	'Customer total: an order marked paid after checkout counts, and stops counting when cancelled',
+	function () use ( $t, $orders_after_refunds_offline ) {
+		$customer_id = $t::customer();
+		$t::option( 'offline_active', 1 );
+		$t::add( $t::product( 52 ) );
+		$t::calculate();
+		$order = $t::place_order( 'offline' );
+		$orders_after_refunds_offline(
+			function ( $url ) {
+				return '';
+			},
+			function () use ( $t, $order, $customer_id ) {
+				SPC()->cart->post_process_order( $order );
+				$customer = new SPC_Customer( $customer_id );
+				$t::same( 'pending', $order->get_status(), 'checkout leaves the order unpaid' );
+				$t::money( 0, $customer->get_order_totals(), 'total while unpaid' );
+				$t::same( 0, (int) $customer->get_order_count(), 'orders while unpaid' );
+
+				$order->set_status( 'processing' );
+				$customer = new SPC_Customer( $customer_id );
+				$t::money( 52, $customer->get_order_totals(), 'total once marked paid' );
+				$t::same( 1, (int) $customer->get_order_count(), 'orders once marked paid' );
+
+				$order->set_status( 'cancelled' );
+				$customer = new SPC_Customer( $customer_id );
+				$t::money( 0, $customer->get_order_totals(), 'total once cancelled' );
+				$t::same( 0, (int) $customer->get_order_count(), 'orders once cancelled' );
+			}
+		);
+	}
+);
+
 // Amounts typed into the refund box arrive as text. Several refunds must still add up to the
 // cent, and refunding "what is left" must leave exactly nothing.
 $t::test(
