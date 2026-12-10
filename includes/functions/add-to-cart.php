@@ -25,7 +25,7 @@ function sunshine_modal_display_add_to_cart() {
 add_action( 'sunshine_modal_display_add_favorites_to_cart', 'sunshine_modal_display_add_favorites_to_cart' );
 function sunshine_modal_display_add_favorites_to_cart() {
 
-	$images = sunshine_get_accessible_favorites();
+	$images = sunshine_get_purchasable_favorites();
 	if ( empty( $images ) ) {
 		wp_send_json_error( __( 'No favorites found', 'sunshine-photo-cart' ) );
 	}
@@ -347,13 +347,13 @@ function sunshine_modal_add_favorites_to_cart() {
 		$images    = array();
 		foreach ( $image_ids as $image_id ) {
 			$image = sunshine_get_image( $image_id );
-			if ( $image->can_access() ) {
+			if ( $image->can_access() && $image->can_purchase() ) {
 				$images[] = $image;
 			}
 		}
 	} else {
 		// Get all favorite images that can be bought (works for both logged-in users and guests).
-		$images = sunshine_get_accessible_favorites();
+		$images = sunshine_get_purchasable_favorites();
 	}
 
 	if ( empty( $images ) ) {

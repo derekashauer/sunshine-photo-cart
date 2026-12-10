@@ -484,15 +484,24 @@ class SPC_Cart {
 			return false;
 		}
 
-		// Multi-image products carry more photos in their options. Each one has to be a photo the customer can open.
+		// The photo itself has to be for sale. A file that is in no gallery never is.
+		if ( $image && ( ! $gallery || ! $image->can_purchase() ) ) {
+			SPC()->log( 'Item not added to cart because image is not for sale: ' . $image_id );
+			return false;
+		}
+
+		// Multi-image products carry more photos in their options: no more than fit, and only ones the picker offers.
 		if ( is_array( $options ) && ! empty( $options['images'] ) ) {
-			foreach ( sunshine_modal_get_add_to_cart_image_ids_from_option( $options['images'] ) as $option_image_id ) {
-				$option_image = sunshine_get_image( $option_image_id );
-				if ( ! $option_image->exists() || ! $option_image->can_access() ) {
-					SPC()->log( 'Item not added to cart because a selected image can not be accessed: ' . $option_image_id );
-					return false;
-				}
+			$option_image_ids = sunshine_modal_get_add_to_cart_image_ids_from_option( $options['images'] );
+			$image_count      = intval( $product->get_meta_value( 'image_count' ) );
+			if ( $image_count > 0 ) {
+				$option_image_ids = array_slice( $option_image_ids, 0, $image_count );
 			}
+			if ( sunshine_get_selectable_image_ids( $option_image_ids, $product_id, $gallery ? $gallery->get_id() : 0 ) !== $option_image_ids ) {
+				SPC()->log( 'Item not added to cart because a selected image can not be used for it: ' . join( ', ', $option_image_ids ) );
+				return false;
+			}
+			$options['images'] = $option_image_ids;
 		}
 
 		// The product window sends every text field, typed in or not. An option left empty was not
@@ -626,6 +635,11 @@ class SPC_Cart {
 
 	public function update_item( $key, $item ) {
 		if ( array_key_exists( $key, $this->cart ) ) {
+			// Newly picked photos for a multi-image product follow the same rules as in add_item().
+			$current_image_ids = $this->cart[ $key ]['options']['images'] ?? array();
+			if ( ! empty( $item['options']['images'] ) && $current_image_ids !== $item['options']['images'] ) {
+				$item['options']['images'] = sunshine_get_selectable_image_ids( $item['options']['images'], $item['product_id'], $item['gallery_id'] );
+			}
 			$this->cart[ $key ] = $item;
 			SPC()->log( 'Item updated in cart: ' . json_encode( $item ) );
 			$this->update_cart();
