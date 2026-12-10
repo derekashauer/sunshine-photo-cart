@@ -433,7 +433,7 @@ function sunshine_featured_image_gallery_sizes( $meta_id, $post_id, $meta_key, $
  * @return array The metadata with the new file names.
  */
 function sunshine_secure_intermediate_file_names( $metadata, $file_path, $sizes = array() ) {
-	if ( function_exists( 'as3cf_get_attachment_url' ) || ! SPC()->get_option( 'use_secure_file_names' ) || empty( $metadata['sizes'] ) ) {
+	if ( ! SPC()->get_option( 'use_secure_file_names' ) || empty( $metadata['sizes'] ) ) {
 		return $metadata;
 	}
 

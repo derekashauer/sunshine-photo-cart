@@ -193,6 +193,51 @@ function sunshine_shortpixel_media_uploadhook( $handle, $media_item, $meta, $id 
 	return $handle;
 }
 
+/**
+ * Make WP Offload Media wait until Sunshine is done with a gallery photo.
+ *
+ * It sends a photo's files the moment WordPress saves them. That's before the sizes get their own
+ * random names and before the watermark, so the bucket had pictures without a watermark, and the
+ * original's address could be worked out from a size's address. Call this before making a photo's
+ * sizes. The photo is sent after 'sunshine_after_image_process'. If processing stops halfway,
+ * nothing is sent and the photo loads from the site.
+ *
+ * @param int $attachment_id The photo, or 0 to stop waiting.
+ */
+function sunshine_offload_media_wait( $attachment_id ) {
+	$GLOBALS['sunshine_offload_media_waits_for'] = (int) $attachment_id;
+}
+
+add_filter( 'as3cf_pre_update_attachment_metadata', 'sunshine_offload_media_is_waiting', 10, 3 );
+function sunshine_offload_media_is_waiting( $cancel, $data, $attachment_id ) {
+	return ( ! empty( $GLOBALS['sunshine_offload_media_waits_for'] ) && (int) $attachment_id === $GLOBALS['sunshine_offload_media_waits_for'] ) ? true : $cancel;
+}
+
+// After the watermark (10), so the finished files are sent.
+add_action( 'sunshine_after_image_process', 'sunshine_offload_media_send', 900 );
+function sunshine_offload_media_send( $attachment_id ) {
+	global $as3cf;
+
+	sunshine_offload_media_wait( 0 );
+	if ( ! function_exists( 'as3cf_get_attachment_url' ) ) {
+		return;
+	}
+
+	$items  = 'DeliciousBrains\WP_Offload_Media\Items\Media_Library_Item';
+	$before = method_exists( $items, 'offloaded_files' ) ? $items::get_by_source_id( $attachment_id ) : false;
+	$before = $before ? $before->offloaded_files() : array();
+
+	// Saving the photo's details is what makes it send the files.
+	wp_update_attachment_metadata( $attachment_id, wp_get_attachment_metadata( $attachment_id, true ) );
+
+	// Regenerating gives the sizes new names. Take the old ones out of the bucket.
+	$item = $before ? $items::get_by_source_id( $attachment_id ) : false;
+	$old  = $item ? array_diff_key( $before, $item->offloaded_files() ) : array();
+	if ( $old && is_callable( array( $as3cf, 'get_item_handler' ) ) ) {
+		$as3cf->get_item_handler( 'remove-provider' )->handle( $item, array( 'offloaded_files' => $old ) );
+	}
+}
+
 // Image Optimization (Elementor) - No bypass hooks available.
 // This plugin uses wp_generate_attachment_metadata filter at priority 10.
 // We hook into the same filter at priority 9 (before theirs) to remove their hook for sunshine images.

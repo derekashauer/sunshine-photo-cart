@@ -403,6 +403,7 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		add_filter( 'big_image_size_threshold', '__return_false', 999 );
 		add_filter( 'intermediate_image_sizes', 'sunshine_upload_image_sizes', 99999 );
 
+		sunshine_offload_media_wait( $image_id );
 		$new_metadata = wp_generate_attachment_metadata( $image_id, $file_path );
 
 		remove_filter( 'big_image_size_threshold', '__return_false', 999 );

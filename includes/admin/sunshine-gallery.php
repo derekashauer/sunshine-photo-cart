@@ -1608,6 +1608,7 @@ function sunshine_insert_gallery_image( $file_path, $gallery_id, $result = 'json
 			$attachment_image_meta['sizes'] = array(); // No sizes yet
 		} else {
 			// Normal processing - generate full metadata including intermediate sizes
+			sunshine_offload_media_wait( $attachment_id );
 			$attachment_image_meta = wp_generate_attachment_metadata( $attachment_id, $file_path );
 
 			// Ensure intermediate sizes exist even when the image is smaller than the target size.

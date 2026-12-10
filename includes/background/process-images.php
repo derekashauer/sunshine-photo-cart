@@ -229,6 +229,7 @@ class SPC_Background_Process_Images extends SPC_Background_Process {
 		add_filter( 'intermediate_image_sizes', array( $this, 'filter_background_image_sizes' ), 99999 );
 
 		// Generate intermediate sizes
+		sunshine_offload_media_wait( $attachment_id );
 		$metadata = wp_generate_attachment_metadata( $attachment_id, $file_path );
 
 		// Remove the filters after generating metadata
@@ -256,14 +257,10 @@ class SPC_Background_Process_Images extends SPC_Background_Process {
 		// - Priority 1: EWWWIO_EDITOR_OVERWRITE constant (plugin-compat.php)
 		// - Priority 10: Watermarking via sunshine_watermark_media_upload (watermark.php)
 		// - Priority 20: Cloud storage offloading (cloud-storage hooks.php)
+		// - Priority 900: WP Offload Media sends the finished files (plugin-compat.php)
 		do_action( 'sunshine_after_image_process', $attachment_id, $file_path, $watermark );
 
 		unset( $GLOBALS['sunshine_current_upload_path'] );
-
-		// If WP Offload Media is active, update metadata again to trigger upload of new intermediate sizes
-		if ( function_exists( 'as3cf_get_attachment_url' ) ) {
-			wp_update_attachment_metadata( $attachment_id, $metadata );
-		}
 
 		return false; // Remove from queue
 	}
