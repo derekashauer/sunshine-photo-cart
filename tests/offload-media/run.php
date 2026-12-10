@@ -7,9 +7,11 @@
  * and taking "-400x400" off a picture's address gave the original. Every way a photo gets its sizes
  * (upload, background processing, Regenerate Images) has to send it once, when it's done.
  *
- * WP Offload Media itself is played by a few lines below: it listens to the same filter, asks the
- * same "cancel?" question, and takes the files as they are at that moment. Nothing is uploaded, and
- * taking old copies out of the bucket is not covered here.
+ * Old copies leave the bucket when the new ones are there, and not before.
+ *
+ * WP Offload Media itself is played by the code below: it listens to the same filter, waits while
+ * sizes are missing, asks the same "cancel?" question, takes the files as they are at that moment
+ * and keeps the same kind of list. Nothing is uploaded, so try changes with a real bucket too.
  *
  * Run on a test site with WP Offload Media off, never a live store:
  *   wp eval-file wp-content/plugins/sunshine-photo-cart/tests/offload-media/run.php
@@ -33,12 +35,73 @@ function as3cf_get_attachment_url() {
 	return false;
 }
 
+// Its list of the files a photo has in the bucket.
+class SPC_OM_Item {
+	public static $items = array();
+	public $file;
+	public $objects = array();
+
+	public static function get_by_source_id( $attachment_id ) {
+		return self::$items[ $attachment_id ] ?? false;
+	}
+	public static function primary_object_key() {
+		return '__as3cf_primary';
+	}
+	public function objects() {
+		return $this->objects;
+	}
+	public function set_objects( $objects ) {
+		$this->objects = $objects;
+	}
+	public function offloaded_files() {
+		return array_column( $this->objects, null, 'source_file' );
+	}
+}
+class_alias( 'SPC_OM_Item', 'DeliciousBrains\WP_Offload_Media\Items\Media_Library_Item' );
+
+class AS3CF_Utils {
+	public static function get_attachment_file_paths( $attachment_id, $exists_locally, $metadata ) {
+		return array( '__as3cf_primary' => get_attached_file( $attachment_id ) ) + array_column( array_map( null, array_keys( $metadata['sizes'] ), array_column( $metadata['sizes'], 'file' ) ), 1, 0 );
+	}
+}
+
+// Its step that takes files out of the bucket.
+class SPC_OM_Plugin {
+	public $removed = array();
+	public $removed_for;
+
+	public function get_item_handler() {
+		return $this;
+	}
+	public function handle( $item, $options ) {
+		$this->removed     = array_keys( $options['offloaded_files'] );
+		$this->removed_for = $item->file;
+	}
+}
+
+$GLOBALS['as3cf']           = new SPC_OM_Plugin();
+$GLOBALS['spc_om_down']     = false;
 $GLOBALS['spc_om_sent']     = array();
 $GLOBALS['spc_om_failures'] = 0;
 add_filter(
 	'wp_update_attachment_metadata',
 	function ( $data, $attachment_id ) {
+		if ( array_diff_key( wp_get_registered_image_subsizes(), $data['sizes'] ) ) {
+			return $data;
+		}
 		if ( ! apply_filters( 'as3cf_pre_update_attachment_metadata', false, $data, $attachment_id, null ) ) {
+			$item = SPC_OM_Item::get_by_source_id( $attachment_id );
+			if ( ! $item ) {
+				$item                                  = new SPC_OM_Item();
+				SPC_OM_Item::$items[ $attachment_id ] = $item;
+			}
+			$item->file = wp_basename( get_attached_file( $attachment_id ) );
+			foreach ( AS3CF_Utils::get_attachment_file_paths( $attachment_id, false, $data ) as $key => $file ) {
+				$item->objects[ $key ] = array( 'source_file' => wp_basename( $file ) );
+			}
+			if ( $GLOBALS['spc_om_down'] ) {
+				$item->objects = array();
+			}
 			$files = array();
 			foreach ( $data['sizes'] as $size ) {
 				$path                   = dirname( get_attached_file( $attachment_id ) ) . '/' . $size['file'];
@@ -62,6 +125,17 @@ add_action(
 		}
 	}
 );
+
+/**
+ * Say if a check passed.
+ *
+ * @param bool   $ok   Passed or not.
+ * @param string $what What was checked.
+ */
+function spc_om_result( $ok, $what ) {
+	WP_CLI::log( ( $ok ? '  ok    ' : '  FAIL  ' ) . $what );
+	$GLOBALS['spc_om_failures'] += $ok ? 0 : 1;
+}
 
 /**
  * Check what was sent since the last check.
@@ -93,8 +167,7 @@ function spc_om_check( $how, $attachment_id ) {
 		'every picture has its watermark'     => $files && ! $unmarked,
 	);
 	foreach ( $checks as $what => $ok ) {
-		WP_CLI::log( ( $ok ? '  ok    ' : '  FAIL  ' ) . $how . ': ' . $what );
-		$GLOBALS['spc_om_failures'] += $ok ? 0 : 1;
+		spc_om_result( $ok, $how . ': ' . $what );
 	}
 }
 
@@ -145,17 +218,56 @@ $task->invoke(
 );
 spc_om_check( 'Background processing', $photo_id );
 
+// A size from before, that the photo no longer has.
+$item                    = SPC_OM_Item::get_by_source_id( $photo_id );
+$item->objects['medium'] = array( 'source_file' => 'offload-test-300x200.jpg' );
+$old_sizes               = array_diff( array_keys( $item->offloaded_files() ), array( $item->file ) );
+
 require_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/tools/regenerate.php';
 $regenerate = new ReflectionMethod( 'SPC_Tool_Regenerate', 'regenerate_one' );
 $regenerate->setAccessible( true );
 $regenerate->invoke( new SPC_Tool_Regenerate(), $photo_id );
 spc_om_check( 'Regenerate Images', $photo_id );
+$removed = $GLOBALS['as3cf']->removed;
+spc_om_result( 3 === count( $removed ) && ! array_diff( $old_sizes, $removed ), 'Regenerate Images: the old sizes leave the bucket, the original stays' );
+spc_om_result( ! isset( $item->objects['medium'] ), 'Regenerate Images: a size the photo no longer has is off the list' );
+
+/**
+ * Give the photo another file, the way Connect does.
+ *
+ * @param int $photo_id The photo.
+ */
+function spc_om_replace( $photo_id ) {
+	$GLOBALS['as3cf']->removed     = array();
+	$GLOBALS['as3cf']->removed_for = null;
+	$old                           = get_attached_file( $photo_id );
+	$new                           = dirname( $old ) . '/offload-test-' . wp_generate_password( 24, false ) . '.jpg';
+	copy( $old, $new );
+	update_attached_file( $photo_id, $new );
+	sunshine_doing_upload( wp_get_post_parent_id( $photo_id ) );
+	sunshine_offload_media_wait( $photo_id );
+	$metadata = sunshine_secure_intermediate_file_names( wp_generate_attachment_metadata( $photo_id, $new ), $new );
+	wp_update_attachment_metadata( $photo_id, $metadata );
+	do_action( 'sunshine_after_image_process', $photo_id, $new, 1 );
+}
+
+$old_file  = $item->file;
+$old_files = array_keys( $item->offloaded_files() );
+spc_om_replace( $photo_id );
+spc_om_check( 'Replace', $photo_id );
+spc_om_result( 3 === count( $old_files ) && $old_files === $GLOBALS['as3cf']->removed, 'Replace: the old original and sizes leave the bucket' );
+// WP Offload Media leaves files alone that another photo uses. It looks for them with this name.
+spc_om_result( $old_file === $GLOBALS['as3cf']->removed_for, 'Replace: they are looked up under the old name' );
+
+$GLOBALS['spc_om_down'] = true;
+spc_om_replace( $photo_id );
+spc_om_result( ! $GLOBALS['as3cf']->removed, 'Replace while the bucket is down: the old files stay' );
+$GLOBALS['spc_om_down'] = false;
+$GLOBALS['spc_om_sent'] = array();
 
 // A photo Sunshine isn't working on is none of its business.
 wp_update_attachment_metadata( $photo_id, wp_get_attachment_metadata( $photo_id ) );
-$ok = 1 === count( $GLOBALS['spc_om_sent'] );
-WP_CLI::log( ( $ok ? '  ok    ' : '  FAIL  ' ) . 'A photo saved later by something else is sent as usual' );
-$GLOBALS['spc_om_failures'] += $ok ? 0 : 1;
+spc_om_result( 1 === count( $GLOBALS['spc_om_sent'] ), 'A photo saved later by something else is sent as usual' );
 
 wp_delete_attachment( $photo_id, true );
 wp_delete_post( $gallery_id, true );

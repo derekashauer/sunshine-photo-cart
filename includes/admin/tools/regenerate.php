@@ -407,7 +407,6 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		$new_metadata = wp_generate_attachment_metadata( $image_id, $file_path );
 
 		remove_filter( 'big_image_size_threshold', '__return_false', 999 );
-		remove_filter( 'intermediate_image_sizes', 'sunshine_upload_image_sizes', 99999 );
 
 		$new_metadata = sunshine_ensure_intermediate_sizes( $image_id, $new_metadata, $file_path );
 
@@ -447,6 +446,8 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		do_action( 'sunshine_regenerate_image', $image_id );
 		do_action( 'sunshine_after_image_process', $image_id, $file_path, $watermark );
 
+		// Not sooner: WP Offload Media doesn't send a photo while it thinks sizes are missing.
+		remove_filter( 'intermediate_image_sizes', 'sunshine_upload_image_sizes', 99999 );
 		remove_filter( 'jpeg_quality', $set_quality, 999 );
 
 		return array(

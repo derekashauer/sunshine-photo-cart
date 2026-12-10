@@ -199,8 +199,7 @@ function sunshine_shortpixel_media_uploadhook( $handle, $media_item, $meta, $id 
  * It sends a photo's files the moment WordPress saves them. That's before the sizes get their own
  * random names and before the watermark, so the bucket had pictures without a watermark, and the
  * original's address could be worked out from a size's address. Call this before making a photo's
- * sizes. The photo is sent after 'sunshine_after_image_process'. If processing stops halfway,
- * nothing is sent and the photo loads from the site.
+ * sizes. The photo is sent after 'sunshine_after_image_process'.
  *
  * @param int $attachment_id The photo, or 0 to stop waiting.
  */
@@ -223,18 +222,29 @@ function sunshine_offload_media_send( $attachment_id ) {
 		return;
 	}
 
-	$items  = 'DeliciousBrains\WP_Offload_Media\Items\Media_Library_Item';
-	$before = method_exists( $items, 'offloaded_files' ) ? $items::get_by_source_id( $attachment_id ) : false;
-	$before = $before ? $before->offloaded_files() : array();
+	$metadata = wp_get_attachment_metadata( $attachment_id, true );
+	$items    = 'DeliciousBrains\WP_Offload_Media\Items\Media_Library_Item';
+	$item     = method_exists( $items, 'offloaded_files' ) ? $items::get_by_source_id( $attachment_id ) : false;
+	if ( $item ) {
+		// Sending changes $item. The copy still knows where the old files are, and which other
+		// photos (WPML translations) use them too.
+		$before = clone $item;
+
+		// It never takes a size off its list, so do that for sizes the photo no longer has.
+		$keep = AS3CF_Utils::get_attachment_file_paths( $attachment_id, false, $metadata ) + array( 'original_image' => '' );
+		$item->set_objects( array_intersect_key( $item->objects(), $keep ) );
+	}
 
 	// Saving the photo's details is what makes it send the files.
-	wp_update_attachment_metadata( $attachment_id, wp_get_attachment_metadata( $attachment_id, true ) );
+	wp_update_attachment_metadata( $attachment_id, $metadata );
 
-	// Regenerating gives the sizes new names. Take the old ones out of the bucket.
-	$item = $before ? $items::get_by_source_id( $attachment_id ) : false;
-	$old  = $item ? array_diff_key( $before, $item->offloaded_files() ) : array();
-	if ( $old && is_callable( array( $as3cf, 'get_item_handler' ) ) ) {
-		$as3cf->get_item_handler( 'remove-provider' )->handle( $item, array( 'offloaded_files' => $old ) );
+	// Regenerating or replacing a photo gives its files new names. Take the old ones out of the
+	// bucket, unless the new photo didn't get there: then the old files are still the ones shown.
+	if ( $item && isset( $item->objects()[ $items::primary_object_key() ] ) ) {
+		$old = array_diff_key( $before->offloaded_files(), $item->offloaded_files() );
+		if ( $old ) {
+			$as3cf->get_item_handler( 'remove-provider' )->handle( $before, array( 'offloaded_files' => $old ) );
+		}
 	}
 }
 
