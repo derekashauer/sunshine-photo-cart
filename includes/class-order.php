@@ -1055,6 +1055,24 @@ class SPC_Order extends Sunshine_Data {
 		do_action( 'sunshine_order_notify', $this, $admin );
 	}
 
+	/**
+	 * Email the customer this order's status, and note on the order whether it went out.
+	 *
+	 * @return bool Whether it went out.
+	 */
+	public function notify_status() {
+		do_action( 'sunshine_admin_order_status_update', $this );
+		$email = SPC()->emails->get_email_by_id( 'order-status' );
+		$sent  = $email && $this->get_email() && $email->was_sent();
+		if ( $sent ) {
+			/* translators: %s is the customer email address */
+			$this->add_log( sprintf( __( 'Order status notification email sent to %s', 'sunshine-photo-cart' ), $this->get_email() ) );
+		} else {
+			$this->add_log( __( 'Order status notification email was not sent', 'sunshine-photo-cart' ) );
+		}
+		return $sent;
+	}
+
 	public function create() {
 		global $wpdb;
 

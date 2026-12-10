@@ -1322,12 +1322,12 @@ class SPC_Admin_Order {
 				$order->set_status( $new_order_status, '', true );
 				sunshine_order_finish_if_paid( $order, $current_order_status );
 				if ( ! empty( $_POST['order_status_change_notify'] ) && $_POST['order_status_change_notify'] == 'yes' ) {
-					do_action( 'sunshine_admin_order_status_update', $order );
-					// $order->notify( false );
-					/* translators: %s is the customer email address */
-					SPC()->notices->add_admin( 'order_status_change', sprintf( esc_html__( 'Order status notification email sent to %s', 'sunshine-photo-cart' ), $order->get_email() ), 'success' );
-					/* translators: %s is the customer email address */
-					$order->add_log( sprintf( esc_html__( 'Order status notification email sent to %s', 'sunshine-photo-cart' ), $order->get_email() ) );
+					if ( $order->notify_status() ) {
+						/* translators: %s is the customer email address */
+						SPC()->notices->add_admin( 'order_status_change', sprintf( esc_html__( 'Order status notification email sent to %s', 'sunshine-photo-cart' ), $order->get_email() ), 'success' );
+					} else {
+						SPC()->notices->add_admin( 'order_status_change', esc_html__( 'Order status notification email was not sent', 'sunshine-photo-cart' ), 'error' );
+					}
 				}
 			}
 		}
@@ -1368,6 +1368,11 @@ class SPC_Admin_Order {
 
 		$order = new SPC_Order( $order_id );
 		$order->notify( false );
+		$email = SPC()->emails->get_email_by_id( 'customer-receipt' );
+		if ( ! $email || ! $email->was_sent() ) {
+			SPC()->notices->add_admin( 'resend_order_email', esc_html__( 'Order email was not sent', 'sunshine-photo-cart' ), 'error' );
+			return;
+		}
 		SPC()->notices->add_admin( 'resend_order_email', esc_html__( 'Order email successfully resent', 'sunshine-photo-cart' ), 'success' );
 		/* translators: %s is the order name */
 		$order->add_log( sprintf( esc_html__( 'Order email resent to customer for %s', 'sunshine-photo-cart' ), $order->get_name() ) );
