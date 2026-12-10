@@ -233,6 +233,20 @@ class SPC_Payment_Method {
 		return $mode;
 	}
 
+	/**
+	 * Email the customer their updated receipt after a refund, when "Notify customer via email"
+	 * was ticked on this payment method's refund form on the order screen.
+	 *
+	 * @param SPC_Order $order The refunded order.
+	 */
+	public function maybe_notify_refund( $order ) {
+		if ( empty( $_POST[ $this->id . '_refund_notify' ] ) ) {
+			return;
+		}
+		$order->notify( false );
+		SPC()->notices->add_admin( $this->id . '_refund_notify_' . $order->get_id(), __( 'Customer sent email about refund', 'sunshine-photo-cart' ) );
+	}
+
 	public function get_fields() {
 		return false;
 	}

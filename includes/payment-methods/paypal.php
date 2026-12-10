@@ -1167,11 +1167,13 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				SPC()->notices->add_admin( 'paypal_refund_' . $capture_id, __( 'PayPal refund is pending', 'sunshine-photo-cart' ), 'error' );
 				$order->add_refund( $refund_amount );
 				$this->maybe_mark_refunded( $order );
+				$this->maybe_notify_refund( $order );
 			} elseif ( ! empty( $request->status ) && $request->status == 'COMPLETED' ) {
 				/* translators: %s is the refund amount formatted as price */
 				SPC()->notices->add_admin( 'paypal_refund_' . $capture_id, sprintf( __( 'Refund has been processed for %s', 'sunshine-photo-cart' ), sunshine_price( $refund_amount, false, $order->get_currency() ) ) );
 				$order->add_refund( $refund_amount );
 				$this->maybe_mark_refunded( $order );
+				$this->maybe_notify_refund( $order );
 			} else {
 				// PayPal's own reason, like "You cannot do a refund less than the original capture amount."
 				$reason = '';
