@@ -118,7 +118,7 @@ class SPC_Frontend {
 	 * Gallery photos skip the theme's own photo templates (image.php, attachment.php, or a block
 	 * theme's Attachment template). Those can print the photo themselves, before the page content
 	 * where Sunshine shows the photo page and its password, email and login screens. The theme's
-	 * single post template is used instead.
+	 * single post template is used instead, or its page template in block themes (use_page_template()).
 	 *
 	 * @param array $templates Template file names, most specific first.
 	 * @return array
