@@ -120,6 +120,12 @@ class SPC_Cart {
 			}
 		}
 
+		// Before the discounts: one with a minimum checks it against these prices and their tax.
+		$resolved_delivery_method_id = $this->delivery_method ? $this->delivery_method->get_id() : false;
+		if ( $item_delivery_method_id !== $resolved_delivery_method_id ) {
+			$this->get_cart_items( true );
+		}
+
 		// Some shipping methods are only allowed when a discount is in the cart (free shipping
 		// "Via Discount"), so the discounts have to be known before the allowed methods are.
 		$this->load_discounts();
@@ -181,11 +187,6 @@ class SPC_Cart {
 			if ( ! empty( $payment_methods ) && count( $payment_methods ) == 1 ) {
 				$this->set_payment_method( array_key_first( $payment_methods ) );
 			}
-		}
-
-		$resolved_delivery_method_id = $this->delivery_method ? $this->delivery_method->get_id() : false;
-		if ( $item_delivery_method_id !== $resolved_delivery_method_id ) {
-			$this->get_cart_items( true );
 		}
 
 		$this->calculate_totals();
@@ -779,6 +780,10 @@ class SPC_Cart {
 		if ( $this->is_empty() ) {
 			return;
 		}
+
+		// Automatic discounts are added to the session here, so they count too. set_discounts()
+		// runs this again, for add-ons that need the chosen shipping.
+		do_action( 'sunshine_set_discounts' );
 
 		$discount_codes = SPC()->session->get( 'discounts' );
 		if ( empty( $discount_codes ) || ! is_array( $discount_codes ) ) {

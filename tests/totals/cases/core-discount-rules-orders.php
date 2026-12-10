@@ -435,6 +435,41 @@ $t::test(
 	}
 );
 
+// The sale starts while prints are already in the cart, so the first page load after that is the
+// one that puts the discount in the cart. Shipping methods were worked out before it was there, so
+// the flat rate looked like the only one and was picked for the customer (issue #13).
+$t::test(
+	'Discount rules: automatic free shipping counts on the page load that brings the discount',
+	function () use ( $t, $discount_rules_orders_auto, $discount_rules_orders_drop, $discount_rules_orders_shipping, $discount_rules_orders_choose, $discount_rules_orders_chosen ) {
+		$product = $t::product( 40, array( 'taxable' => false ) );
+		$t::add( $product, 2 );
+		list( $id ) = $discount_rules_orders_auto(
+			$product,
+			array(
+				'discount_type'   => '',
+				'discount_amount' => '',
+				'free_shipping'   => '1',
+			)
+		);
+		try {
+			$discount_rules_orders_shipping( 10 );
+			$cart = $t::new_request();
+			$t::same( 1, count( $cart->get_discounts() ), 'the discount is in the cart' );
+			$t::same( '', $discount_rules_orders_chosen(), 'two rates to choose from: none is picked for the customer' );
+			$t::money( 80, $cart->get_total(), 'total before a rate is picked' );
+
+			// Free shipping the customer picked is kept when the same page load brings the discount.
+			SPC()->session->set( 'discounts', '' );
+			$discount_rules_orders_choose( 'spcrulesfree' );
+			$cart = $t::new_request();
+			$t::same( 'spcrulesfree', $discount_rules_orders_chosen(), 'free shipping is kept' );
+			$t::money( 80, $cart->get_total(), 'total with free shipping' );
+		} finally {
+			$discount_rules_orders_drop( array( $id ) );
+		}
+	}
+);
+
 /*
  * Use limits. "Max uses" counts every customer; "Max uses per person" counts one logged in
  * customer. Uses are counted when the order is paid.
