@@ -50,7 +50,7 @@ function sunshine_reports_page() {
 		'profits'   => __( 'Profits', 'sunshine-photo-cart' ),
 		'tax'       => __( 'Tax', 'sunshine-photo-cart' ),
 	);
-	if ( ! is_sunshine_addon_active( 'analytics' ) && SPC()->promos_hidden() ) {
+	if ( SPC()->promos_hidden() && ! is_sunshine_addon_active( 'analytics' ) ) {
 		// Without the add-on these only show a promo for it.
 		unset( $available_reports['products'], $available_reports['galleries'], $available_reports['images'], $available_reports['customers'], $available_reports['profits'] );
 	}
