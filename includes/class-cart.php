@@ -2683,11 +2683,11 @@ class SPC_Cart {
 			wp_send_json_error();
 		}
 
-		// Store credit, a gift card or a code can be used up while the customer is paying. The open
-		// payment is still for the total they were shown, so stop here, before they are charged.
-		// The page reloads with the new total.
+		// Store credit, a gift card or a code can be used up while the customer is paying, or the cart
+		// changed in another tab. The open payment is still for the total on this page, so stop here,
+		// before they are charged. The page reloads with the new total.
 		$total       = $this->get_total();
-		$total_shown = SPC()->session->get( 'checkout_total_shown' );
+		$total_shown = isset( $_POST['total_shown'] ) ? sanitize_text_field( wp_unslash( $_POST['total_shown'] ) ) : '';
 		if ( is_numeric( $total_shown ) && round( (float) $total_shown, 2 ) !== round( (float) $total, 2 ) ) {
 			SPC()->log( 'Blocked order init: total is ' . $total . ' but the customer was shown ' . $total_shown );
 			/* translators: 1: the total the customer saw, 2: the total now */
