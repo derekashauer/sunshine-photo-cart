@@ -345,20 +345,8 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 			$filename  = $file_info['filename'];
 			$extension = isset( $file_info['extension'] ) ? $file_info['extension'] : '';
 
-			if ( ! empty( $extension ) ) {
-				$pattern      = $directory . '/' . $filename . '-*x*.' . $extension;
-				$extra_images = glob( $pattern );
-				foreach ( $extra_images as $extra_image ) {
-					// The pattern for smith.jpg also finds smith-alex.jpg, another photo. A size of this
-					// photo has only its width and height after the name, and is nobody's original.
-					if ( preg_match( '/^-\d+x\d+\.[^.]+$/', substr( wp_basename( $extra_image ), strlen( $filename ) ) ) && ! $this->is_original( $extra_image ) ) {
-						wp_delete_file( $extra_image );
-					}
-				}
-			}
-
-			// Sizes with secure file names have their own random part, so the pattern above
-			// misses them. Remove the ones this photo's metadata points to.
+			// Remove the sizes this photo's metadata points to. The ones with secure file names
+			// have their own random part, so the pattern below misses them.
 			$old_metadata = wp_get_attachment_metadata( $image_id );
 			if ( ! empty( $old_metadata['sizes'] ) && is_array( $old_metadata['sizes'] ) ) {
 				foreach ( $old_metadata['sizes'] as $old_size ) {
@@ -368,6 +356,20 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 					$old_size_path = $directory . '/' . wp_basename( $old_size['file'] );
 					if ( file_exists( $old_size_path ) ) {
 						wp_delete_file( $old_size_path );
+					}
+				}
+			}
+
+			// Then sizes left from older settings. They go second because is_original() is slow on a
+			// site with many photos, and most photos have none.
+			if ( ! empty( $extension ) ) {
+				$pattern      = $directory . '/' . $filename . '-*x*.' . $extension;
+				$extra_images = glob( $pattern );
+				foreach ( $extra_images as $extra_image ) {
+					// The pattern for smith.jpg also finds smith-alex.jpg, another photo. A size of this
+					// photo has only its width and height after the name, and is nobody's original.
+					if ( preg_match( '/^-\d+x\d+\.[^.]+$/', substr( wp_basename( $extra_image ), strlen( $filename ) ) ) && ! $this->is_original( $extra_image ) ) {
+						wp_delete_file( $extra_image );
 					}
 				}
 			}
