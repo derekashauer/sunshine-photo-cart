@@ -471,7 +471,7 @@ function sunshine_secure_intermediate_file_names( $metadata, $file_path, $sizes 
 
 add_filter( 'wp_read_image_metadata', 'sunshine_enhance_image_metadata', 10, 5 );
 /**
- * Use the time on the camera's clock when the photo was taken as its date, for "shoot order".
+ * Use the time on the camera's clock when a gallery photo was taken as its date, for "shoot order".
  *
  * WordPress takes the IPTC date first, moved to UTC when it has a time zone, then the EXIF
  * digitized date, which has none. Two photos taken minutes apart could end up hours apart, and
@@ -486,9 +486,15 @@ add_filter( 'wp_read_image_metadata', 'sunshine_enhance_image_metadata', 10, 5 )
  * @return array
  */
 function sunshine_enhance_image_metadata( $meta, $file, $image_type, $iptc, $exif ) {
+	// Other images in the Media Library keep the date WordPress gives them. A photo kept in cloud
+	// storage is read from a temporary file, outside the uploads folder.
+	$uploads = wp_get_upload_dir()['basedir'] . '/';
+	if ( 0 === strpos( $file, $uploads ) && 0 !== strpos( $file, $uploads . 'sunshine/' ) ) {
+		return $meta;
+	}
 	$timestamp = false;
-	// A camera whose clock was never set can save zeros.
-	if ( ! empty( $exif['DateTimeOriginal'] ) && is_string( $exif['DateTimeOriginal'] ) && 0 !== strpos( $exif['DateTimeOriginal'], '0000' ) ) {
+	// A camera whose clock was never set can save zeros or blanks.
+	if ( ! empty( $exif['DateTimeOriginal'] ) && is_string( $exif['DateTimeOriginal'] ) && preg_match( '/^(?!0000)\d{4}\D\d\d\D\d\d\D/', $exif['DateTimeOriginal'] ) ) {
 		$photo_time = substr( $exif['DateTimeOriginal'], 0, 19 );
 		$timestamp  = strtotime( str_replace( ':', '-', substr( $photo_time, 0, 10 ) ) . substr( $photo_time, 10 ) );
 	}

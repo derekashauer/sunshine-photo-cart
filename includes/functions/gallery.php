@@ -378,8 +378,9 @@ add_action( 'delete_attachment', 'sunshine_delete_image_files_first', 998, 2 );
  *
  * WordPress does it the other way around. When the host stopped a slow delete partway, the
  * record was gone and the files stayed on the server with nothing left to find them by.
- * This is WordPress's own function, so a plugin that keeps files still used by a translated
- * copy of the photo (WPML, Polylang) is asked the same way as always.
+ * This is WordPress's own function, so a plugin that keeps files used by a translated copy of
+ * the photo (WPML, Polylang) is still asked. Those also see this photo's own record, so they keep
+ * its files here and WordPress deletes them after the record, as before.
  *
  * Runs after other plugins are done with the photo, right before it leaves the gallery's list.
  *
@@ -396,6 +397,11 @@ function sunshine_delete_image_files_first( $attachment_id, $post = null ) {
 	$file = get_attached_file( $attachment_id );
 	if ( $file ) {
 		wp_delete_attachment_files( $attachment_id, wp_get_attachment_metadata( $attachment_id ), get_post_meta( $attachment_id, '_wp_attachment_backup_sizes', true ), $file );
+		// The name is free now. If the delete stops here and a new photo gets the same name, deleting
+		// this one again must not delete the new photo's files.
+		if ( ! file_exists( $file ) ) {
+			delete_post_meta( $attachment_id, '_wp_attached_file' );
+		}
 	}
 }
 

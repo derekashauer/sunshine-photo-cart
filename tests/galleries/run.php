@@ -416,6 +416,24 @@ clean_post_cache( $half );
 spc_gal_check( 'and the record is gone', null === get_post( $half ) );
 spc_gal_check( 'another gallery\'s photo is still refused', ! $delete_again( $other_ids[0] ) && get_post( $other_ids[0] ) );
 
+// Stopped right after its files were deleted, so its record is left and its name is free. A new photo
+// uploaded with that name must survive deleting the old one again.
+$stopped = $make_photo( 'spc-again' );
+$stop    = function () {
+	throw new Exception( 'The host stopped the request' );
+};
+add_action( 'delete_attachment', $stop, 1000 );
+try {
+	wp_delete_attachment( $stopped, true );
+} catch ( Exception $e ) {
+	remove_action( 'delete_attachment', $stop, 1000 );
+}
+spc_gal_check( 'stopped after the files: they are gone and the record is left', 0 === $files_of( 'spc-again' ) && get_post( $stopped ) );
+$newer = $make_photo( 'spc-again' );
+spc_gal_check( 'deleting the old photo again says it worked', $delete_again( $stopped ) );
+spc_gal_check( 'a new photo with the same file name keeps its files', 2 === $files_of( 'spc-again' ) );
+wp_delete_attachment( $newer, true );
+
 // WPML and Polylang give a photo a record per language, all using the same files, and keep the
 // files on wp_delete_file while another record uses them. This stands in for them.
 $original = $make_photo( 'spc-shared' );
@@ -450,8 +468,8 @@ if ( 2 === count( scandir( $files_dir ) ) ) {
 // is the time on the camera's clock. The files are made by hand, so the dates in them are known.
 WP_CLI::log( 'The date a photo was taken' );
 require_once ABSPATH . 'wp-admin/includes/image.php';
-$dated_photo = function ( $taken, $digitized, $iptc_time ) {
-	$file  = wp_tempnam( 'spc-dated.jpg' );
+$dated_photo = function ( $taken, $digitized, $iptc_time, $folder = '/sunshine' ) {
+	$file  = wp_tempnam( 'spc-dated.jpg', $folder ? wp_upload_dir()['basedir'] . $folder . '/' : '' );
 	$image = imagecreatetruecolor( 20, 20 );
 	imagejpeg( $image, $file );
 	if ( $iptc_time ) {
@@ -488,7 +506,11 @@ $dated = array(
 	'an IPTC date alone keeps the camera\'s clock time' => array( 1778581800, $dated_photo( '', '', '103000-0600' ) ),
 	'a digitized time alone is used, as before'        => array( 1778582400, $dated_photo( '', '2026:05:12 10:40:00', '' ) ),
 	'a capture time of all zeros is skipped'           => array( 1778583000, $dated_photo( '0000:00:00 00:00:00', '2026:05:12 10:50:00', '' ) ),
+	'a capture time left blank is skipped'             => array( 1778583600, $dated_photo( str_repeat( ' ', 19 ), '2026:05:12 11:00:00', '' ) ),
 	'a file with no dates gets none, as before'        => array( 0, $dated_photo( '', '', '' ) ),
+	'a photo read from a temporary copy (cloud storage) uses its capture time too' => array( 1778584200, $dated_photo( '2026:05:12 11:10:00', '2026:05:12 15:00:00', '', '' ) ),
+	// 1778598000 is 15:00:00, the digitized time, which is what WordPress uses.
+	'a Media Library image that is not Sunshine\'s keeps WordPress\'s date' => array( 1778598000, $dated_photo( '2026:05:12 11:20:00', '2026:05:12 15:00:00', '', '/' . gmdate( 'Y' ) ) ),
 );
 foreach ( $dated as $what => $pair ) {
 	spc_gal_check( $what, $pair[0] === $pair[1], wp_json_encode( $pair ) );
