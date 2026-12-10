@@ -292,7 +292,7 @@ function sunshine_report_orders_display( $current_duration, $current_after, $cur
 			<p><?php echo wp_kses_post( sunshine_price( $data['paid_total'], true ) ); ?></p>
 		</div>
 		<div clas="sunshine-report--stat">
-			<h3><?php esc_html_e( 'Completed Orders', 'sunshine-photo-cart' ); ?></h3>
+			<h3><?php esc_html_e( 'Paid Orders', 'sunshine-photo-cart' ); ?></h3>
 			<p><?php echo esc_html( $data['paid_count'] ); ?></p>
 		</div>
 		<div clas="sunshine-report--stat">
@@ -436,7 +436,7 @@ function sunshine_report_tax_display( $current_duration, $current_after, $curren
 			<p><?php echo wp_kses_post( sunshine_price( $data['tax'], true ) ); ?></p>
 		</div>
 		<div clas="sunshine-report--stat">
-			<h3><?php esc_html_e( 'Completed Orders', 'sunshine-photo-cart' ); ?></h3>
+			<h3><?php esc_html_e( 'Paid Orders', 'sunshine-photo-cart' ); ?></h3>
 			<p><?php echo esc_html( $data['order_count'] ); ?></p>
 		</div>
 	</div>
