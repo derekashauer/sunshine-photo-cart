@@ -285,6 +285,10 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: Reports say Paid Orders instead of Completed Orders, since the number counts every paid order
 * Fix: A new tax rate for Canada suggests HST or GST/QST as its name in the provinces that charge it, instead of always GST
 * Fix: Saving a gallery in the Cover design no longer tries to resize a small cover photo every time
+* Fix: The links in the Reset Password and Sign Up emails work when the customer's username has a + or another special character in it
+* Fix: When two emails of the same kind go out together, the second one no longer keeps details or a recipient from the first
+* Fix: The order log says when a receipt or status email wasn't sent, instead of always saying it was. So does the order screen when you resend the receipt or change the status, and the tracking import counts only the emails that were sent. A payment problem email that failed is tried again the next time the payment service reports the problem
+* Fix: Free shipping from an automatic discount is offered on the same page load that adds the discount, so another shipping rate isn't picked for the customer first
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule

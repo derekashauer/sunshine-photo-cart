@@ -35,7 +35,7 @@ class SPC_Email_Reset_Password extends SPC_Email {
 		$url = add_query_arg(
 			array(
 				'key'   => $key,
-				'login' => $customer->user_login,
+				'login' => rawurlencode( $customer->user_login ), // A + in the link would be read as a space.
 			),
 			$url
 		);
