@@ -101,17 +101,18 @@ $abe_test(
 	}
 );
 
-// A gallery saved with no price level uses the store's default level. Quick Edit has no empty
-// choice in its Price Level list, so the list shows nothing chosen and sends nothing.
+// A gallery saved with no price level uses the store's default level. Quick Edit shows that level,
+// so saving puts it on the gallery and the prices stay the same.
 $abe_test(
 	'Quick Edit gallery with no price level keeps using the default level',
 	function () use ( $t, $abe_level, $abe_gallery, $abe_quick_edit, $abe_gal_product, $abe_gal_buy ) {
+		$default = sunshine_get_default_price_level_id();
 		$level   = $abe_level( 'gallery none' );
 		$print   = $abe_gal_product( $level );
 		$gallery = $abe_gallery( '' );
 
 		$abe_quick_edit( $gallery, array(), 'Spring Minis' );
-		$t::same( '', get_post_meta( $gallery, 'price_level', true ), 'still no price level' );
+		$t::same( (string) $default, get_post_meta( $gallery, 'price_level', true ), 'the default level is saved, not the other one' );
 		$t::same( 1, $abe_gal_buy( $print, array( $gallery ) ), 'photo added' );
 		$cart = $t::calculate();
 		$t::money( 10, $cart->get_total(), 'default level price' );

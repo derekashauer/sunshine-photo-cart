@@ -10,6 +10,14 @@
  *   Digital Downloads add-on allows, so the screen threw a JavaScript error and never said what
  *   happened to the file (issue #87). The file is kept: Digital Downloads sends it along with the
  *   photo of the same name.
+ * - A delete the host stopped partway left the photo's files on the server with no record to find
+ *   them by (issue #71).
+ * - "Order images shot" skipped the camera's capture time, and mixed dates with and without a time
+ *   zone (issue #86).
+ * - A gallery with no price level saved showed the first level in the list, not the one it was
+ *   priced from, and saving the gallery switched it to that level (issue #39).
+ * - Regenerate left a few photos with their old look and didn't say which (issue #85). It could also
+ *   delete another photo's original: smith-alex.jpg when it redid smith.jpg.
  * - Saving a gallery in the Cover design tried to make the cover photo's copy twice, and for a small
  *   photo did it again on every save (issue #14).
  *
@@ -18,9 +26,9 @@
  * Run on a test site, never a live store:
  *   wp eval-file wp-content/plugins/sunshine-photo-cart/tests/galleries/run.php
  *
- * Makes some galleries and photo records, two plain JPEGs, uploads one small PDF, and deletes them
- * all at the end. The upload check is skipped when Digital Downloads is not active. Needs an
- * administrator account.
+ * Makes some galleries and photo records, a few tiny files, two plain JPEGs and two price levels,
+ * uploads one small PDF, and deletes them all at the end. The upload check is skipped when Digital
+ * Downloads is not active. Needs an administrator account.
  *
  * @package SunshinePhotoCart
  */
@@ -334,6 +342,327 @@ $plain->set_query_params(
 spc_gal_check( 'a normal gallery list still has only published galleries', ! in_array( $draft_parent, array_map( 'intval', wp_list_pluck( (array) rest_do_request( $plain )->get_data(), 'id' ) ), true ) );
 wp_delete_post( $draft_child, true );
 wp_delete_post( $draft_parent, true );
+
+// A photographer deleted 294 photos at once on a slow host. About 60 files stayed on the server
+// (issue #71): WordPress deletes a photo's record first and its files last, so a request the host
+// stopped in between left files nothing pointed to.
+WP_CLI::log( 'A delete that is stopped partway' );
+$files_dir = wp_upload_dir()['basedir'] . '/sunshine/' . $gallery_id;
+wp_mkdir_p( $files_dir );
+$make_photo = function ( $name ) use ( $gallery_id, $files_dir ) {
+	file_put_contents( "$files_dir/$name.jpg", 'original' );
+	file_put_contents( "$files_dir/$name-400x300.jpg", 'small' );
+	$id = wp_insert_attachment(
+		array(
+			'post_title'     => $name,
+			'post_mime_type' => 'image/jpeg',
+			'post_status'    => 'inherit',
+		),
+		"$files_dir/$name.jpg",
+		$gallery_id
+	);
+	wp_update_attachment_metadata(
+		$id,
+		array(
+			'file'  => "sunshine/$gallery_id/$name.jpg",
+			'sizes' => array( 'sunshine-thumbnail' => array( 'file' => "$name-400x300.jpg" ) ),
+		)
+	);
+	sunshine_get_gallery( $gallery_id )->add_image_id( $id );
+	return $id;
+};
+$files_of   = function ( $name ) use ( $files_dir ) {
+	clearstatcache();
+	return (int) file_exists( "$files_dir/$name.jpg" ) + (int) file_exists( "$files_dir/$name-400x300.jpg" );
+};
+$cut        = $make_photo( 'spc-cut' );
+$seen       = array();
+$at_plugin  = function () use ( &$seen, $cut, $gallery_id, $files_of ) {
+	$seen['other plugins'] = array( $files_of( 'spc-cut' ), in_array( $cut, spc_gal_ids( $gallery_id ), true ) );
+};
+$at_record  = function () use ( &$seen, $files_of ) {
+	$seen['record'] = $files_of( 'spc-cut' );
+};
+add_action( 'delete_attachment', $at_plugin, 500 );
+add_action( 'delete_post', $at_record );
+spc_gal_check( 'the photo starts with 2 files', 2 === $files_of( 'spc-cut' ) );
+wp_delete_attachment( $cut, true );
+remove_action( 'delete_attachment', $at_plugin, 500 );
+remove_action( 'delete_post', $at_record );
+spc_gal_check( 'stopped while another plugin works: the photo is whole and still in the gallery', array( 2, true ) === $seen['other plugins'], wp_json_encode( $seen ) );
+spc_gal_check( 'its files are gone before its record is', 0 === $seen['record'], wp_json_encode( $seen ) );
+
+// Trying again on the gallery screen, after a delete that got past the files.
+$delete_again = function ( $image_id ) use ( $gallery_id, $jar ) {
+	$response = wp_remote_post(
+		admin_url( 'admin-ajax.php' ),
+		array(
+			'sslverify' => false,
+			'timeout'   => 60,
+			'cookies'   => $jar,
+			'body'      => array(
+				'action'     => 'sunshine_gallery_image_delete',
+				'image_id'   => $image_id,
+				'gallery_id' => $gallery_id,
+				'security'   => wp_create_nonce( 'sunshine_gallery_image_delete' ),
+			),
+		)
+	);
+	$reply    = json_decode( wp_remote_retrieve_body( $response ), true );
+	return ! empty( $reply['success'] );
+};
+spc_gal_check( 'trying again when the photo is already gone says it worked', $delete_again( $cut ) );
+$half = $make_photo( 'spc-half' );
+sunshine_get_gallery( $gallery_id )->remove_image_id( $half );
+spc_gal_check( 'trying again when only its record is left says it worked', $delete_again( $half ) );
+clean_post_cache( $half );
+spc_gal_check( 'and the record is gone', null === get_post( $half ) );
+spc_gal_check( 'another gallery\'s photo is still refused', ! $delete_again( $other_ids[0] ) && get_post( $other_ids[0] ) );
+
+// Stopped right after its files were deleted, so its record is left and its name is free. A new photo
+// uploaded with that name must survive deleting the old one again.
+$stopped = $make_photo( 'spc-again' );
+$stop    = function () {
+	throw new Exception( 'The host stopped the request' );
+};
+add_action( 'delete_attachment', $stop, 1000 );
+try {
+	wp_delete_attachment( $stopped, true );
+} catch ( Exception $e ) {
+	remove_action( 'delete_attachment', $stop, 1000 );
+}
+spc_gal_check( 'stopped after the files: they are gone and the record is left', 0 === $files_of( 'spc-again' ) && get_post( $stopped ) );
+$newer = $make_photo( 'spc-again' );
+spc_gal_check( 'deleting the old photo again says it worked', $delete_again( $stopped ) );
+spc_gal_check( 'a new photo with the same file name keeps its files', 2 === $files_of( 'spc-again' ) );
+wp_delete_attachment( $newer, true );
+
+// WPML and Polylang give a photo a record per language, all using the same files, and keep the
+// files on wp_delete_file while another record uses them. This stands in for them.
+$original = $make_photo( 'spc-shared' );
+$copy     = wp_insert_attachment(
+	array(
+		'post_title'     => 'spc-shared copy',
+		'post_mime_type' => 'image/jpeg',
+		'post_status'    => 'inherit',
+	),
+	"$files_dir/spc-shared.jpg",
+	$gallery_id
+);
+wp_update_attachment_metadata( $copy, wp_get_attachment_metadata( $original ) );
+$keep_shared = function ( $file ) {
+	global $wpdb;
+	$main = preg_replace( '/-\d+x\d+(\.\w+)$/', '$1', str_replace( wp_upload_dir()['basedir'] . '/', '', $file ) );
+	return $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_wp_attached_file' AND meta_value = %s", $main ) ) ? '' : $file;
+};
+add_filter( 'wp_delete_file', $keep_shared );
+wp_delete_attachment( $copy, true );
+spc_gal_check( 'deleting a translated copy keeps the original\'s files', 2 === $files_of( 'spc-shared' ) );
+wp_delete_attachment( $original, true );
+spc_gal_check( 'deleting the original after it removes them', 0 === $files_of( 'spc-shared' ) );
+remove_filter( 'wp_delete_file', $keep_shared );
+array_map( 'unlink', glob( "$files_dir/spc-*.jpg" ) );
+if ( 2 === count( scandir( $files_dir ) ) ) {
+	rmdir( $files_dir );
+}
+
+// "Order images shot" (issue #86). A file with only the camera's capture time got the upload time,
+// and photos taken minutes apart sorted hours apart when one date had a time zone. Every date here
+// is the time on the camera's clock. The files are made by hand, so the dates in them are known.
+WP_CLI::log( 'The date a photo was taken' );
+require_once ABSPATH . 'wp-admin/includes/image.php';
+$dated_photo = function ( $taken, $digitized, $iptc_time, $folder = '/sunshine' ) {
+	$file  = wp_tempnam( 'spc-dated.jpg', $folder ? wp_upload_dir()['basedir'] . $folder . '/' : '' );
+	$image = imagecreatetruecolor( 20, 20 );
+	imagejpeg( $image, $file );
+	if ( $iptc_time ) {
+		$iptc = "\x1c\x02\x37" . pack( 'n', 8 ) . '20260512' . "\x1c\x02\x3c" . pack( 'n', strlen( $iptc_time ) ) . $iptc_time;
+		file_put_contents( $file, iptcembed( $iptc, $file ) );
+	}
+	$dates = array_filter(
+		array(
+			0x9003 => $taken,
+			0x9004 => $digitized,
+		)
+	);
+	if ( $dates ) {
+		// One EXIF block: a first list that points to the second, which holds the dates.
+		$list = pack( 'n', count( $dates ) );
+		$text = '';
+		foreach ( $dates as $tag => $date ) {
+			$list .= pack( 'nnNN', $tag, 2, 20, 26 + 2 + 12 * count( $dates ) + 4 + strlen( $text ) );
+			$text .= $date . "\0";
+		}
+		$exif = "Exif\0\0MM\0\x2a" . pack( 'N', 8 ) . pack( 'nnnNNN', 1, 0x8769, 4, 1, 26, 0 ) . $list . pack( 'N', 0 ) . $text;
+		$jpeg = file_get_contents( $file );
+		file_put_contents( $file, substr( $jpeg, 0, 2 ) . "\xff\xe1" . pack( 'n', strlen( $exif ) + 2 ) . $exif . substr( $jpeg, 2 ) );
+	}
+	$meta = wp_read_image_metadata( $file );
+	unlink( $file );
+	return (int) $meta['created_timestamp'];
+};
+// 1778580000 is May 12, 2026, 10:00:00. Each photo below is 10 minutes (600) after the one before.
+$dated = array(
+	'a file with only the capture time uses it'        => array( 1778580000, $dated_photo( '2026:05:12 10:00:00', '', '' ) ),
+	'the capture time wins over the digitized time'    => array( 1778580600, $dated_photo( '2026:05:12 10:10:00', '2026:05:12 15:00:00', '' ) ),
+	'it wins over an IPTC date with a time zone'       => array( 1778581200, $dated_photo( '2026:05:12 10:20:00', '2026:05:12 10:20:00', '102000-0600' ) ),
+	'an IPTC date alone keeps the camera\'s clock time' => array( 1778581800, $dated_photo( '', '', '103000-0600' ) ),
+	'a digitized time alone is used, as before'        => array( 1778582400, $dated_photo( '', '2026:05:12 10:40:00', '' ) ),
+	'a capture time of all zeros is skipped'           => array( 1778583000, $dated_photo( '0000:00:00 00:00:00', '2026:05:12 10:50:00', '' ) ),
+	'a capture time left blank is skipped'             => array( 1778583600, $dated_photo( str_repeat( ' ', 19 ), '2026:05:12 11:00:00', '' ) ),
+	'a capture date with no month or day is skipped'   => array( 1778585400, $dated_photo( '2026:00:00 00:00:00', '2026:05:12 11:30:00', '' ) ),
+	'a capture date that does not exist is skipped'    => array( 1778586000, $dated_photo( '2026:02:31 10:00:00', '2026:05:12 11:40:00', '' ) ),
+	'a file with no dates gets none, as before'        => array( 0, $dated_photo( '', '', '' ) ),
+	'a photo read from a temporary copy (cloud storage) uses its capture time too' => array( 1778584200, $dated_photo( '2026:05:12 11:10:00', '2026:05:12 15:00:00', '', '' ) ),
+	// 1778598000 is 15:00:00, the digitized time, which is what WordPress uses.
+	'a Media Library image that is not Sunshine\'s keeps WordPress\'s date' => array( 1778598000, $dated_photo( '2026:05:12 11:20:00', '2026:05:12 15:00:00', '', '/' . gmdate( 'Y' ) ) ),
+);
+foreach ( $dated as $what => $pair ) {
+	spc_gal_check( $what, $pair[0] === $pair[1], wp_json_encode( $pair ) );
+}
+
+// Price Level on a gallery that never had one saved (issue #39). The gallery is priced from the level
+// marked default, but the edit screen showed the first level by name, and saving the gallery then
+// moved it to that one. Both screens must show the level that is used.
+WP_CLI::log( 'Price level of a gallery with none saved' );
+$marked     = get_terms(
+	array(
+		'taxonomy'   => 'sunshine-product-price-level',
+		'hide_empty' => false,
+		'fields'     => 'ids',
+		'meta_key'   => 'default',
+		'meta_value' => '1',
+	)
+);
+$first_term = wp_insert_term( '000 SPC First Level', 'sunshine-product-price-level' );
+$last_term  = wp_insert_term( 'ZZZ SPC Default Level', 'sunshine-product-price-level' );
+// A test site may have no level marked default. Then ours is.
+if ( ! $marked ) {
+	update_term_meta( $last_term['term_id'], 'default', 1 );
+}
+$used   = $marked ? (int) $marked[0] : (int) $last_term['term_id'];
+$screen = function ( $path ) use ( $jar ) {
+	return wp_remote_retrieve_body(
+		wp_remote_get(
+			admin_url( $path ),
+			array(
+				'sslverify' => false,
+				'timeout'   => 60,
+				'cookies'   => $jar,
+			)
+		)
+	);
+};
+spc_gal_check( 'the gallery has no level saved', '' === get_post_meta( $gallery_id, 'price_level', true ) );
+spc_gal_check( 'it is priced from the level marked default', $used === (int) sunshine_get_gallery( $gallery_id )->get_price_level() );
+preg_match( '/<select[^>]*name="price_level".*?<\/select>/s', $screen( 'post.php?action=edit&post=' . $gallery_id ), $select );
+preg_match_all( '/<option\s+selected=.selected.\s+value="(\d+)"/', isset( $select[0] ) ? $select[0] : '', $picked );
+spc_gal_check( 'the edit screen shows that level', array( (string) $used ) === $picked[1], isset( $select[0] ) ? $select[0] : 'no Price Level field' );
+preg_match( '/id="post-' . $gallery_id . '".*?data-field="price_level" data-value="(\d*)"/s', $screen( 'edit.php?post_type=sunshine-gallery&s=SPC+Count+Test+Gallery' ), $quick_level );
+spc_gal_check( 'Quick Edit shows that level', isset( $quick_level[1] ) && (string) $used === $quick_level[1], wp_json_encode( array_slice( $quick_level, 1 ) ) );
+update_post_meta( $gallery_id, 'price_level', $first_term['term_id'] );
+preg_match( '/<select[^>]*name="price_level".*?<\/select>/s', $screen( 'post.php?action=edit&post=' . $gallery_id ), $select );
+preg_match_all( '/<option\s+selected=.selected.\s+value="(\d+)"/', isset( $select[0] ) ? $select[0] : '', $picked );
+spc_gal_check( 'a level that was saved still shows', array( (string) $first_term['term_id'] ) === $picked[1], wp_json_encode( $picked[1] ) );
+wp_delete_term( $first_term['term_id'], 'sunshine-product-price-level' );
+wp_delete_term( $last_term['term_id'], 'sunshine-product-price-level' );
+
+// Regenerate Images (issue #85). "There are always a few that do not get updated", and the screen
+// didn't say which. Looking into it showed something worse: before remaking a photo's sizes it
+// deleted every file that started with the photo's name and had an x in it, so redoing smith.jpg
+// deleted smith-alex.jpg, the original of another photo.
+WP_CLI::log( 'Regenerate Images' );
+$regen_id  = wp_insert_post(
+	array(
+		'post_type'   => 'sunshine-gallery',
+		'post_title'  => 'SPC Regenerate Test Gallery',
+		'post_status' => 'publish',
+	)
+);
+$regen_dir = wp_upload_dir()['basedir'] . '/sunshine/' . $regen_id;
+wp_mkdir_p( $regen_dir );
+$regen_ids = array();
+foreach ( array( 'smith', 'smith-alex', 'smith-1200x900', 'smith-gone' ) as $name ) {
+	$image = imagecreatetruecolor( 1200, 900 );
+	imagejpeg( $image, "$regen_dir/$name.jpg" );
+	$regen_ids[ $name ] = wp_insert_attachment(
+		array(
+			'post_title'     => $name,
+			'post_mime_type' => 'image/jpeg',
+			'post_status'    => 'inherit',
+		),
+		"$regen_dir/$name.jpg",
+		$regen_id
+	);
+	update_post_meta( $regen_ids[ $name ], 'sunshine_file_name', "$name.jpg" );
+	update_post_meta( $regen_ids[ $name ], 'sunshine_watermark', 0 );
+}
+sunshine_get_gallery( $regen_id )->set_image_ids( array_values( $regen_ids ) );
+unlink( "$regen_dir/smith-gone.jpg" );
+// A size of smith.jpg left from an old setting. This one should go.
+file_put_contents( "$regen_dir/smith-77x55.jpg", 'old size' );
+
+// Thumbnail Content set to Nothing hides photo names on the site. This screen still needs them.
+add_filter( 'pre_option_sunshine_show_image_data', $show_nothing );
+$regenerate = new SPC_Tool_Regenerate();
+$redo       = function ( $position ) use ( $regenerate, $regen_id ) {
+	return $regenerate->process_batch(
+		1,
+		array(
+			'gallery_id' => $regen_id,
+			'offset'     => $position,
+		)
+	);
+};
+$first      = $redo( 0 );
+clearstatcache();
+spc_gal_check( 'smith.jpg is redone and named', isset( $first['log'][0]['file'] ) && 'smith' === $first['log'][0]['file'], wp_json_encode( $first ) );
+spc_gal_check( 'the original of smith-alex.jpg is still there', file_exists( "$regen_dir/smith-alex.jpg" ) );
+spc_gal_check( 'so is an original whose own name ends in a size', file_exists( "$regen_dir/smith-1200x900.jpg" ) );
+spc_gal_check( 'an old size of smith.jpg is removed', ! file_exists( "$regen_dir/smith-77x55.jpg" ) );
+$gone = $redo( 3 );
+spc_gal_check( 'a photo that can\'t be redone is named', isset( $gone['errors'][0]['file'] ) && 'smith-gone' === $gone['errors'][0]['file'], wp_json_encode( $gone ) );
+
+// The watermark file is missing on the server: the sizes get made, with no watermark on them.
+$no_watermark_file = function () use ( $regen_ids ) {
+	return $regen_ids['smith-gone'];
+};
+add_filter( 'pre_option_sunshine_watermark_image', $no_watermark_file );
+update_post_meta( $regen_ids['smith-alex'], 'sunshine_watermark', 1 );
+$plain = $redo( 1 );
+spc_gal_check( 'a photo that should have a watermark and didn\'t get one is named', isset( $plain['errors'][0]['file'] ) && 'smith-alex' === $plain['errors'][0]['file'], wp_json_encode( $plain ) );
+update_post_meta( $regen_ids['smith-alex'], 'sunshine_watermark', 0 );
+$plain = $redo( 1 );
+spc_gal_check( 'one set to have no watermark is fine without it', array() === $plain['errors'], wp_json_encode( $plain ) );
+remove_filter( 'pre_option_sunshine_watermark_image', $no_watermark_file );
+remove_filter( 'pre_option_sunshine_show_image_data', $show_nothing );
+
+// The screen asks this when a photo's own request died.
+$response = wp_remote_post(
+	admin_url( 'admin-ajax.php' ),
+	array(
+		'sslverify' => false,
+		'timeout'   => 60,
+		'cookies'   => $jar,
+		'body'      => array(
+			'action'      => 'sunshine_regenerate_image',
+			'name_only'   => 1,
+			'gallery'     => $regen_id,
+			'item_number' => 2,
+			'security'    => wp_create_nonce( 'sunshine_regenerate_image' ),
+		),
+	)
+);
+$reply    = json_decode( wp_remote_retrieve_body( $response ), true );
+spc_gal_check( 'the screen can find out which photo a stopped request was for', isset( $reply['file'] ) && 'smith-1200x900' === $reply['file'] && $regen_ids['smith-1200x900'] === $reply['image_id'], wp_remote_retrieve_body( $response ) );
+foreach ( $regen_ids as $regen_image_id ) {
+	wp_delete_attachment( $regen_image_id, true );
+}
+wp_delete_post( $regen_id, true );
+array_map( 'unlink', glob( "$regen_dir/*" ) );
+if ( is_dir( $regen_dir ) ) {
+	rmdir( $regen_dir );
+}
 
 // The Cover design's copy of the cover photo, at most 1800px. Two save steps each tried to make it,
 // and for a photo that needs no copy both tried again on every save (issue #14).
