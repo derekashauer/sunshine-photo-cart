@@ -699,6 +699,31 @@ function sunshine_add_rate_limit_attempt( $action, $window ) {
 }
 
 /**
+ * Whether an address typed in at a gallery or for a free download can be used for $action now, or with $add, count one use.
+ *
+ * Anyone can type in an address that isn't theirs. So one connection can use 200 addresses an hour, enough
+ * for an event where everyone uses the same wifi, and one address can be used 10 times a day. The hour and
+ * the day are in the names, so counting starts over with each. Ask first, then count only what was really sent.
+ *
+ * @param string $action What the address is used for, like 'mailchimp_signup'.
+ * @param string $email  The address typed in.
+ * @param bool   $add    True to count one use.
+ * @return bool
+ */
+function sunshine_typed_email_allowed( $action, $email, $add = false ) {
+	$per_connection = $action . '_' . gmdate( 'YmdH' );
+	$per_address    = 'sunshine_' . $action . '_' . md5( strtolower( $email ) . gmdate( 'Ymd' ) );
+
+	if ( $add ) {
+		set_transient( $per_address, (int) get_transient( $per_address ) + 1, DAY_IN_SECONDS );
+		sunshine_add_rate_limit_attempt( $per_connection, HOUR_IN_SECONDS );
+		return true;
+	}
+
+	return (int) get_transient( $per_address ) < 10 && ! sunshine_is_rate_limited( $per_connection, 200 );
+}
+
+/**
  * Whether the visitor still has attempts left for something that can be guessed, like a gallery password.
  *
  * Compare what they sent first, then ask here before saying or doing anything with the answer. A wrong
