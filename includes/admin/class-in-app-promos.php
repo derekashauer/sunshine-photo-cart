@@ -84,7 +84,7 @@ class Sunshine_In_App_Promos {
 	 */
 	public function should_show_promos() {
 		// Don't show if promos_hide is enabled AND user has a plan.
-		if ( SPC()->get_option( 'promos_hide' ) && SPC()->has_plan() ) {
+		if ( SPC()->promos_hidden() ) {
 			return false;
 		}
 

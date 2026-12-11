@@ -252,12 +252,14 @@ class Sunshine_Admin {
 				'url'   => 'https://www.sunshinephotocart.com/support-ticket/',
 				'label' => __( 'Submit Support Ticket', 'sunshine-photo-cart' ),
 			);
+		} elseif ( SPC()->promos_hidden() ) {
+			unset( $links['upgrade'] );
 		}
 		return $links;
 	}
 
 	public function admin_footer() {
-		if ( ! $this->is_sunshine() || SPC()->is_pro() ) {
+		if ( ! $this->is_sunshine() || SPC()->is_pro() || SPC()->promos_hidden() ) {
 			return;
 		}
 		// Exclusions
@@ -385,7 +387,7 @@ class Sunshine_Admin {
 			),
 		);
 
-		if ( ! SPC()->is_pro() ) {
+		if ( ! SPC()->is_pro() && ! SPC()->promos_hidden() ) {
 			$action_links[] = sprintf(
 				'<a href="%1$s" target="_blank" rel="noopener" style="font-weight: bold;">%2$s</a>',
 				esc_url( 'https://www.sunshinephotocart.com/upgrade/?utm_source=plugin&utm_medium=link&utm_campaign=plugin-links-upgrade' ),
@@ -731,7 +733,12 @@ class Sunshine_Admin {
 		}
 
 		// Skip if promos are hidden and user has a plan.
-		if ( SPC()->get_option( 'promos_hide' ) && SPC()->has_plan() ) {
+		if ( SPC()->promos_hidden() ) {
+			// One added before promos were hidden stays saved until it's dismissed, so take it out.
+			$notices = SPC()->notices->get_admin_notices();
+			if ( ! empty( $notices['9BF9253697'] ) && ! $notices['9BF9253697']['dismissed'] ) {
+				SPC()->notices->delete_admin( '9BF9253697' );
+			}
 			return;
 		}
 
@@ -969,7 +976,7 @@ class Sunshine_Admin {
 
 		$sunshine_admin_submenu[1000] = array( __( 'Get Help', 'sunshine-photo-cart' ), __( 'Get Help', 'sunshine-photo-cart' ), 'sunshine_manage_options', 'https://www.sunshinephotocart.com/support/?utm_source=plugin&utm_medium=link&utm_campaign=menu-help' );
 
-		if ( ! SPC()->is_pro() ) {
+		if ( ! SPC()->is_pro() && ! SPC()->promos_hidden() ) {
 			$sunshine_admin_submenu[9999] = array( __( 'Upgrade', 'sunshine-photo-cart' ), '<span class="sunshine-menu-upgrade-link">' . __( 'Upgrade', 'sunshine-photo-cart' ) . '</span>', 'sunshine_manage_options', 'https://www.sunshinephotocart.com/upgrade/?utm_source=plugin&utm_medium=link&utm_campaign=menu-upgrade' );
 		}
 

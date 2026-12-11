@@ -160,16 +160,28 @@ function sunshine_taxes_display() {
 			return false;
 		});
 
+		// Suggest a name for the country or province (GST, HST, VAT) only when the field is empty or
+		// still has the last suggestion, so a name the store owner typed is never replaced.
+		function sunshine_suggest_tax_name( row, country, state ) {
+			var name_field = row.find( 'td.tax-name input' );
+			var name       = name_field.val().trim();
+			if ( '' !== name && name !== name_field.data( 'suggested' ) ) {
+				return;
+			}
+			var suggestion = sunshine_tax_name_suggestions[ country + '|' + state ] || sunshine_tax_name_suggestions[ country ] || '';
+			name_field.val( suggestion ).data( 'suggested', suggestion );
+		}
+
+		$( document ).on( 'change', '.tax-state select', function(){
+			var row = $( this ).closest( 'tr' );
+			sunshine_suggest_tax_name( row, row.find( '.tax-country select' ).val(), $( this ).val() );
+		});
+
 		$( document ).on( 'change', '.tax-country select', function( e ){
 			var data_instance_id = $( this ).closest( 'tr' ).data( 'instance' );
 			var selected_country = $( 'option:selected', this ).val();
 
-			// Suggest a name for the country (GST, VAT) only when the field is still empty,
-			// so a name the store owner typed is never replaced.
-			var name_field = $( this ).closest( 'tr' ).find( 'td.tax-name input' );
-			if ( name_field.length && '' === name_field.val().trim() && sunshine_tax_name_suggestions[ selected_country ] ) {
-				name_field.val( sunshine_tax_name_suggestions[ selected_country ] );
-			}
+			sunshine_suggest_tax_name( $( this ).closest( 'tr' ), selected_country, '' );
 			$.ajax({
 				type: 'POST',
 				url: '<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>',

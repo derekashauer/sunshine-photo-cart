@@ -143,7 +143,7 @@ class Sunshine_Admin_Meta_Boxes {
 				echo '</td>';
 				echo '</tr>';
 				if ( ! empty( $field['upgrade'] ) ) {
-					if ( ! empty( $field['upgrade']['addon'] ) && $field['upgrade']['label'] && ! is_sunshine_addon_active( $field['upgrade']['addon'] ) && ! SPC()->is_pro() ) {
+					if ( ! empty( $field['upgrade']['addon'] ) && $field['upgrade']['label'] && ! is_sunshine_addon_active( $field['upgrade']['addon'] ) && ! SPC()->is_pro() && ! SPC()->promos_hidden() ) {
 						echo '<tr class="sunshine-meta-field-upgrade">';
 						echo '<td colspan="2">';
 						echo esc_html( $field['upgrade']['label'] );

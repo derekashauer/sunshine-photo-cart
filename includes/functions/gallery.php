@@ -1150,7 +1150,7 @@ function sunshine_yoast_hide_locked_images( $presenters ) {
 add_action( 'save_post', 'sunshine_make_cover_size_image', 10, 2 );
 function sunshine_make_cover_size_image( $post_id, $post = '' ) {
 
-	if ( 'sunshine-gallery' != get_post_type( $post_id ) || SPC()->get_option( 'theme_gallery' ) != 'cover' ) {
+	if ( 'sunshine-gallery' != get_post_type( $post_id ) || ( SPC()->get_option( 'theme_gallery' ) != 'cover' && SPC()->get_option( 'theme' ) != 'cover' ) ) {
 		return;
 	}
 
@@ -1175,14 +1175,17 @@ function sunshine_make_cover_size_image( $post_id, $post = '' ) {
 		}
 	}
 
-	// Make the new cover image and save to metadata.
-	$image_data = image_make_intermediate_size( $full_image_path, 1800, 1800, false );
+	// Make the new cover image and save to metadata. A photo that is already small enough needs no copy.
+	$is_small   = ! empty( $metadata['width'] ) && max( $metadata['width'], $metadata['height'] ) <= 1800;
+	$image_data = $is_small ? false : image_make_intermediate_size( $full_image_path, 1800, 1800, false );
 	if ( $image_data ) {
 		$metadata['sizes']['sunshine-cover'] = $image_data;
 		$metadata                            = sunshine_secure_intermediate_file_names( $metadata, $full_image_path, array( 'sunshine-cover' ) );
-	} else {
-		// No cover copy made (image smaller than 1800px or resize failed); drop any false entry older versions saved.
+	} elseif ( isset( $metadata['sizes']['sunshine-cover'] ) ) {
+		// No cover copy made; drop any false entry older versions saved.
 		unset( $metadata['sizes']['sunshine-cover'] );
+	} else {
+		return;
 	}
 	wp_update_attachment_metadata( $featured_image_id, $metadata );
 
@@ -1202,42 +1205,6 @@ function sunshine_gallery_save_post( $post_id, $post = '' ) {
 	if ( $gallery->get_status() == 'password' && empty( $gallery->get_password() ) ) {
 		$gallery->update_meta_value( 'password', strtoupper( sunshine_random_string( 10 ) ) );
 	}
-
-	if ( SPC()->get_option( 'theme' ) != 'cover' ) {
-		return;
-	}
-
-	// Create cover image if using Cover theme.
-	$featured_image_id = $gallery->get_featured_image_id();
-	if ( empty( $featured_image_id ) ) {
-		return;
-	}
-
-	$full_image_path = get_attached_file( $featured_image_id );
-	$metadata        = wp_get_attachment_metadata( $featured_image_id );
-
-	// Check if image already exists, don't remake if it does.
-	if ( ! empty( $metadata['sizes']['sunshine-cover']['file'] ) ) {
-		$existing_image_path = str_replace(
-			wp_basename( $full_image_path ),
-			wp_basename( $metadata['sizes']['sunshine-cover']['file'] ),
-			$full_image_path
-		);
-		if ( file_exists( $existing_image_path ) ) {
-			return;
-		}
-	}
-
-	// Make the new cover image and save to metadata.
-	$image_data = image_make_intermediate_size( $full_image_path, 1800, 1800, false );
-	if ( $image_data ) {
-		$metadata['sizes']['sunshine-cover'] = $image_data;
-		$metadata                            = sunshine_secure_intermediate_file_names( $metadata, $full_image_path, array( 'sunshine-cover' ) );
-	} else {
-		// No cover copy made (image smaller than 1800px or resize failed); drop any false entry older versions saved.
-		unset( $metadata['sizes']['sunshine-cover'] );
-	}
-	wp_update_attachment_metadata( $featured_image_id, $metadata );
 
 }
 

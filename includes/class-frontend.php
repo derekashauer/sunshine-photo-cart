@@ -997,8 +997,26 @@ class SPC_Frontend {
 		}
 	}
 
+	/**
+	 * The selection tray is for picking photos. On cart, checkout, account, order and terms pages
+	 * there are none to pick, and it covers the totals. Favorites already shows the same photos.
+	 *
+	 * @return bool
+	 */
+	private function show_selection_tray() {
+		if ( ! SPC()->get_option( 'enable_selection_tray' ) || ! is_sunshine() || $this->is_order() ) {
+			return false;
+		}
+		foreach ( array( 'favorites', 'cart', 'checkout', 'account', 'terms' ) as $page ) {
+			if ( is_sunshine_page( $page ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	public function selection_tray_widget() {
-		if ( is_sunshine() && ! is_sunshine_page( 'favorites' ) && SPC()->get_option( 'enable_selection_tray' ) ) {
+		if ( $this->show_selection_tray() ) {
 			$position = SPC()->get_option( 'selection_tray_position', 'bottom_right' );
 			if ( $position === 'before_content' ) {
 				$position = 'bottom_right';

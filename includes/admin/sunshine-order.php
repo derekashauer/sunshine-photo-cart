@@ -101,8 +101,14 @@ class SPC_Admin_Order {
 
 		$counts = wp_count_posts( 'sunshine-order' );
 
+		// Leave out what the All list leaves out, like the trash.
+		$all_count = array_sum( (array) $counts );
+		foreach ( get_post_stati( array( 'show_in_admin_all_list' => false ) ) as $post_status ) {
+			$all_count -= $counts->$post_status;
+		}
+
 		$class        = ( ! isset( $_GET['sunshine-order-status'] ) ) ? 'current' : '';
-		$views['all'] = '<a class="' . esc_attr( $class ) . '" href="?post_type=sunshine-order">' . __( 'All', 'sunshine-photo-cart' ) . ' <span class="count">(' . esc_html( array_sum( (array) $counts ) ) . ')</span></a>';
+		$views['all'] = '<a class="' . esc_attr( $class ) . '" href="?post_type=sunshine-order">' . __( 'All', 'sunshine-photo-cart' ) . ' <span class="count">(' . esc_html( $all_count ) . ')</span></a>';
 
 		$statuses = sunshine_get_order_statuses( 'object' );
 		foreach ( $statuses as $status ) {

@@ -276,6 +276,15 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: PayPal's card form fills in the state, and no longer shows "false" as the apartment when the customer left it empty
 * Fix: Refunding the rest of a Square order after a part refund no longer asks Square to give back more of the platform fee than was taken
 * Fix: Galleries with Gallery Sharing on show a Share button at the top, next to Visit store, so visitors can share the whole gallery. Header buttons also use the theme's font now
+* Fix: Text boxes on checkout, account, gallery access, comments and in pop-up windows use your theme's font. The checkout Notes box no longer shows a typewriter font
+* Fix: Lines of gallery terms text have normal space between them
+* Fix: The favorites selection tray no longer shows on the cart, checkout, account and order pages, where it covered the totals
+* Fix: Screen readers read the right label for the plus and minus quantity buttons in the gallery store
+* Fix: Hide promos hides every promo, including the footer, Upgrade links, dashboard, reports, customer page and Integrations settings. The setting now says it needs a Basic, Plus or Pro plan
+* Fix: The All count on the Orders screen no longer includes orders in the trash
+* Fix: Reports say Paid Orders instead of Completed Orders, since the number counts every paid order
+* Fix: A new tax rate for Canada suggests HST or GST/QST as its name in the provinces that charge it, instead of always GST
+* Fix: Saving a gallery in the Cover design no longer tries to resize a small cover photo every time
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule
