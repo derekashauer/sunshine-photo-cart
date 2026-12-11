@@ -483,7 +483,7 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		$renamed = array();
 		foreach ( $metadata['sizes'] as $size => &$size_data ) {
 			$old_file = empty( $size_data['file'] ) ? '' : $size_data['file'];
-			if ( '' === $old_file || $old_file === wp_basename( $file_path ) || empty( $made_by_wordpress['sizes'][ $size ]['file'] ) || $old_file !== $made_by_wordpress['sizes'][ $size ]['file'] ) {
+			if ( '' === $old_file || wp_basename( $file_path ) === $old_file || empty( $made_by_wordpress['sizes'][ $size ]['file'] ) || $made_by_wordpress['sizes'][ $size ]['file'] !== $old_file ) {
 				continue;
 			}
 			if ( ! isset( $renamed[ $old_file ] ) ) {
