@@ -306,6 +306,15 @@ rsort( $on_orders );
 spc_orders_same( 'one used the $100, the others say they used none', array( 100.0, 0.0, 0.0, 0.0 ), $on_orders );
 spc_orders_same( 'nothing is left on the account', 0.0, spc_orders_credits_left( $user ) );
 spc_orders_same( 'and every use of the code is counted', 4, (int) get_post_meta( $code, 'use_count', true ) );
+$noted = 0;
+foreach ( $four as $order_id ) {
+	foreach ( (array) sunshine_get_order( $order_id )->get_log() as $entry ) {
+		if ( false !== strpos( $entry->comment_content, 'had no uses left when this order was paid' ) ) {
+			++$noted;
+		}
+	}
+}
+spc_orders_same( 'the three past the limit say so on the order', 3, $noted );
 
 WP_CLI::log( 'The store credit and the code went to another order while this customer was at checkout' );
 add_filter(

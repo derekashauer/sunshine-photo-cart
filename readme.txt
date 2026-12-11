@@ -256,7 +256,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Security: A Stripe payment error sent from the browser can only mark an order failed while it's still waiting for a Stripe payment
 * Security: Only photos that the visitor can open and that are for sale go in the cart, one by one, with Add all to cart on the favorites page, or picked for a multi-image product or package. The photo picker offers the same ones, from the galleries you allow for that product, and takes only as many as fit
 * Security: Every wrong gallery password, login and download passcode counts toward the limit on attempts
-* Security: Store credit and discount code uses are counted one order at a time, so a customer's credit and a code's number of uses are always right
+* Security: Store credit and discount code uses are counted one order at a time, so a customer's credit and a code's number of uses are always right. An order paid on another site after its code ran out of uses says so in its log
 * Security: With WP Offload Media, gallery photos are sent to your bucket once they're finished, with their watermark and their own random file names. Run Regenerate Images to update photos you already have
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
 * Enhancement: Draft, pending, private and scheduled galleries can be picked as the parent gallery, in the gallery editor and in Quick Edit

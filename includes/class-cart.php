@@ -3191,6 +3191,12 @@ class SPC_Cart {
 					SPC()->log( 'Discount ' . $discount_code . ' on order ' . $order->get_id() . ' no longer exists, use not counted' );
 					continue;
 				}
+				// Used up while this order was being paid on another site: the payment is already
+				// taken, so say so on the order.
+				if ( $discount->is_used_up( $order->get_customer_id(), $order->get_email() ) ) {
+					/* translators: %s is the discount code */
+					$order->add_log( sprintf( __( 'Discount code %s had no uses left when this order was paid. The payment was already taken, so the discount stayed on the order.', 'sunshine-photo-cart' ), $discount_code ) );
+				}
 				$discount->increment_use_count();
 				$discount->increment_use_count_by( $order->get_email() );
 				if ( $order->get_customer_id() ) {
