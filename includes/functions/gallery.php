@@ -899,6 +899,58 @@ function sunshine_get_known_visitor_email() {
 }
 
 /**
+ * Add someone to a gallery's email list, as when they type their email at its prompt. The gallery
+ * stays open for them in this browser, and add-ons hear about each new address.
+ *
+ * @param SPC_Gallery $gallery The gallery.
+ * @param string      $email   Their email address.
+ * @return bool True when the address was new to the gallery.
+ */
+function sunshine_add_gallery_email( $gallery, $email ) {
+	$gallery_emails = SPC()->session->get( 'gallery_emails' );
+	if ( ! is_array( $gallery_emails ) ) {
+		$gallery_emails = array();
+	}
+	$gallery_emails[] = $gallery->get_id();
+	SPC()->session->set( 'gallery_emails', $gallery_emails );
+	// Only a new email (in any capital letters) is added and passed on to add-ons.
+	if ( ! $gallery->add_email( $email ) ) {
+		return false;
+	}
+	SPC()->log( 'Email address provided for ' . $gallery->get_name() . ': ' . $email );
+	do_action( 'sunshine_gallery_email', $email, $gallery->get_id() );
+	return true;
+}
+
+/**
+ * A visitor whose email Sunshine knows (they gave it at another gallery, or are logged in) isn't
+ * asked for it again. When they open a gallery that asks for an email, or a gallery or photo
+ * inside one, they're added to its email list as if they had typed it there.
+ *
+ * @param SPC_Gallery $gallery The gallery being opened.
+ */
+function sunshine_add_known_email_to_gallery( $gallery ) {
+	// Administrators are never asked, so they aren't added to anyone's list.
+	if ( current_user_can( 'sunshine_manage_options' ) ) {
+		return;
+	}
+	$email = sunshine_get_known_visitor_email();
+	if ( ! $email || ! $gallery->can_access() ) {
+		return;
+	}
+	$done = SPC()->session->get( 'gallery_emails' );
+	foreach ( array_merge( array( $gallery->get_id() ), get_post_ancestors( $gallery->get_id() ) ) as $gallery_id ) {
+		if ( is_array( $done ) && in_array( $gallery_id, $done ) ) {
+			continue;
+		}
+		$asks = sunshine_get_gallery( $gallery_id );
+		if ( 'email' === $asks->get_access_type() ) {
+			sunshine_add_gallery_email( $asks, $email );
+		}
+	}
+}
+
+/**
  * Has the current visitor agreed to the current version of the gallery terms.
  *
  * @return bool

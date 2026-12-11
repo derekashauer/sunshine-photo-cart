@@ -906,6 +906,10 @@ class SPC_Gallery extends Sunshine_Data {
 			return false;
 		}
 		if ( $this->get_access_type() == 'email' ) {
+			// Someone who gave their email at another gallery, or is logged in, isn't asked again.
+			if ( sunshine_get_known_visitor_email() ) {
+				return false;
+			}
 			$gallery_emails = SPC()->session->get( 'gallery_emails' );
 			if ( ! is_array( $gallery_emails ) ) {
 				return true;
