@@ -1,6 +1,7 @@
 <?php
 /**
- * Gallery tests: the photo count after deletes, and uploading a file that isn't a photo.
+ * Gallery tests: the photo count after deletes, uploading a file that isn't a photo, and the Cover
+ * design's copy of the cover photo.
  *
  * - A gallery keeps its photos in a list, and its count is that list's length. A photo deleted
  *   outside Sunshine's gallery screen (Media Library, WP-CLI, another plugin) stayed on the list,
@@ -17,15 +18,17 @@
  *   priced from, and saving the gallery switched it to that level (issue #39).
  * - Regenerate left a few photos with their old look and didn't say which (issue #85). It could also
  *   delete another photo's original: smith-alex.jpg when it redid smith.jpg.
+ * - Saving a gallery in the Cover design tried to make the cover photo's copy twice, and for a small
+ *   photo did it again on every save (issue #14).
  *
  * The Media Library delete and the upload are real requests to this site.
  *
  * Run on a test site, never a live store:
  *   wp eval-file wp-content/plugins/sunshine-photo-cart/tests/galleries/run.php
  *
- * Makes two galleries, some photo records, a few tiny files and two price levels, uploads one small
- * PDF, and deletes them all at the end. The upload check is skipped when Digital Downloads is not active. Needs an
- * administrator account.
+ * Makes some galleries and photo records, a few tiny files, two plain JPEGs and two price levels,
+ * uploads one small PDF, and deletes them all at the end. The upload check is skipped when Digital
+ * Downloads is not active. Needs an administrator account.
  *
  * @package SunshinePhotoCart
  */
@@ -659,6 +662,75 @@ wp_delete_post( $regen_id, true );
 array_map( 'unlink', glob( "$regen_dir/*" ) );
 if ( is_dir( $regen_dir ) ) {
 	rmdir( $regen_dir );
+}
+
+// The Cover design's copy of the cover photo, at most 1800px. Two save steps each tried to make it,
+// and for a photo that needs no copy both tried again on every save (issue #14).
+WP_CLI::log( 'Cover photo copy' );
+$use_cover    = function () {
+	return 'cover';
+};
+$writes       = 0;
+$count_writes = function ( $data ) use ( &$writes ) {
+	++$writes;
+	return $data;
+};
+require_once ABSPATH . 'wp-admin/includes/image.php';
+foreach ( array(
+	'small' => array( 1200, 900 ),
+	'large' => array( 2400, 1800 ),
+) as $size => $dimensions ) {
+	$upload = wp_upload_bits( "spc-cover-test-$size.jpg", null, 'x' );
+	$canvas = imagecreatetruecolor( $dimensions[0], $dimensions[1] );
+	imagejpeg( $canvas, $upload['file'] );
+	$cover_gallery = wp_insert_post(
+		array(
+			'post_type'   => 'sunshine-gallery',
+			'post_title'  => "SPC Cover Test $size",
+			'post_status' => 'publish',
+		)
+	);
+	$cover_image   = wp_insert_attachment(
+		array(
+			'post_title'     => "spc-cover-test-$size",
+			'post_mime_type' => 'image/jpeg',
+			'post_status'    => 'inherit',
+		),
+		$upload['file'],
+		$cover_gallery
+	);
+	wp_update_attachment_metadata(
+		$cover_image,
+		array(
+			'width'  => $dimensions[0],
+			'height' => $dimensions[1],
+			'file'   => _wp_relative_upload_path( $upload['file'] ),
+			'sizes'  => array(),
+		)
+	);
+	set_post_thumbnail( $cover_gallery, $cover_image );
+
+	foreach ( array( 'theme', 'theme_gallery' ) as $setting ) {
+		// Only one of the two design settings on Cover, then both.
+		add_filter( 'pre_option_sunshine_' . $setting, $use_cover );
+		add_filter( 'wp_update_attachment_metadata', $count_writes );
+		$writes = 0;
+		wp_update_post( array( 'ID' => $cover_gallery ) );
+		remove_filter( 'wp_update_attachment_metadata', $count_writes );
+		$metadata = wp_get_attachment_metadata( $cover_image );
+		if ( 'small' === $size ) {
+			spc_gal_check( "a 1200px photo gets no copy and is not saved again ($setting)", empty( $metadata['sizes']['sunshine-cover'] ) && 0 === $writes, "$writes saves" );
+		} elseif ( 'theme' === $setting ) {
+			$made = ! empty( $metadata['sizes']['sunshine-cover'] ) ? $metadata['sizes']['sunshine-cover'] : array( 'width' => 0 );
+			spc_gal_check( 'a 2400px photo gets an 1800px copy', 1800 === (int) $made['width'] && 1350 === (int) $made['height'], wp_json_encode( $made ) );
+		} else {
+			spc_gal_check( 'the copy is not made again on the next save', 0 === $writes, "$writes saves" );
+		}
+	}
+	remove_filter( 'pre_option_sunshine_theme', $use_cover );
+	remove_filter( 'pre_option_sunshine_theme_gallery', $use_cover );
+	wp_delete_attachment( $cover_image, true );
+	wp_delete_post( $cover_gallery, true );
 }
 
 // Clean up.

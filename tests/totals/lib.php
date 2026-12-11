@@ -114,6 +114,9 @@ class SPC_Totals_Test {
 		self::option( 'test_allow_customers', 1 );
 
 		self::$checkout_email = 'totals-test@example.com';
+		if ( ! has_action( 'pre_get_posts', array( __CLASS__, 'own_auto_discounts' ) ) ) {
+			add_action( 'pre_get_posts', array( __CLASS__, 'own_auto_discounts' ) );
+		}
 		// Tests make many accounts in one run, so the signup attempt limit is lifted for them.
 		if ( ! has_filter( 'sunshine_rate_limit', array( __CLASS__, 'no_rate_limit' ) ) ) {
 			add_filter( 'sunshine_rate_limit', array( __CLASS__, 'no_rate_limit' ) );
@@ -294,6 +297,17 @@ class SPC_Totals_Test {
 			self::$created_orders[] = $id;
 		} elseif ( 'term' === $type ) {
 			self::$created_terms[] = array( $id, $taxonomy );
+		}
+	}
+
+	/**
+	 * Automatic discounts land in every cart on the site, and other groups make some at the same
+	 * time. Only the ones this process made are looked up.
+	 */
+	public static function own_auto_discounts( $query ) {
+		$meta_query = $query->get( 'meta_query' );
+		if ( 'sunshine-discount' === $query->get( 'post_type' ) && isset( $meta_query[0]['key'] ) && 'auto' === $meta_query[0]['key'] ) {
+			$query->set( 'post__in', self::$created_posts ? self::$created_posts : array( 0 ) );
 		}
 	}
 

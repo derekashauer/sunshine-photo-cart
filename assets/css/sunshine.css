@@ -29,6 +29,9 @@
 /* Try to override some theme style to work better */
 #sunshine button, #sunshine--modal button { box-shadow: none; }
 
+/* Browsers give text boxes their own font (a typewriter font for textareas), so use the one around them */
+:is(#sunshine, #sunshine--checkout, #sunshine--modal, .sunshine-photo-cart .sunshine--form--field) :is(input:not([type="submit"]), select, textarea) { font-family: inherit; }
+
 #sunshine, #sunshine--main { width: 100%; max-width: 100%; }
 #sunshine .sunshine--container { max-width: 1360px; margin: 0 auto; padding: 0 5%; box-sizing: border-box; }
 #sunshine:after { content: ""; display: table; clear: both; }
@@ -220,7 +223,7 @@ body.sunshine--app-prompt-open #sunshine--selection-tray-minimized { bottom: cal
 
 /* Access Form */
 #sunshine--gallery--access { max-width: 500px; margin: 0 auto; }
-#sunshine--gallery--access .sunshine--gallery--terms { max-height: 240px; overflow-y: auto; padding: 10px 15px; margin-bottom: 10px; border: 1px solid rgba(0,0,0,.15); font-size: 14px; }
+#sunshine--gallery--access .sunshine--gallery--terms { max-height: 240px; overflow-y: auto; padding: 10px 15px; margin-bottom: 10px; border: 1px solid rgba(0,0,0,.15); font-size: 14px; line-height: 1.5; }
 #sunshine--gallery--access .sunshine--gallery--terms p { margin: 0 0 10px 0; }
 
 /* Action Menu */

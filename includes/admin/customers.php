@@ -701,7 +701,7 @@ add_action( 'sunshine_customer_tab_activity', 'sunshine_customer_tab_activity' )
 function sunshine_customer_tab_activity( $customer ) {
 	?>
 
-	<?php if ( ! is_sunshine_addon_active( 'analytics' ) ) { ?>
+	<?php if ( ! is_sunshine_addon_active( 'analytics' ) && ! SPC()->promos_hidden() ) { ?>
 
 		<h2 id="activity">Get the Advanced Reports & Customer Activity Add-on!</h2>
 

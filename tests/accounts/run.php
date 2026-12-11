@@ -8,12 +8,15 @@
  * other than what WordPress saved, so the customer is told their password is wrong in one form
  * and not in another (HelpScout #11724, issue #27).
  *
+ * Also: the password links in the Reset Password and Sign Up emails open for a username with a +,
+ * & or # in it (issue #141). Browsers read a plain + in a link as a space.
+ *
  * Every check here is a real request to this site, the same as a browser would send.
  *
  * Run on a test site, never a live store:
  *   wp eval-file wp-content/plugins/sunshine-photo-cart/tests/accounts/run.php
  *
- * Makes three customer accounts named spc-pw-test-*@example.com and deletes them at the end.
+ * Makes four customer accounts named spc-pw-test-*@example.com and deletes them at the end.
  * Signup emails go out, so the site needs a mail guard.
  *
  * @package SunshinePhotoCart
@@ -294,6 +297,77 @@ $response = spc_pw_post(
 clean_user_cache( $user_id );
 spc_pw_check( 'the current password is accepted and the new one saved', wp_check_password( wp_slash( $profile_password ), get_userdata( $user_id )->user_pass, $user_id ), 'HTTP ' . wp_remote_retrieve_response_code( $response ) );
 spc_pw_check( 'wp-login.php accepts the password set on the Account page', spc_pw_wp_login_accepts( $email, $profile_password ) );
+
+WP_CLI::log( 'Password links in emails' );
+// WordPress takes these characters out of new usernames, but import and login plugins can keep them.
+$keep_login = function ( $username, $raw_username ) {
+	return $raw_username;
+};
+add_filter( 'sanitize_user', $keep_login, 10, 2 );
+$plus_login = 'spc-pw-test-a+b&c#d@example.com';
+$plus_email = 'spc-pw-test-plus@example.com';
+$plus_id    = wp_insert_user(
+	array(
+		'user_login' => $plus_login,
+		'user_email' => $plus_email,
+		'user_pass'  => 'placeholder',
+		'role'       => sunshine_get_customer_role(),
+	)
+);
+remove_filter( 'sanitize_user', $keep_login, 10 );
+spc_pw_check( 'the test username kept its special characters', get_userdata( $plus_id )->user_login === $plus_login );
+
+$mail = '';
+add_filter(
+	'pre_wp_mail',
+	function ( $sent, $atts ) use ( &$mail, $plus_email ) {
+		if ( $plus_email === $atts['to'] ) {
+			$mail = $atts['message'];
+		}
+		return $sent;
+	},
+	10,
+	2
+);
+foreach ( array( 'reset-password', 'signup' ) as $email_id ) {
+	add_filter( 'pre_option_sunshine_email_' . $email_id . '_active', '__return_true' );
+}
+$password_emails = array(
+	'Reset Password' => function () use ( $plus_id ) {
+		do_action( 'sunshine_reset_password', get_userdata( $plus_id ) );
+	},
+	'Sign Up'        => function () use ( $plus_id, $plus_email ) {
+		do_action( 'sunshine_after_signup', new SPC_Customer( $plus_id ), $plus_email, true );
+	},
+);
+foreach ( $password_emails as $name => $send ) {
+	$mail = '';
+	clean_user_cache( $plus_id ); // The requests below change the account outside this process.
+	$send();
+	preg_match( '/href="([^"]*[?&;]key=[^"]*)"/', $mail, $link );
+	$page = wp_remote_retrieve_body(
+		wp_remote_get(
+			html_entity_decode( $link[1] ?? '' ),
+			array(
+				'sslverify' => false,
+				'timeout'   => 30,
+			)
+		)
+	);
+	spc_pw_check( "the link in the $name email opens the new password form", false !== strpos( $page, 'name="sunshine_new_password"' ), $link[1] ?? 'no link' );
+
+	// Send the form the page showed, the way a browser would.
+	$fields = array(
+		'sunshine_new_password'         => "chosen from $name",
+		'sunshine_new_password_confirm' => "chosen from $name",
+	);
+	foreach ( array( 'sunshine_password_reset', 'key', 'login' ) as $field ) {
+		preg_match( '/name="' . $field . '" value="([^"]*)"/', $page, $value );
+		$fields[ $field ] = html_entity_decode( $value[1] ?? '' );
+	}
+	spc_pw_post( $account_url, $fields );
+	spc_pw_check( "a password set from the $name email works", spc_pw_wp_login_accepts( $plus_email, "chosen from $name" ) );
+}
 
 spc_pw_cleanup();
 

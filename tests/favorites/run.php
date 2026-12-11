@@ -9,11 +9,14 @@
  * favorite, and a favorited photo opens and can be bought without the password. The rest of the
  * gallery stays locked.
  *
+ * The selection tray shows where photos are, not on the cart, checkout and account pages, where it
+ * covered the cart's totals (issue #126). Checked with real requests as a logged-out visitor.
+ *
  * Run on a test site, never a live store:
  *   wp eval-file wp-content/plugins/sunshine-photo-cart/tests/favorites/run.php
  *
  * Makes three galleries, some photo records (no files) and one customer, and deletes them all
- * at the end.
+ * at the end. The selection tray setting is put back as it was.
  *
  * @package SunshinePhotoCart
  */
@@ -162,6 +165,56 @@ sort( $buyable );
 $expected_buyable = array( $locked[0], $locked[1], $open[0] );
 sort( $expected_buyable );
 spc_fav_check( 'favorites for the cart leave out only the expired one', $buyable === $expected_buyable, wp_json_encode( $buyable ) );
+
+WP_CLI::log( 'Selection tray' );
+$saved_tray = get_option( 'sunshine_enable_selection_tray' );
+update_option( 'sunshine_enable_selection_tray', '1' );
+$shortcode_page = wp_insert_post(
+	array(
+		'post_type'    => 'page',
+		'post_title'   => 'SPC Favorites Shortcode Page',
+		'post_status'  => 'publish',
+		'post_content' => '[sunshine_gallery id="' . $open_id . '"]',
+	)
+);
+$home_url       = get_permalink( SPC()->get_page( 'home' ) );
+wp_set_current_user( 0 );
+$search_url = add_query_arg(
+	array(
+		'sunshine_search'       => 'spc-favorites',
+		'sunshine_search_nonce' => wp_create_nonce( 'sunshine_search' ),
+	),
+	$home_url
+);
+foreach ( array(
+	'the galleries list'                           => array( $home_url, true ),
+	'a gallery'                                    => array( get_permalink( $open_id ), true ),
+	'a photo'                                      => array( get_permalink( $open[0] ), true ),
+	'a gallery store'                              => array( sunshine_get_gallery( $open_id )->get_store_url(), true ),
+	'search results'                               => array( $search_url, true ),
+	'a page with the [sunshine_gallery] shortcode' => array( get_permalink( $shortcode_page ), true ),
+	'favorites'                                    => array( sunshine_get_page_url( 'favorites' ), false ),
+	'the cart'                                     => array( sunshine_get_page_url( 'cart' ), false ),
+	'checkout'                                     => array( sunshine_get_page_url( 'checkout' ), false ),
+	'the account page'                             => array( sunshine_get_page_url( 'account' ), false ),
+) as $where => $case ) {
+	$response = wp_remote_get(
+		$case[0],
+		array(
+			'sslverify' => false,
+			'timeout'   => 60,
+		)
+	);
+	$html     = wp_remote_retrieve_body( $response );
+	$found    = false !== strpos( $html, 'id="sunshine--selection-tray-widget"' );
+	spc_fav_check( ( $case[1] ? 'the tray is on ' : 'no tray on ' ) . $where, false !== strpos( $html, 'Powered by Sunshine Photo Cart' ) && $found === $case[1], wp_remote_retrieve_response_code( $response ) . ' ' . $case[0] );
+}
+wp_delete_post( $shortcode_page, true );
+if ( false === $saved_tray ) {
+	delete_option( 'sunshine_enable_selection_tray' );
+} else {
+	update_option( 'sunshine_enable_selection_tray', $saved_tray );
+}
 
 // Clean up.
 wp_set_current_user( 0 );

@@ -261,10 +261,7 @@ class SPC_Tool_Import_Tracking extends SPC_Tool {
 				$order->set_status( 'shipped', __( 'Marked Shipped/Completed by a tracking import', 'sunshine-photo-cart' ), true );
 				++$shipped;
 			}
-			if ( $notify ) {
-				do_action( 'sunshine_admin_order_status_update', $order );
-				/* translators: %s is the customer email address */
-				$order->add_log( sprintf( __( 'Order status notification email sent to %s', 'sunshine-photo-cart' ), $order->get_email() ) );
+			if ( $notify && $order->notify_status() ) {
 				++$emailed;
 			}
 		}

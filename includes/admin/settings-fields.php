@@ -204,7 +204,7 @@ function sunshine_get_settings_fields() {
 		'name'        => __( 'Hide promos', 'sunshine-photo-cart' ),
 		'id'          => 'promos_hide',
 		'type'        => 'checkbox',
-		'description' => __( 'Disable promos throughout Sunshine Photo Cart', 'sunshine-photo-cart' ),
+		'description' => __( 'Disable promos throughout Sunshine Photo Cart. Needs an active Basic, Plus or Pro plan.', 'sunshine-photo-cart' ),
 	);
 
 	$general_fields = apply_filters( 'sunshine_options_general', $general_fields );
@@ -1643,6 +1643,7 @@ function sunshine_get_settings_fields() {
 		'icon'   => SUNSHINE_PHOTO_CART_PATH . 'assets/images/icons/email.svg',
 	);
 
+	// These three are promos: each add-on takes its own out and adds its settings.
 	$integration_fields          = array();
 	$integration_fields['10000'] = array(
 		'name'        => 'Light Blue',
@@ -1662,16 +1663,19 @@ function sunshine_get_settings_fields() {
 		'description' => 'Send any collected email addresses and order data to your Campaign Monitor account <a href="https://www.sunshinephotocart.com/addon/campaign-monitor/?utm" target="_blank">Learn more</a>',
 		'class'       => 'promo--campaign-monitor',
 	);
+	if ( SPC()->promos_hidden() ) {
+		$integration_fields = array();
+	}
 
 	$integration_fields = apply_filters( 'sunshine_options_integrations', $integration_fields );
 	if ( ! empty( $integration_fields ) ) {
 		ksort( $integration_fields );
+		$settings[] = array(
+			'id'     => 'integrations',
+			'title'  => __( 'Integrations', 'sunshine-photo-cart' ),
+			'fields' => $integration_fields,
+		);
 	}
-	$settings[] = array(
-		'id'     => 'integrations',
-		'title'  => __( 'Integrations', 'sunshine-photo-cart' ),
-		'fields' => $integration_fields,
-	);
 
 	/* PRINT LABS */
 

@@ -120,9 +120,19 @@ class SPC_Cart {
 			}
 		}
 
+		// Before the discounts: one with a minimum checks it against these prices and their tax.
+		$resolved_delivery_method_id = $this->delivery_method ? $this->delivery_method->get_id() : false;
+		if ( $item_delivery_method_id !== $resolved_delivery_method_id ) {
+			$this->get_cart_items( true );
+		}
+
 		// Some shipping methods are only allowed when a discount is in the cart (free shipping
 		// "Via Discount"), so the discounts have to be known before the allowed methods are.
+		// Codes already in the cart are loaded first, so anything on the hook can see them.
 		$this->load_discounts();
+		if ( ! $this->is_empty() ) {
+			do_action( 'sunshine_set_discounts' ); // Adds automatic discounts.
+		}
 
 		// Set shipping method. Pickup instances are stored as the shipping method too,
 		// so re-hydrate from saved data regardless of needs_shipping().
@@ -181,11 +191,6 @@ class SPC_Cart {
 			if ( ! empty( $payment_methods ) && count( $payment_methods ) == 1 ) {
 				$this->set_payment_method( array_key_first( $payment_methods ) );
 			}
-		}
-
-		$resolved_delivery_method_id = $this->delivery_method ? $this->delivery_method->get_id() : false;
-		if ( $item_delivery_method_id !== $resolved_delivery_method_id ) {
-			$this->get_cart_items( true );
 		}
 
 		$this->calculate_totals();
@@ -730,10 +735,30 @@ class SPC_Cart {
 			return;
 		}
 
+		// Again, now the shipping is chosen: add-ons on this hook may need it.
 		do_action( 'sunshine_set_discounts' );
+		$this->load_discounts();
+
+		$this->calculate_discount();
+
+	}
+
+	/**
+	 * Load the discounts saved in the session, without working out their amounts, and remove
+	 * any that are no longer valid.
+	 * Amounts wait for set_discounts(), because a discount can include the shipping cost,
+	 * and the shipping method can't be chosen until it is known which discounts apply.
+	 */
+	private function load_discounts() {
+
+		$this->discounts = array();
+
+		if ( $this->is_empty() ) {
+			return;
+		}
 
 		$discounts = SPC()->session->get( 'discounts' );
-		if ( ! empty( $discounts ) ) {
+		if ( ! empty( $discounts ) && is_array( $discounts ) ) {
 			foreach ( $discounts as $key => $discount_code ) {
 				if ( empty( $discount_code ) ) {
 					unset( $discounts[ $key ] );
@@ -760,44 +785,6 @@ class SPC_Cart {
 					SPC()->session->set( 'discounts', $discounts );
 				}
 			}
-		}
-
-		$this->calculate_discount();
-
-	}
-
-	/**
-	 * Load the valid discounts saved in the session, without working out their amounts.
-	 * Amounts wait for set_discounts(), because a discount can include the shipping cost,
-	 * and the shipping method can't be chosen until it is known which discounts apply.
-	 * Invalid codes are skipped here and left for set_discounts() to remove and report.
-	 */
-	private function load_discounts() {
-
-		$this->discounts = array();
-
-		if ( $this->is_empty() ) {
-			return;
-		}
-
-		$discount_codes = SPC()->session->get( 'discounts' );
-		if ( empty( $discount_codes ) || ! is_array( $discount_codes ) ) {
-			return;
-		}
-
-		foreach ( $discount_codes as $discount_code ) {
-			if ( empty( $discount_code ) ) {
-				continue;
-			}
-			$discount = sunshine_get_discount_by_code( $discount_code );
-			if ( ! $discount || ! $discount->exists() || ! $discount->is_valid() ) {
-				continue;
-			}
-			if ( $discount->is_solo() ) {
-				$this->discounts = array( $discount );
-				break;
-			}
-			$this->discounts[ $discount->get_id() ] = $discount;
 		}
 
 	}
