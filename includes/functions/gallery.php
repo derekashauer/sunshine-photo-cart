@@ -935,18 +935,21 @@ function sunshine_add_known_email_to_gallery( $gallery ) {
 		return;
 	}
 	$email = sunshine_get_known_visitor_email();
-	if ( ! $email || ! $gallery->can_access() ) {
+	if ( ! $email ) {
 		return;
 	}
 	$done = SPC()->session->get( 'gallery_emails' );
+	$asks = array();
 	foreach ( array_merge( array( $gallery->get_id() ), get_post_ancestors( $gallery->get_id() ) ) as $gallery_id ) {
-		if ( is_array( $done ) && in_array( $gallery_id, $done ) ) {
-			continue;
+		if ( ( ! is_array( $done ) || ! in_array( $gallery_id, $done ) ) && 'email' === get_post_meta( $gallery_id, 'access_type', true ) ) {
+			$asks[] = sunshine_get_gallery( $gallery_id );
 		}
-		$asks = sunshine_get_gallery( $gallery_id );
-		if ( 'email' === $asks->get_access_type() ) {
-			sunshine_add_gallery_email( $asks, $email );
-		}
+	}
+	if ( ! $asks || ! $gallery->can_access() ) {
+		return;
+	}
+	foreach ( $asks as $asking_gallery ) {
+		sunshine_add_gallery_email( $asking_gallery, $email );
 	}
 }
 

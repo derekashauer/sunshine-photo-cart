@@ -1368,9 +1368,9 @@ class SPC_Frontend {
 		}
 
 		if ( $terms_email && ! empty( $gallery ) && 'email' !== $gallery->get_access_type() ) {
-			// The email was only asked for the terms record, so it isn't added to the gallery's
-			// email list or passed to email marketing add-ons. It is remembered so other galleries
-			// don't ask for it again.
+			// The email was only asked for the terms record, so it isn't added to this gallery's
+			// email list or passed to email marketing add-ons. It is remembered, so a gallery that
+			// asks for an email lets them in and adds it there, as if they had typed it.
 			SPC()->session->set( 'email', $terms_email );
 		} elseif ( isset( $_POST['sunshine_gallery_email'] ) ) {
 
