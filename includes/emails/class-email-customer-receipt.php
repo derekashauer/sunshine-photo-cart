@@ -63,8 +63,11 @@ class SPC_Email_Customer_Receipt extends SPC_Email {
 
 			// Send email
 			$result = $this->send();
-			if ( $result ) {
+			if ( $this->was_sent() ) {
 				$order->add_log( 'Email sent to customer: ' . $this->name );
+			} elseif ( $result ) {
+				/* translators: %s is the name of the email */
+				$order->add_log( sprintf( __( 'Email failed to send: %s', 'sunshine-photo-cart' ), $this->name ) );
 			}
 		}
 

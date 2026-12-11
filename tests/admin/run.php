@@ -1,20 +1,25 @@
 <?php
 /**
- * Admin tests: the system report, the setup screen after a fresh install, and when the Weekly
- * Summary email goes out.
+ * Admin tests: the system report, the setup screen after a fresh install, the Orders list counts,
+ * the Hide promos setting, suggested tax names, and when the Weekly Summary email goes out.
  *
  * - The system report (Tools > Site Health > Info) says whether each hidden key is set, without
  *   showing it. Every key used to say "Hidden, but present", set or not (issue #79).
  * - After a fresh install, the first admin page opens the setup screen once. When the first admin
  *   request was an Ajax one (a photo upload, the Heartbeat), it got the redirect instead, so the
  *   upload failed and the setup screen was never shown (issue #92). Checked with real requests.
+ * - "All" above the Orders list counts the orders in that list. It also counted the trash (issue #124).
+ * - Hide promos hides every promo, and only with a plan. Several promos ignored it (issue #123).
+ *   Both are checked with real requests.
  * - The Weekly Summary is meant for 8am in the site's time zone, not 8am UTC (issue #25). Sites
  *   with the old time get it moved once.
  *
  * Run on a test site, never a live store:
  *   wp eval-file wp-content/plugins/sunshine-photo-cart/tests/admin/run.php
  *
- * The summary schedule is put back as it was at the end. Needs an administrator account.
+ * Run it with the paid add-ons off: an active add-on has no promo to look for.
+ * Makes three orders and an order status, and deletes them. The promo and plan settings and the
+ * summary schedule are put back as they were at the end. Needs an administrator account.
  *
  * @package SunshinePhotoCart
  */
@@ -131,7 +136,125 @@ wp_cache_delete( 'sunshine_install_redirect', 'options' );
 wp_cache_delete( 'alloptions', 'options' );
 spc_adm_check( 'the setup screen is only opened once', ! get_option( 'sunshine_install_redirect' ) );
 delete_option( 'sunshine_install_redirect' );
+
+/*
+ * Counts above the Orders list.
+ */
+WP_CLI::log( 'Orders list counts' );
+
+/**
+ * The numbers on the Orders screen: "All" and "Trash" in the links, and how many the list has.
+ *
+ * @param array $request Request settings with the admin's cookies.
+ * @return array
+ */
+function spc_adm_order_counts( $request ) {
+	$html   = wp_remote_retrieve_body( wp_remote_get( admin_url( 'edit.php?post_type=sunshine-order' ), $request ) );
+	$counts = array();
+	foreach ( array(
+		'all'   => '#<li class=.all.>.*?\((\d+)\)</span>#s',
+		'trash' => '#<li class=.trash.>.*?\((\d+)\)</span>#s',
+		'list'  => '#class="displaying-num">([\d,]+)#',
+	) as $key => $pattern ) {
+		$counts[ $key ] = preg_match( $pattern, $html, $match ) ? (int) str_replace( ',', '', $match[1] ) : 0;
+	}
+	return $counts;
+}
+$before        = spc_adm_order_counts( $request );
+$custom_status = wp_insert_term( 'SPC Admin Test Status', 'sunshine-order-status' );
+$order_ids     = array();
+for ( $i = 1; $i <= 3; $i++ ) {
+	$order_ids[] = wp_insert_post(
+		array(
+			'post_type'   => 'sunshine-order',
+			'post_title'  => "SPC Admin Test Order $i",
+			'post_status' => 'publish',
+		)
+	);
+}
+wp_set_object_terms( $order_ids[0], 'new', 'sunshine-order-status' );
+wp_set_object_terms( $order_ids[1], (int) $custom_status['term_id'], 'sunshine-order-status' );
+wp_set_object_terms( $order_ids[2], 'new', 'sunshine-order-status' );
+wp_trash_post( $order_ids[2] );
+$after = spc_adm_order_counts( $request );
+spc_adm_check( 'the list gains the two orders that are not in the trash', $before['list'] + 2 === $after['list'], wp_json_encode( array( $before, $after ) ) );
+spc_adm_check( '"All" matches the list, with a custom status counted and the trash left out', $after['list'] > 0 && $after['all'] === $after['list'], wp_json_encode( $after ) );
+spc_adm_check( 'the trashed order is counted under Trash', $before['trash'] + 1 === $after['trash'], wp_json_encode( array( $before, $after ) ) );
+foreach ( $order_ids as $order_id ) {
+	wp_delete_post( $order_id, true );
+}
+wp_delete_term( $custom_status['term_id'], 'sunshine-order-status' );
+
+/*
+ * Hide promos, with the site on a Basic plan and then on none.
+ */
+WP_CLI::log( 'Hide promos' );
+$promo_options = array(
+	'sunshine_promos_hide'                              => '1',
+	'sunshine_license_status_sunshine-photo-cart-pro'   => '',
+	'sunshine_license_status_sunshine-photo-cart-plus'  => '',
+	'sunshine_license_status_sunshine-photo-cart-basic' => 'valid',
+);
+$saved_options = array();
+foreach ( $promo_options as $name => $value ) {
+	$saved_options[ $name ] = get_option( $name );
+	update_option( $name, $value );
+}
+$galleries_screen = 'edit.php?post_type=sunshine-gallery';
+$promo_screens    = array(
+	'plugins.php'                             => array( 'Go Pro link' => '>Go Pro<' ),
+	$galleries_screen                         => array(
+		'Upgrade menu item'   => 'sunshine-menu-upgrade-link',
+		'Upgrade header link' => 'sunshine-header--link--upgrade',
+		'add-ons footer'      => 'Increase sales with',
+	),
+	$galleries_screen . '&page=sunshine-reports&report=products' => array( 'Products report ad' => 'Get the Advanced Reports' ),
+	$galleries_screen . '&page=sunshine-install&step=guide' => array( 'Setup Guide upgrade step' => 'Upgrade for more features' ),
+	'post-new.php?post_type=sunshine-product' => array( 'line under the product price' => 'sunshine-meta-field-upgrade"' ),
+	'admin.php?page=sunshine'                 => array( 'Integrations settings tab' => 'section=integrations' ),
+);
+foreach ( array(
+	'valid' => false,
+	''      => true,
+) as $plan_status => $shows ) {
+	update_option( 'sunshine_license_status_sunshine-photo-cart-basic', $plan_status );
+	foreach ( $promo_screens as $screen => $promos ) {
+		$html = wp_remote_retrieve_body( wp_remote_get( admin_url( $screen ), $request ) );
+		foreach ( $promos as $promo => $text ) {
+			$found = false !== strpos( $html, $text );
+			spc_adm_check( $promo . ( $shows ? ' still shows without a plan' : ' is hidden with a plan' ), false !== strpos( $html, 'id="wpadminbar"' ) && $found === $shows, strlen( $html ) . ' characters' );
+		}
+	}
+}
+foreach ( $saved_options as $name => $value ) {
+	if ( false === $value ) {
+		delete_option( $name );
+	} else {
+		update_option( $name, $value );
+	}
+}
 WP_Session_Tokens::get_instance( $admin->ID )->destroy( $token );
+
+/*
+ * Suggested tax names. Canada's was GST for every province (issue #15).
+ */
+WP_CLI::log( 'Suggested tax names' );
+$tax_names = sunshine_get_tax_name_suggestions();
+foreach ( array(
+	'AU'    => 'GST',
+	'FR'    => 'VAT',
+	'CA'    => 'GST',
+	'CA|ON' => 'HST',
+	'CA|NS' => 'HST',
+	'CA|NB' => 'HST',
+	'CA|NL' => 'HST',
+	'CA|PE' => 'HST',
+	'CA|QC' => 'GST/QST',
+) as $place => $expected ) {
+	$found = isset( $tax_names[ $place ] ) ? $tax_names[ $place ] : 'none';
+	spc_adm_check( "$place suggests $expected", $expected === $found, $found );
+}
+spc_adm_check( 'Alberta has none of its own, so it keeps Canada\'s GST', ! isset( $tax_names['CA|AB'] ) );
 
 /*
  * Weekly Summary time.

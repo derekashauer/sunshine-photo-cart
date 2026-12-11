@@ -2,7 +2,7 @@
 add_filter( 'sunshine_admin_meta_sunshine-product', 'sunshine_product_promos', 10 );
 function sunshine_product_promos( $options ) {
 
-	if ( SPC()->get_option( 'promos_hide' ) && SPC()->has_plan() ) {
+	if ( SPC()->promos_hidden() ) {
 		return $options;
 	}
 
@@ -88,7 +88,7 @@ function sunshine_product_promos( $options ) {
 add_filter( 'sunshine_admin_meta_sunshine-gallery', 'sunshine_gallery_promos', 10 );
 function sunshine_gallery_promos( $options ) {
 
-	if ( SPC()->get_option( 'promos_hide' ) && SPC()->has_plan() ) {
+	if ( SPC()->promos_hidden() ) {
 		return $options;
 	}
 
@@ -145,7 +145,7 @@ function sunshine_gallery_promos( $options ) {
 add_filter( 'sunshine_options_email', 'sunshine_email_settings_promos', 100 );
 function sunshine_email_settings_promos( $fields ) {
 
-	if ( SPC()->get_option( 'promos_hide' ) && SPC()->has_plan() ) {
+	if ( SPC()->promos_hidden() ) {
 		return $fields;
 	}
 
@@ -166,7 +166,7 @@ function sunshine_email_settings_promos( $fields ) {
 add_filter( 'sunshine_options_checkout', 'sunshine_checkout_settings_promos', 100 );
 function sunshine_checkout_settings_promos( $fields ) {
 
-	if ( SPC()->get_option( 'promos_hide' ) && SPC()->has_plan() ) {
+	if ( SPC()->promos_hidden() ) {
 		return $fields;
 	}
 
@@ -196,7 +196,7 @@ function sunshine_checkout_settings_promos( $fields ) {
 add_filter( 'sunshine_options_shipping', 'sunshine_shipping_settings_promos', 100 );
 function sunshine_shipping_settings_promos( $fields ) {
 
-	if ( SPC()->get_option( 'promos_hide' ) && SPC()->has_plan() ) {
+	if ( SPC()->promos_hidden() ) {
 		return $fields;
 	}
 
@@ -217,7 +217,7 @@ function sunshine_shipping_settings_promos( $fields ) {
 add_filter( 'sunshine_options_galleries', 'sunshine_galleries_settings_promos', 100 );
 function sunshine_galleries_settings_promos( $fields ) {
 
-	if ( SPC()->get_option( 'promos_hide' ) && SPC()->has_plan() ) {
+	if ( SPC()->promos_hidden() ) {
 		return $fields;
 	}
 
@@ -239,7 +239,7 @@ function sunshine_galleries_settings_promos( $fields ) {
 add_filter( 'sunshine_options_extra', 'sunshine_cloud_storage_promo_tab', 5 );
 function sunshine_cloud_storage_promo_tab( $options ) {
 
-	if ( SPC()->get_option( 'promos_hide' ) && SPC()->has_plan() ) {
+	if ( SPC()->promos_hidden() ) {
 		return $options;
 	}
 
@@ -265,7 +265,7 @@ function sunshine_cloud_storage_promo_tab( $options ) {
 add_filter( 'sunshine_options_print_labs', 'sunshine_print_labs_promos', 100, 3 );
 function sunshine_print_labs_promos( $fields, $print_labs, $current_lab ) {
 
-	if ( ( SPC()->get_option( 'promos_hide' ) && SPC()->has_plan() ) || '' !== $current_lab ) {
+	if ( SPC()->promos_hidden() || '' !== $current_lab ) {
 		return $fields;
 	}
 

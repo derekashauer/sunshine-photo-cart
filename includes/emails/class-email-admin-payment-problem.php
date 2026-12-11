@@ -157,10 +157,13 @@ class SPC_Email_Admin_Payment_Problem extends SPC_Email {
 
 		$result        = $this->send();
 		$this->subject = $default_subject;
-		if ( $result ) {
+		if ( $this->was_sent() ) {
 			$order->add_log( 'Email sent to admin: ' . $this->name );
+		} elseif ( $result ) {
+			/* translators: %s is the name of the email */
+			$order->add_log( sprintf( __( 'Email failed to send: %s', 'sunshine-photo-cart' ), $this->name ) );
 		}
-		return (bool) $result;
+		return $this->was_sent();
 
 	}
 

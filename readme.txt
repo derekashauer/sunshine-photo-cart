@@ -276,6 +276,24 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: PayPal's card form fills in the state, and no longer shows "false" as the apartment when the customer left it empty
 * Fix: Refunding the rest of a Square order after a part refund no longer asks Square to give back more of the platform fee than was taken
 * Fix: Galleries with Gallery Sharing on show a Share button at the top, next to Visit store, so visitors can share the whole gallery. Header buttons also use the theme's font now
+* Fix: Text boxes on checkout, account, gallery access, comments and in pop-up windows use your theme's font. The checkout Notes box no longer shows a typewriter font
+* Fix: Lines of gallery terms text have normal space between them
+* Fix: The favorites selection tray no longer shows on the cart, checkout, account and order pages, where it covered the totals
+* Fix: Screen readers read the right label for the plus and minus quantity buttons in the gallery store
+* Fix: Hide promos hides every promo, including the footer, Upgrade links, dashboard, reports, customer page and Integrations settings. The setting now says it needs a Basic, Plus or Pro plan
+* Fix: The All count on the Orders screen no longer includes orders in the trash
+* Fix: Reports say Paid Orders instead of Completed Orders, since the number counts every paid order
+* Fix: A new tax rate for Canada suggests HST or GST/QST as its name in the provinces that charge it, instead of always GST
+* Fix: Saving a gallery in the Cover design no longer tries to resize a small cover photo every time
+* Fix: The links in the Reset Password and Sign Up emails work when the customer's username has a + or another special character in it
+* Fix: When two emails of the same kind go out together, the second one no longer keeps details or a recipient from the first
+* Fix: The order log says when a receipt or status email wasn't sent, instead of always saying it was. So does the order screen when you resend the receipt or change the status, and the tracking import counts only the emails that were sent. A payment problem email that failed is tried again the next time the payment service reports the problem
+* Fix: Free shipping from an automatic discount is offered on the same page load that adds the discount, so another shipping rate isn't picked for the customer first
+* Fix: A photo's files no longer stay on the server when your host stops a slow delete partway, and the gallery screen says how many photos couldn't be deleted so you can try again
+* Fix: Order images shot uses the time on the camera's clock for every photo, so photos no longer land hours out of place. Photos already in a gallery keep their dates until you click Refresh photo details on it
+* Fix: A gallery that never had a price level picked shows the level it really uses, on the edit screen and in Quick Edit. Saving one no longer switches it to the first level in the list
+* Fix: Regenerate Images no longer deletes another photo whose file name starts the same, like smith-alex.jpg when it redoes smith.jpg
+* Fix: Regenerate Images names every photo it couldn't finish in a list at the top, including ones where the server stopped partway or the watermark couldn't be added
 * Fix: In block themes like Twenty Twenty-Five, gallery and photo pages use the theme's page template, so they no longer show blog parts like "Written by", the post date and "More posts". A template you made for galleries is still used
 * Fix: In block themes, a gallery's title no longer shows twice, and the theme's own copy of the cover photo is left out
 * Fix: The Classic and Cover layouts take over the whole gallery page in block themes when only Gallery Theme uses them, and with Alternate integration on
