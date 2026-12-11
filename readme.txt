@@ -275,6 +275,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: "Notify customer via email" on a PayPal refund now emails the customer
 * Fix: PayPal's card form fills in the state, and no longer shows "false" as the apartment when the customer left it empty
 * Fix: Refunding the rest of a Square order after a part refund no longer asks Square to give back more of the platform fee than was taken
+* Fix: Galleries with Gallery Sharing on show a Share button at the top, next to Visit store, so visitors can share the whole gallery. Header buttons also use the theme's font now
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule
