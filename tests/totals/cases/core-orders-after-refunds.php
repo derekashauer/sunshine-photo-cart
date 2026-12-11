@@ -404,3 +404,68 @@ $t::test(
 		$t::same( true, isset( $refunds[0]['amount'] ) && 5000.0 === (float) $refunds[0]['amount'], 'refund recorded as 5000' );
 	}
 );
+
+// "Notify customer via email" on the refund form: ticked sends the customer one email, unticked
+// sends none. The store never gets a copy of its own refund.
+foreach ( array(
+	'stripe' => 'stripe_payment_intent_id',
+	'square' => 'square_payment_id',
+	'paypal' => 'paypal_capture_id',
+) as $orders_after_refunds_gateway => $orders_after_refunds_meta ) {
+	$t::test(
+		'Refund email: "Notify customer" ticked and unticked, ' . $orders_after_refunds_gateway,
+		function () use ( $t, $orders_after_refunds_offline, $orders_after_refunds_reply, $orders_after_refunds_paid_order, $orders_after_refunds_gateway, $orders_after_refunds_meta ) {
+			$id      = $orders_after_refunds_gateway;
+			$gateway = sunshine_get_payment_method_by_id( $id );
+			if ( ! $gateway ) {
+				$t::skip( 'Payment method not available' );
+			}
+			$t::option( $id . '_mode', 'paypal' === $id ? 'sandbox' : 'test' );
+			$t::option( 'stripe_secret_key_test', 'sk_test_offline' );
+			$t::option( 'square_access_token_test', 'offline-token' );
+			$token = function () {
+				return 'offline-token';
+			};
+			$to    = array();
+			$mail  = function ( $sent, $atts ) use ( &$to ) {
+				$to = array_merge( $to, (array) $atts['to'] );
+				return $sent;
+			};
+			add_filter( 'pre_transient_sunshine_paypal_token_test', $token );
+			add_filter( 'pre_transient_sunshine_paypal_token_live', $token );
+			try {
+				$order = $orders_after_refunds_paid_order();
+				$order->update_meta_value( 'payment_method', $id );
+				$order->update_meta_value( $orders_after_refunds_meta, 'offline' );
+				$refund = function ( $amount, $notify ) use ( $orders_after_refunds_offline, $orders_after_refunds_reply, $order, $gateway, $id, $mail, &$to ) {
+					$to = array();
+					$orders_after_refunds_offline(
+						$orders_after_refunds_reply( 6432 ),
+						function () use ( $order, $gateway, $id, $amount, $notify, $mail ) {
+							$order->set_status( 'new' );
+							$_POST[ $id . '_refund_amount' ] = $amount;
+							if ( $notify ) {
+								$_POST[ $id . '_refund_notify' ] = 'yes';
+							}
+							add_filter( 'pre_wp_mail', $mail, 1, 2 );
+							try {
+								$gateway->process_refund( $order->get_id() );
+							} finally {
+								remove_filter( 'pre_wp_mail', $mail, 1 );
+								unset( $_POST[ $id . '_refund_notify' ] );
+							}
+						}
+					);
+					return $to;
+				};
+				$t::same( array(), $refund( '10.10', false ), 'unticked: emails sent' );
+				$t::same( array( 'totals-test@example.com' ), $refund( '5.05', true ), 'ticked: emails sent' );
+			} finally {
+				remove_filter( 'pre_transient_sunshine_paypal_token_test', $token );
+				remove_filter( 'pre_transient_sunshine_paypal_token_live', $token );
+			}
+			// 10.10 + 5.05 = 15.15.
+			$t::money( 15.15, sunshine_get_order( $order->get_id() )->get_refund_total(), 'refunds recorded on the order' );
+		}
+	);
+}

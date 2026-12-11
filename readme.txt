@@ -257,7 +257,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
 * Enhancement: Draft, pending, private and scheduled galleries can be picked as the parent gallery, in the gallery editor and in Quick Edit
 * Enhancement: Photos use their own alt text when one is saved, in galleries, the cart, checkout and emails, instead of the photo's name. With Thumbnail Content set to Nothing, no alt text shows, as before
-* Fix: Customer order counts include paid orders and refunded orders where some money was kept, not pending, cancelled or fully refunded ones
+* Fix: Customer order counts and order totals include paid orders and refunded orders where some money was kept, not pending, cancelled or fully refunded ones. Updating corrects both for existing customers
 * Fix: Photos from a gallery that expires (or closes with the gallery above it) after they're added to the cart are taken out of the cart
 * Fix: An order fully refunded in more than one part no longer counts as a sale on the dashboard, in reports or in customer counts
 * Change: Emails visitors give at a gallery are saved in lowercase, so someone who types theirs with different capital letters counts once
@@ -270,7 +270,12 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: Image Protection keeps photos blurred after Cmd + Space (Spotlight) or a launcher shortcut until the visitor is back on the page, so a screenshot app opened from there can't capture them
 * Fix: A PayPal payment that PayPal is still holding (an eCheck, a payment under review, or a currency your PayPal account doesn't hold yet) keeps the order on Pending Payment with no receipt yet. Sunshine checks with PayPal every hour and completes the order once the money arrives, or marks it Failed if PayPal declines it
 * Fix: A PayPal payment that PayPal declines is no longer marked paid, and an order PayPal took the money for still completes when PayPal's answer to checkout gets lost
+* Fix: When store credit, a gift card or a discount code runs out while a customer is paying, or their cart changes in another tab, checkout stops before charging them and shows the new total, instead of taking the old amount and leaving the order on Pending Payment with no receipt
 * Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
+* Fix: "Notify customer via email" on a PayPal refund now emails the customer
+* Fix: PayPal's card form fills in the state, and no longer shows "false" as the apartment when the customer left it empty
+* Fix: Refunding the rest of a Square order after a part refund no longer asks Square to give back more of the platform fee than was taken
+* Fix: Galleries with Gallery Sharing on show a Share button at the top, next to Visit store, so visitors can share the whole gallery. Header buttons also use the theme's font now
 * Fix: A photo's files no longer stay on the server when your host stops a slow delete partway, and the gallery screen says how many photos couldn't be deleted so you can try again
 * Fix: Order images shot uses the time on the camera's clock for every photo, so photos no longer land hours out of place. Photos already in a gallery keep their dates until you click Refresh photo details on it
 * Fix: A gallery that never had a price level picked shows the level it really uses, on the edit screen and in Quick Edit. Saving one no longer switches it to the first level in the list

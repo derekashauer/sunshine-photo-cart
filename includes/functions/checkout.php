@@ -523,6 +523,7 @@ function sunshine_checkout_scripts() {
 					action: 'sunshine_checkout_init_order',
 					payment_method: sunshine_selected_payment_method,
 					customer_notes: sunshine_customer_notes,
+					total_shown: jQuery( '#sunshine--checkout--total-shown' ).val(),
 					security: "<?php echo esc_js( wp_create_nonce( 'sunshine-checkout-init-order' ) ); ?>",
 					test_delay: new URLSearchParams( window.location.search ).get( 'test_delay' ) // Testing delay
 				},
@@ -823,6 +824,13 @@ function sunshine_checkout_scripts() {
 
 		<?php
 	}
+}
+
+// The total this page shows, for the page to send along when the customer pays.
+// SPC_Cart::init_order() won't charge them a different one.
+add_action( 'sunshine_template_after_checkout/summary', 'sunshine_checkout_total_shown' );
+function sunshine_checkout_total_shown() {
+	echo '<input type="hidden" id="sunshine--checkout--total-shown" value="' . esc_attr( number_format( (float) SPC()->cart->get_total(), 2, '.', '' ) ) . '" />';
 }
 
 add_action( 'wp_ajax_sunshine_checkout_update', 'sunshine_checkout_update_summary' );

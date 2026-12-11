@@ -64,6 +64,25 @@ class SPC_Addon_Updater {
 	}
 
 	/**
+	 * Decodes a serialized field from the update server without letting it create PHP objects.
+	 *
+	 * EDD sends `sections`, `banners` and `icons` as serialized flat arrays, so only plain
+	 * values are kept.
+	 *
+	 * @param mixed $value Value from the decoded JSON reply.
+	 * @return mixed
+	 */
+	private function safe_unserialize( $value ) {
+		if ( ! is_string( $value ) || ! is_serialized( $value ) ) {
+			return $value;
+		}
+
+		$value = @unserialize( trim( $value ), array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
+
+		return is_array( $value ) ? array_filter( $value, 'is_scalar' ) : array();
+	}
+
+	/**
 	 * Set up WordPress filters to hook into WP's update process.
 	 *
 	 * @uses add_filter()
@@ -568,17 +587,17 @@ class SPC_Addon_Updater {
 		$request = json_decode( wp_remote_retrieve_body( $request ) );
 
 		if ( $request && isset( $request->sections ) ) {
-			$request->sections = maybe_unserialize( $request->sections );
+			$request->sections = $this->safe_unserialize( $request->sections );
 		} else {
 			$request = false;
 		}
 
 		if ( $request && isset( $request->banners ) ) {
-			$request->banners = maybe_unserialize( $request->banners );
+			$request->banners = $this->safe_unserialize( $request->banners );
 		}
 
 		if ( $request && isset( $request->icons ) ) {
-			$request->icons = maybe_unserialize( $request->icons );
+			$request->icons = $this->safe_unserialize( $request->icons );
 		}
 
 		if ( ! empty( $request->sections ) ) {
