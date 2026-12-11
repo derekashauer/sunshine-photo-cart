@@ -267,6 +267,7 @@ class SPC_Frontend {
 					if ( is_embed() && ! sunshine_can_show_outside_sunshine( $post ) ) {
 						$this->die();
 					}
+					sunshine_add_known_email_to_gallery( $this->current_gallery );
 					do_action( 'sunshine_view_image', $this->current_image );
 				}
 			}
@@ -281,6 +282,7 @@ class SPC_Frontend {
 			}
 			*/
 			if ( $this->current_gallery->can_access() ) {
+				sunshine_add_known_email_to_gallery( $this->current_gallery );
 				do_action( 'sunshine_view_gallery', $this->current_gallery );
 				$last_viewed_gallery = SPC()->session->get( 'last_gallery' );
 				if ( $last_viewed_gallery != $this->current_gallery->get_id() ) {
@@ -1366,25 +1368,16 @@ class SPC_Frontend {
 		}
 
 		if ( $terms_email && ! empty( $gallery ) && 'email' !== $gallery->get_access_type() ) {
-			// The email was only asked for the terms record, so it isn't added to the gallery's
-			// email list or passed to email marketing add-ons. It is remembered so other galleries
-			// don't ask for it again.
+			// The email was only asked for the terms record, so it isn't added to this gallery's
+			// email list or passed to email marketing add-ons. It is remembered, so a gallery that
+			// asks for an email lets them in and adds it there, as if they had typed it.
 			SPC()->session->set( 'email', $terms_email );
 		} elseif ( isset( $_POST['sunshine_gallery_email'] ) ) {
 
 			$email = sunshine_normalize_email( wp_unslash( $_POST['sunshine_gallery_email'] ) );
 			if ( $email ) {
-				$gallery_emails = SPC()->session->get( 'gallery_emails' );
-				if ( empty( $gallery_emails ) ) {
-					$gallery_emails = array();
-				}
-				$gallery_emails[] = $gallery_id;
-				SPC()->session->set( 'gallery_emails', $gallery_emails );
 				SPC()->session->set( 'email', $email );
-				// Only a new email (in any capital letters) is added and passed on to add-ons.
-				if ( $gallery->add_email( $email ) ) {
-					SPC()->log( 'Email address provided for ' . $gallery->get_name() . ': ' . $email );
-					do_action( 'sunshine_gallery_email', $email, $gallery_id );
+				if ( sunshine_add_gallery_email( $gallery, $email ) ) {
 					$redirect = true;
 				}
 			} else {
