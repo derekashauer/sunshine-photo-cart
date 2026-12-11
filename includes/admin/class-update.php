@@ -240,65 +240,63 @@ class SPC_Update {
 	}
 
 	/**
-	 * Customers' saved order counts used to include every order, paid or not. Count only orders
-	 * that count as sales now (paid, or refunded with some money kept), with one query rather
-	 * than loading each customer's orders. Also saves visitor emails lowercase, so one person
-	 * typed with different capital letters is one person.
+	 * Customers' saved order counts used to include every order, paid or not, and some saved
+	 * totals were left at 0. Work both out again from the orders that count as sales now (paid,
+	 * or refunded with some money kept), with one query rather than loading each customer's
+	 * orders. Also saves visitor emails lowercase, so one person typed with different capital
+	 * letters is one person.
 	 */
 	public function update_3_8_4() {
 		global $wpdb;
 
-		$paid   = sunshine_order_statuses_paid();
-		$counts = $wpdb->get_results(
+		$statuses = array_merge( sunshine_order_statuses_paid(), array( 'refunded' ) );
+		$orders   = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT cm.meta_value AS customer_id, COUNT( DISTINCT p.ID ) AS paid_orders
+				"SELECT p.ID, MAX( cm.meta_value ) AS customer_id, MAX( t.slug ) AS status, MAX( tm.meta_value ) AS total, MAX( rm.meta_value ) AS refunds
 				FROM {$wpdb->posts} p
 				INNER JOIN {$wpdb->postmeta} cm ON cm.post_id = p.ID AND cm.meta_key = 'customer_id'
 				INNER JOIN {$wpdb->term_relationships} tr ON tr.object_id = p.ID
 				INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'sunshine-order-status'
 				INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
-				WHERE p.post_type = 'sunshine-order' AND p.post_status = 'publish' AND t.slug IN ( " . implode( ',', array_fill( 0, count( $paid ), '%s' ) ) . ' )
-				GROUP BY cm.meta_value',
-				$paid
-			),
-			OBJECT_K
-		); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders built from the paid statuses.
+				LEFT JOIN {$wpdb->postmeta} tm ON tm.post_id = p.ID AND tm.meta_key = 'total'
+				LEFT JOIN {$wpdb->postmeta} rm ON rm.post_id = p.ID AND rm.meta_key = 'refunds'
+				WHERE p.post_type = 'sunshine-order' AND p.post_status = 'publish' AND t.slug IN ( " . implode( ',', array_fill( 0, count( $statuses ), '%s' ) ) . ' )
+				GROUP BY p.ID',
+				$statuses
+			)
+		); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders built from the statuses.
 
-		$order_counts = array();
-		foreach ( $counts as $customer_id => $row ) {
-			$order_counts[ (int) $customer_id ] = (int) $row->paid_orders;
-		}
-		// Refunded orders count while some money was kept. Refunds are a list on each order, so
-		// check those few orders one by one.
-		$refunded = $wpdb->get_results(
-			"SELECT p.ID, cm.meta_value AS customer_id
-			FROM {$wpdb->posts} p
-			INNER JOIN {$wpdb->postmeta} cm ON cm.post_id = p.ID AND cm.meta_key = 'customer_id'
-			INNER JOIN {$wpdb->term_relationships} tr ON tr.object_id = p.ID
-			INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'sunshine-order-status'
-			INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
-			WHERE p.post_type = 'sunshine-order' AND p.post_status = 'publish' AND t.slug = 'refunded'"
+		$stats = array(
+			'order_count'  => array(),
+			'order_totals' => array(),
 		);
-		foreach ( (array) $refunded as $row ) {
-			if ( sunshine_get_order( (int) $row->ID )->counts_in_sales() ) {
-				$customer_id                  = (int) $row->customer_id;
-				$order_counts[ $customer_id ] = ( isset( $order_counts[ $customer_id ] ) ? $order_counts[ $customer_id ] : 0 ) + 1;
-			}
-		}
-
-		// Write only the counts that change: most stores have few unpaid orders, so this stays
-		// quick even with thousands of customers.
-		$meta_key = SPC()->prefix . 'order_count';
-		$saved    = $wpdb->get_results( $wpdb->prepare( "SELECT user_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = %s", $meta_key ), OBJECT_K );
-		$user_ids = array_unique( array_merge( array_map( 'intval', array_keys( $saved ) ), array_keys( $order_counts ) ) );
-		foreach ( $user_ids as $user_id ) {
-			if ( $user_id <= 0 ) {
+		foreach ( (array) $orders as $row ) {
+			// Few orders have refunds, so only those are loaded to take them off.
+			$total = empty( $row->refunds ) ? floatval( $row->total ) : sunshine_get_order( (int) $row->ID )->get_total_minus_refunds();
+			if ( ! sunshine_order_counts_in_sales( $row->status, $total ) ) {
 				continue;
 			}
-			$order_count = isset( $order_counts[ $user_id ] ) ? $order_counts[ $user_id ] : 0;
-			$old_count   = isset( $saved[ $user_id ] ) ? (int) $saved[ $user_id ]->meta_value : 0;
-			if ( $order_count !== $old_count ) {
-				update_user_meta( $user_id, $meta_key, $order_count );
+			$customer_id                           = (int) $row->customer_id;
+			$stats['order_count'][ $customer_id ]  = ( isset( $stats['order_count'][ $customer_id ] ) ? $stats['order_count'][ $customer_id ] : 0 ) + 1;
+			$stats['order_totals'][ $customer_id ] = ( isset( $stats['order_totals'][ $customer_id ] ) ? $stats['order_totals'][ $customer_id ] : 0 ) + $total;
+		}
+
+		// Write only the values that change: most stores have few wrong ones, so this stays
+		// quick even with thousands of customers.
+		foreach ( $stats as $key => $values ) {
+			$meta_key = SPC()->prefix . $key;
+			$saved    = $wpdb->get_results( $wpdb->prepare( "SELECT user_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = %s", $meta_key ), OBJECT_K );
+			$user_ids = array_unique( array_merge( array_map( 'intval', array_keys( $saved ) ), array_keys( $values ) ) );
+			foreach ( $user_ids as $user_id ) {
+				if ( $user_id <= 0 ) {
+					continue;
+				}
+				$value = isset( $values[ $user_id ] ) ? $values[ $user_id ] : 0;
+				$old   = isset( $saved[ $user_id ] ) ? floatval( $saved[ $user_id ]->meta_value ) : 0;
+				// Less than half a cent apart is the same total.
+				if ( abs( $value - $old ) >= 0.005 ) {
+					update_user_meta( $user_id, $meta_key, $value );
+				}
 			}
 		}
 
