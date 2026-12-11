@@ -124,7 +124,7 @@ class SPC_Totals_Test {
 		wp_set_current_user( 0 );
 		SPC()->customer = new SPC_Customer( 0 );
 
-		foreach ( array( 'cart', 'discounts', 'checkout_data', 'checkout_sections_completed', 'gift_cards', 'gift_cards_applied', 'gift_card_amounts', 'use_credits', 'checkout_order_id', 'paypal_order_id' ) as $key ) {
+		foreach ( array( 'cart', 'discounts', 'checkout_data', 'checkout_sections_completed', 'gift_cards', 'gift_cards_applied', 'gift_card_amounts', 'use_credits', 'checkout_order_id', 'paypal_order_id', 'paypal_order_amount' ) as $key ) {
 			SPC()->session->set( $key, '' );
 		}
 		SPC()->cart = new SPC_Cart();
@@ -379,6 +379,10 @@ class SPC_Totals_Test {
 
 		$response = json_decode( $output, true );
 		if ( empty( $response['success'] ) || empty( $response['data']['order_id'] ) ) {
+			// Stopped after the order was saved.
+			if ( SPC()->session->get( 'checkout_order_id' ) ) {
+				self::$created_orders[] = (int) SPC()->session->get( 'checkout_order_id' );
+			}
 			throw new Exception( 'Order was not placed: ' . wp_json_encode( SPC()->cart->get_errors() ) . ' ' . substr( $output, 0, 300 ) );
 		}
 		self::$created_orders[] = $response['data']['order_id'];

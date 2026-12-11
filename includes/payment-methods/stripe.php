@@ -2103,6 +2103,19 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 
 		$payment_intent_id = $this->get_payment_intent_id();
 
+		// Every tab of a visit shares one Stripe payment. A cart that was changed and changed back in
+		// another tab can leave that payment at the other amount, so stop before the card is charged.
+		// The page reloads, which sets the payment to the right amount.
+		if ( ! empty( $payment_intent_id ) && $order->get_total() > 0 && 'hosted' !== $this->get_option( 'checkout_mode' ) ) {
+			$this->setup();
+			$intent = $this->make_stripe_request( "payment_intents/$payment_intent_id" );
+			if ( ! is_wp_error( $intent ) && isset( $intent['amount'] ) && empty( $intent['amount_received'] ) && intval( $intent['amount'] ) !== intval( $this->convert_amount_to_stripe( $order->get_total() ) ) ) {
+				SPC()->log( 'Blocked order init: Stripe payment ' . $payment_intent_id . ' is for ' . $intent['amount'] . ' but order ' . $order->get_id() . ' is ' . $order->get_total() );
+				SPC()->cart->add_error( __( 'Your cart was changed in another tab, so you were not charged. Please review your order and try again.', 'sunshine-photo-cart' ) );
+				wp_send_json_error();
+			}
+		}
+
 		if ( ! empty( $payment_intent_id ) ) {
 			SPC()->log( 'init_order: Updating order meta with Stripe payment intent ID: ' . $payment_intent_id );
 			$order->update_meta_value( 'stripe_payment_intent_id', $payment_intent_id );
@@ -3971,10 +3984,7 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 		/* translators: %s is the refund amount formatted as price */
 		SPC()->notices->add_admin( 'stripe_refund_success_' . $payment_intent_id, sprintf( __( 'Refund has been processed for %s', 'sunshine-photo-cart' ), sunshine_price( $refund_amount, false, $order->get_currency() ) ) );
 
-		if ( ! empty( $_POST['stripe_refund_notify'] ) ) {
-			$order->notify( false );
-			SPC()->notices->add_admin( 'stripe_refund_notify_' . $payment_intent_id, __( 'Customer sent email about refund', 'sunshine-photo-cart' ) );
-		}
+		$this->maybe_notify_refund( $order );
 
 	}
 

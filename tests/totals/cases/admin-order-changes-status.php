@@ -386,7 +386,8 @@ $admin_order_changes_test(
 );
 
 // Two in the cart, but another customer buys all but one before this customer pays. The
-// checkout stops before payment and the stock is not taken.
+// checkout stops before payment and the stock is not taken. Sell Anything stops it when the
+// order is saved; older versions did when it was finished.
 $admin_order_changes_test(
 	'Sell Anything: checkout stops when the stock ran out while the item was in the cart',
 	function () use ( $t, $admin_order_changes_general ) {
@@ -395,11 +396,17 @@ $admin_order_changes_test(
 		update_post_meta( $general, 'stock', '1' );
 		$t::checkout_address();
 		$t::calculate();
-		$order = $t::place_order();
-		$done  = SPC()->cart->process_order();
+		try {
+			$t::place_order();
+			$done = SPC()->cart->process_order();
+		} catch ( Exception $e ) {
+			$done = false;
+		}
+		$order = sunshine_get_order( SPC()->session->get( 'checkout_order_id' ) );
 		$t::same( true, empty( $done ), 'order is not finished' );
-		$t::same( true, SPC()->cart->has_errors(), 'the customer is told why' );
+		$t::same( true, false !== strpos( implode( ' ', (array) SPC()->cart->get_errors() ), 'only 1 of' ), 'the customer is told why' );
 		$t::same( 1, (int) get_post_meta( $general, 'stock', true ), 'stock stays at 1' );
-		$t::same( true, empty( sunshine_get_order( $order->get_id() )->get_meta_value( 'order_created_done' ) ), 'nothing was taken for the order' );
+		$t::same( 'pending', $order->get_status(), 'order is still waiting for payment' );
+		$t::same( true, empty( $order->get_meta_value( 'order_created_done' ) ), 'nothing was taken for the order' );
 	}
 );
