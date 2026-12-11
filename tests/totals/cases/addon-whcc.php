@@ -336,16 +336,17 @@ $whcc_test(
 // product in galleries at that level.
 $whcc_test(
 	'a product with no markup at a gallery\'s price level is not sold there',
-	function () use ( $t, $whcc_product, $whcc_item, $whcc_return, $whcc_other_level, $whcc_refusal, $whcc_sent ) {
+	function () use ( $t, $whcc_product, $whcc_item, $whcc_return, $whcc_other_level, $whcc_gallery, $whcc_refusal, $whcc_sent ) {
 		$other   = $whcc_other_level();
+		$gallery = $whcc_gallery( $other );
 		$product = $whcc_product( array( sunshine_get_default_price_level_id() => '50' ), false );
 		$id      = $whcc_item( $product, 10.00, 1 );
 		$item    = $whcc_return(
 			$id,
 			array(
 				'product_id'  => $product,
-				'image_id'    => 0,
-				'gallery_id'  => '',
+				'image_id'    => $gallery['photo'],
+				'gallery_id'  => $gallery['id'],
 				'price_level' => $other,
 			)
 		);
