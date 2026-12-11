@@ -517,7 +517,8 @@ class SPC_Gallery extends Sunshine_Data {
 
 	public function delete_image( $image_id ) {
 		$image_ids = $this->get_image_ids();
-		if ( ! in_array( $image_id, $image_ids ) ) {
+		// A delete the host stopped partway can leave the photo's record behind, already off the list.
+		if ( ! in_array( $image_id, $image_ids ) && (int) wp_get_post_parent_id( $image_id ) !== (int) $this->get_id() ) {
 			return false;
 		}
 		// Deleting the photo takes it off its own gallery's list (sunshine_remove_deleted_image_from_gallery()).
@@ -905,6 +906,10 @@ class SPC_Gallery extends Sunshine_Data {
 			return false;
 		}
 		if ( $this->get_access_type() == 'email' ) {
+			// Someone who gave their email at another gallery, or is logged in, isn't asked again.
+			if ( sunshine_get_known_visitor_email() ) {
+				return false;
+			}
 			$gallery_emails = SPC()->session->get( 'gallery_emails' );
 			if ( ! is_array( $gallery_emails ) ) {
 				return true;

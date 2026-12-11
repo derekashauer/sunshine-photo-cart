@@ -117,7 +117,7 @@ $underpaid_run = function ( $callback, $reply = null, $label = '' ) {
 	add_filter( 'wp_redirect', $stop_redirect, -PHP_INT_MAX );
 	add_filter( 'wp_die_handler', $stop_die, PHP_INT_MAX );
 	add_filter( 'wp_die_ajax_handler', $stop_die, PHP_INT_MAX );
-	add_filter( 'pre_wp_mail', '__return_false', PHP_INT_MAX );
+	add_filter( 'pre_wp_mail', '__return_true', PHP_INT_MAX ); // Stopped, but counts as sent.
 	add_filter( 'sunshine_checkout_allow_order_notify', '__return_false', PHP_INT_MAX );
 	$GLOBALS['spc_underpaid_running'] = $label ? $label : 'a payment step';
 	ob_start();
@@ -132,7 +132,7 @@ $underpaid_run = function ( $callback, $reply = null, $label = '' ) {
 		remove_filter( 'wp_redirect', $stop_redirect, -PHP_INT_MAX );
 		remove_filter( 'wp_die_handler', $stop_die, PHP_INT_MAX );
 		remove_filter( 'wp_die_ajax_handler', $stop_die, PHP_INT_MAX );
-		remove_filter( 'pre_wp_mail', '__return_false', PHP_INT_MAX );
+		remove_filter( 'pre_wp_mail', '__return_true', PHP_INT_MAX );
 		remove_filter( 'sunshine_checkout_allow_order_notify', '__return_false', PHP_INT_MAX );
 	}
 	return array(

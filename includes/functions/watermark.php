@@ -1,4 +1,12 @@
 <?php
+/**
+ * Put the watermark on a photo's large size, and on its thumbnail when that setting is on.
+ *
+ * @param int    $attachment_id     Photo.
+ * @param array  $metadata          Its attachment metadata, read when empty.
+ * @param string $passed_image_size A single size to watermark instead.
+ * @return bool Whether the watermark was added.
+ */
 function sunshine_watermark_image( $attachment_id, $metadata = array(), $passed_image_size = '' ) {
 	$attachment = get_post( $attachment_id );
 
@@ -39,12 +47,12 @@ function sunshine_watermark_image( $attachment_id, $metadata = array(), $passed_
 				// Without its own file the size would fall back to the original, and the
 				// original must never be watermarked.
 				SPC()->log( 'No ' . $image_size . ' file recorded for image ' . $attachment_id . ', not watermarking the original' );
-				return;
+				return false;
 			}
 
 			if ( ! file_exists( $image ) ) {
 				SPC()->log( 'File does not exist during watermarking: ' . $image . ' (looking for size: ' . $image_size . ')' );
-				return;
+				return false;
 			}
 
 			// Gather watermark options.
@@ -75,7 +83,7 @@ function sunshine_watermark_image( $attachment_id, $metadata = array(), $passed_
 
 			if ( ! $result ) {
 				SPC()->log( 'Watermark failed for: ' . $image );
-				return;
+				return false;
 			}
 
 			SPC()->log( 'Watermarked image: ' . $image );
@@ -84,7 +92,7 @@ function sunshine_watermark_image( $attachment_id, $metadata = array(), $passed_
 			if ( SPC()->get_option( 'watermark_thumbnail' ) && empty( $passed_image_size ) ) {
 				$image_editor = wp_get_image_editor( $image );
 				if ( is_wp_error( $image_editor ) ) {
-					return;
+					return false;
 				}
 				$image_editor->resize( sunshine_get_thumbnail_dimension( 'w' ), sunshine_get_thumbnail_dimension( 'h' ), SPC()->get_option( 'thumbnail_crop' ) );
 				$thumb_path = '';
@@ -95,10 +103,14 @@ function sunshine_watermark_image( $attachment_id, $metadata = array(), $passed_
 				SPC()->log( 'Watermarking thumbnail: ' . $thumb_path );
 			}
 
+			return true;
+
 		} else {
 			SPC()->log( 'Watermark image not found on the server, image ' . $attachment_id . ' was not watermarked: ' . $watermark_image );
 		}
 	}
+
+	return false;
 }
 
 /**
@@ -394,5 +406,12 @@ function sunshine_watermark_media_upload( $attachment_id, $file_path, $watermark
 		SPC()->log( 'Not watermarking ' . $attachment_id );
 		return;
 	}
-	sunshine_watermark_image( $attachment_id );
+	if ( ! sunshine_watermark_image( $attachment_id ) && wp_attachment_is_image( $attachment_id ) ) {
+		/**
+		 * A photo should have been watermarked, but it couldn't be.
+		 *
+		 * @param int $attachment_id Photo.
+		 */
+		do_action( 'sunshine_watermark_failed', $attachment_id );
+	}
 }

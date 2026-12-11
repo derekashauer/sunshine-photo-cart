@@ -148,7 +148,7 @@ class SPC_Tool_Refresh_Photo_Details extends SPC_Tool {
 				return array(
 					'ok'       => false,
 					'image_id' => (int) $image_id,
-					'file'     => $image->get_name(),
+					'file'     => $image->get_name( 'filename' ),
 					'keywords' => '',
 					'error'    => __( 'Could not download the original file from cloud storage', 'sunshine-photo-cart' ),
 				);
@@ -160,7 +160,7 @@ class SPC_Tool_Refresh_Photo_Details extends SPC_Tool {
 			return array(
 				'ok'       => false,
 				'image_id' => (int) $image_id,
-				'file'     => $image->get_name(),
+				'file'     => $image->get_name( 'filename' ),
 				'keywords' => '',
 				'error'    => __( 'Could not find the original file', 'sunshine-photo-cart' ),
 			);
@@ -176,7 +176,7 @@ class SPC_Tool_Refresh_Photo_Details extends SPC_Tool {
 			return array(
 				'ok'       => false,
 				'image_id' => (int) $image_id,
-				'file'     => $image->get_name(),
+				'file'     => $image->get_name( 'filename' ),
 				'keywords' => '',
 				'error'    => __( 'Could not read details from the original file', 'sunshine-photo-cart' ),
 			);

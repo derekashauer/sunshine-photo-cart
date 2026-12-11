@@ -372,10 +372,46 @@ function sunshine_get_gallery_parent_map( $status = 'publish', $flush = false ) 
 	return $maps[ $key ];
 }
 
-add_action( 'delete_attachment', 'sunshine_remove_deleted_image_from_gallery', 10, 2 );
+add_action( 'delete_attachment', 'sunshine_delete_image_files_first', 998, 2 );
+/**
+ * Delete a photo's files before WordPress deletes its record.
+ *
+ * WordPress does it the other way around. When the host stopped a slow delete partway, the
+ * record was gone and the files stayed on the server with nothing left to find them by.
+ * This is WordPress's own function, so a plugin that keeps files used by a translated copy of
+ * the photo (WPML, Polylang) is still asked. Those also see this photo's own record, so they keep
+ * its files here and WordPress deletes them after the record, as before.
+ *
+ * Runs after other plugins are done with the photo, right before it leaves the gallery's list.
+ *
+ * @param int     $attachment_id Attachment being deleted.
+ * @param WP_Post $post          The attachment.
+ */
+function sunshine_delete_image_files_first( $attachment_id, $post = null ) {
+	$parent_id = $post ? (int) $post->post_parent : (int) wp_get_post_parent_id( $attachment_id );
+	// A photo whose gallery was just deleted has no gallery left, but still has its file name.
+	$in_gallery = $parent_id && 'sunshine-gallery' === get_post_type( $parent_id );
+	if ( ! $in_gallery && ! get_post_meta( $attachment_id, 'sunshine_file_name', true ) ) {
+		return;
+	}
+	$file = get_attached_file( $attachment_id );
+	if ( $file ) {
+		wp_delete_attachment_files( $attachment_id, wp_get_attachment_metadata( $attachment_id ), get_post_meta( $attachment_id, '_wp_attachment_backup_sizes', true ), $file );
+		// The name is free now. If the delete stops here and a new photo gets the same name, deleting
+		// this one again must not delete the new photo's files.
+		if ( ! file_exists( $file ) ) {
+			delete_post_meta( $attachment_id, '_wp_attached_file' );
+		}
+	}
+}
+
+add_action( 'delete_attachment', 'sunshine_remove_deleted_image_from_gallery', 999, 2 );
 /**
  * A gallery photo deleted anywhere (the Media Library, WP-CLI, another plugin) comes off its
  * gallery's photo list, so the gallery's count stays right.
+ *
+ * Runs last, so a delete that is stopped before its files are gone leaves the photo in the
+ * gallery, where it can be deleted again.
  *
  * @param int     $attachment_id Attachment being deleted.
  * @param WP_Post $post          The attachment.
@@ -863,6 +899,64 @@ function sunshine_get_known_visitor_email() {
 }
 
 /**
+ * Add someone to a gallery's email list, as when they type their email at its prompt. The gallery
+ * stays open for them in this browser, and add-ons hear about each new address.
+ *
+ * @param SPC_Gallery $gallery The gallery.
+ * @param string      $email   Their email address.
+ * @return bool True when the address was new to the gallery.
+ */
+function sunshine_add_gallery_email( $gallery, $email ) {
+	$gallery_emails = SPC()->session->get( 'gallery_emails' );
+	if ( ! is_array( $gallery_emails ) ) {
+		$gallery_emails = array();
+	}
+	if ( ! in_array( $gallery->get_id(), $gallery_emails ) ) {
+		$gallery_emails[] = $gallery->get_id();
+		SPC()->session->set( 'gallery_emails', $gallery_emails );
+	}
+	// Only a new email (in any capital letters) is added and passed on to add-ons.
+	if ( ! $gallery->add_email( $email ) ) {
+		return false;
+	}
+	SPC()->log( 'Email address provided for ' . $gallery->get_name() . ': ' . $email );
+	do_action( 'sunshine_gallery_email', $email, $gallery->get_id() );
+	return true;
+}
+
+/**
+ * A visitor whose email Sunshine knows (they gave it at another gallery, or are logged in) isn't
+ * asked for it again. When they open a gallery that asks for an email, or a gallery or photo
+ * inside one, they're added to its email list as if they had typed it there.
+ *
+ * @param SPC_Gallery $gallery The gallery being opened.
+ */
+function sunshine_add_known_email_to_gallery( $gallery ) {
+	// Administrators are never asked, so they aren't added to anyone's list.
+	if ( current_user_can( 'sunshine_manage_options' ) ) {
+		return;
+	}
+	$email = sunshine_get_known_visitor_email();
+	if ( ! $email ) {
+		return;
+	}
+	// Checked on every visit, not once per gallery: the session outlives logging in and out, so the
+	// known email can change. The gallery's list skips addresses it already has.
+	$asks = array();
+	foreach ( array_merge( array( $gallery->get_id() ), get_post_ancestors( $gallery->get_id() ) ) as $gallery_id ) {
+		if ( 'email' === get_post_meta( $gallery_id, 'access_type', true ) ) {
+			$asks[] = sunshine_get_gallery( $gallery_id );
+		}
+	}
+	if ( ! $asks || ! $gallery->can_access() ) {
+		return;
+	}
+	foreach ( $asks as $asking_gallery ) {
+		sunshine_add_gallery_email( $asking_gallery, $email );
+	}
+}
+
+/**
  * Has the current visitor agreed to the current version of the gallery terms.
  *
  * @return bool
@@ -1150,7 +1244,7 @@ function sunshine_yoast_hide_locked_images( $presenters ) {
 add_action( 'save_post', 'sunshine_make_cover_size_image', 10, 2 );
 function sunshine_make_cover_size_image( $post_id, $post = '' ) {
 
-	if ( 'sunshine-gallery' != get_post_type( $post_id ) || SPC()->get_option( 'theme_gallery' ) != 'cover' ) {
+	if ( 'sunshine-gallery' != get_post_type( $post_id ) || ( SPC()->get_option( 'theme_gallery' ) != 'cover' && SPC()->get_option( 'theme' ) != 'cover' ) ) {
 		return;
 	}
 
@@ -1175,14 +1269,17 @@ function sunshine_make_cover_size_image( $post_id, $post = '' ) {
 		}
 	}
 
-	// Make the new cover image and save to metadata.
-	$image_data = image_make_intermediate_size( $full_image_path, 1800, 1800, false );
+	// Make the new cover image and save to metadata. A photo that is already small enough needs no copy.
+	$is_small   = ! empty( $metadata['width'] ) && max( $metadata['width'], $metadata['height'] ) <= 1800;
+	$image_data = $is_small ? false : image_make_intermediate_size( $full_image_path, 1800, 1800, false );
 	if ( $image_data ) {
 		$metadata['sizes']['sunshine-cover'] = $image_data;
 		$metadata                            = sunshine_secure_intermediate_file_names( $metadata, $full_image_path, array( 'sunshine-cover' ) );
-	} else {
-		// No cover copy made (image smaller than 1800px or resize failed); drop any false entry older versions saved.
+	} elseif ( isset( $metadata['sizes']['sunshine-cover'] ) ) {
+		// No cover copy made; drop any false entry older versions saved.
 		unset( $metadata['sizes']['sunshine-cover'] );
+	} else {
+		return;
 	}
 	wp_update_attachment_metadata( $featured_image_id, $metadata );
 
@@ -1202,42 +1299,6 @@ function sunshine_gallery_save_post( $post_id, $post = '' ) {
 	if ( $gallery->get_status() == 'password' && empty( $gallery->get_password() ) ) {
 		$gallery->update_meta_value( 'password', strtoupper( sunshine_random_string( 10 ) ) );
 	}
-
-	if ( SPC()->get_option( 'theme' ) != 'cover' ) {
-		return;
-	}
-
-	// Create cover image if using Cover theme.
-	$featured_image_id = $gallery->get_featured_image_id();
-	if ( empty( $featured_image_id ) ) {
-		return;
-	}
-
-	$full_image_path = get_attached_file( $featured_image_id );
-	$metadata        = wp_get_attachment_metadata( $featured_image_id );
-
-	// Check if image already exists, don't remake if it does.
-	if ( ! empty( $metadata['sizes']['sunshine-cover']['file'] ) ) {
-		$existing_image_path = str_replace(
-			wp_basename( $full_image_path ),
-			wp_basename( $metadata['sizes']['sunshine-cover']['file'] ),
-			$full_image_path
-		);
-		if ( file_exists( $existing_image_path ) ) {
-			return;
-		}
-	}
-
-	// Make the new cover image and save to metadata.
-	$image_data = image_make_intermediate_size( $full_image_path, 1800, 1800, false );
-	if ( $image_data ) {
-		$metadata['sizes']['sunshine-cover'] = $image_data;
-		$metadata                            = sunshine_secure_intermediate_file_names( $metadata, $full_image_path, array( 'sunshine-cover' ) );
-	} else {
-		// No cover copy made (image smaller than 1800px or resize failed); drop any false entry older versions saved.
-		unset( $metadata['sizes']['sunshine-cover'] );
-	}
-	wp_update_attachment_metadata( $featured_image_id, $metadata );
 
 }
 

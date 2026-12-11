@@ -303,7 +303,7 @@ class SPC_Dashboard_Widget {
 					<li class="completed"><p>Customization</p></li>
 				<?php } ?>
 
-				<?php if ( ! SPC()->is_pro() ) { ?>
+				<?php if ( ! SPC()->is_pro() && ! SPC()->promos_hidden() ) { ?>
 					<li>
 						<div>
 							<p>Upgrade for more features to help increase revenue</p>

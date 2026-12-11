@@ -74,12 +74,12 @@ function sunshine_get_tax_included_text( $amount_formatted, $name = '' ) {
 }
 
 /**
- * Suggested name for a new tax rate, based on the country it applies to.
+ * Suggested name for a new tax rate, based on the country and state it applies to.
  *
- * Only used to fill in the Name field when a store owner picks a country on a tax rate.
+ * Only used to fill in the Name field when a store owner picks a country or state on a tax rate.
  * They can change it, and an empty name still shows "Tax".
  *
- * @return array Country code => suggested tax name.
+ * @return array Country code, or country|state where a state has its own name => suggested tax name.
  */
 function sunshine_get_tax_name_suggestions() {
 	$gst = __( 'GST', 'sunshine-photo-cart' );
@@ -90,6 +90,10 @@ function sunshine_get_tax_name_suggestions() {
 	// United Kingdom and the European Union member states.
 	$vat_countries = array( 'GB', 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE' );
 	$suggestions  += array_fill_keys( $vat_countries, $vat );
+
+	// Canadian provinces that charge HST instead of GST, and Quebec, which adds its own tax to GST.
+	$suggestions         += array_fill_keys( array( 'CA|NB', 'CA|NL', 'CA|NS', 'CA|ON', 'CA|PE' ), __( 'HST', 'sunshine-photo-cart' ) );
+	$suggestions['CA|QC'] = __( 'GST/QST', 'sunshine-photo-cart' );
 
 	return apply_filters( 'sunshine_tax_name_suggestions', $suggestions );
 }

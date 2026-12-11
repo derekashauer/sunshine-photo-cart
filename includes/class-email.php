@@ -20,7 +20,7 @@ class SPC_Email {
 	protected $args           = array(); // Args/variables to pass into the template
 	protected $search_replace = array();
 	protected $reply_to;
-	protected $sent = false; // Did the last send() reach wp_mail() for every recipient.
+	protected $sent = false; // Did wp_mail() take the last send() for at least one recipient.
 	protected $default_message = ''; // Used while the Message setting is empty.
 
 	public function __construct() {
@@ -286,6 +286,7 @@ class SPC_Email {
 			SPC()->log( 'Email not sent: ' . $this->template );
 			SPC()->log( 'Recipients: ' . print_r( $this->recipients, 1 ) );
 			SPC()->log( 'Subject: ' . $this->subject );
+			$this->clear_message();
 			return false;
 		}
 
@@ -367,13 +368,10 @@ class SPC_Email {
 		$attachments = apply_filters( 'sunshine_email_attachments', array(), $this->id, $this->args );
 
 		// Send.
-		$this->sent = true;
 		foreach ( $this->recipients as $email ) {
 			$result = wp_mail( $email, $subject, $content, $headers, $attachments );
-			if ( ! $result ) {
-				$this->sent = false;
-			}
 			if ( $result ) {
+				$this->sent = true;
 				SPC()->log( 'Email sent to ' . $email . ': ' . $subject );
 			} else {
 				SPC()->log( 'FAILED: Email attempt to ' . $email . ': ' . $subject );
@@ -389,16 +387,27 @@ class SPC_Email {
 			}
 		}
 
-		$this->recipients = array();
-		$this->content    = '';
+		$this->clear_message();
 
 		return $content;
 
 	}
 
 	/**
-	 * Did the last send() hand the email to wp_mail() for every recipient. send() itself returns
-	 * the email's content, even when wp_mail() fails.
+	 * Forget who this message was for and what it said, so the next one sent in the same request
+	 * starts clean. reset() can't be used here: it also clears the default subject.
+	 */
+	private function clear_message() {
+		$this->recipients = array();
+		$this->content    = '';
+		$this->args       = array();
+		$this->reply_to   = '';
+	}
+
+	/**
+	 * Did wp_mail() take the last send() for at least one recipient. One bad address in a list
+	 * doesn't make it a failed email. send() itself returns the email's content, even when
+	 * wp_mail() fails.
 	 *
 	 * @return bool
 	 */

@@ -250,7 +250,7 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 			return array(
 				'ok'       => false,
 				'image_id' => (int) $image_id,
-				'file'     => $image->get_name(),
+				'file'     => $image->get_name( 'filename' ),
 				'error'    => __( 'Could not find original file to regenerate from', 'sunshine-photo-cart' ),
 			);
 		}
@@ -288,7 +288,7 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 					return array(
 						'ok'       => false,
 						'image_id' => (int) $image_id,
-						'file'     => $image->get_name(),
+						'file'     => $image->get_name( 'filename' ),
 						'error'    => __( 'Could not download file from cloud storage for regeneration', 'sunshine-photo-cart' ),
 					);
 				}
@@ -297,7 +297,7 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 				return array(
 					'ok'       => false,
 					'image_id' => (int) $image_id,
-					'file'     => $image->get_name(),
+					'file'     => $image->get_name( 'filename' ),
 					'error'    => __( 'Cloud Storage addon is required to regenerate this offloaded image', 'sunshine-photo-cart' ),
 				);
 			}
@@ -319,7 +319,7 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 			return array(
 				'ok'       => false,
 				'image_id' => (int) $image_id,
-				'file'     => $image->get_name(),
+				'file'     => $image->get_name( 'filename' ),
 				'error'    => __( 'Could not restore the original file from cloud storage', 'sunshine-photo-cart' ),
 			);
 		}
@@ -333,7 +333,7 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 			return array(
 				'ok'       => false,
 				'image_id' => (int) $image_id,
-				'file'     => $image->get_name(),
+				'file'     => $image->get_name( 'filename' ),
 				'error'    => __( 'Original file is missing locally and no cloud-storage key is set.', 'sunshine-photo-cart' ),
 			);
 		}
@@ -345,16 +345,8 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 			$filename  = $file_info['filename'];
 			$extension = isset( $file_info['extension'] ) ? $file_info['extension'] : '';
 
-			if ( ! empty( $extension ) ) {
-				$pattern      = $directory . '/' . $filename . '-*x*.' . $extension;
-				$extra_images = glob( $pattern );
-				foreach ( $extra_images as $extra_image ) {
-					wp_delete_file( $extra_image );
-				}
-			}
-
-			// Sizes with secure file names have their own random part, so the pattern above
-			// misses them. Remove the ones this photo's metadata points to.
+			// Remove the sizes this photo's metadata points to. The ones with secure file names
+			// have their own random part, so the pattern below misses them.
 			$old_metadata = wp_get_attachment_metadata( $image_id );
 			if ( ! empty( $old_metadata['sizes'] ) && is_array( $old_metadata['sizes'] ) ) {
 				foreach ( $old_metadata['sizes'] as $old_size ) {
@@ -367,25 +359,24 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 					}
 				}
 			}
+
+			// Then sizes left from older settings. They go second because is_original() is slow on a
+			// site with many photos, and most photos have none.
+			if ( ! empty( $extension ) ) {
+				$pattern      = $directory . '/' . $filename . '-*x*.' . $extension;
+				$extra_images = glob( $pattern );
+				foreach ( $extra_images as $extra_image ) {
+					// The pattern for smith.jpg also finds smith-alex.jpg, another photo. A size of this
+					// photo has only its width and height after the name, and is nobody's original.
+					if ( preg_match( '/^-\d+x\d+\.[^.]+$/', substr( wp_basename( $extra_image ), strlen( $filename ) ) ) && ! $this->is_original( $extra_image ) ) {
+						wp_delete_file( $extra_image );
+					}
+				}
+			}
 		}
 
 		if ( $downloaded_from_cloud ) {
 			update_attached_file( $image_id, $file_path );
-		}
-
-		$created_timestamp = '';
-		if ( file_exists( $file_path ) && is_readable( $file_path ) ) {
-			$exif_data = @exif_read_data( $file_path, 'EXIF', true );
-
-			if ( ! empty( $exif_data['EXIF']['DateTimeOriginal'] ) ) {
-				$photo_time = $exif_data['EXIF']['DateTimeOriginal'];
-				$timestamp  = strtotime( str_replace( ':', '-', substr( $photo_time, 0, 10 ) ) . substr( $photo_time, 10 ) );
-				if ( $timestamp ) {
-					$created_timestamp          = $timestamp;
-					$readable_created_timestamp = gmdate( 'Y-m-d H:i:s', $created_timestamp );
-					SPC()->log( 'Found EXIF DateTimeOriginal for ' . basename( $file_path ) . ': ' . $readable_created_timestamp );
-				}
-			}
 		}
 
 		// Use the Image Quality setting, the same as an upload does. Covers the sizes
@@ -421,11 +412,8 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		}
 
 		$image_meta   = isset( $new_metadata['image_meta'] ) ? $new_metadata['image_meta'] : array();
-		if ( empty( $created_timestamp ) && ! empty( $image_meta['created_timestamp'] ) ) {
-			$created_timestamp = $image_meta['created_timestamp'];
-		}
-		if ( ! empty( $created_timestamp ) ) {
-			update_post_meta( $image_id, 'created_timestamp', $created_timestamp );
+		if ( ! empty( $image_meta['created_timestamp'] ) ) {
+			update_post_meta( $image_id, 'created_timestamp', $image_meta['created_timestamp'] );
 		}
 
 		// Apply the watermark policy.
@@ -449,17 +437,33 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		// could not find on disk.
 		wp_update_attachment_metadata( $image_id, $new_metadata );
 
+		$watermark_failed = false;
+		$note_failed      = function () use ( &$watermark_failed ) {
+			$watermark_failed = true;
+		};
+		add_action( 'sunshine_watermark_failed', $note_failed );
+
 		do_action( 'sunshine_regenerate_image', $image_id );
 		do_action( 'sunshine_after_image_process', $image_id, $file_path, $watermark );
 
+		remove_action( 'sunshine_watermark_failed', $note_failed );
 		// Not sooner: WP Offload Media doesn't send a photo while it thinks sizes are missing.
 		remove_filter( 'intermediate_image_sizes', 'sunshine_upload_image_sizes', 99999 );
 		remove_filter( 'jpeg_quality', $set_quality, 999 );
 
+		if ( $watermark_failed ) {
+			return array(
+				'ok'       => false,
+				'image_id' => (int) $image_id,
+				'file'     => $image->get_name( 'filename' ),
+				'error'    => __( 'The sizes were remade, but the watermark could not be added', 'sunshine-photo-cart' ),
+			);
+		}
+
 		return array(
 			'ok'       => true,
 			'image_id' => (int) $image_id,
-			'file'     => $image->get_name(),
+			'file'     => $image->get_name( 'filename' ),
 			'error'    => null,
 		);
 	}
@@ -505,6 +509,18 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		unset( $size_data );
 
 		return $metadata;
+	}
+
+	/**
+	 * Whether a file is the original of some photo, not a size made from one.
+	 *
+	 * @param string $path File to check.
+	 * @return bool
+	 */
+	private function is_original( $path ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- read fresh: the file is about to be deleted.
+		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1", _wp_relative_upload_path( $path ) ) );
 	}
 
 	/**
@@ -688,12 +704,28 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 			</div>
 		</div>
 		<p align="center" id="abort"><a href="<?php echo esc_url( admin_url( 'admin.php?page=sunshine-tools' ) ); ?>"><?php esc_html_e( 'Abort', 'sunshine-photo-cart' ); ?></a></p>
+		<div id="sunshine-regenerate-failed" style="display: none;">
+			<h4 style="color: red;"><?php esc_html_e( 'Photos with a problem', 'sunshine-photo-cart' ); ?></h4>
+			<ul></ul>
+		</div>
 		<ul id="results"></ul>
 		<script type="text/javascript">
 		jQuery(document).ready(function($) {
 			var processed = 0;
 			var total = <?php echo esc_js( $count ); ?>;
 			var percent = 0;
+			var not_done = '<?php echo esc_js( __( 'The server did not finish this photo, so it may still have its old look. Regenerate again to redo it. If it keeps happening, ask your host to raise the memory and time limits.', 'sunshine-photo-cart' ) ); ?>';
+			// Failed photos have their own list above the others, so they can't get lost in a long run.
+			function sunshine_regenerate_result( image_id, file, error ) {
+				var $link = $( '<a>' ).attr( 'href', 'post.php?action=edit&post=' + image_id ).text( file );
+				var $li = $( '<li>' ).append( image_id ? $link : '' );
+				if ( error ) {
+					$li.append( document.createTextNode( ( image_id ? ': ' : '' ) + error ) );
+					$( '#sunshine-regenerate-failed' ).show().find( 'ul' ).append( $li );
+				} else {
+					$( '#results' ).prepend( $li );
+				}
+			}
 			function sunshine_regenerate_image( item_number ) {
 				var data = {
 					'action': 'sunshine_regenerate_image',
@@ -703,15 +735,14 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 					'apply_watermark': "<?php echo esc_js( $apply_watermark ); ?>"
 				};
 				$.postq( 'sunshineimageregenerate', ajaxurl, data, function(response) {
-					if ( response.error ) {
-						$( '#results' ).prepend( '<li><a href="post.php?action=edit&post=' + response.image_id + '" style="color: red;">' + response.file + '</a>: ' + response.error + '</li>' );
-					} else {
-						$( '#results' ).prepend( '<li><a href="post.php?action=edit&post=' + response.image_id + '">' + response.file + '</a></li>' );
-					}
-				}).fail( function( jqXHR ) {
-					if ( jqXHR.status == 500 || jqXHR.status == 0 ){
-						$( '#results' ).prepend( '<li><strong style="color: red;"><?php echo esc_js( __( 'Image did not fully upload because it is too large for your server to handle. Thumbnails and watermarks may not have been applied. Recommend increasing available memory.', 'sunshine-photo-cart' ) ); ?></strong></li>' );
-					}
+					sunshine_regenerate_result( response.image_id, response.file, response.status === 'success' ? '' : ( response.error || not_done ) );
+				}).fail( function() {
+					// The server never answered for this photo, so ask which one it was.
+					$.post( ajaxurl, $.extend( { 'name_only': 1 }, data ) ).done( function( response ) {
+						sunshine_regenerate_result( response.image_id, response.file, not_done );
+					}).fail( function() {
+						sunshine_regenerate_result( 0, '', '#' + ( item_number + 1 ) + ': ' + not_done );
+					});
 				}).always(function(){
 					processed++;
 					if ( processed >= total ) {
@@ -872,6 +903,16 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		}
 
 		$image_id = (int) reset( $image_ids );
+
+		// The screen asks for this when a photo's own request died, to say which photo it was.
+		if ( ! empty( $_POST['name_only'] ) ) {
+			wp_send_json(
+				array(
+					'file'     => sunshine_get_image( $image_id )->get_name( 'filename' ),
+					'image_id' => $image_id,
+				)
+			);
+		}
 
 		$result = $this->regenerate_one( $image_id, $apply_watermark );
 

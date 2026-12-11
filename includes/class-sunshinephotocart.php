@@ -682,6 +682,16 @@ final class Sunshine_Photo_Cart {
 		return ( ! empty( $this->plan ) && $this->plan->is_valid() ) ? true : false;
 	}
 
+	/**
+	 * Should upgrade and add-on promos be hidden. Every promo checks this. The Hide promos setting
+	 * only works with a plan.
+	 *
+	 * @return bool
+	 */
+	public function promos_hidden() {
+		return $this->get_option( 'promos_hide' ) && $this->has_plan();
+	}
+
 	/*
 	public function get_license_key() {
 		return get_option( 'sunshine_license_key' );

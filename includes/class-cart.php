@@ -120,9 +120,19 @@ class SPC_Cart {
 			}
 		}
 
+		// Before the discounts: one with a minimum checks it against these prices and their tax.
+		$resolved_delivery_method_id = $this->delivery_method ? $this->delivery_method->get_id() : false;
+		if ( $item_delivery_method_id !== $resolved_delivery_method_id ) {
+			$this->get_cart_items( true );
+		}
+
 		// Some shipping methods are only allowed when a discount is in the cart (free shipping
 		// "Via Discount"), so the discounts have to be known before the allowed methods are.
+		// Codes already in the cart are loaded first, so anything on the hook can see them.
 		$this->load_discounts();
+		if ( ! $this->is_empty() ) {
+			do_action( 'sunshine_set_discounts' ); // Adds automatic discounts.
+		}
 
 		// Set shipping method. Pickup instances are stored as the shipping method too,
 		// so re-hydrate from saved data regardless of needs_shipping().
@@ -181,11 +191,6 @@ class SPC_Cart {
 			if ( ! empty( $payment_methods ) && count( $payment_methods ) == 1 ) {
 				$this->set_payment_method( array_key_first( $payment_methods ) );
 			}
-		}
-
-		$resolved_delivery_method_id = $this->delivery_method ? $this->delivery_method->get_id() : false;
-		if ( $item_delivery_method_id !== $resolved_delivery_method_id ) {
-			$this->get_cart_items( true );
 		}
 
 		$this->calculate_totals();
@@ -744,10 +749,30 @@ class SPC_Cart {
 			return;
 		}
 
+		// Again, now the shipping is chosen: add-ons on this hook may need it.
 		do_action( 'sunshine_set_discounts' );
+		$this->load_discounts();
+
+		$this->calculate_discount();
+
+	}
+
+	/**
+	 * Load the discounts saved in the session, without working out their amounts, and remove
+	 * any that are no longer valid.
+	 * Amounts wait for set_discounts(), because a discount can include the shipping cost,
+	 * and the shipping method can't be chosen until it is known which discounts apply.
+	 */
+	private function load_discounts() {
+
+		$this->discounts = array();
+
+		if ( $this->is_empty() ) {
+			return;
+		}
 
 		$discounts = SPC()->session->get( 'discounts' );
-		if ( ! empty( $discounts ) ) {
+		if ( ! empty( $discounts ) && is_array( $discounts ) ) {
 			foreach ( $discounts as $key => $discount_code ) {
 				if ( empty( $discount_code ) ) {
 					unset( $discounts[ $key ] );
@@ -774,44 +799,6 @@ class SPC_Cart {
 					SPC()->session->set( 'discounts', $discounts );
 				}
 			}
-		}
-
-		$this->calculate_discount();
-
-	}
-
-	/**
-	 * Load the valid discounts saved in the session, without working out their amounts.
-	 * Amounts wait for set_discounts(), because a discount can include the shipping cost,
-	 * and the shipping method can't be chosen until it is known which discounts apply.
-	 * Invalid codes are skipped here and left for set_discounts() to remove and report.
-	 */
-	private function load_discounts() {
-
-		$this->discounts = array();
-
-		if ( $this->is_empty() ) {
-			return;
-		}
-
-		$discount_codes = SPC()->session->get( 'discounts' );
-		if ( empty( $discount_codes ) || ! is_array( $discount_codes ) ) {
-			return;
-		}
-
-		foreach ( $discount_codes as $discount_code ) {
-			if ( empty( $discount_code ) ) {
-				continue;
-			}
-			$discount = sunshine_get_discount_by_code( $discount_code );
-			if ( ! $discount || ! $discount->exists() || ! $discount->is_valid() ) {
-				continue;
-			}
-			if ( $discount->is_solo() ) {
-				$this->discounts = array( $discount );
-				break;
-			}
-			$this->discounts[ $discount->get_id() ] = $discount;
 		}
 
 	}
@@ -2697,15 +2684,28 @@ class SPC_Cart {
 			wp_send_json_error();
 		}
 
+		// Store credit, a gift card or a code can be used up while the customer is paying, or the cart
+		// changed in another tab. The open payment is still for the total on this page, so stop here,
+		// before they are charged. The page reloads with the new total. Not when this order was paid
+		// already, which spends its credit and codes too: that customer gets a link to it further down.
+		$order_id    = SPC()->session->get( 'checkout_order_id' );
+		$total       = $this->get_total();
+		$total_shown = isset( $_POST['total_shown'] ) ? sanitize_text_field( wp_unslash( $_POST['total_shown'] ) ) : '';
+		if ( is_numeric( $total_shown ) && round( (float) $total_shown, 2 ) !== round( (float) $total, 2 ) && ! ( $order_id && sunshine_get_order( $order_id )->is_paid() ) ) {
+			SPC()->log( 'Blocked order init: total is ' . $total . ' but the customer was shown ' . $total_shown );
+			/* translators: 1: the total the customer saw, 2: the total now */
+			$this->add_error( sprintf( __( 'Your order total changed from %1$s to %2$s, so you were not charged. Please review your order and try again.', 'sunshine-photo-cart' ), sunshine_price( $total_shown ), sunshine_price( $total ) ) );
+			wp_send_json_error();
+		}
+
 		// Checked before the order is saved or any payment form takes the customer's money.
-		$minimum_error = $this->get_payment_minimum_error( $payment_method, $this->get_total() );
+		$minimum_error = $this->get_payment_minimum_error( $payment_method, $total );
 		if ( $minimum_error ) {
 			SPC()->log( 'Blocked order init: total is under the minimum for ' . sanitize_key( $payment_method ) );
 			$this->add_error( $minimum_error );
 			wp_send_json_error();
 		}
 
-		$order_id = SPC()->session->get( 'checkout_order_id' );
 		if ( $order_id ) {
 			// A pending order whose payment was already started can still have that payment open
 			// on another site (the customer left Mollie's page without coming back, or PayPal's
@@ -2874,9 +2874,11 @@ class SPC_Cart {
 
 			SPC()->log( 'Order initialized and saved: ' . $order->get_id() );
 
-			do_action( 'sunshine_checkout_init_order_success', $order );
-
+			// Set first: a payment method or add-on can stop the order in the action below, and the
+			// customer's next try has to use this order again, not leave it behind.
 			SPC()->session->set( 'checkout_order_id', $order->get_id() );
+
+			do_action( 'sunshine_checkout_init_order_success', $order );
 
 			$order_data = array(
 				'checkout_data' => SPC()->cart->get_checkout_data(),

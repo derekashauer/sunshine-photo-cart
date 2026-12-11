@@ -258,10 +258,11 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Security: Every wrong gallery password, login and download passcode counts toward the limit on attempts
 * Security: Store credit and discount code uses are counted one order at a time, so a customer's credit and a code's number of uses are always right. An order paid on another site after its code ran out of uses says so in its log
 * Security: With WP Offload Media, gallery photos are sent to your bucket once they're finished, with their watermark and their own random file names. Run Regenerate Images to update photos you already have
+* Enhancement: A gallery that asks for an email skips that step for visitors who already gave theirs at another gallery or when agreeing to gallery terms, and adds them to its "Provided Emails" list. Logged-in customers are never asked, since their account email is used
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
 * Enhancement: Draft, pending, private and scheduled galleries can be picked as the parent gallery, in the gallery editor and in Quick Edit
 * Enhancement: Photos use their own alt text when one is saved, in galleries, the cart, checkout and emails, instead of the photo's name. With Thumbnail Content set to Nothing, no alt text shows, as before
-* Fix: Customer order counts include paid orders and refunded orders where some money was kept, not pending, cancelled or fully refunded ones
+* Fix: Customer order counts and order totals include paid orders and refunded orders where some money was kept, not pending, cancelled or fully refunded ones. Updating corrects both for existing customers
 * Fix: Photos from a gallery that expires (or closes with the gallery above it) after they're added to the cart are taken out of the cart
 * Fix: An order fully refunded in more than one part no longer counts as a sale on the dashboard, in reports or in customer counts
 * Change: Emails visitors give at a gallery are saved in lowercase, so someone who types theirs with different capital letters counts once
@@ -275,8 +276,34 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: A PayPal payment that PayPal is still holding (an eCheck, a payment under review, or a currency your PayPal account doesn't hold yet) keeps the order on Pending Payment with no receipt yet. Sunshine checks with PayPal every hour and completes the order once the money arrives, or marks it Failed if PayPal declines it
 * Fix: A PayPal payment that PayPal declines is no longer marked paid, and an order PayPal took the money for still completes when PayPal's answer to checkout gets lost
 * Fix: A customer who has already paid on the checkout page (Stripe, Square, Mercado Pago) gets their receipt instead of a message that something in their order is no longer available
-* Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
 * Fix: Regenerate gives every photo size a new address, also for photos uploaded with plain file names or with secure file names off, so browsers and caches show the new look (like a watermark change) right away
+* Fix: When store credit, a gift card or a discount code runs out while a customer is paying, or their cart changes in another tab, checkout stops before charging them and shows the new total, instead of taking the old amount and leaving the order on Pending Payment with no receipt
+* Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
+* Fix: "Notify customer via email" on a PayPal refund now emails the customer
+* Fix: PayPal's card form fills in the state, and no longer shows "false" as the apartment when the customer left it empty
+* Fix: Refunding the rest of a Square order after a part refund no longer asks Square to give back more of the platform fee than was taken
+* Fix: Galleries with Gallery Sharing on show a Share button at the top, next to Visit store, so visitors can share the whole gallery. Header buttons also use the theme's font now
+* Fix: Text boxes on checkout, account, gallery access, comments and in pop-up windows use your theme's font. The checkout Notes box no longer shows a typewriter font
+* Fix: Lines of gallery terms text have normal space between them
+* Fix: The favorites selection tray no longer shows on the cart, checkout, account and order pages, where it covered the totals
+* Fix: Screen readers read the right label for the plus and minus quantity buttons in the gallery store
+* Fix: Hide promos hides every promo, including the footer, Upgrade links, dashboard, reports, customer page and Integrations settings. The setting now says it needs a Basic, Plus or Pro plan
+* Fix: The All count on the Orders screen no longer includes orders in the trash
+* Fix: Reports say Paid Orders instead of Completed Orders, since the number counts every paid order
+* Fix: A new tax rate for Canada suggests HST or GST/QST as its name in the provinces that charge it, instead of always GST
+* Fix: Saving a gallery in the Cover design no longer tries to resize a small cover photo every time
+* Fix: The links in the Reset Password and Sign Up emails work when the customer's username has a + or another special character in it
+* Fix: When two emails of the same kind go out together, the second one no longer keeps details or a recipient from the first
+* Fix: The order log says when a receipt or status email wasn't sent, instead of always saying it was. So does the order screen when you resend the receipt or change the status, and the tracking import counts only the emails that were sent. A payment problem email that failed is tried again the next time the payment service reports the problem
+* Fix: Free shipping from an automatic discount is offered on the same page load that adds the discount, so another shipping rate isn't picked for the customer first
+* Fix: A photo's files no longer stay on the server when your host stops a slow delete partway, and the gallery screen says how many photos couldn't be deleted so you can try again
+* Fix: Order images shot uses the time on the camera's clock for every photo, so photos no longer land hours out of place. Photos already in a gallery keep their dates until you click Refresh photo details on it
+* Fix: A gallery that never had a price level picked shows the level it really uses, on the edit screen and in Quick Edit. Saving one no longer switches it to the first level in the list
+* Fix: Regenerate Images no longer deletes another photo whose file name starts the same, like smith-alex.jpg when it redoes smith.jpg
+* Fix: Regenerate Images names every photo it couldn't finish in a list at the top, including ones where the server stopped partway or the watermark couldn't be added
+* Fix: In block themes like Twenty Twenty-Five, gallery and photo pages use the theme's page template, so they no longer show blog parts like "Written by", the post date and "More posts". A template you made for galleries is still used
+* Fix: In block themes, a gallery's title no longer shows twice, and the theme's own copy of the cover photo is left out
+* Fix: The Classic and Cover layouts take over the whole gallery page in block themes when only Gallery Theme uses them, and with Alternate integration on
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule

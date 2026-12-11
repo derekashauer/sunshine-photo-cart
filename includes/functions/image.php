@@ -483,6 +483,44 @@ function sunshine_secure_intermediate_file_names( $metadata, $file_path, $sizes 
 	return $metadata;
 }
 
+add_filter( 'wp_read_image_metadata', 'sunshine_enhance_image_metadata', 10, 5 );
+/**
+ * Use the time on the camera's clock when a gallery photo was taken as its date, for "shoot order".
+ *
+ * WordPress takes the IPTC date first, moved to UTC when it has a time zone, then the EXIF
+ * digitized date, which has none. Two photos taken minutes apart could end up hours apart, and
+ * a file with only the capture time (EXIF DateTimeOriginal) got no date at all. The capture time
+ * wins here, and an IPTC date is read without its time zone, so they all follow the same clock.
+ *
+ * @param array  $meta       Details WordPress read from the file.
+ * @param string $file       Path to the file.
+ * @param int    $image_type Image type.
+ * @param array  $iptc       IPTC data.
+ * @param array  $exif       EXIF data.
+ * @return array
+ */
+function sunshine_enhance_image_metadata( $meta, $file, $image_type, $iptc, $exif ) {
+	// Other images in the Media Library keep the date WordPress gives them. A photo kept in cloud
+	// storage is read from a temporary file, outside the uploads folder.
+	$uploads = wp_get_upload_dir()['basedir'] . '/';
+	if ( 0 === strpos( $file, $uploads ) && 0 !== strpos( $file, $uploads . 'sunshine/' ) ) {
+		return $meta;
+	}
+	$timestamp = false;
+	// A camera whose clock was never set can save zeros, blanks or a day that doesn't exist.
+	if ( ! empty( $exif['DateTimeOriginal'] ) && is_string( $exif['DateTimeOriginal'] ) && preg_match( '/^(\d{4})\D(\d\d)\D(\d\d)\D/', $exif['DateTimeOriginal'], $date ) && checkdate( $date[2], $date[3], $date[1] ) ) {
+		$photo_time = substr( $exif['DateTimeOriginal'], 0, 19 );
+		$timestamp  = strtotime( str_replace( ':', '-', substr( $photo_time, 0, 10 ) ) . substr( $photo_time, 10 ) );
+	}
+	if ( ! $timestamp && ! empty( $iptc['2#055'][0] ) && ! empty( $iptc['2#060'][0] ) ) {
+		$timestamp = strtotime( $iptc['2#055'][0] . ' ' . substr( $iptc['2#060'][0], 0, 6 ) );
+	}
+	if ( $timestamp ) {
+		$meta['created_timestamp'] = $timestamp;
+	}
+	return $meta;
+}
+
 /**
  * Save the parts of a photo's embedded metadata that Sunshine uses.
  *

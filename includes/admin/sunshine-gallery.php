@@ -247,6 +247,8 @@ class Sunshine_Admin_Meta_Boxes_Gallery extends Sunshine_Admin_Meta_Boxes {
 						'name'          => __( 'Price Level', 'sunshine-photo-cart' ),
 						'type'          => 'select',
 						'options'       => $price_levels,
+						// What a gallery with no level saved uses, see SPC_Gallery::get_price_level().
+						'default'       => sunshine_get_default_price_level_id(),
 						'documentation' => 'https://www.sunshinephotocart.com/docs/setting-up-price-levels/',
 						'quick_edit'    => true,
 						'bulk_edit'     => true,
@@ -564,6 +566,8 @@ function sunshine_meta_gallery_images_display() {
 				} else {
 					alert('<?php echo esc_js( __( 'Sorry, the image could not be deleted for some reason', 'sunshine-photo-cart' ) ); ?>');
 				}
+			}).fail( function() {
+				alert('<?php echo esc_js( __( 'Sorry, the image could not be deleted for some reason', 'sunshine-photo-cart' ) ); ?>');
 			});
 			return false;
 		});
@@ -636,6 +640,8 @@ function sunshine_meta_gallery_images_display() {
 			$( '#sunshine-gallery-delete-images .spinner' ).addClass( 'is-active' );
 			var delete_count = $( '#sunshine-gallery-image-list li.selected' ).length;
 			var processed_delete_count = 0;
+			var failed_delete_count = 0;
+			$( '#sunshine-gallery-image-errors li.sunshine-gallery-delete-error' ).remove();
 			$( '#sunshine-gallery-image-list li.selected' ).each( function(){
 				var image_id = $( this ).data( 'image-id' );
 				if ( image_id ) {
@@ -645,16 +651,23 @@ function sunshine_meta_gallery_images_display() {
 						gallery_id: '<?php echo esc_js( $gallery->get_id() ); ?>',
 						security: '<?php echo esc_js( wp_create_nonce( 'sunshine_gallery_image_delete' ) ); ?>'
 					};
-					$.postq( 'sunshinedeleteimages', ajaxurl, data, function( response ) {
+					$.postq( 'sunshinedeleteimages', ajaxurl, data ).always( function( response, status ) {
 						processed_delete_count++;
-						if ( response.success ) {
+						if ( status === 'success' && response.success ) {
 							total_images--;
-							$( 'li#image-' + image_id ).fadeOut();
+							$( 'li#image-' + image_id ).removeClass( 'selected' ).fadeOut();
 							jQuery( document ).trigger( 'refresh_images' );
+						} else {
+							failed_delete_count++;
 						}
 						if ( processed_delete_count >= delete_count ) {
 							$( '#sunshine-gallery-delete-images .spinner' ).removeClass( 'is-active' );
-							$( '#sunshine-gallery-delete-images' ).hide();
+							if ( failed_delete_count > 0 ) {
+								// They stay selected, with the delete button in view, to try again.
+								$( '<li class="sunshine-gallery-delete-error"/>' ).text( '<?php /* translators: %s is the number of photos */ echo esc_js( __( 'Photos that could not be deleted: %s. They are still selected, so you can try again.', 'sunshine-photo-cart' ) ); ?>'.replace( '%s', failed_delete_count ) ).appendTo( '#sunshine-gallery-image-errors' );
+							} else {
+								$( '#sunshine-gallery-delete-images' ).hide();
+							}
 						}
 					});
 				}
@@ -1777,7 +1790,8 @@ function sunshine_gallery_image_delete() {
 	if ( ! empty( $image_id ) && ! empty( $gallery_id ) ) {
 		$gallery = sunshine_admin_gallery_ajax_check( $gallery_id );
 		$result  = $gallery->delete_image( $image_id );
-		if ( $result ) {
+		// Trying again after a delete that was stopped partway: the photo may already be gone.
+		if ( $result || ! get_post( $image_id ) ) {
 			wp_send_json_success( array( 'image_id' => $image_id ) );
 		}
 	}
@@ -2543,20 +2557,6 @@ function sunshine_s3_offload_pre_upload_attachment( $abort, $post_id, $metadata 
 	// If not, return the original value of $abort
 	return $abort;
 }
-
-add_filter( 'wp_read_image_metadata', 'sunshine_enhance_image_metadata', 10, 5 );
-function sunshine_enhance_image_metadata( $meta, $file, $image_type, $iptc, $exif ) {
-	if ( ! empty( $exif['EXIF']['DateTimeOriginal'] ) ) {
-		$photo_time = $exif['EXIF']['DateTimeOriginal'];
-		$timestamp  = strtotime( str_replace( ':', '-', substr( $photo_time, 0, 10 ) ) . substr( $photo_time, 10 ) );
-		if ( $timestamp ) {
-			$meta['created_timestamp'] = $timestamp;
-			SPC()->log( 'Found EXIF DateTimeOriginal for ' . basename( $file ) . ': ' . date( 'Y-m-d H:i:s', $timestamp ) );
-		}
-	}
-	return $meta;
-}
-
 
 /*
  * Reopen links: a private link that lets one person back into an expired gallery for a while.

@@ -114,6 +114,9 @@ class SPC_Totals_Test {
 		self::option( 'test_allow_customers', 1 );
 
 		self::$checkout_email = 'totals-test@example.com';
+		if ( ! has_action( 'pre_get_posts', array( __CLASS__, 'own_auto_discounts' ) ) ) {
+			add_action( 'pre_get_posts', array( __CLASS__, 'own_auto_discounts' ) );
+		}
 		// Tests make many accounts in one run, so the signup attempt limit is lifted for them.
 		if ( ! has_filter( 'sunshine_rate_limit', array( __CLASS__, 'no_rate_limit' ) ) ) {
 			add_filter( 'sunshine_rate_limit', array( __CLASS__, 'no_rate_limit' ) );
@@ -121,7 +124,7 @@ class SPC_Totals_Test {
 		wp_set_current_user( 0 );
 		SPC()->customer = new SPC_Customer( 0 );
 
-		foreach ( array( 'cart', 'discounts', 'checkout_data', 'checkout_sections_completed', 'gift_cards', 'gift_cards_applied', 'gift_card_amounts', 'use_credits', 'checkout_order_id', 'paypal_order_id' ) as $key ) {
+		foreach ( array( 'cart', 'discounts', 'checkout_data', 'checkout_sections_completed', 'gift_cards', 'gift_cards_applied', 'gift_card_amounts', 'use_credits', 'checkout_order_id', 'paypal_order_id', 'paypal_order_amount' ) as $key ) {
 			SPC()->session->set( $key, '' );
 		}
 		SPC()->cart = new SPC_Cart();
@@ -297,6 +300,17 @@ class SPC_Totals_Test {
 		}
 	}
 
+	/**
+	 * Automatic discounts land in every cart on the site, and other groups make some at the same
+	 * time. Only the ones this process made are looked up.
+	 */
+	public static function own_auto_discounts( $query ) {
+		$meta_query = $query->get( 'meta_query' );
+		if ( 'sunshine-discount' === $query->get( 'post_type' ) && isset( $meta_query[0]['key'] ) && 'auto' === $meta_query[0]['key'] ) {
+			$query->set( 'post__in', self::$created_posts ? self::$created_posts : array( 0 ) );
+		}
+	}
+
 	public static function no_rate_limit() {
 		return PHP_INT_MAX;
 	}
@@ -365,6 +379,10 @@ class SPC_Totals_Test {
 
 		$response = json_decode( $output, true );
 		if ( empty( $response['success'] ) || empty( $response['data']['order_id'] ) ) {
+			// Stopped after the order was saved.
+			if ( SPC()->session->get( 'checkout_order_id' ) ) {
+				self::$created_orders[] = (int) SPC()->session->get( 'checkout_order_id' );
+			}
 			throw new Exception( 'Order was not placed: ' . wp_json_encode( SPC()->cart->get_errors() ) . ' ' . substr( $output, 0, 300 ) );
 		}
 		self::$created_orders[] = $response['data']['order_id'];
