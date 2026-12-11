@@ -294,6 +294,9 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: A gallery that never had a price level picked shows the level it really uses, on the edit screen and in Quick Edit. Saving one no longer switches it to the first level in the list
 * Fix: Regenerate Images no longer deletes another photo whose file name starts the same, like smith-alex.jpg when it redoes smith.jpg
 * Fix: Regenerate Images names every photo it couldn't finish in a list at the top, including ones where the server stopped partway or the watermark couldn't be added
+* Fix: In block themes like Twenty Twenty-Five, gallery and photo pages use the theme's page template, so they no longer show blog parts like "Written by", the post date and "More posts". A template you made for galleries is still used
+* Fix: In block themes, a gallery's title no longer shows twice, and the theme's own copy of the cover photo is left out
+* Fix: The Classic and Cover layouts take over the whole gallery page in block themes when only Gallery Theme uses them, and with Alternate integration on
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule

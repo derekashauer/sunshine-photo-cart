@@ -46,31 +46,45 @@ class SPC_Frontend {
 		add_action( 'template_redirect', array( $this, 'no_cache' ) );
 		add_action( 'post_thumbnail_size', array( $this, 'post_thumbnail_size' ), 10, 2 );
 
-		// Filter the_content for FSE themes since full template_include fails with get_header()
-		// TODO: Somehow create a single-gallery.html FSE template like WooCommerce does
-		if ( ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() && 'theme' == SPC()->get_option( 'theme' ) ) || SPC()->get_option( 'page_builder' ) ) {
-			add_filter( 'the_content', array( $this, 'the_content' ) );
-			add_filter( 'attachment_template_hierarchy', array( $this, 'skip_theme_photo_templates' ) );
-		} else {
-			add_filter( 'template_include', array( $this, 'template_include' ), 999 );
-		}
+		// Each of these checks shows_in_page_content() itself, since galleries can have their own layout.
+		add_filter( 'the_content', array( $this, 'the_content' ) );
+		add_filter( 'attachment_template_hierarchy', array( $this, 'skip_theme_photo_templates' ) );
+		add_filter( 'single_template_hierarchy', array( $this, 'use_page_template' ) );
+		add_filter( 'attachment_template_hierarchy', array( $this, 'use_page_template' ), 11 );
+		add_filter( 'render_block_core/post-title', array( $this, 'hide_theme_header_block' ), 10, 3 );
+		add_filter( 'render_block_core/post-featured-image', array( $this, 'hide_theme_header_block' ), 10, 3 );
+		add_filter( 'template_include', array( $this, 'template_include' ), 999 );
 
+	}
+
+	/**
+	 * Whether Sunshine's pages go inside the page content of the site's own theme. That is how it
+	 * works in block themes, where a full template fails with get_header(), and with Alternate
+	 * integration on. Classic and Cover are whole layouts, so they always take over the page.
+	 *
+	 * @return bool
+	 */
+	private function shows_in_page_content() {
+		return 'theme' === sunshine_get_current_theme() && ( $this->is_block_theme() || SPC()->get_option( 'page_builder' ) );
+	}
+
+	private function is_block_theme() {
+		return function_exists( 'wp_is_block_theme' ) && wp_is_block_theme();
 	}
 
 	function theme_functions() {
 		// Get selected theme's functions
-		if ( SPC()->frontend->is_gallery() ) {
-			$theme = SPC()->get_option( 'theme_gallery', 'theme' );
-		} else {
-			$theme = SPC()->get_option( 'theme', 'theme' );
-		}
-		$theme_functions_file = SUNSHINE_PHOTO_CART_PATH . 'themes/' . $theme . '/functions.php';
+		$theme_functions_file = SUNSHINE_PHOTO_CART_PATH . 'themes/' . sunshine_get_current_theme() . '/functions.php';
 		if ( file_exists( $theme_functions_file ) ) {
 			include_once $theme_functions_file;
 		}
 	}
 
 	function template_include( $template ) {
+
+		if ( $this->shows_in_page_content() ) {
+			return $template;
+		}
 
 		$theme = SPC()->get_option( 'theme' );
 		if ( 'theme' != $theme ) {
@@ -113,20 +127,62 @@ class SPC_Frontend {
 	 * Gallery photos skip the theme's own photo templates (image.php, attachment.php, or a block
 	 * theme's Attachment template). Those can print the photo themselves, before the page content
 	 * where Sunshine shows the photo page and its password, email and login screens. The theme's
-	 * single post template is used instead.
+	 * single post template is used instead, or its page template in block themes (use_page_template()).
 	 *
 	 * @param array $templates Template file names, most specific first.
 	 * @return array
 	 */
 	public function skip_theme_photo_templates( $templates ) {
-		if ( $this->is_image() ) {
+		if ( $this->is_image() && $this->shows_in_page_content() ) {
 			// Not an empty list: block themes would then look for an "attachment" template.
 			return array( 'single.php', 'singular.php' );
 		}
 		return $templates;
 	}
 
+	/**
+	 * In block themes, gallery and photo pages use the theme's page template instead of its single
+	 * post one, which adds blog parts like the author, date, post navigation and "More posts".
+	 * A template made for galleries, or picked for one gallery, is still used first.
+	 *
+	 * @param array $templates Template file names, most specific first.
+	 * @return array
+	 */
+	public function use_page_template( $templates ) {
+		$single = array_search( 'single.php', $templates, true );
+		if ( false !== $single && ( $this->is_gallery() || $this->is_image() ) && $this->is_block_theme() && $this->shows_in_page_content() ) {
+			array_splice( $templates, $single, 0, array( 'page.php', 'singular.php' ) );
+			$templates = array_values( array_unique( $templates ) );
+		}
+		return $templates;
+	}
+
+	/**
+	 * Sunshine prints its own gallery and photo header, so the title and cover photo in a block
+	 * theme's general templates are left out. A template made for galleries keeps what's in it.
+	 *
+	 * @param string   $html     The block's HTML.
+	 * @param array    $block    The parsed block.
+	 * @param WP_Block $instance The block.
+	 * @return string
+	 */
+	public function hide_theme_header_block( $html, $block, $instance ) {
+		global $_wp_current_template_id;
+		$template = substr( (string) strstr( (string) $_wp_current_template_id, '//' ), 2 );
+		if ( ( $this->is_gallery() || $this->is_image() )
+			&& $this->shows_in_page_content()
+			&& in_array( $template, array( 'page', 'singular', 'single', 'index' ), true )
+			&& isset( $instance->context['postId'] ) && (int) get_queried_object_id() === (int) $instance->context['postId'] ) {
+			return '';
+		}
+		return $html;
+	}
+
 	public function the_content( $content ) {
+
+		if ( ! $this->shows_in_page_content() ) {
+			return $content;
+		}
 
 		if ( $this->is_search() ) {
 			$content = sunshine_get_template_html( 'search/search' );
@@ -483,11 +539,7 @@ class SPC_Frontend {
 			if ( empty( SPC()->get_option( 'disable_sunshine_css' ) ) || ! SPC()->get_option( 'disable_sunshine_css' ) ) {
 				wp_enqueue_style( 'sunshine-photo-cart' );
 				wp_enqueue_style( 'sunshine-photo-cart-icons' );
-				if ( SPC()->frontend->is_gallery() ) {
-					$theme = SPC()->get_option( 'theme_gallery', 'theme' );
-				} else {
-					$theme = SPC()->get_option( 'theme', 'theme' );
-				}
+				$theme = sunshine_get_current_theme();
 				if ( $theme != 'theme' ) {
 					$css_file = SUNSHINE_PHOTO_CART_URL . 'themes/' . $theme . '/style.css';
 					wp_enqueue_style( 'sunshine-photo-cart-' . $theme, $css_file );
