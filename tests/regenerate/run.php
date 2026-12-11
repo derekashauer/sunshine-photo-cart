@@ -127,6 +127,29 @@ foreach ( $made as $label => list( $gallery_id, $image_id, $dir ) ) {
 	}
 }
 
+// A photo that shares its file with another one, like a WPML translation, keeps its size names:
+// the other photo's details point to them too.
+list( $gallery_id, $image_id, $dir ) = $made['plain name'];
+SPC()->update_option( 'use_secure_file_names', true );
+$copy_id = wp_insert_attachment(
+	array(
+		'post_title'     => 'translation',
+		'post_mime_type' => 'image/jpeg',
+		'post_status'    => 'inherit',
+	),
+	get_attached_file( $image_id )
+);
+WP_CLI::log( 'photo sharing its file with another' );
+$tool->process_batch( 50, array( 'gallery_id' => $gallery_id ) );
+$before = spc_regen_sizes( $image_id );
+wp_update_attachment_metadata( $copy_id, wp_get_attachment_metadata( $image_id ) );
+$tool->process_batch( 50, array( 'gallery_id' => $gallery_id ) );
+foreach ( spc_regen_sizes( $copy_id ) as $size => $file ) {
+	spc_regen_check( "$size keeps its name", $before[ $size ] === spc_regen_sizes( $image_id )[ $size ], spc_regen_sizes( $image_id )[ $size ] );
+	spc_regen_check( "$size file is there for the other photo", file_exists( "$dir/$file" ), $file );
+}
+wp_delete_post( $copy_id, true );
+
 // Clean up.
 foreach ( $made as list( $gallery_id, $image_id, $dir ) ) {
 	wp_delete_attachment( $image_id, true );

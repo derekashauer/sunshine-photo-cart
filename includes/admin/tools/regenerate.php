@@ -414,7 +414,11 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		// size a new address, so browsers and caches can't keep showing the old copy.
 		$made_by_wordpress = $new_metadata;
 		$new_metadata      = sunshine_secure_intermediate_file_names( $new_metadata, $file_path );
-		$new_metadata      = $this->rename_unchanged_sizes( $new_metadata, $made_by_wordpress, $file_path );
+		// Not when another photo uses the same file (a WPML translation): its details still
+		// point to these names.
+		if ( ! sunshine_file_is_shared( $image_id, get_post_meta( $image_id, '_wp_attached_file', true ) ) ) {
+			$new_metadata = $this->rename_unchanged_sizes( $new_metadata, $made_by_wordpress, $file_path );
+		}
 
 		$image_meta   = isset( $new_metadata['image_meta'] ) ? $new_metadata['image_meta'] : array();
 		if ( empty( $created_timestamp ) && ! empty( $image_meta['created_timestamp'] ) ) {
