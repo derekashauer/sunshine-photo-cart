@@ -16,6 +16,7 @@
  *   POST commerce/configured-products/{id}/edit-link   a link into WHCC's editor
  *   POST commerce/submissions/calculate                prices, and with an address, shipping
  *   POST commerce/submissions                          send a paid order (needs Idempotency-Key)
+ *   GET  commerce/submissions?reference=               sent orders with that reference, in short
  *   GET  commerce/submissions/{id}                     what WHCC made of a sent order
  */
 
@@ -416,6 +417,27 @@ $whcc_reply = function ( $method, $path, $query, $body, $headers ) use ( &$whcc_
 			),
 		);
 	}
+	// Sent orders with a reference, newest first, as short rows without their metadata.
+	if ( 'GET' === $method && 'commerce/submissions' === $path ) {
+		parse_str( $query, $args );
+		$rows = array();
+		foreach ( $whcc_lab['submissions'] as $id => $submission ) {
+			if ( isset( $args['reference'], $submission['body']['reference'] ) && $args['reference'] === $submission['body']['reference'] ) {
+				$rows[] = array(
+					'id'        => $id,
+					'status'    => $submission['status'],
+					'reference' => $args['reference'],
+				);
+			}
+		}
+		return array(
+			200,
+			array(
+				'submissions' => array_reverse( $rows ),
+				'hasMore'     => false,
+			),
+		);
+	}
 	if ( 'GET' === $method && preg_match( '#^commerce/submissions/([^/]+)$#', $path, $match ) ) {
 		$id = rawurldecode( $match[1] );
 		if ( empty( $whcc_lab['submissions'][ $id ] ) ) {
@@ -431,6 +453,8 @@ $whcc_reply = function ( $method, $path, $query, $body, $headers ) use ( &$whcc_
 		$reply      = array(
 			'id'         => $id,
 			'status'     => $submission['status'],
+			'reference'  => isset( $submission['body']['reference'] ) ? $submission['body']['reference'] : '',
+			'metadata'   => isset( $submission['body']['metadata'] ) ? $submission['body']['metadata'] : (object) array(),
 			'totalPrice' => array_merge(
 				$whcc_money( $submission['product'] + $submission['shipping'] ),
 				array(
@@ -990,24 +1014,59 @@ $whcc_refusal = function () use ( &$whcc_replies ) {
 	return isset( $whcc_replies['add']['data']['message'] ) ? $whcc_replies['add']['data']['message'] : null;
 };
 
-/**
- * Put a WHCC item in the cart the way a customer does (built by them, back from the editor).
- * Returns the configured product id. $prices and $qty are as for $whcc_item.
- */
-$whcc_buy = function ( $product_id, $prices, $qty = 1, $where = array(), $extra = array() ) use ( $whcc_item, $whcc_return, &$whcc_replies ) {
-	$id   = $whcc_item( $product_id, $prices, $qty, $extra );
-	$line = $whcc_return(
-		$id,
-		array_merge(
-			array(
-				'product_id'  => $product_id,
-				'image_id'    => 0,
-				'gallery_id'  => '',
-				'price_level' => sunshine_get_default_price_level_id(),
-			),
-			$where
+// A public gallery at a price level, with one photo (no file, which nothing here needs).
+$whcc_gallery = function ( $level_id ) use ( $t ) {
+	$gallery_id = wp_insert_post(
+		array(
+			'post_type'   => 'sunshine-gallery',
+			'post_status' => 'publish',
+			'post_title'  => 'WHCC test gallery',
 		)
 	);
+	$t::track( 'post', $gallery_id );
+	update_post_meta( $gallery_id, 'status', 'default' );
+	update_post_meta( $gallery_id, 'access_type', '' );
+	update_post_meta( $gallery_id, 'price_level', (string) $level_id );
+	$photo_id = wp_insert_attachment(
+		array(
+			'post_title'     => 'whcc-test-photo',
+			'post_mime_type' => 'image/jpeg',
+			'post_status'    => 'inherit',
+		),
+		false,
+		$gallery_id
+	);
+	$t::track( 'post', $photo_id );
+	add_post_meta( $photo_id, 'sunshine_file_name', 'whcc-test-photo.jpg' );
+	add_post_meta( $photo_id, 'sunshine_watermark', 0 );
+	update_post_meta( $gallery_id, 'images', array( $photo_id ) );
+	return array(
+		'id'    => $gallery_id,
+		'photo' => $photo_id,
+	);
+};
+
+/**
+ * Put a WHCC item in the cart the way a customer does (built by them, back from the editor).
+ * Returns the configured product id. $prices and $qty are as for $whcc_item. Without a photo in
+ * $where, it's built from a new gallery's photo at the price level, as the editor only opens for
+ * a photo.
+ */
+$whcc_buy = function ( $product_id, $prices, $qty = 1, $where = array(), $extra = array() ) use ( $whcc_item, $whcc_return, $whcc_gallery, &$whcc_replies ) {
+	$id    = $whcc_item( $product_id, $prices, $qty, $extra );
+	$where = array_merge(
+		array(
+			'product_id'  => $product_id,
+			'price_level' => sunshine_get_default_price_level_id(),
+		),
+		$where
+	);
+	if ( empty( $where['image_id'] ) ) {
+		$gallery             = $whcc_gallery( $where['price_level'] );
+		$where['image_id']   = $gallery['photo'];
+		$where['gallery_id'] = $gallery['id'];
+	}
+	$line = $whcc_return( $id, $where );
 	if ( ! $line ) {
 		throw new Exception( 'The WHCC item was not added: ' . wp_json_encode( $whcc_replies ) );
 	}
@@ -1092,38 +1151,6 @@ $whcc_offered = function () {
 		$keys[] = 0 === strpos( $instance, 'spcwhcc' ) ? substr( $instance, 7 ) : $instance;
 	}
 	return $keys;
-};
-
-// A public gallery at a price level, with one photo (no file, which nothing here needs).
-$whcc_gallery = function ( $level_id ) use ( $t ) {
-	$gallery_id = wp_insert_post(
-		array(
-			'post_type'   => 'sunshine-gallery',
-			'post_status' => 'publish',
-			'post_title'  => 'WHCC test gallery',
-		)
-	);
-	$t::track( 'post', $gallery_id );
-	update_post_meta( $gallery_id, 'status', 'default' );
-	update_post_meta( $gallery_id, 'access_type', '' );
-	update_post_meta( $gallery_id, 'price_level', (string) $level_id );
-	$photo_id = wp_insert_attachment(
-		array(
-			'post_title'     => 'whcc-test-photo',
-			'post_mime_type' => 'image/jpeg',
-			'post_status'    => 'inherit',
-		),
-		false,
-		$gallery_id
-	);
-	$t::track( 'post', $photo_id );
-	add_post_meta( $photo_id, 'sunshine_file_name', 'whcc-test-photo.jpg' );
-	add_post_meta( $photo_id, 'sunshine_watermark', 0 );
-	update_post_meta( $gallery_id, 'images', array( $photo_id ) );
-	return array(
-		'id'    => $gallery_id,
-		'photo' => $photo_id,
-	);
 };
 
 // A price level that is not the default one, or skip the test when the site has only one.

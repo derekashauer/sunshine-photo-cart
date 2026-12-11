@@ -403,8 +403,8 @@ $whcc_test(
  * Sending safely: an order is never printed twice
  */
 
-// The answer can be lost after WHCC has the order. Sending a new request then would print it
-// twice, so the same key and the same body go again, and WHCC hands back the first one.
+// No answer can mean WHCC never got the order. Asked first, WHCC has nothing from that request, so
+// the same key and the same body go again: a new request could print it twice if it did get there.
 $whcc_test(
 	'order: no answer from WHCC: sending again repeats the same request',
 	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_buy, $whcc_ship_setup, $whcc_ship_with, $whcc_pay, $whcc_sent, $whcc_reload, $whcc_resend ) {
@@ -412,11 +412,11 @@ $whcc_test(
 		$whcc_ship_setup( array( 'lowest_cost' ) );
 		$whcc_ship_with( 'lowest_cost' );
 		$t::calculate();
-		$whcc_lab['submit'] = 'lost';
+		$whcc_lab['submit'] = 'timeout';
 		$order              = $whcc_reload( $whcc_pay( $t::place_order() ) );
 		$key                = $order->get_meta_value( 'whcc_idempotency_key' );
 		$body               = $order->get_meta_value( 'whcc_submission_body' );
-		$t::same( 'yes', $order->get_meta_value( 'whcc_submit_unknown' ), 'the order says WHCC never answered' );
+		$t::same( 'yes', $order->get_meta_value( 'whcc_no_answer' ), 'the order says WHCC never answered' );
 		$t::same( true, '' !== (string) $key && is_array( $body ), 'the key and the request are kept' );
 		$t::same( '', (string) $order->get_meta_value( 'whcc_submission_id' ), 'no submission ID yet' );
 		$t::same( true, sunshine_whcc_can_resubmit( $order ), 'it can be sent again' );
@@ -426,7 +426,9 @@ $whcc_test(
 		$whcc_lab['submit'] = 'ok';
 		$reply              = $whcc_resend( $order );
 		$t::same( true, ! empty( $reply['success'] ), 'sent again' );
+		$t::same( 1, count( $whcc_sent( 'GET', 'commerce/submissions' ) ), 'after asking WHCC whether it has it' );
 		$sent = $whcc_sent( 'POST', 'commerce/submissions' );
+		$t::same( 2, count( $sent ), 'it has not, so the request goes again' );
 		$last = end( $sent );
 		$t::same( $key, isset( $last['headers']['Idempotency-Key'] ) ? $last['headers']['Idempotency-Key'] : null, 'with the same key' );
 		$t::same( $body, isset( $last['body'] ) ? $last['body'] : null, 'and the same request, from before the edit' );
@@ -434,7 +436,30 @@ $whcc_test(
 		$order = $whcc_reload( $order );
 		$t::same( true, isset( $whcc_lab['submissions'][ $order->get_meta_value( 'whcc_submission_id' ) ] ), 'the order has the submission WHCC placed the first time' );
 		$t::same( 'submitted', $order->get_meta_value( 'whcc_order_status' ), 'marked as sent' );
-		$t::same( '', (string) $order->get_meta_value( 'whcc_submit_unknown' ), 'no longer unknown' );
+		$t::same( '', (string) $order->get_meta_value( 'whcc_no_answer' ), 'no longer unknown' );
+	}
+);
+
+// The answer can be lost after WHCC has the order. Asked first, WHCC lists it, and the one that
+// carries this request's key is the order's: it isn't sent a second time.
+$whcc_test(
+	'order: no answer, but WHCC has the order: it is found by its key and not sent again',
+	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_buy, $whcc_ship_setup, $whcc_ship_with, $whcc_pay, $whcc_sent, $whcc_reload, $whcc_resend ) {
+		$whcc_buy( $whcc_product( null, false ), 6.00, 3 );
+		$whcc_ship_setup( array( 'lowest_cost' ) );
+		$whcc_ship_with( 'lowest_cost' );
+		$t::calculate();
+		$whcc_lab['submit'] = 'lost';
+		$order              = $whcc_reload( $whcc_pay( $t::place_order() ) );
+		$t::same( 'yes', $order->get_meta_value( 'whcc_no_answer' ), 'the order says WHCC never answered' );
+
+		$whcc_lab['submit'] = 'ok';
+		$reply              = $whcc_resend( $order );
+		$t::same( true, ! empty( $reply['success'] ), 'the button says it is sent' );
+		$t::same( 1, count( $whcc_sent( 'POST', 'commerce/submissions' ) ), 'without sending it again' );
+		$order = $whcc_reload( $order );
+		$t::same( array_keys( $whcc_lab['submissions'] ), array( $order->get_meta_value( 'whcc_submission_id' ) ), 'the order has the one WHCC placed' );
+		$t::same( 'submitted', $order->get_meta_value( 'whcc_order_status' ), 'marked as sent' );
 	}
 );
 
@@ -448,7 +473,7 @@ $whcc_test(
 		$t::calculate();
 		$whcc_lab['submit'] = '500';
 		$order              = $whcc_reload( $whcc_pay( $t::place_order() ) );
-		$t::same( 'yes', $order->get_meta_value( 'whcc_submit_unknown' ), 'treated as no answer' );
+		$t::same( 'yes', $order->get_meta_value( 'whcc_no_answer' ), 'treated as no answer' );
 		$t::same( true, '' !== (string) $order->get_meta_value( 'whcc_idempotency_key' ), 'the key is kept' );
 		$t::same( 'failed', $order->get_meta_value( 'whcc_order_status' ), 'shown as failed until it goes through' );
 	}
@@ -469,7 +494,7 @@ $whcc_test(
 		$t::same( true, false !== strpos( (string) $order->get_meta_value( 'whcc_last_error' ), 'shipping.address.zip' ), "WHCC's reason is on the order" );
 		$t::same( '', (string) $order->get_meta_value( 'whcc_idempotency_key' ), 'the key is dropped' );
 		$t::same( '', (string) $order->get_meta_value( 'whcc_submission_body' ), 'the request is dropped' );
-		$t::same( '', (string) $order->get_meta_value( 'whcc_submit_unknown' ), 'WHCC did answer' );
+		$t::same( '', (string) $order->get_meta_value( 'whcc_no_answer' ), 'WHCC did answer' );
 
 		$whcc_lab['submit'] = 'ok';
 		$reply              = $whcc_resend( $order );
