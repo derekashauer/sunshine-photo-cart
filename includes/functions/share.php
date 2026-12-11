@@ -19,7 +19,8 @@ function sunshine_modal_display_share() {
 			'name'  => $gallery->get_name(),
 			'media' => $gallery->get_featured_image_url( 'sunshine-large' ),
 		);
-		wp_send_json_success( array( 'html' => sunshine_get_template_html( 'image/share', $args ) ) );
+		do_action( 'sunshine_gallery_share', $gallery );
+		wp_send_json_success( array( 'html' => sunshine_get_template_html( 'share', $args ) ) );
 	}
 
 	if ( empty( $_POST['imageId'] ) ) {
@@ -42,13 +43,7 @@ function sunshine_modal_display_share() {
 
 	do_action( 'sunshine_image_share', $image );
 
-	$args   = array(
-		'image' => $image,
-		'url'   => $image->get_permalink(),
-		'name'  => $image->get_name(),
-		'media' => $image->get_image_url( 'sunshine-large' ),
-	);
-	$result = array( 'html' => sunshine_get_template_html( 'image/share', $args ) );
+	$result = array( 'html' => sunshine_get_template_html( 'image/share', array( 'image' => $image ) ) );
 	wp_send_json_success( $result );
 
 }
