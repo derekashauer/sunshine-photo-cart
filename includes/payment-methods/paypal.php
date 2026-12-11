@@ -27,6 +27,7 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		add_action( 'wp_ajax_sunshine_checkout_paypal_create_order', array( $this, 'create_order' ) );
 		add_action( 'wp_ajax_nopriv_sunshine_checkout_paypal_create_order', array( $this, 'create_order' ) );
 
+		add_action( 'sunshine_checkout_before_payment', array( $this, 'check_amount' ) );
 		add_action( 'sunshine_checkout_process_payment_paypal', array( $this, 'process_payment' ) );
 		add_filter( 'sunshine_checkout_post_process_order', array( $this, 'checkout_post_process_order' ), 10, 2 );
 		add_action( 'sunshine_paypal_check_waiting_payments', array( $this, 'check_waiting_payments' ) );
@@ -623,12 +624,16 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				'name'    => array(
 					'full_name' => SPC()->cart->get_checkout_data_item( 'shipping_first_name' ) . ' ' . SPC()->cart->get_checkout_data_item( 'shipping_last_name' ),
 				),
-				'address' => array(
-					'address_line_1' => SPC()->cart->get_checkout_data_item( 'shipping_address1' ),
-					'address_line_2' => SPC()->cart->get_checkout_data_item( 'shipping_address2' ),
-					'admin_area_2'   => SPC()->cart->get_checkout_data_item( 'shipping_city' ),
-					'postal_code'    => SPC()->cart->get_checkout_data_item( 'shipping_postcode' ),
-					'country_code'   => SPC()->cart->get_checkout_data_item( 'shipping_country' ),
+				// An empty field comes back as false, which PayPal shows as the word "false".
+				'address' => array_filter(
+					array(
+						'address_line_1' => SPC()->cart->get_checkout_data_item( 'shipping_address1' ),
+						'address_line_2' => SPC()->cart->get_checkout_data_item( 'shipping_address2' ),
+						'admin_area_2'   => SPC()->cart->get_checkout_data_item( 'shipping_city' ),
+						'admin_area_1'   => SPC()->cart->get_checkout_data_item( 'shipping_state' ),
+						'postal_code'    => SPC()->cart->get_checkout_data_item( 'shipping_postcode' ),
+						'country_code'   => SPC()->cart->get_checkout_data_item( 'shipping_country' ),
+					)
 				),
 				'type'    => 'SHIPPING',
 			);
@@ -643,6 +648,7 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		if ( ! empty( $order->id ) ) {
 			// Remember which PayPal order this checkout created, so only that one can be captured.
 			SPC()->session->set( 'paypal_order_id', $order->id );
+			SPC()->session->set( 'paypal_order_amount', $order_args['purchase_units'][0]['amount']['value'] );
 			wp_send_json_success( array( 'order_id' => $order->id ) );
 		}
 
@@ -669,6 +675,21 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		}
 		wp_send_json_error( array( 'message' => $message ) );
 
+	}
+
+	/**
+	 * PayPal's window is for the cart as it was when the window opened. A cart that was changed in
+	 * another tab just then, and changed back after, leaves PayPal at the other amount, so stop
+	 * before the money is taken. The next try opens a new window with the right amount.
+	 *
+	 * @param SPC_Order $order The order about to be paid.
+	 */
+	public function check_amount( $order ) {
+		$amount = SPC()->session->get( 'paypal_order_amount' );
+		if ( $order->get_payment_method() === $this->id && $amount && round( (float) $amount, 2 ) !== round( (float) $order->get_total(), 2 ) ) {
+			SPC()->log( 'Blocked payment: PayPal was opened for ' . $amount . ' but order ' . $order->get_id() . ' is ' . $order->get_total() );
+			SPC()->cart->add_error( __( 'Your cart was changed in another tab, so you were not charged. Please review your order and try again.', 'sunshine-photo-cart' ) );
+		}
 	}
 
 	public function process_payment( $order ) {
@@ -759,6 +780,7 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		// This PayPal order now belongs to this order. Forget it so it can't be sent again to pay
 		// for another order.
 		SPC()->session->set( 'paypal_order_id', '' );
+		SPC()->session->set( 'paypal_order_amount', '' );
 		$order->update_meta_value( 'paypal_payer_id', sanitize_text_field( $_POST['paypal_payer_id'] ) );
 		$order->update_meta_value( 'paypal_payment_source', sanitize_text_field( $_POST['paypal_payment_source'] ) );
 
@@ -1167,11 +1189,13 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				SPC()->notices->add_admin( 'paypal_refund_' . $capture_id, __( 'PayPal refund is pending', 'sunshine-photo-cart' ), 'error' );
 				$order->add_refund( $refund_amount );
 				$this->maybe_mark_refunded( $order );
+				$this->maybe_notify_refund( $order );
 			} elseif ( ! empty( $request->status ) && $request->status == 'COMPLETED' ) {
 				/* translators: %s is the refund amount formatted as price */
 				SPC()->notices->add_admin( 'paypal_refund_' . $capture_id, sprintf( __( 'Refund has been processed for %s', 'sunshine-photo-cart' ), sunshine_price( $refund_amount, false, $order->get_currency() ) ) );
 				$order->add_refund( $refund_amount );
 				$this->maybe_mark_refunded( $order );
+				$this->maybe_notify_refund( $order );
 			} else {
 				// PayPal's own reason, like "You cannot do a refund less than the original capture amount."
 				$reason = '';

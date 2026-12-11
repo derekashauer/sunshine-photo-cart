@@ -558,3 +558,16 @@ $t::test(
 		$t::same( 50, $sent && isset( $sent['app_fee_money'] ) ? intval( $sent['app_fee_money']['amount'] ) : null, 'platform fee refunded in cents' );
 	}
 );
+
+// Refund 10.01, then the 54.31 that is left. The first refund gave back 0.50 of the 3.22 platform
+// fee, so the second gives back the other 2.72. Asking for all 3.22 again would be more than the fee.
+$t::test(
+	'Square: part refund, then the rest, gives the platform fee back once',
+	function () use ( $t, $gateways_square_paid_order, $gateways_square_refund ) {
+		$order = $gateways_square_paid_order();
+		$order->add_refund( 10.01 );
+		$sent = $gateways_square_refund( $order );
+		$t::same( 5431, $sent ? intval( $sent['amount_money']['amount'] ) : null, 'refund in cents' );
+		$t::same( 272, $sent && isset( $sent['app_fee_money'] ) ? intval( $sent['app_fee_money']['amount'] ) : null, 'platform fee refunded in cents' );
+	}
+);

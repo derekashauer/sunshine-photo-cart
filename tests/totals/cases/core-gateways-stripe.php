@@ -51,10 +51,11 @@ $gateways_stripe_platform_fee = function () {
  * Run $callback with every outgoing request answered like Stripe would, without sending it.
  * Returns the list of requests that would have been sent: method, path (after /v1/), body.
  */
-$gateways_stripe_run = function ( $callback ) {
+$gateways_stripe_amounts = array(); // What each payment was last set to, kept between requests.
+$gateways_stripe_run     = function ( $callback ) use ( &$gateways_stripe_amounts ) {
 	$calls   = array();
 	$coupons = array();
-	$http    = function ( $pre, $args, $url ) use ( &$calls, &$coupons ) {
+	$http    = function ( $pre, $args, $url ) use ( &$calls, &$coupons, &$gateways_stripe_amounts ) {
 		$method = isset( $args['method'] ) ? strtoupper( $args['method'] ) : 'GET';
 		$body   = array();
 		if ( ! empty( $args['body'] ) ) {
@@ -106,6 +107,8 @@ $gateways_stripe_run = function ( $callback ) {
 					'amount'        => isset( $body['amount'] ) ? intval( $body['amount'] ) : 0,
 					'customer'      => isset( $body['customer'] ) ? $body['customer'] : null,
 				);
+
+				$gateways_stripe_amounts[ $id ] = $reply['amount'];
 			} elseif ( preg_match( '#^payment_intents/([^/]+)$#', $path, $match ) ) {
 				// The payment was made for the shopper's Stripe customer. That can be one reused
 				// from an earlier order with the same email, not always cus_spctest.
@@ -117,7 +120,10 @@ $gateways_stripe_run = function ( $callback ) {
 					'customer'      => $customer ? $customer : 'cus_spctest',
 				);
 				if ( isset( $body['amount'] ) ) {
-					$reply['amount'] = intval( $body['amount'] );
+					$gateways_stripe_amounts[ $match[1] ] = intval( $body['amount'] );
+				}
+				if ( isset( $gateways_stripe_amounts[ $match[1] ] ) ) {
+					$reply['amount'] = $gateways_stripe_amounts[ $match[1] ];
 				}
 			} elseif ( 0 === strpos( $path, 'coupons/' ) && 'GET' === $method ) {
 				$reply = array(
@@ -211,6 +217,16 @@ $gateways_stripe_intent = function () use ( $gateways_stripe_run ) {
 	return $run['calls'];
 };
 
+// Place the order with the card form open. Sunshine asks Stripe what the payment is for first.
+$gateways_stripe_place = function () use ( $t, $gateways_stripe_run ) {
+	$run = $gateways_stripe_run(
+		function () use ( $t ) {
+			return $t::place_order( 'stripe' );
+		}
+	);
+	return $run['result'];
+};
+
 // The last request that created or changed a payment (PaymentIntent), or null.
 $gateways_stripe_last_payment = function ( $calls ) {
 	$found = null;
@@ -298,7 +314,7 @@ $gateways_stripe_webhook = function ( $event ) {
 
 $t::test(
 	'Stripe: payment is the order total (tax and taxed shipping)',
-	function () use ( $t, $gateways_stripe_use, $gateways_stripe_forget, $gateways_stripe_intent, $gateways_stripe_last_payment, $gateways_stripe_accepts ) {
+	function () use ( $t, $gateways_stripe_use, $gateways_stripe_forget, $gateways_stripe_intent, $gateways_stripe_last_payment, $gateways_stripe_accepts, $gateways_stripe_place ) {
 		$gateways_stripe_forget();
 		$t::tax( 7.25 );
 		$t::add( $t::product( 19.99 ), 3 );
@@ -314,7 +330,7 @@ $t::test(
 		$t::same( 'usd', $payment ? strtolower( $payment['body']['currency'] ) : null, 'currency' );
 		$t::same( false, $payment ? isset( $payment['body']['application_fee_amount'] ) : null, 'no platform fee with Stripe Pro' );
 
-		$order = $t::place_order( 'stripe' );
+		$order = $gateways_stripe_place();
 		$t::money( 82.92, $order->get_total(), 'order total' );
 		$t::same( true, $gateways_stripe_accepts( $order, 8292, 'usd' ), 'Stripe paying 8292 cents completes the order' );
 		$t::same( false, $gateways_stripe_accepts( $order, 8291, 'usd' ), 'a cent short does not' );
@@ -482,6 +498,50 @@ $t::test(
 	}
 );
 
+// All tabs of a visit share one Stripe payment. A second tab raises the quantity, opens checkout,
+// then puts the quantity back: the cart is right again but the payment isn't. The first tab still has
+// its card form open, so paying there would charge 47.30 for a 25.30 order.
+$t::test(
+	'Stripe: another tab left the payment at a different amount',
+	function () use ( $t, $gateways_stripe_use, $gateways_stripe_forget, $gateways_stripe_intent, $gateways_stripe_last_payment, $gateways_stripe_place ) {
+		$gateways_stripe_forget();
+		try {
+			$t::add( $t::product( 25.30, array( 'taxable' => false ) ) );
+			$gateways_stripe_use();
+			$t::calculate();
+			$gateways_stripe_intent();
+
+			$t::add( $t::product( 22, array( 'taxable' => false ) ) );
+			$t::calculate();
+			$payment = $gateways_stripe_last_payment( $gateways_stripe_intent() );
+			$t::same( '4730', $payment ? $payment['body']['amount'] : null, 'the second tab raises the payment' );
+			$keys = array_keys( SPC()->cart->get_cart() );
+			SPC()->cart->remove_item( end( $keys ) );
+			$t::new_request();
+			$t::money( 25.30, SPC()->cart->get_total(), 'the cart is back to what the first tab shows' );
+
+			try {
+				$gateways_stripe_place();
+				$message = 'the order went through';
+			} catch ( Exception $e ) {
+				$message = implode( ' ', (array) SPC()->cart->get_errors() );
+			}
+			$t::same( 'Your cart was changed in another tab, so you were not charged. Please review your order and try again.', $message, 'the first tab is stopped before the charge' );
+			$stopped = (int) SPC()->session->get( 'checkout_order_id' );
+
+			// The page reloads, which sets the payment right.
+			$t::new_request();
+			$payment = $gateways_stripe_last_payment( $gateways_stripe_intent() );
+			$t::same( '2530', $payment ? $payment['body']['amount'] : null, 'the payment is put right' );
+			$order = $gateways_stripe_place();
+			$t::money( 25.30, $order->get_total(), 'the next try goes through' );
+			$t::same( $stopped, (int) $order->get_id(), 'with the same order, so none is left behind' );
+		} finally {
+			$gateways_stripe_forget();
+		}
+	}
+);
+
 $t::test(
 	'Stripe: nothing to pay starts no payment',
 	function () use ( $t, $gateways_stripe_use, $gateways_stripe_forget, $gateways_stripe_intent ) {
@@ -506,7 +566,7 @@ $t::test(
 // Yen has no smaller unit, so 2200 yen is sent as 2200, not 220000.
 $t::test(
 	'Stripe: yen is sent in whole yen',
-	function () use ( $t, $gateways_stripe_use, $gateways_stripe_forget, $gateways_stripe_intent, $gateways_stripe_last_payment, $gateways_stripe_platform_fee, $gateways_stripe_accepts ) {
+	function () use ( $t, $gateways_stripe_use, $gateways_stripe_forget, $gateways_stripe_intent, $gateways_stripe_last_payment, $gateways_stripe_platform_fee, $gateways_stripe_accepts, $gateways_stripe_place ) {
 		$gateways_stripe_forget();
 		add_filter( 'sunshine_stripe_application_fee_percent', $gateways_stripe_platform_fee, 999 );
 		try {
@@ -521,7 +581,7 @@ $t::test(
 			$t::same( '2200', $payment ? $payment['body']['amount'] : null, 'amount in yen' );
 			$t::same( 'jpy', $payment ? strtolower( $payment['body']['currency'] ) : null, 'currency' );
 			$t::same( '110', $payment && isset( $payment['body']['application_fee_amount'] ) ? $payment['body']['application_fee_amount'] : null, 'platform fee in yen' );
-			$order = $t::place_order( 'stripe' );
+			$order = $gateways_stripe_place();
 			$t::same( true, $gateways_stripe_accepts( $order, 2200, 'jpy' ), 'Stripe paying 2200 yen completes the order' );
 		} finally {
 			remove_filter( 'sunshine_stripe_application_fee_percent', $gateways_stripe_platform_fee, 999 );
@@ -534,7 +594,7 @@ $t::test(
 // whole yen too, or what was charged and what the order says don't agree.
 $t::test(
 	'Stripe: yen tax of half a yen',
-	function () use ( $t, $gateways_stripe_use, $gateways_stripe_forget, $gateways_stripe_intent, $gateways_stripe_last_payment ) {
+	function () use ( $t, $gateways_stripe_use, $gateways_stripe_forget, $gateways_stripe_intent, $gateways_stripe_last_payment, $gateways_stripe_place ) {
 		$gateways_stripe_forget();
 		$t::option( 'currency', 'JPY' );
 		$t::option( 'country', 'JP' );
@@ -543,7 +603,7 @@ $t::test(
 		$gateways_stripe_use();
 		$t::calculate();
 		$payment = $gateways_stripe_last_payment( $gateways_stripe_intent() );
-		$order   = $t::place_order( 'stripe' );
+		$order   = $gateways_stripe_place();
 		$total   = (float) $order->get_total();
 		$t::same( true, abs( $total - round( $total ) ) < 0.001, 'order total is whole yen (got ' . $total . ')' );
 		$t::money( $total, $payment ? $payment['body']['amount'] : null, 'Stripe charges the order total' );
@@ -831,7 +891,7 @@ $t::test(
 
 $t::test(
 	'Stripe minimum: 50 yen is fine',
-	function () use ( $t, $gateways_stripe_use, $gateways_stripe_forget, $gateways_stripe_intent_reply, $gateways_stripe_last_payment ) {
+	function () use ( $t, $gateways_stripe_use, $gateways_stripe_forget, $gateways_stripe_intent_reply, $gateways_stripe_last_payment, $gateways_stripe_place ) {
 		$gateways_stripe_forget();
 		try {
 			$t::option( 'currency', 'JPY' );
@@ -844,7 +904,7 @@ $t::test(
 			$payment = $gateways_stripe_last_payment( $reply['calls'] );
 			$t::same( true, ! empty( $reply['result']['success'] ), 'a payment is set up' );
 			$t::same( '50', $payment ? $payment['body']['amount'] : null, 'for 50 yen' );
-			$order = $t::place_order( 'stripe' );
+			$order = $gateways_stripe_place();
 			$t::money( 50, $order->get_total(), 'the order can be submitted' );
 		} finally {
 			$gateways_stripe_forget();
