@@ -233,12 +233,13 @@ body.sunshine--app-prompt-open #sunshine--selection-tray-minimized { bottom: cal
 #sunshine .sunshine--action-menu li.sunshine--gallery-store:before,
 #sunshine--image--add-to-cart--store:before { content: "\f138"; }
 #sunshine .sunshine--action-menu li.sunshine--download:before { content: "\f107"; }
+#sunshine .sunshine--action-menu li.sunshine--gallery-share:before,
 #sunshine .sunshine--action-menu li.sunshine--favorites-share:before { content: "\f108"; }
 #sunshine .sunshine--action-menu li.sunshine--favorites-clear:before { content: "\f10c"; }
 #sunshine .sunshine--action-menu li.sunshine--favorites-all:before { content: "\f103"; }
 
 #sunshine .sunshine--action-menu ul li button,
-#sunshine .sunshine--action-menu ul li a { cursor: pointer; display: inline-block; font-weight: 400; font-size: 1rem; text-decoration: none; border: 0; padding: 0; margin: 0; background: none; color: var(--sunshine--dark); }
+#sunshine .sunshine--action-menu ul li a { cursor: pointer; display: inline-block; font-family: inherit; font-weight: 400; font-size: 1rem; text-decoration: none; border: 0; padding: 0; margin: 0; background: none; color: var(--sunshine--dark); }
 
 #sunshine-gallery-expiration-notice { margin: 0 0 25px 0; }
 

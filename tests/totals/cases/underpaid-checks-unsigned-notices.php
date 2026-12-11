@@ -104,8 +104,8 @@ $t::test(
 	}
 );
 
-// Paystack holds back the receipts while the order waits for payment (order_notify()), so the
-// step that finishes the order sends them.
+// Finishing a paid order sends the receipts. The helpers turn receipts off for these tests, so this
+// counts how often the order gets to that step.
 $t::test(
 	'Paystack: a paid order sends the receipts',
 	function () use ( $t, $underpaid_paystack_use, $underpaid_place, $underpaid_paystack_start, $underpaid_paystack_return, $underpaid_fresh ) {
@@ -114,14 +114,15 @@ $t::test(
 		$order    = $underpaid_place( 'paystack', 110 );
 		$back     = $underpaid_paystack_start( $order );
 		$notified = array();
-		$count    = function ( $notified_order ) use ( &$notified ) {
+		$count    = function ( $allow, $notified_order ) use ( &$notified ) {
 			$notified[] = (int) $notified_order->get_id();
+			return $allow;
 		};
-		add_action( 'sunshine_order_notify', $count, 1 );
+		add_filter( 'sunshine_checkout_allow_order_notify', $count, 1, 2 );
 		try {
 			$underpaid_paystack_return( $back, 'spcref' . $order->get_id(), 11000 );
 		} finally {
-			remove_action( 'sunshine_order_notify', $count, 1 );
+			remove_filter( 'sunshine_checkout_allow_order_notify', $count, 1 );
 		}
 		$t::same( true, $underpaid_fresh( $order->get_id() )->is_paid(), 'order is paid' );
 		$t::same( array( (int) $order->get_id() ), $notified, 'receipts sent once' );

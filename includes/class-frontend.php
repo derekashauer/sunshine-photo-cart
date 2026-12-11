@@ -866,6 +866,19 @@ class SPC_Frontend {
 
 		}
 
+		if ( $this->is_gallery() && ! $this->is_search() && SPC()->get_option( 'allow_gallery_sharing' ) && $this->current_gallery->allow_gallery_sharing() && $this->current_gallery->can_access() ) {
+			$menu[15] = array(
+				'name'    => __( 'Share', 'sunshine-photo-cart' ),
+				'class'   => 'sunshine--gallery-share',
+				'a_class' => 'sunshine--open-modal',
+				'attr'    => array(
+					'data-gallery-id' => $this->current_gallery->get_id(),
+					'data-hook'       => 'share',
+					'aria-haspopup'   => 'dialog',
+				),
+			);
+		}
+
 		if ( $this->is_gallery() && $this->current_gallery->get_parent_gallery_id() && ! SPC()->get_option( 'hide_galleries_link' ) ) {
 			$parent_gallery = $this->current_gallery->get_parent_gallery();
 			if ( $parent_gallery->can_access() ) {

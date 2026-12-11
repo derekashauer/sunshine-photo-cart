@@ -141,6 +141,56 @@ $t::test(
 	}
 );
 
+// Seen for real: a second tab added $22 just when the first tab opened PayPal's window, then took
+// it out again. The page and the order said 25.30, PayPal took 47.30. Every total on our side
+// agreed, so only the amount PayPal was opened for can stop it.
+$t::test(
+	'PayPal: a window opened while the cart was different takes no money, and the next one pays the same order',
+	function () use ( $t, $underpaid_paypal_use, $underpaid_run, $underpaid_place, $underpaid_paypal_submit, $underpaid_paypal_capture, $underpaid_paypal_unpaid, $underpaid_fresh ) {
+		$underpaid_paypal_use();
+		$open_window = function () use ( $underpaid_run ) {
+			$_REQUEST['security'] = wp_create_nonce( 'sunshine_checkout_paypal_create_order' );
+			add_filter( 'wp_doing_ajax', '__return_true' );
+			$run = $underpaid_run(
+				function () {
+					sunshine_get_payment_method_by_id( 'paypal' )->create_order();
+				},
+				function ( $request ) {
+					return '/v2/checkout/orders' === $request['path'] ? array( 201, array( 'id' => 'SPCPPORDER' ) ) : array( 200, array() );
+				},
+				'PayPal window'
+			);
+			remove_filter( 'wp_doing_ajax', '__return_true' );
+			unset( $_REQUEST['security'] );
+			$body = json_decode( end( $run['sent'] )['body'], true );
+			return $body['purchase_units'][0]['amount']['value'];
+		};
+
+		$t::add( $t::product( 25.3, array( 'taxable' => false ) ) );
+		$t::add( $t::product( 22, array( 'taxable' => false ) ) );
+		SPC()->cart->set_checkout_data_item( 'payment_method', 'paypal' );
+		$t::calculate();
+		$t::same( '47.30', $open_window(), 'PayPal is opened for' );
+
+		$keys = array_keys( SPC()->cart->get_cart() );
+		SPC()->cart->remove_item( end( $keys ) );
+		$order = $underpaid_place( 'paypal', 25.3 );
+		$run   = $underpaid_paypal_submit( 'SPCPPORDER', $underpaid_paypal_capture( '47.30' ) );
+		$t::same( 0, count( $run['sent'] ), 'nothing sent to PayPal' );
+		$t::same( array( 'Your cart was changed in another tab, so you were not charged. Please review your order and try again.' ), array_values( (array) SPC()->cart->get_errors() ), 'what the customer is told' );
+		$underpaid_paypal_unpaid( $order->get_id() );
+
+		$t::new_request();
+		$t::same( '25.30', $open_window(), 'the next window is for' );
+		$again = $underpaid_place( 'paypal', 25.3 );
+		$t::same( $order->get_id(), $again->get_id(), 'the same order is used' );
+		$underpaid_paypal_submit( 'SPCPPORDER', $underpaid_paypal_capture( '25.30' ) );
+		$t::same( true, $underpaid_fresh( $order->get_id() )->is_paid(), 'order is paid' );
+		// Anything left in a guest's session keeps their cookie, and their pages out of the page cache.
+		$t::same( true, empty( SPC()->session->get( 'paypal_order_amount' ) ), 'the amount is forgotten once paid' );
+	}
+);
+
 // 110.00 euros is not 110.00 dollars.
 $t::test(
 	'PayPal: a capture in another currency leaves the order unpaid',
