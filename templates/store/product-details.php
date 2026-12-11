@@ -62,9 +62,9 @@ $can_purchase = $product->can_purchase();
 
 			<?php if ( ! $max_qty || $max_qty > 1 ) { ?>
 			<div id="sunshine--product--details--qty">
-				<button class="sunshine--qty--down"><span><?php esc_html_e( 'Increase quantity', 'sunshine-photo-cart' ); ?></span></button>
+				<button class="sunshine--qty--down"><span><?php esc_html_e( 'Decrease quantity', 'sunshine-photo-cart' ); ?></span></button>
 				<input type="text" name="qty" class="sunshine--qty" min="1" <?php echo ( $max_qty ) ? 'max="' . esc_attr( $max_qty ) . '"' : ''; ?> pattern="[0-9]+" value="1" />
-				<button class="sunshine--qty--up"><span><?php esc_html_e( 'Decrease quantity', 'sunshine-photo-cart' ); ?></span></button>
+				<button class="sunshine--qty--up"><span><?php esc_html_e( 'Increase quantity', 'sunshine-photo-cart' ); ?></span></button>
 			</div>
 			<?php } ?>
 

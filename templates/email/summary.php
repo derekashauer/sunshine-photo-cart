@@ -6,7 +6,7 @@
 	<a href="<?php echo esc_url( bloginfo( 'url' ) ); ?>"><?php echo esc_html( bloginfo( 'url' ) ); ?></a>
 </p>
 
-<?php if ( $paid_total > 279 ) { ?>
+<?php if ( $paid_total > 279 && ( SPC()->is_pro() || ! SPC()->promos_hidden() ) ) { ?>
 	<div id="celebrate">
 		<h2>Good job money maker!</h2>
 		<?php if ( ! SPC()->is_pro() ) { ?>

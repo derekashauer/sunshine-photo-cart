@@ -1,6 +1,6 @@
 <?php
 /**
- * The Reports screen (Sunshine > Reports): the Orders report (Total Received, Completed Orders,
+ * The Reports screen (Sunshine > Reports): the Orders report (Total Received, Paid Orders,
  * Average Order, Total Unpaid Orders and the chart) and the Tax report (Tax Collected, which
  * photographers use to file sales tax).
  *
@@ -209,7 +209,7 @@ $t::test(
 
 		$orders = $order_reports_run( 'orders', 'custom', $day, $day );
 		$t::money( 149.05, $orders['data']['paid_total'], 'Total Received' );
-		$t::same( 4, $orders['data']['paid_count'], 'Completed Orders' );
+		$t::same( 4, $orders['data']['paid_count'], 'Paid Orders' );
 		$t::same( 1, $orders['data']['needs_payment_count'], 'unpaid orders' );
 		$t::money( 33, $orders['data']['needs_payment_total'], 'unpaid total' );
 		$t::money( 149.05, $order_reports_shown( $orders['html'], 'Total Received' ), 'Total Received shown on the screen' );
@@ -219,7 +219,7 @@ $t::test(
 
 		$tax = $order_reports_run( 'tax', 'custom', $day, $day );
 		$t::money( 13.55, $tax['data']['tax'], 'Tax Collected' );
-		$t::same( 4, $tax['data']['order_count'], 'Completed Orders on the tax report' );
+		$t::same( 4, $tax['data']['order_count'], 'Paid Orders on the tax report' );
 		$t::money( 13.55, $order_reports_shown( $tax['html'], 'Tax Collected' ), 'Tax Collected shown on the screen' );
 	}
 );
@@ -239,7 +239,7 @@ $t::test(
 
 		$orders = $order_reports_run( 'orders', 'custom', $day, $day );
 		$t::money( 55, $orders['data']['paid_total'], 'Total Received leaves out the test order' );
-		$t::same( 1, $orders['data']['paid_count'], 'Completed Orders' );
+		$t::same( 1, $orders['data']['paid_count'], 'Paid Orders' );
 
 		$test_orders = $order_reports_run( 'orders', 'custom', $day, $day, true );
 		$t::money( 77, $test_orders['data']['paid_total'], 'test orders report' );
@@ -333,7 +333,7 @@ $t::test(
 
 		$orders = $order_reports_run( 'orders', 'custom', $day, $day );
 		$t::money( 115, $orders['data']['paid_total'], 'Total Received (80 + 0 + 35)' );
-		$t::same( 3, $orders['data']['paid_count'], 'Completed Orders' );
+		$t::same( 3, $orders['data']['paid_count'], 'Paid Orders' );
 		$tax = $order_reports_run( 'tax', 'custom', $day, $day );
 		$t::money( 19, $tax['data']['tax'], 'Tax Collected (10 + 4 + 5)' );
 	}
@@ -429,7 +429,7 @@ $t::test(
 
 		$orders = $order_reports_run( 'orders', 'custom', $day, $day );
 		$t::money( 144, $orders['data']['paid_total'], 'Total Received (110 - 21 + 55)' );
-		$t::same( 2, $orders['data']['paid_count'], 'Completed Orders' );
+		$t::same( 2, $orders['data']['paid_count'], 'Paid Orders' );
 		$tax = $order_reports_run( 'tax', 'custom', $day, $day );
 		$t::money( 15, $tax['data']['tax'], 'Tax Collected' );
 	}
@@ -454,10 +454,10 @@ $t::test(
 
 		$orders = $order_reports_run( 'orders', 'custom', $day, $day );
 		$t::money( 144, $orders['data']['paid_total'], 'Total Received (110 - 21 + 55)' );
-		$t::same( 2, $orders['data']['paid_count'], 'Completed Orders (the fully refunded one is left out)' );
+		$t::same( 2, $orders['data']['paid_count'], 'Paid Orders (the fully refunded one is left out)' );
 		$tax = $order_reports_run( 'tax', 'custom', $day, $day );
 		$t::money( 15, $tax['data']['tax'], 'Tax Collected' );
-		$t::same( 2, $tax['data']['order_count'], 'Completed Orders on the tax report' );
+		$t::same( 2, $tax['data']['order_count'], 'Paid Orders on the tax report' );
 	}
 );
 

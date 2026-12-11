@@ -50,6 +50,10 @@ function sunshine_reports_page() {
 		'profits'   => __( 'Profits', 'sunshine-photo-cart' ),
 		'tax'       => __( 'Tax', 'sunshine-photo-cart' ),
 	);
+	if ( SPC()->promos_hidden() && ! is_sunshine_addon_active( 'analytics' ) ) {
+		// Without the add-on these only show a promo for it.
+		unset( $available_reports['products'], $available_reports['galleries'], $available_reports['images'], $available_reports['customers'], $available_reports['profits'] );
+	}
 	$available_reports = apply_filters( 'sunshine_reports', $available_reports );
 
 	$report = 'orders';
@@ -277,7 +281,7 @@ function sunshine_report_orders_display( $current_duration, $current_after, $cur
 	}
 	?>
 
-	<?php if ( ! SPC()->is_pro() && $data['paid_total'] > 250 ) { ?>
+	<?php if ( ! SPC()->is_pro() && ! SPC()->promos_hidden() && $data['paid_total'] > 250 ) { ?>
 		<div id="celebrate">
 			<h2>Good job money maker!</h2>
 			<p>You have received enough sales in this period to pay for Sunshine Photo Cart Pro!</p>
@@ -292,7 +296,7 @@ function sunshine_report_orders_display( $current_duration, $current_after, $cur
 			<p><?php echo wp_kses_post( sunshine_price( $data['paid_total'], true ) ); ?></p>
 		</div>
 		<div clas="sunshine-report--stat">
-			<h3><?php esc_html_e( 'Completed Orders', 'sunshine-photo-cart' ); ?></h3>
+			<h3><?php esc_html_e( 'Paid Orders', 'sunshine-photo-cart' ); ?></h3>
 			<p><?php echo esc_html( $data['paid_count'] ); ?></p>
 		</div>
 		<div clas="sunshine-report--stat">
@@ -436,7 +440,7 @@ function sunshine_report_tax_display( $current_duration, $current_after, $curren
 			<p><?php echo wp_kses_post( sunshine_price( $data['tax'], true ) ); ?></p>
 		</div>
 		<div clas="sunshine-report--stat">
-			<h3><?php esc_html_e( 'Completed Orders', 'sunshine-photo-cart' ); ?></h3>
+			<h3><?php esc_html_e( 'Paid Orders', 'sunshine-photo-cart' ); ?></h3>
 			<p><?php echo esc_html( $data['order_count'] ); ?></p>
 		</div>
 	</div>

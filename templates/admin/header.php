@@ -58,7 +58,7 @@
 				<strong><?php esc_html_e( 'Setup Guide:', 'sunshine-photo-cart' ); ?></strong> <?php esc_html_e( 'Customize the look of Sunshine with your logo and other options', 'sunshine-photo-cart' ); ?>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=sunshine&section=display' ) ); ?>" class="button alt">Configure display options</a>
 			</div>
-		<?php } elseif ( ! SPC()->is_pro() ) { ?>
+		<?php } elseif ( ! SPC()->is_pro() && ! SPC()->promos_hidden() ) { ?>
 			<div class="sunshine-header--notice">
 				<?php esc_html_e( 'Unlock more professional level features for Sunshine Photo Cart by upgrading', 'sunshine-photo-cart' ); ?>
 				<a href="https://www.sunshinephotocart.com/upgrade/?utm_source=plugin&utm_medium=link&utm_campaign=upgrade" target="_blank" class="button alt"><?php esc_html_e( 'Learn more', 'sunshine-photo-cart' ); ?></a>
