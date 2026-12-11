@@ -293,8 +293,9 @@ class SPC_Update {
 				}
 				$value = isset( $values[ $user_id ] ) ? $values[ $user_id ] : 0;
 				$old   = isset( $saved[ $user_id ] ) ? floatval( $saved[ $user_id ]->meta_value ) : 0;
-				// Less than half a cent apart is the same total.
-				if ( abs( $value - $old ) >= 0.005 ) {
+				// Less than half a cent apart is the same total. Orders keep the ID of a customer
+				// who was deleted since: save nothing for them.
+				if ( abs( $value - $old ) >= 0.005 && get_userdata( $user_id ) ) {
 					update_user_meta( $user_id, $meta_key, $value );
 				}
 			}

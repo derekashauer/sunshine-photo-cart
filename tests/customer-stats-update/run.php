@@ -10,7 +10,8 @@
  *   wp eval-file wp-content/plugins/sunshine-photo-cart/tests/customer-stats-update/run.php
  *
  * Makes four customers named spc-stats-test-*@example.com and their orders, runs the update,
- * and deletes them at the end. The update also re-saves every other customer's numbers on the site.
+ * and deletes them at the end. It runs the whole 3.8.4 update, so it also re-saves every other
+ * customer's numbers on the site and saves gallery email lists in lowercase.
  *
  * @package SunshinePhotoCart
  */
@@ -94,7 +95,28 @@ spc_stats_order( $spc_stats_users['c'], 'refunded', 40.00, array( 10.00 ) );
 update_user_meta( $spc_stats_users['d'], 'sunshine_order_count', 1 );
 update_user_meta( $spc_stats_users['d'], 'sunshine_order_totals', 25 );
 
+// E: had a paid order, then the account was deleted. The order keeps E's ID.
+require_once ABSPATH . 'wp-admin/includes/user.php';
+$spc_stats_deleted = wp_insert_user(
+	array(
+		'user_login' => 'spc-stats-test-e',
+		'user_email' => 'spc-stats-test-e@example.com',
+		'user_pass'  => wp_generate_password(),
+		'role'       => 'sunshine_customer',
+	)
+);
+spc_stats_order( $spc_stats_deleted, 'new', 10.00 );
+wp_delete_user( $spc_stats_deleted );
+
 ( new SPC_Update() )->update_3_8_4();
+
+global $wpdb;
+$spc_stats_rows = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE user_id = %d", $spc_stats_deleted ) );
+if ( $spc_stats_rows ) {
+	++$spc_stats_failures;
+}
+WP_CLI::log( sprintf( '  %s  nothing is saved for deleted customer E (found %d rows)', $spc_stats_rows ? 'FAIL' : 'ok  ', $spc_stats_rows ) );
+$wpdb->delete( $wpdb->usermeta, array( 'user_id' => $spc_stats_deleted ) );
 
 // Worked out by hand from the orders above.
 $spc_stats_expected = array(
@@ -129,7 +151,6 @@ foreach ( $spc_stats_expected as $letter => $expected ) {
 foreach ( $spc_stats_orders as $order_id ) {
 	wp_delete_post( $order_id, true );
 }
-require_once ABSPATH . 'wp-admin/includes/user.php';
 foreach ( $spc_stats_users as $user_id ) {
 	wp_delete_user( $user_id );
 }
