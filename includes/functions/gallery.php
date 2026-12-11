@@ -911,8 +911,10 @@ function sunshine_add_gallery_email( $gallery, $email ) {
 	if ( ! is_array( $gallery_emails ) ) {
 		$gallery_emails = array();
 	}
-	$gallery_emails[] = $gallery->get_id();
-	SPC()->session->set( 'gallery_emails', $gallery_emails );
+	if ( ! in_array( $gallery->get_id(), $gallery_emails ) ) {
+		$gallery_emails[] = $gallery->get_id();
+		SPC()->session->set( 'gallery_emails', $gallery_emails );
+	}
 	// Only a new email (in any capital letters) is added and passed on to add-ons.
 	if ( ! $gallery->add_email( $email ) ) {
 		return false;
@@ -938,10 +940,11 @@ function sunshine_add_known_email_to_gallery( $gallery ) {
 	if ( ! $email ) {
 		return;
 	}
-	$done = SPC()->session->get( 'gallery_emails' );
+	// Checked on every visit, not once per gallery: the session outlives logging in and out, so the
+	// known email can change. The gallery's list skips addresses it already has.
 	$asks = array();
 	foreach ( array_merge( array( $gallery->get_id() ), get_post_ancestors( $gallery->get_id() ) ) as $gallery_id ) {
-		if ( ( ! is_array( $done ) || ! in_array( $gallery_id, $done ) ) && 'email' === get_post_meta( $gallery_id, 'access_type', true ) ) {
+		if ( 'email' === get_post_meta( $gallery_id, 'access_type', true ) ) {
 			$asks[] = sunshine_get_gallery( $gallery_id );
 		}
 	}

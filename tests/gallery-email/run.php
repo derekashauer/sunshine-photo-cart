@@ -271,6 +271,12 @@ $page        = spc_gem_visit( get_permalink( $third ), $c_jar );
 spc_gem_check( 'a logged-in customer is not asked', 200 === $page['code'] && ! spc_gem_asks_email( $page ) );
 spc_gem_check( 'and their account email goes on the list', 1 === spc_gem_on_list( $third, 'spc-gallery-email-customer@example.com' ) );
 
+// The first visitor's browser keeps its session when someone logs in there.
+$same_browser = $jar + spc_gem_login( $customer_id );
+$page         = spc_gem_visit( get_permalink( $first ), $same_browser );
+spc_gem_check( 'after logging in on a browser that gave another email, a gallery it already opened adds the account email', 200 === $page['code'] && 1 === spc_gem_on_list( $first, 'spc-gallery-email-customer@example.com' ) );
+spc_gem_check( 'and keeps the first email once', 1 === spc_gem_on_list( $first, $visitor ) );
+
 $admins = get_users(
 	array(
 		'role'   => 'administrator',
