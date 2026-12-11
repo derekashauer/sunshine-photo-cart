@@ -276,6 +276,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: A PayPal payment that PayPal declines is no longer marked paid, and an order PayPal took the money for still completes when PayPal's answer to checkout gets lost
 * Fix: A customer who has already paid on the checkout page (Stripe, Square, Mercado Pago) gets their receipt instead of a message that something in their order is no longer available
 * Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
+* Fix: Regenerate gives every photo size a new address, also for photos uploaded with plain file names or with secure file names off, so browsers and caches show the new look (like a watermark change) right away
 
 = 3.8.3 - December 1, 2026 =
 * New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule

@@ -412,7 +412,9 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 
 		// New random names, the same as an upload gets. This also gives every rebuilt
 		// size a new address, so browsers and caches can't keep showing the old copy.
-		$new_metadata = sunshine_secure_intermediate_file_names( $new_metadata, $file_path );
+		$made_by_wordpress = $new_metadata;
+		$new_metadata      = sunshine_secure_intermediate_file_names( $new_metadata, $file_path );
+		$new_metadata      = $this->rename_unchanged_sizes( $new_metadata, $made_by_wordpress, $file_path );
 
 		$image_meta   = isset( $new_metadata['image_meta'] ) ? $new_metadata['image_meta'] : array();
 		if ( empty( $created_timestamp ) && ! empty( $image_meta['created_timestamp'] ) ) {
@@ -456,6 +458,49 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 			'file'     => $image->get_name(),
 			'error'    => null,
 		);
+	}
+
+	/**
+	 * Give a new file name to each size that still has the name WordPress made for it.
+	 *
+	 * WordPress names sizes after the original plus "-WxH", the same name every time. Secure
+	 * file names change that, but not for photos without a random part in their name or with
+	 * the setting off. Those sizes get a random ending here, so each Regenerate gives them a
+	 * new address too.
+	 *
+	 * @param array  $metadata          The metadata after secure file names ran.
+	 * @param array  $made_by_wordpress The metadata as WordPress made it.
+	 * @param string $file_path         The full path to the original.
+	 * @return array The metadata with the new file names.
+	 */
+	protected function rename_unchanged_sizes( $metadata, $made_by_wordpress, $file_path ) {
+		if ( empty( $metadata['sizes'] ) ) {
+			return $metadata;
+		}
+		$base_dir = trailingslashit( dirname( $file_path ) );
+
+		// Two sizes can share one file, so a file is only renamed once.
+		$renamed = array();
+		foreach ( $metadata['sizes'] as $size => &$size_data ) {
+			$old_file = empty( $size_data['file'] ) ? '' : $size_data['file'];
+			if ( '' === $old_file || $old_file === wp_basename( $file_path ) || empty( $made_by_wordpress['sizes'][ $size ]['file'] ) || $old_file !== $made_by_wordpress['sizes'][ $size ]['file'] ) {
+				continue;
+			}
+			if ( ! isset( $renamed[ $old_file ] ) ) {
+				$info     = pathinfo( $old_file );
+				$new_file = $info['filename'] . '-' . wp_generate_password( 8, false ) . ( isset( $info['extension'] ) ? '.' . $info['extension'] : '' );
+				if ( file_exists( $base_dir . $old_file ) && ! file_exists( $base_dir . $new_file ) && rename( $base_dir . $old_file, $base_dir . $new_file ) ) {
+					$renamed[ $old_file ] = $new_file;
+				} else {
+					SPC()->log( 'Could not give ' . $old_file . ' a new file name, keeping the old one' );
+					$renamed[ $old_file ] = $old_file;
+				}
+			}
+			$size_data['file'] = $renamed[ $old_file ];
+		}
+		unset( $size_data );
+
+		return $metadata;
 	}
 
 	/**
