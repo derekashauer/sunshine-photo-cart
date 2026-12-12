@@ -672,7 +672,11 @@ function sunshine_rate_limit_key( $action ) {
 
 // How many attempts are counted, read again every time: another request may have added one since.
 function sunshine_get_rate_limit_attempts( $action ) {
-	$key = sunshine_rate_limit_key( $action );
+	return sunshine_get_count( sunshine_rate_limit_key( $action ) );
+}
+
+// A counter kept in a transient, read from the database, not this request's copy.
+function sunshine_get_count( $key ) {
 	if ( wp_using_ext_object_cache() ) {
 		return (int) wp_cache_get( $key, 'transient', true );
 	}
@@ -690,11 +694,14 @@ function sunshine_is_rate_limited( $action, $limit ) {
 
 // Count one attempt for this action. Attempts are forgotten once $window seconds pass without a new one.
 function sunshine_add_rate_limit_attempt( $action, $window ) {
+	sunshine_add_count( sunshine_rate_limit_key( $action ), $window );
+}
+
+// Add one to a counter kept in a transient. Ones that arrive together are counted one after the other, so none is missed.
+function sunshine_add_count( $key, $window ) {
 	global $wpdb;
-	$key = sunshine_rate_limit_key( $action );
-	// Attempts that arrive together are counted one after the other, so none is missed.
 	$wpdb->query( $wpdb->prepare( 'SELECT GET_LOCK(%s, 15)', $key ) );
-	set_transient( $key, sunshine_get_rate_limit_attempts( $action ) + 1, $window );
+	set_transient( $key, sunshine_get_count( $key ) + 1, $window );
 	$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $key ) );
 }
 
@@ -715,12 +722,14 @@ function sunshine_typed_email_allowed( $action, $email, $add = false ) {
 	$per_address    = 'sunshine_' . $action . '_' . md5( strtolower( $email ) . gmdate( 'Ymd' ) );
 
 	if ( $add ) {
-		set_transient( $per_address, (int) get_transient( $per_address ) + 1, DAY_IN_SECONDS );
+		sunshine_add_count( $per_address, DAY_IN_SECONDS );
 		sunshine_add_rate_limit_attempt( $per_connection, HOUR_IN_SECONDS );
 		return true;
 	}
 
-	return (int) get_transient( $per_address ) < 10 && ! sunshine_is_rate_limited( $per_connection, 200 );
+	// Filtered with the plain action name, without the hour in it.
+	$per_hour = apply_filters( 'sunshine_rate_limit', 200, $action );
+	return sunshine_get_count( $per_address ) < 10 && sunshine_get_rate_limit_attempts( $per_connection ) < $per_hour;
 }
 
 /**

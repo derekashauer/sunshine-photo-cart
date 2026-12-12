@@ -150,6 +150,31 @@ foreach ( spc_regen_sizes( $copy_id ) as $size => $file ) {
 }
 wp_delete_post( $copy_id, true );
 
+// The translation is made after Regenerate gave the sizes random names, so its details hold those
+// names. Regenerating the photo again must not delete them. (The photo above lost its file when its
+// copy was deleted, so this uses another one.)
+WP_CLI::log( 'translation made after a Regenerate' );
+list( $gallery_id, $image_id, $dir ) = $made['secure file names off'];
+SPC()->update_option( 'use_secure_file_names', false );
+$tool->process_batch( 50, array( 'gallery_id' => $gallery_id ) );
+$copy_id = wp_insert_attachment(
+	array(
+		'post_title'     => 'later translation',
+		'post_mime_type' => 'image/jpeg',
+		'post_status'    => 'inherit',
+	),
+	get_attached_file( $image_id )
+);
+wp_update_attachment_metadata( $copy_id, wp_get_attachment_metadata( $image_id ) );
+$tool->process_batch( 50, array( 'gallery_id' => $gallery_id ) );
+foreach ( spc_regen_sizes( $copy_id ) as $size => $file ) {
+	spc_regen_check( "$size file is still there for the translation", file_exists( "$dir/$file" ), $file );
+}
+// Without its files, so the photo's own file stays.
+delete_post_meta( $copy_id, '_wp_attached_file' );
+delete_post_meta( $copy_id, '_wp_attachment_metadata' );
+wp_delete_post( $copy_id, true );
+
 // Clean up.
 foreach ( $made as list( $gallery_id, $image_id, $dir ) ) {
 	wp_delete_attachment( $image_id, true );

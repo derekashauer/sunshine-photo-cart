@@ -338,8 +338,12 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 			);
 		}
 
+		// Another photo can use the same file (a WPML translation). Its details point to the
+		// current sizes, so those stay on disk and keep their names.
+		$shared = sunshine_file_is_shared( $image_id, get_post_meta( $image_id, '_wp_attached_file', true ) );
+
 		// Wipe existing intermediate sizes so they get rebuilt.
-		if ( ! $downloaded_from_cloud && file_exists( $file_path ) ) {
+		if ( ! $downloaded_from_cloud && ! $shared && file_exists( $file_path ) ) {
 			$directory = dirname( $file_path );
 			$file_info = pathinfo( $file_path );
 			$filename  = $file_info['filename'];
@@ -405,9 +409,7 @@ class SPC_Tool_Regenerate extends SPC_Tool {
 		// size a new address, so browsers and caches can't keep showing the old copy.
 		$made_by_wordpress = $new_metadata;
 		$new_metadata      = sunshine_secure_intermediate_file_names( $new_metadata, $file_path );
-		// Not when another photo uses the same file (a WPML translation): its details still
-		// point to these names.
-		if ( ! sunshine_file_is_shared( $image_id, get_post_meta( $image_id, '_wp_attached_file', true ) ) ) {
+		if ( ! $shared ) {
 			$new_metadata = $this->rename_unchanged_sizes( $new_metadata, $made_by_wordpress, $file_path );
 		}
 
