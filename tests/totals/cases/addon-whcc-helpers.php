@@ -1076,8 +1076,9 @@ $whcc_pick = function ( $product_id, $image ) {
 };
 
 // A public gallery at a price level, with photos (no files, which nothing here needs). 'photo' is
-// the first; 'photos' all of them, in the gallery's order.
-$whcc_gallery = function ( $level_id, $count = 1 ) use ( $t ) {
+// the first; 'photos' all of them, in the gallery's order. $copies gives each photo the gallery's
+// own copy (the one the site watermarks), which WHCC's editor shows instead of the original.
+$whcc_gallery = function ( $level_id, $count = 1, $copies = false ) use ( $t ) {
 	$gallery_id = wp_insert_post(
 		array(
 			'post_type'   => 'sunshine-gallery',
@@ -1103,6 +1104,24 @@ $whcc_gallery = function ( $level_id, $count = 1 ) use ( $t ) {
 		$t::track( 'post', $photo_id );
 		add_post_meta( $photo_id, 'sunshine_file_name', 'whcc-test-photo-' . $n . '.jpg' );
 		add_post_meta( $photo_id, 'sunshine_watermark', 0 );
+		if ( $copies ) {
+			$size = apply_filters( 'sunshine_image_size', 'sunshine-large' );
+			wp_update_attachment_metadata(
+				$photo_id,
+				array(
+					'width'  => 3000,
+					'height' => 2000,
+					'file'   => 'whcc-test-photo-' . $n . '.jpg',
+					'sizes'  => array(
+						$size => array(
+							'file'   => 'whcc-test-photo-' . $n . '-1200x800.jpg',
+							'width'  => 1200,
+							'height' => 800,
+						),
+					),
+				)
+			);
+		}
 		$photos[] = $photo_id;
 	}
 	update_post_meta( $gallery_id, 'images', $photos );

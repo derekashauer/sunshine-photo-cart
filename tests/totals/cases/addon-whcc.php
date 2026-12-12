@@ -218,6 +218,8 @@ $whcc_test(
 
 		$other = $whcc_other_level();
 		$t::same( 0, sunshine_whcc_editor_markup( sunshine_get_product( $whcc_product( array( $level => '50' ), false ), $other ), $other ), 'a price level with no markup: hidden' );
+		// A cart item whose product was deleted has no product.
+		$t::same( 0, sunshine_whcc_editor_markup( null ), 'no product: hidden' );
 
 		// The store shows prices with tax added: its price is more than the editor's.
 		$t::option( 'display_price', 'with_tax' );
@@ -237,13 +239,15 @@ $whcc_test(
 // the one the customer picked first.
 $whcc_test(
 	'an album opens in WHCC\'s editor with the gallery\'s photos',
-	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_gallery, $whcc_sent, $whcc_pick ) {
+	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_gallery, $whcc_sent, $whcc_pick, $whcc_return ) {
 		$product = $whcc_product( null, false, 'Albums' );
 		$ref     = get_post_meta( $product, 'whcc_product', true );
-		$gallery = $whcc_gallery( sunshine_get_default_price_level_id(), 4 );
+		$gallery = $whcc_gallery( sunshine_get_default_price_level_id(), 5, true );
 		$photos  = $gallery['photos'];
-		// The customer can't buy the last photo, so it doesn't go to WHCC.
+		// The customer can't buy the fourth photo, so it doesn't go to WHCC.
 		update_post_meta( $photos[3], 'sunshine_disable_purchase', 1 );
+		// The fifth has no gallery copy: the editor would show the original, which anyone could save.
+		wp_update_attachment_metadata( $photos[4], array() );
 
 		// The catalog is kept for 12 hours: start from the made-up WHCC's.
 		delete_transient( 'sunshine_whcc_catalog_' . sunshine_whcc_environment() );
@@ -255,10 +259,12 @@ $whcc_test(
 		$built  = $whcc_sent( 'POST', 'commerce/configured-products' );
 		$sent   = array();
 		foreach ( isset( $built[0]['body']['configuredProducts'][0]['images'] ) ? $built[0]['body']['configuredProducts'][0]['images'] : array() as $photo ) {
-			preg_match( '/sunshine_lab_file=(\d+)/', $photo['url'], $match );
-			$sent[] = $match ? (int) $match[1] : 0;
+			// The editor shows the gallery's copy; WHCC prints from the original.
+			preg_match( '/sunshine_whcc_photo=(\d+)/', $photo['url'], $shown );
+			preg_match( '/sunshine_lab_file=(\d+)/', isset( $photo['printUrl'] ) ? $photo['printUrl'] : '', $printed );
+			$sent[] = $shown && $printed && $shown[1] === $printed[1] ? (int) $shown[1] : 0;
 		}
-		$t::same( array( $photos[2], $photos[0], $photos[1] ), $sent, 'the photo picked first, then the rest of the gallery the customer can buy' );
+		$t::same( array( $photos[2], $photos[0], $photos[1] ), $sent, 'the photo picked first, then the rest of the gallery the customer can buy that has a gallery copy' );
 
 		// WHCC calls an album "failed" until it's filled in. That isn't a photo WHCC couldn't fetch,
 		// and the album's editor loads photos as they arrive, so it opens without waiting.
@@ -270,6 +276,20 @@ $whcc_test(
 		$t::same( false, sunshine_whcc_refresh_size_prices( $ref ), 'no sizes are priced' );
 		$t::same( 0, count( $whcc_sent( 'POST', 'catalog/products/' . rawurlencode( $ref ) . '/explorer' ) ), 'WHCC isn\'t asked' );
 		$t::same( 'See options', wp_strip_all_tags( sunshine_get_product( $product, sunshine_get_default_price_level_id() )->get_price_formatted() ), 'the list says See options' );
+
+		// Picking the album again in this gallery, even on another photo, opens the same one with the
+		// customer's work in it, and WHCC doesn't fetch every photo again.
+		$id     = key( $whcc_lab['items'] );
+		$again  = $whcc_pick( $product, sunshine_get_image( $photos[0] ) );
+		$t::same( 1, count( $whcc_sent( 'POST', 'commerce/configured-products' ) ), 'nothing new is built' );
+		$t::same( $result['url'], isset( $again['url'] ) ? $again['url'] : null, 'the same album opens' );
+
+		// Once it's in the cart, picking the album again starts a new one.
+		$whcc_lab['items'][ $id ]['valid']    = true;
+		$whcc_lab['items'][ $id ]['problems'] = array();
+		$whcc_return( $id );
+		$whcc_pick( $product, sunshine_get_image( $photos[0] ) );
+		$t::same( 2, count( $whcc_sent( 'POST', 'commerce/configured-products' ) ), 'a new album is built' );
 	}
 );
 
