@@ -6,7 +6,7 @@ Tags: client photo gallery, photo proofing, client proofing, sell photos, client
 Requires at least: 5.9
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.8.3
+Stable tag: 3.8.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -245,7 +245,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 3.8.4 =
+= 3.8.4 - December 11, 2026 =
 * New: Customers screen has Registered and Guests tabs. Guests lists everyone without an account who ordered, gave their email to get into a gallery or agreed to gallery terms, with their own page showing their galleries, orders and records
 * New: Reopen an expired gallery for one person with a private link that works for as long as you pick, from the Expires column or the gallery's expiration setting, and optionally email it to them
 * New: Photos still being processed show a "still processing" picture instead of the broken-image one, and you can upload your own in Settings > Galleries when Delay image processing is on. A short note above the photos tells customers some are still being prepared

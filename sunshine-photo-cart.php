@@ -5,7 +5,7 @@
  * Description: Client Gallery Photo Cart & Photo Proofing Plugin for Professional Photographers using WordPress
  * Author: WP Sunshine
  * Author URI: https://www.wpsunshine.com
- * Version: 3.8.3
+ * Version: 3.8.4
  * Requires at least: 5.9
  * Text Domain: sunshine-photo-cart
  * Domain Path: /languages
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'SUNSHINE_PHOTO_CART_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SUNSHINE_PHOTO_CART_URL', plugin_dir_url( __FILE__ ) );
 define( 'SUNSHINE_PHOTO_CART_FILE', __FILE__ );
-define( 'SUNSHINE_PHOTO_CART_VERSION', '3.8.3' );
+define( 'SUNSHINE_PHOTO_CART_VERSION', '3.8.4' );
 define( 'SUNSHINE_PHOTO_CART_STORE_URL', 'https://license.sunshinephotocart.com' );
 // Default address part for the order received page, like /checkout/receipt/42. Installs have always saved this one.
 define( 'SUNSHINE_PHOTO_CART_ORDER_RECEIVED_ENDPOINT', 'receipt' );
