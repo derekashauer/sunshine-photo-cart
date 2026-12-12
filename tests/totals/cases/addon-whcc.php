@@ -298,8 +298,8 @@ $whcc_test(
 // a time, and the chosen design opens in the editor with the gallery's photos.
 $whcc_test(
 	'a card shows WHCC\'s designs, then opens in the editor with the one picked',
-	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_gallery, $whcc_sent, $whcc_pick, $whcc_ajax, $whcc_return ) {
-		$product = $whcc_product( null, false, 'Cards' );
+	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_gallery, $whcc_sent, $whcc_pick, $whcc_ajax, $whcc_return, $whcc_line, $whcc_window_text ) {
+		$product = $whcc_product( array( sunshine_get_default_price_level_id() => 50 ), false, 'Cards' );
 		$ref     = get_post_meta( $product, 'whcc_product', true );
 		$gallery = $whcc_gallery( sunshine_get_default_price_level_id(), 2, true );
 		$photos  = $gallery['photos'];
@@ -369,7 +369,15 @@ $whcc_test(
 		$xmas                 = array_search( 'D_xmas', wp_list_pluck( $whcc_lab['items'], 'design' ), true );
 		$whcc_lab['items'][ $xmas ]['valid']    = true;
 		$whcc_lab['items'][ $xmas ]['problems'] = array();
+		// Cards come 25 to a set, and Add to cart adds all 25. The price window shows the set's price:
+		// 25 cards at the lab's $10.00 plus the 50% markup, $15.00 each.
+		$whcc_lab['items'][ $xmas ]['qty'] = 25;
 		$t::same( true, null !== $whcc_return( $xmas ), 'the card is added to the cart' );
+		$set_price = trim( html_entity_decode( wp_strip_all_tags( sunshine_get_price_to_display( 375 ) ), ENT_QUOTES, 'UTF-8' ) );
+		$t::same( true, false !== strpos( $whcc_window_text(), $set_price . ' for 25' ), 'the window shows the price for all 25: ' . $whcc_window_text() );
+		$line = $whcc_line( $xmas );
+		$t::same( 25, $line ? (int) $line->get_qty() : null, 'and the cart has 25' );
+		$t::same( 375.0, $line ? (float) $line->get_total() : null, 'at that price' );
 		SPC()->cart->empty_cart();
 		$whcc_pick( $product, sunshine_get_image( $photos[0] ) );
 		$t::same( 3, count( $whcc_sent( 'POST', 'commerce/configured-products' ) ), 'after the order, the same design is a new card' );
