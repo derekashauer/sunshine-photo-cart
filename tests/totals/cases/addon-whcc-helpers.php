@@ -11,6 +11,7 @@
  * Nothing here talks to WHCC. Every outgoing request is answered by a made-up WHCC ("the lab")
  * or blocked. The lab answers in the same shape as WHCC's API, for these calls only:
  *   GET  catalog/products, catalog/products/{ref}      the products a store can sell
+ *   POST catalog/products/{ref}/explorer               what one size costs, building nothing
  *   POST commerce/configured-products                  build an item from a photo
  *   GET  commerce/configured-products?ids=              is the item built yet
  *   POST commerce/configured-products/{id}/edit-link   a link into WHCC's editor
@@ -193,6 +194,45 @@ $whcc_reply = function ( $method, $path, $query, $body, $headers ) use ( &$whcc_
 		return array( 200, $catalog_entry( $whcc_lab['catalog'][ $ref ] ) );
 	}
 
+	if ( 'POST' === $method && preg_match( '#^catalog/products/([^/]+)/explorer$#', $path, $match ) ) {
+		$ref = rawurldecode( $match[1] );
+		if ( empty( $whcc_lab['catalog'][ $ref ] ) ) {
+			return array(
+				404,
+				array(
+					'title'  => 'Not Found',
+					'status' => 404,
+				),
+			);
+		}
+		$entry   = $whcc_lab['catalog'][ $ref ];
+		$size    = isset( $body['selections']['size'] ) ? $body['selections']['size'] : '8x10';
+		$invalid = isset( $entry['size_invalid'] ) && in_array( $size, $entry['size_invalid'], true );
+		$unit    = isset( $entry['size_units'][ $size ] ) ? $entry['size_units'][ $size ] : $entry['unit'];
+		return array(
+			200,
+			array(
+				'canCreate' => ! $invalid,
+				'invalid'   => $invalid ? array(
+					'size' => array(
+						'value'  => $size,
+						'reason' => 'Not available with the other selections.',
+					),
+				) : array(),
+				'price'     => array(
+					'unit'  => array(
+						'value'    => (float) $unit,
+						'currency' => 'USD',
+					),
+					'total' => array(
+						'value'    => (float) $unit,
+						'currency' => 'USD',
+					),
+				),
+			),
+		);
+	}
+
 	if ( 'POST' === $method && 'commerce/configured-products' === $path ) {
 		$built = array();
 		foreach ( (array) ( isset( $body['configuredProducts'] ) ? $body['configuredProducts'] : array() ) as $request ) {
@@ -207,18 +247,21 @@ $whcc_reply = function ( $method, $path, $query, $body, $headers ) use ( &$whcc_
 					),
 				);
 			}
-			$id                           = 'CF_' . wp_generate_password( 16, false );
+			$id = 'CF_' . wp_generate_password( 16, false );
+			// An album or book isn't ready until the customer fills it in the editor: WHCC calls it failed.
+			$editor_only              = 'editor_required' === $whcc_lab['catalog'][ $ref ]['requirements']['workflow'];
 			$whcc_lab['items'][ $id ] = array(
 				'ref'      => $ref,
+				'images'   => isset( $request['images'] ) ? $request['images'] : array(),
 				'name'     => $whcc_lab['catalog'][ $ref ]['name'],
 				'group'    => $whcc_lab['catalog'][ $ref ]['group'],
 				// 'size_units' (size => price for one) is the lab's note when sizes cost different amounts.
 				'prices'   => array( 1 => isset( $request['selections']['size'], $whcc_lab['catalog'][ $ref ]['size_units'][ $request['selections']['size'] ] ) ? $whcc_lab['catalog'][ $ref ]['size_units'][ $request['selections']['size'] ] : $whcc_lab['catalog'][ $ref ]['unit'] ),
 				'qty'      => 1,
 				// 'size_invalid' (sizes) is the lab's note for sizes WHCC won't make with the starting choices.
-				'valid'    => 'ready' === $whcc_lab['build'] && ! ( isset( $request['selections']['size'], $whcc_lab['catalog'][ $ref ]['size_invalid'] ) && in_array( $request['selections']['size'], $whcc_lab['catalog'][ $ref ]['size_invalid'], true ) ),
-				'problems' => 'ready' === $whcc_lab['build'] ? array() : array( 'The photo could not be fetched.' ),
-				'status'   => $whcc_lab['build'],
+				'valid'    => ! $editor_only && 'ready' === $whcc_lab['build'] && ! ( isset( $request['selections']['size'], $whcc_lab['catalog'][ $ref ]['size_invalid'] ) && in_array( $request['selections']['size'], $whcc_lab['catalog'][ $ref ]['size_invalid'], true ) ),
+				'problems' => $editor_only ? array( '5 spreads are empty' ) : ( 'ready' === $whcc_lab['build'] ? array() : array( 'The photo could not be fetched.' ) ),
+				'status'   => $editor_only ? 'failed' : $whcc_lab['build'],
 			);
 			$built[] = array(
 				'configuredProductId' => $id,
@@ -758,20 +801,22 @@ $whcc_test = function ( $name, $callback ) use ( $t, &$whcc_lab, $whcc_open, $wh
  * WHCC catalog product, a markup percent per price level, and a price of 0 for every price
  * level that has a markup ('' where it has none), because WHCC sets the real price.
  * $markups is price level id => markup percent as typed. $group is how WHCC packs it: items
- * in different groups ship as separate packages.
+ * in different groups ship as separate packages. 'Albums' makes an album, which is only finished
+ * in WHCC's editor.
  */
 $whcc_product = function ( $markups = null, $taxable = true, $group = 'Prints' ) use ( $t, $whcc_run, &$whcc_counter, &$whcc_lab ) {
 	$whcc_counter++;
 	$ref                         = $whcc_run . '-' . $whcc_counter;
 	$whcc_lab['catalog'][ $ref ] = array(
 		'ref'           => $ref,
-		'name'          => 'Wall Art' === $group ? 'Canvas' : 'Photo Print',
+		'name'          => 'Albums' === $group ? 'Album' : ( 'Wall Art' === $group ? 'Canvas' : 'Photo Print' ),
 		'group'         => $group,
 		'unit'          => 10.00,
 		'requirements'  => array(
 			'requiresImage'  => true,
 			'requiresDesign' => false,
-			'workflow'       => 'configurable',
+			// An album is only finished in WHCC's editor, where the customer places the photos.
+			'workflow'       => 'Albums' === $group ? 'editor_required' : 'api_or_editor',
 		),
 		'configuration' => array(
 			'fields' => array(
@@ -1014,8 +1059,26 @@ $whcc_refusal = function () use ( &$whcc_replies ) {
 	return isset( $whcc_replies['add']['data']['message'] ) ? $whcc_replies['add']['data']['message'] : null;
 };
 
-// A public gallery at a price level, with one photo (no file, which nothing here needs).
-$whcc_gallery = function ( $level_id ) use ( $t ) {
+// The customer picks a WHCC product on a photo: what the product window gets back (the editor's
+// url, or html saying why not). A test site can send WHCC a public photo of its own
+// (sunshine_whcc_image_url); this checks the add-on's own links, so that filter is set aside.
+$whcc_pick = function ( $product_id, $image ) {
+	global $wp_filter;
+	$site_photo_filter = isset( $wp_filter['sunshine_whcc_image_url'] ) ? $wp_filter['sunshine_whcc_image_url'] : null;
+	unset( $wp_filter['sunshine_whcc_image_url'] );
+	try {
+		return sunshine_whcc_product_details( array( 'html' => '' ), sunshine_get_product( $product_id, $image->get_price_level() ), $image );
+	} finally {
+		if ( $site_photo_filter ) {
+			$wp_filter['sunshine_whcc_image_url'] = $site_photo_filter;
+		}
+	}
+};
+
+// A public gallery at a price level, with photos (no files, which nothing here needs). 'photo' is
+// the first; 'photos' all of them, in the gallery's order. $copies gives each photo the gallery's
+// own copy (the one the site watermarks), which WHCC's editor shows instead of the original.
+$whcc_gallery = function ( $level_id, $count = 1, $copies = false ) use ( $t ) {
 	$gallery_id = wp_insert_post(
 		array(
 			'post_type'   => 'sunshine-gallery',
@@ -1027,22 +1090,45 @@ $whcc_gallery = function ( $level_id ) use ( $t ) {
 	update_post_meta( $gallery_id, 'status', 'default' );
 	update_post_meta( $gallery_id, 'access_type', '' );
 	update_post_meta( $gallery_id, 'price_level', (string) $level_id );
-	$photo_id = wp_insert_attachment(
-		array(
-			'post_title'     => 'whcc-test-photo',
-			'post_mime_type' => 'image/jpeg',
-			'post_status'    => 'inherit',
-		),
-		false,
-		$gallery_id
-	);
-	$t::track( 'post', $photo_id );
-	add_post_meta( $photo_id, 'sunshine_file_name', 'whcc-test-photo.jpg' );
-	add_post_meta( $photo_id, 'sunshine_watermark', 0 );
-	update_post_meta( $gallery_id, 'images', array( $photo_id ) );
+	$photos = array();
+	for ( $n = 1; $n <= $count; $n++ ) {
+		$photo_id = wp_insert_attachment(
+			array(
+				'post_title'     => 'whcc-test-photo-' . $n,
+				'post_mime_type' => 'image/jpeg',
+				'post_status'    => 'inherit',
+			),
+			false,
+			$gallery_id
+		);
+		$t::track( 'post', $photo_id );
+		add_post_meta( $photo_id, 'sunshine_file_name', 'whcc-test-photo-' . $n . '.jpg' );
+		add_post_meta( $photo_id, 'sunshine_watermark', 0 );
+		if ( $copies ) {
+			$size = apply_filters( 'sunshine_image_size', 'sunshine-large' );
+			wp_update_attachment_metadata(
+				$photo_id,
+				array(
+					'width'  => 3000,
+					'height' => 2000,
+					'file'   => 'whcc-test-photo-' . $n . '.jpg',
+					'sizes'  => array(
+						$size => array(
+							'file'   => 'whcc-test-photo-' . $n . '-1200x800.jpg',
+							'width'  => 1200,
+							'height' => 800,
+						),
+					),
+				)
+			);
+		}
+		$photos[] = $photo_id;
+	}
+	update_post_meta( $gallery_id, 'images', $photos );
 	return array(
-		'id'    => $gallery_id,
-		'photo' => $photo_id,
+		'id'     => $gallery_id,
+		'photo'  => $photos[0],
+		'photos' => $photos,
 	);
 };
 
