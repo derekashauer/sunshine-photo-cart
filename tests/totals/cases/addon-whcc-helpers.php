@@ -12,6 +12,8 @@
  * or blocked. The lab answers in the same shape as WHCC's API, for these calls only:
  *   GET  catalog/products, catalog/products/{ref}      the products a store can sell
  *   POST catalog/products/{ref}/explorer               what one size costs, building nothing
+ *   GET  catalog/designs/tags?products=                 the themes of a card's designs
+ *   GET  catalog/designs?products=&tags=&cursor=        one page of a card's designs in a theme
  *   POST commerce/configured-products                  build an item from a photo
  *   GET  commerce/configured-products?ids=              is the item built yet
  *   POST commerce/configured-products/{id}/edit-link   a link into WHCC's editor
@@ -233,6 +235,42 @@ $whcc_reply = function ( $method, $path, $query, $body, $headers ) use ( &$whcc_
 		);
 	}
 
+	// Every card has the same designs: two pages of two in "popular", one in "christmas", and the
+	// photographer's own "marketing" ones, which customers shouldn't see.
+	if ( 'GET' === $method && 'catalog/designs/tags' === $path ) {
+		return array( 200, array( 'tags' => array( 'christmas', 'marketing', 'popular' ) ) );
+	}
+	if ( 'GET' === $method && 'catalog/designs' === $path ) {
+		parse_str( $query, $args );
+		$pages  = array(
+			'popular'   => array(
+				'' => array( array( 'D_pop1', 'Pop one' ), array( 'D_pop2', 'Pop two' ) ),
+				'P2' => array( array( 'D_pop3', 'Pop three' ), array( 'D_pop4', 'Pop four' ) ),
+			),
+			'christmas' => array( '' => array( array( 'D_xmas', 'Merry' ) ) ),
+			'marketing' => array( '' => array( array( 'D_mkt', 'Price guide' ) ) ),
+		);
+		$tag    = isset( $args['tags'] ) ? $args['tags'] : '';
+		$cursor = isset( $args['cursor'] ) ? $args['cursor'] : '';
+		$page   = isset( $pages[ $tag ][ $cursor ] ) ? $pages[ $tag ][ $cursor ] : array();
+		return array(
+			200,
+			array(
+				'designs'    => array_map(
+					function ( $design ) {
+						return array(
+							'id'                 => $design[0],
+							'primaryDisplayName' => $design[1],
+							'baseImages'         => array( 'front' => array( 'smallUrl' => 'https://designs.example/' . $design[0] . '.jpg' ) ),
+						);
+					},
+					$page
+				),
+				'nextCursor' => 'popular' === $tag && '' === $cursor ? 'P2' : null,
+			),
+		);
+	}
+
 	if ( 'POST' === $method && 'commerce/configured-products' === $path ) {
 		$built = array();
 		foreach ( (array) ( isset( $body['configuredProducts'] ) ? $body['configuredProducts'] : array() ) as $request ) {
@@ -253,6 +291,7 @@ $whcc_reply = function ( $method, $path, $query, $body, $headers ) use ( &$whcc_
 			$whcc_lab['items'][ $id ] = array(
 				'ref'      => $ref,
 				'images'   => isset( $request['images'] ) ? $request['images'] : array(),
+				'design'   => isset( $request['designId'] ) ? $request['designId'] : '',
 				'name'     => $whcc_lab['catalog'][ $ref ]['name'],
 				'group'    => $whcc_lab['catalog'][ $ref ]['group'],
 				// 'size_units' (size => price for one) is the lab's note when sizes cost different amounts.
@@ -802,21 +841,21 @@ $whcc_test = function ( $name, $callback ) use ( $t, &$whcc_lab, $whcc_open, $wh
  * level that has a markup ('' where it has none), because WHCC sets the real price.
  * $markups is price level id => markup percent as typed. $group is how WHCC packs it: items
  * in different groups ship as separate packages. 'Albums' makes an album, which is only finished
- * in WHCC's editor.
+ * in WHCC's editor. 'Cards' makes a card, which also starts from one of WHCC's designs.
  */
 $whcc_product = function ( $markups = null, $taxable = true, $group = 'Prints' ) use ( $t, $whcc_run, &$whcc_counter, &$whcc_lab ) {
 	$whcc_counter++;
 	$ref                         = $whcc_run . '-' . $whcc_counter;
 	$whcc_lab['catalog'][ $ref ] = array(
 		'ref'           => $ref,
-		'name'          => 'Albums' === $group ? 'Album' : ( 'Wall Art' === $group ? 'Canvas' : 'Photo Print' ),
+		'name'          => 'Albums' === $group ? 'Album' : ( 'Cards' === $group ? 'Card' : ( 'Wall Art' === $group ? 'Canvas' : 'Photo Print' ) ),
 		'group'         => $group,
 		'unit'          => 10.00,
 		'requirements'  => array(
 			'requiresImage'  => true,
-			'requiresDesign' => false,
-			// An album is only finished in WHCC's editor, where the customer places the photos.
-			'workflow'       => 'Albums' === $group ? 'editor_required' : 'api_or_editor',
+			'requiresDesign' => 'Cards' === $group,
+			// An album or card is only finished in WHCC's editor, where the customer places the photos.
+			'workflow'       => in_array( $group, array( 'Albums', 'Cards' ), true ) ? 'editor_required' : 'api_or_editor',
 		),
 		'configuration' => array(
 			'fields' => array(
