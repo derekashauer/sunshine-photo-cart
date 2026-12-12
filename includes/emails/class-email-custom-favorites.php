@@ -41,7 +41,7 @@ class SPC_Email_Custom_Favorites extends SPC_Email {
 		$share_key = sunshine_create_favorites_share_key();
 
 		$args = array(
-			'favorites'     => SPC()->customer->get_favorites(),
+			'favorites'     => sunshine_get_accessible_favorites(),
 			'note'          => sanitize_textarea_field( $post_data['note'] ),
 			'favorites_url' => add_query_arg( 'favorites_key', $share_key, sunshine_get_page_permalink( 'favorites' ) ),
 		);

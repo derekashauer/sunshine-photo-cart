@@ -670,16 +670,91 @@ function sunshine_rate_limit_key( $action ) {
 	return 'sunshine_limit_' . md5( $action . '|' . $visitor );
 }
 
+// How many attempts are counted, read again every time: another request may have added one since.
+function sunshine_get_rate_limit_attempts( $action ) {
+	return sunshine_get_count( sunshine_rate_limit_key( $action ) );
+}
+
+// A counter kept in a transient, read from the database, not this request's copy.
+function sunshine_get_count( $key ) {
+	if ( wp_using_ext_object_cache() ) {
+		return (int) wp_cache_get( $key, 'transient', true );
+	}
+	foreach ( array( 'notoptions', '_transient_' . $key, '_transient_timeout_' . $key ) as $cached ) {
+		wp_cache_delete( $cached, 'options' );
+	}
+	return (int) get_transient( $key );
+}
+
 // Whether the current visitor has used up their attempts for this action.
 function sunshine_is_rate_limited( $action, $limit ) {
 	$limit = apply_filters( 'sunshine_rate_limit', $limit, $action );
-	return (int) get_transient( sunshine_rate_limit_key( $action ) ) >= $limit;
+	return sunshine_get_rate_limit_attempts( $action ) >= $limit;
 }
 
 // Count one attempt for this action. Attempts are forgotten once $window seconds pass without a new one.
 function sunshine_add_rate_limit_attempt( $action, $window ) {
+	sunshine_add_count( sunshine_rate_limit_key( $action ), $window );
+}
+
+// Add one to a counter kept in a transient. Ones that arrive together are counted one after the other, so none is missed.
+function sunshine_add_count( $key, $window ) {
+	global $wpdb;
+	$wpdb->query( $wpdb->prepare( 'SELECT GET_LOCK(%s, 15)', $key ) );
+	set_transient( $key, sunshine_get_count( $key ) + 1, $window );
+	$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $key ) );
+}
+
+/**
+ * Whether an address typed in at a gallery or for a free download can be used for $action now, or with $add, count one use.
+ *
+ * Anyone can type in an address that isn't theirs. So one connection can use 200 addresses an hour, enough
+ * for an event where everyone uses the same wifi, and one address can be used 10 times a day. The hour and
+ * the day are in the names, so counting starts over with each. Ask first, then count only what was really sent.
+ *
+ * @param string $action What the address is used for, like 'mailchimp_signup'.
+ * @param string $email  The address typed in.
+ * @param bool   $add    True to count one use.
+ * @return bool
+ */
+function sunshine_typed_email_allowed( $action, $email, $add = false ) {
+	$per_connection = $action . '_' . gmdate( 'YmdH' );
+	$per_address    = 'sunshine_' . $action . '_' . md5( strtolower( $email ) . gmdate( 'Ymd' ) );
+
+	if ( $add ) {
+		sunshine_add_count( $per_address, DAY_IN_SECONDS );
+		sunshine_add_rate_limit_attempt( $per_connection, HOUR_IN_SECONDS );
+		return true;
+	}
+
+	// Filtered with the plain action name, without the hour in it.
+	$per_hour = apply_filters( 'sunshine_rate_limit', 200, $action );
+	return sunshine_get_count( $per_address ) < 10 && sunshine_get_rate_limit_attempts( $per_connection ) < $per_hour;
+}
+
+/**
+ * Whether the visitor still has attempts left for something that can be guessed, like a gallery password.
+ *
+ * Compare what they sent first, then ask here before saying or doing anything with the answer. A wrong
+ * one is counted, and once there are $limit of those nothing gets through, the right one included. That
+ * way the limit also holds for attempts that arrive together.
+ *
+ * @param string $action   What is being guessed.
+ * @param int    $limit    How many wrong ones are allowed.
+ * @param int    $window   They are forgotten once this many seconds pass without a new one.
+ * @param bool   $is_right Whether this one was right.
+ * @return bool
+ */
+function sunshine_allow_guess( $action, $limit, $window, $is_right ) {
+	global $wpdb;
 	$key = sunshine_rate_limit_key( $action );
-	set_transient( $key, (int) get_transient( $key ) + 1, $window );
+	$wpdb->query( $wpdb->prepare( 'SELECT GET_LOCK(%s, 15)', $key ) );
+	$allowed = ! sunshine_is_rate_limited( $action, $limit );
+	if ( $allowed && ! $is_right ) {
+		set_transient( $key, sunshine_get_rate_limit_attempts( $action ) + 1, $window );
+	}
+	$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $key ) );
+	return $allowed;
 }
 
 /* Comment feeds build their own query and skip the filter above, so leave order logs and gallery photo comments out of them too */

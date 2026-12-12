@@ -22,7 +22,7 @@ if ( empty( $id ) ) {
 		<div class="sunshine--multi-image-select--header--action"><button class="button sunshine--button sunshine--multi-image-select--close"><?php esc_html_e( 'Apply selected images', 'sunshine-photo-cart' ); ?></button></div>
 	</div>
 	<?php
-	$favorite_images = sunshine_get_accessible_favorites();
+	$favorite_images = sunshine_get_purchasable_favorites();
 	$favorite_count  = count( $favorite_images );
 	// Start on the customer's favorites when asked to, such as for a package added from "Add all to cart".
 	$start_with_favorites = ( $favorite_count > 0 && ! empty( $default_source ) && 'favorites' === $default_source );

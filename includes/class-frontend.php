@@ -1235,12 +1235,6 @@ class SPC_Frontend {
 
 		$password = sanitize_text_field( $_POST['sunshine_password'] );
 
-		if ( sunshine_is_rate_limited( 'gallery_password', 10 ) ) {
-			SPC()->notices->add( __( 'Too many incorrect attempts, please try again later', 'sunshine-photo-cart' ), 'error' );
-			wp_safe_redirect( add_query_arg( 'access', time(), sanitize_url( $_POST['_wp_http_referer'] ) ) );
-			exit;
-		}
-
 		$galleries = ( '' === $password ) ? array() : sunshine_get_galleries(
 			array(
 				'meta_query' => array(
@@ -1254,7 +1248,15 @@ class SPC_Frontend {
 		);
 		// The database match ignores letter case, so confirm the password exactly.
 		$gallery = ! empty( $galleries ) ? array_shift( $galleries ) : false;
-		if ( $gallery && hash_equals( (string) $gallery->get_password(), $password ) ) {
+		$matches = $gallery && hash_equals( (string) $gallery->get_password(), $password );
+
+		if ( ! sunshine_allow_guess( 'gallery_password', 10, 15 * MINUTE_IN_SECONDS, $matches ) ) {
+			SPC()->notices->add( __( 'Too many incorrect attempts, please try again later', 'sunshine-photo-cart' ), 'error' );
+			wp_safe_redirect( add_query_arg( 'access', time(), sanitize_url( $_POST['_wp_http_referer'] ) ) );
+			exit;
+		}
+
+		if ( $matches ) {
 			$password_galleries = SPC()->session->get( 'gallery_passwords' );
 			if ( is_array( $password_galleries ) ) {
 				$password_galleries[] = $gallery->get_id();
@@ -1270,7 +1272,6 @@ class SPC_Frontend {
 			wp_safe_redirect( $redirect_url );
 			exit;
 		} else {
-			sunshine_add_rate_limit_attempt( 'gallery_password', 15 * MINUTE_IN_SECONDS );
 			SPC()->notices->add( __( 'No gallery found with that password', 'sunshine-photo-cart' ), 'error' );
 			$redirect_url = sanitize_url( $_POST['_wp_http_referer'] );
 			$redirect_url = add_query_arg( 'access', time(), $redirect_url );
@@ -1336,17 +1337,18 @@ class SPC_Frontend {
 				return;
 			}
 
-			if ( sunshine_is_rate_limited( 'gallery_password', 10 ) ) {
+			// An empty password never matches.
+			$gallery_password   = (string) $gallery->get_password();
+			$submitted_password = (string) wp_unslash( $_POST['sunshine_gallery_password'] );
+			$matches            = '' !== $gallery_password && '' !== $submitted_password && hash_equals( $gallery_password, $submitted_password );
+
+			if ( ! sunshine_allow_guess( 'gallery_password', 10, 15 * MINUTE_IN_SECONDS, $matches ) ) {
 				SPC()->notices->add( __( 'Too many incorrect attempts, please try again later', 'sunshine-photo-cart' ), 'error' );
 				SPC()->log( 'Gallery password submission blocked for ' . $gallery->get_name() . ': too many attempts' );
 				return;
 			}
 
-			// Throw error if it does not match. An empty password never matches.
-			$gallery_password   = (string) $gallery->get_password();
-			$submitted_password = (string) wp_unslash( $_POST['sunshine_gallery_password'] );
-			if ( '' === $gallery_password || '' === $submitted_password || ! hash_equals( $gallery_password, $submitted_password ) ) {
-				sunshine_add_rate_limit_attempt( 'gallery_password', 15 * MINUTE_IN_SECONDS );
+			if ( ! $matches ) {
 				SPC()->notices->add( __( 'Gallery access code is incorrect, please try again', 'sunshine-photo-cart' ), 'error' );
 				SPC()->log( 'Invalid gallery password submission for ' . $gallery->get_name() . ': wrong password' );
 				return;

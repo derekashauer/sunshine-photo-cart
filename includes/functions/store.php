@@ -89,6 +89,39 @@ function sunshine_get_sources( $product, $gallery ) {
 
 }
 
+/**
+ * The photos a customer picked that can go in the cart: for sale, and for a multi-image product or
+ * package also from a gallery it allows or from their favorites, the same ones the picker offers.
+ * A photo picked more than once stays in that many times.
+ *
+ * @param int[] $image_ids  Picked photos.
+ * @param int   $product_id The multi-image product or package they are for.
+ * @param int   $gallery_id The gallery that product was added from.
+ * @return int[]
+ */
+function sunshine_get_selectable_image_ids( $image_ids, $product_id = 0, $gallery_id = 0 ) {
+
+	$product         = sunshine_get_product( $product_id );
+	$allowed_sources = $product->get_meta_value( 'allowed_sources' );
+	$any_source      = empty( $allowed_sources ) || ! is_array( $allowed_sources ) || in_array( 'any', $allowed_sources, true );
+	$source_ids      = array();
+	if ( ! $any_source && $gallery_id ) {
+		foreach ( sunshine_get_sources( $product, sunshine_get_gallery( $gallery_id ) ) as $source ) {
+			$source_ids[] = intval( $source->get_id() );
+		}
+	}
+
+	$selectable = array();
+	foreach ( array_unique( $image_ids ) as $image_id ) {
+		$image = sunshine_get_image( $image_id );
+		if ( $image->can_access() && $image->can_purchase() && ( $any_source || in_array( intval( $image->get_gallery_id() ), $source_ids, true ) || $image->is_favorite() ) ) {
+			$selectable[] = $image_id;
+		}
+	}
+
+	return array_values( array_intersect( $image_ids, $selectable ) );
+}
+
 function sunshine_source_dropdown_options( $galleries, $selected = '', $parent_id = 0, $level = 0 ) {
 	$indent = str_repeat( '--', $level );
 	foreach ( $galleries as $gallery ) {
@@ -230,19 +263,14 @@ function sunshine_multi_image_select_images_item() {
 	$key       = ( isset( $_POST['key'] ) ) ? sanitize_text_field( $_POST['key'] ) : '';
 	$image_ids = ( ! empty( $_POST['selected_image_ids'] ) ) ? array_map( 'intval', (array) $_POST['selected_image_ids'] ) : array();
 
-	// Only photos this visitor can open may be saved to a cart item.
-	$allowed_ids = array();
+	// Only photos the picker offers may be saved to a cart item. In the store there is no cart item yet,
+	// and SPC_Cart::add_item() checks which galleries the photos are from.
+	$item        = SPC()->cart->get_item_by_hash( $hash );
+	$allowed_ids = sunshine_get_selectable_image_ids( $image_ids, $item['product_id'] ?? 0, $item['gallery_id'] ?? 0 );
 	$image_data  = array();
-	foreach ( $image_ids as $image_id ) {
-		if ( $image_id <= 0 ) {
-			continue;
-		}
-		$image = sunshine_get_image( $image_id );
-		if ( ! $image->can_access() ) {
-			continue;
-		}
-		$allowed_ids[] = $image_id;
-		$image_data[]  = array(
+	foreach ( $allowed_ids as $image_id ) {
+		$image        = sunshine_get_image( $image_id );
+		$image_data[] = array(
 			'id'  => $image->get_id(),
 			'url' => $image->get_image_url(),
 		);

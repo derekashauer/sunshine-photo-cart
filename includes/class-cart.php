@@ -489,15 +489,24 @@ class SPC_Cart {
 			return false;
 		}
 
-		// Multi-image products carry more photos in their options. Each one has to be a photo the customer can open.
+		// The photo itself has to be for sale. A file that is in no gallery never is.
+		if ( $image && ( ! $gallery || ! $image->can_purchase() ) ) {
+			SPC()->log( 'Item not added to cart because image is not for sale: ' . $image_id );
+			return false;
+		}
+
+		// Multi-image products carry more photos in their options: no more than fit, and only ones the picker offers.
 		if ( is_array( $options ) && ! empty( $options['images'] ) ) {
-			foreach ( sunshine_modal_get_add_to_cart_image_ids_from_option( $options['images'] ) as $option_image_id ) {
-				$option_image = sunshine_get_image( $option_image_id );
-				if ( ! $option_image->exists() || ! $option_image->can_access() ) {
-					SPC()->log( 'Item not added to cart because a selected image can not be accessed: ' . $option_image_id );
-					return false;
-				}
+			$option_image_ids = sunshine_modal_get_add_to_cart_image_ids_from_option( $options['images'] );
+			$image_count      = intval( $product->get_meta_value( 'image_count' ) );
+			if ( $image_count > 0 ) {
+				$option_image_ids = array_slice( $option_image_ids, 0, $image_count );
 			}
+			if ( sunshine_get_selectable_image_ids( $option_image_ids, $product_id, $gallery ? $gallery->get_id() : 0 ) !== $option_image_ids ) {
+				SPC()->log( 'Item not added to cart because a selected image can not be used for it: ' . join( ', ', $option_image_ids ) );
+				return false;
+			}
+			$options['images'] = $option_image_ids;
 		}
 
 		// The product window sends every text field, typed in or not. An option left empty was not
@@ -631,6 +640,11 @@ class SPC_Cart {
 
 	public function update_item( $key, $item ) {
 		if ( array_key_exists( $key, $this->cart ) ) {
+			// Newly picked photos for a multi-image product follow the same rules as in add_item().
+			$current_image_ids = $this->cart[ $key ]['options']['images'] ?? array();
+			if ( ! empty( $item['options']['images'] ) && $current_image_ids !== $item['options']['images'] ) {
+				$item['options']['images'] = sunshine_get_selectable_image_ids( $item['options']['images'], $item['product_id'], $item['gallery_id'] );
+			}
 			$this->cart[ $key ] = $item;
 			SPC()->log( 'Item updated in cart: ' . json_encode( $item ) );
 			$this->update_cart();
@@ -2965,15 +2979,24 @@ class SPC_Cart {
 
 		// Store credit, gift cards and limited discount codes can be used up by another order
 		// between saving this order and paying for it. Check before any payment is taken.
-		$this->check_order_still_covered( $order );
-		$minimum_error = $this->get_payment_minimum_error( $order->get_payment_method(), $order->get_total() );
-		if ( $minimum_error ) {
-			SPC()->log( 'Blocked payment: order ' . $order->get_id() . ' total is under the minimum for ' . $order->get_payment_method() );
-			$this->add_error( $minimum_error );
+		// With nothing to charge (they cover the total, or it is paid later), other orders wait
+		// until this one has taken its own below. They never wait for a payment.
+		$takes_now = ! has_action( 'sunshine_checkout_process_payment_' . $checkout_payment_method ) && $this->lock_credits_and_codes( $order );
+		// These charge the customer on the checkout page, before the order gets here. It is too
+		// late to say no then, so post_process_order() notes any store credit that ran out.
+		$already_charged = in_array( $checkout_payment_method, array( 'square', 'mercadopago' ), true ) || ( 'stripe' === $checkout_payment_method && 'hosted' !== SPC()->get_option( 'stripe_checkout_mode' ) );
+		if ( ! $already_charged ) {
+			$this->check_order_still_covered( $order );
+			$minimum_error = $this->get_payment_minimum_error( $order->get_payment_method(), $order->get_total() );
+			if ( $minimum_error ) {
+				SPC()->log( 'Blocked payment: order ' . $order->get_id() . ' total is under the minimum for ' . $order->get_payment_method() );
+				$this->add_error( $minimum_error );
+			}
+			do_action( 'sunshine_checkout_before_payment', $order );
 		}
-		do_action( 'sunshine_checkout_before_payment', $order );
 		if ( $this->has_errors() ) {
 			SPC()->log( 'Blocked payment: ' . json_encode( $this->get_errors() ) );
+			sunshine_import_unlock( 'credits_and_codes' );
 			return false;
 		}
 
@@ -2990,7 +3013,12 @@ class SPC_Cart {
 		// Recheck for errors after attempting to process payment.
 		if ( $this->has_errors() ) {
 			SPC()->log( 'Payment processing errors: ' . json_encode( $this->get_errors() ) );
+			sunshine_import_unlock( 'credits_and_codes' );
 			return false;
+		}
+
+		if ( $takes_now ) {
+			$this->take_credits_and_codes( $order );
 		}
 
 		$do_post_process = apply_filters( 'sunshine_checkout_post_process_order', true, $order, $data );
@@ -3056,47 +3084,16 @@ class SPC_Cart {
 			$order->set_status( $order_status, 'Checkout is setting status to ' . $order_status );
 		}
 
+		if ( $this->lock_credits_and_codes( $order ) ) {
+			$this->take_credits_and_codes( $order );
+		}
+
 		// The order's own customer, not whoever is making this request: a payment service's
 		// notice finishes orders with nobody logged in, and an admin can finish one too.
 		$customer = $order->get_customer();
-
-		if ( $order->get_credits() > 0 && $customer ) {
-			// Spent elsewhere while this order was being paid on another site: the payment is
-			// already taken, so say plainly on the order how much store credit was missing.
-			$credits_taken = min( (float) $order->get_credits(), $customer->get_credits() );
-			if ( $credits_taken < (float) $order->get_credits() ) {
-				/* translators: 1: store credit the order used, 2: store credit the customer had left */
-				$order->add_log( sprintf( __( 'This order used %1$s of store credit, but the customer only had %2$s left when it was paid. The difference was not collected.', 'sunshine-photo-cart' ), sunshine_price( $order->get_credits() ), sunshine_price( $credits_taken ) ) );
-				// The order says what really came off the account, so a refund or cancel gives
-				// back only that.
-				$order->set_credits( $credits_taken );
-			}
-			$customer->decrease_credits( $credits_taken );
-			SPC()->log( 'Decreasing customer ' . $customer->get_id() . ' credits by ' . $credits_taken );
-		}
-
 		if ( $customer ) {
 			SPC()->log( 'Recalculating customer stats' );
 			$customer->recalculate_stats();
-		}
-
-		// Do discount use counts.
-		if ( $order->get_discounts() ) {
-			SPC()->log( 'Processing discount usage from order: ' . $order->get_id() );
-			foreach ( $order->get_discounts() as $discount_code ) {
-				$discount = sunshine_get_discount_by_code( $discount_code );
-				// The code can be deleted while the customer pays. The order is still paid, so
-				// finish it and skip counting a code that no longer exists.
-				if ( empty( $discount ) || ! $discount->exists() ) {
-					SPC()->log( 'Discount ' . $discount_code . ' on order ' . $order->get_id() . ' no longer exists, use not counted' );
-					continue;
-				}
-				$discount->increment_use_count();
-				$discount->increment_use_count_by( $order->get_email() );
-				if ( $order->get_customer_id() ) {
-					$discount->increment_use_count_by( $order->get_customer_id() );
-				}
-			}
 		}
 
 		$this->order_created( $order );
@@ -3137,10 +3134,106 @@ class SPC_Cart {
 	}
 
 	/**
+	 * Wait until no other order is taking store credit or using a discount code, so this one sees
+	 * what the others left. take_credits_and_codes() lets the next one go.
+	 *
+	 * @param SPC_Order $order The order.
+	 * @return bool False when the order uses neither, so there is nothing to wait for.
+	 */
+	private function lock_credits_and_codes( $order ) {
+		if ( (float) $order->get_credits() <= 0 && ! array_filter( (array) $order->get_discounts() ) ) {
+			return false;
+		}
+		sunshine_import_lock_wait( 'credits_and_codes' );
+		// Loaded before the wait.
+		wp_cache_delete( $order->get_id(), 'post_meta' );
+		wp_cache_delete( (int) $order->get_customer_id(), 'user_meta' );
+		return true;
+	}
+
+	/**
+	 * Take the store credit an order uses off the customer's account and count its discount codes.
+	 * Runs once per order, after lock_credits_and_codes().
+	 *
+	 * @param SPC_Order $order The order.
+	 */
+	private function take_credits_and_codes( $order ) {
+		// Already done by process_order(), or by the same order sent twice at once (a double click).
+		if ( get_post_meta( $order->get_id(), 'credits_and_codes_taken', true ) ) {
+			sunshine_import_unlock( 'credits_and_codes' );
+			return;
+		}
+		$order->update_meta_value( 'credits_and_codes_taken', current_time( 'mysql' ) );
+
+		// The order's own customer, not whoever is making this request.
+		$customer = $order->get_customer();
+		if ( $order->get_credits() > 0 && $customer ) {
+			// Spent elsewhere while this order was being paid on another site: the payment is
+			// already taken, so say plainly on the order how much store credit was missing.
+			$credits_taken = min( (float) $order->get_credits(), $customer->get_credits() );
+			if ( $credits_taken < (float) $order->get_credits() ) {
+				/* translators: 1: store credit the order used, 2: store credit the customer had left */
+				$order->add_log( sprintf( __( 'This order used %1$s of store credit, but the customer only had %2$s left when it was paid. The difference was not collected.', 'sunshine-photo-cart' ), sunshine_price( $order->get_credits() ), sunshine_price( $credits_taken ) ) );
+				// The order says what really came off the account, so a refund or cancel gives
+				// back only that.
+				$order->set_credits( $credits_taken );
+			}
+			$customer->decrease_credits( $credits_taken );
+			SPC()->log( 'Decreasing customer ' . $customer->get_id() . ' credits by ' . $credits_taken );
+		}
+
+		// Do discount use counts.
+		if ( $order->get_discounts() ) {
+			SPC()->log( 'Processing discount usage from order: ' . $order->get_id() );
+			foreach ( $order->get_discounts() as $discount_code ) {
+				$discount = $this->get_fresh_discount( $discount_code );
+				// The code can be deleted while the customer pays. The order is still paid, so
+				// finish it and skip counting a code that no longer exists.
+				if ( ! $discount ) {
+					SPC()->log( 'Discount ' . $discount_code . ' on order ' . $order->get_id() . ' no longer exists, use not counted' );
+					continue;
+				}
+				// Used up while this order was being paid on another site: the payment is already
+				// taken, so say so on the order.
+				if ( $discount->is_used_up( $order->get_customer_id(), $order->get_email() ) ) {
+					/* translators: %s is the discount code */
+					$order->add_log( sprintf( __( 'Discount code %s had no uses left when this order was paid. The payment was already taken, so the discount stayed on the order.', 'sunshine-photo-cart' ), $discount_code ) );
+				}
+				$discount->increment_use_count();
+				$discount->increment_use_count_by( $order->get_email() );
+				if ( $order->get_customer_id() ) {
+					$discount->increment_use_count_by( $order->get_customer_id() );
+				}
+			}
+		}
+
+		sunshine_import_unlock( 'credits_and_codes' );
+	}
+
+	/**
+	 * A discount with its use counts read from the database, since another order may have used it
+	 * after this request loaded it.
+	 *
+	 * @param string $code Discount code.
+	 * @return SPC_Discount|false
+	 */
+	private function get_fresh_discount( $code ) {
+		$discount = sunshine_get_discount_by_code( $code );
+		if ( ! $discount || ! $discount->exists() ) {
+			return false;
+		}
+		wp_cache_delete( $discount->get_id(), 'post_meta' );
+		return new SPC_Discount( $discount->get_id() );
+	}
+
+	/**
 	 * Add an error when store credit or a discount code on the order has been used up since
 	 * the order was saved, for example by an order placed in another browser tab.
 	 */
 	private function check_order_still_covered( $order ) {
+		if ( get_post_meta( $order->get_id(), 'credits_and_codes_taken', true ) ) {
+			return; // Used by this order itself, sent twice at once (a double click).
+		}
 		$credits = (float) $order->get_credits();
 		if ( $credits > 0 ) {
 			$customer = $order->get_customer();
@@ -3150,8 +3243,8 @@ class SPC_Cart {
 			}
 		}
 		foreach ( array_filter( (array) $order->get_discounts() ) as $discount_code ) {
-			$discount = sunshine_get_discount_by_code( $discount_code );
-			if ( $discount && $discount->exists() && $discount->get_max_uses() && $discount->get_use_count() >= $discount->get_max_uses() ) {
+			$discount = $this->get_fresh_discount( $discount_code );
+			if ( $discount && $discount->is_used_up( $order->get_customer_id(), $order->get_email() ) ) {
 				SPC()->log( 'Blocked payment: discount ' . $discount_code . ' has no uses left for order ' . $order->get_id() );
 				/* translators: %s is the discount code */
 				$this->add_error( sprintf( __( 'Discount "%s" can no longer be used. Please review your order and try again.', 'sunshine-photo-cart' ), $discount_code ) );

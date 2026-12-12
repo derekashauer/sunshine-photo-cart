@@ -41,7 +41,7 @@ class SPC_Email_Admin_Favorites extends SPC_Email {
 		}
 
 		$args = array(
-			'favorites'     => SPC()->customer->get_favorites(),
+			'favorites'     => sunshine_get_accessible_favorites(),
 			'note'          => sanitize_textarea_field( $post_data['note'] ),
 			'favorites_url' => $favorites_url,
 		);

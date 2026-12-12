@@ -254,6 +254,10 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Security: The photo comment box turns away repeat comments and disallowed words, holds comments with moderation words, checks with Akismet, and limits how many one visitor can post in an hour
 * Security: What customers type (name, email, phone, VAT number, order notes, comments on cart items and photos, the favorites share note) and payment error messages always show as plain text in the admin and in emails, so a visitor can't add code that runs when you open an order
 * Security: A Stripe payment error sent from the browser can only mark an order failed while it's still waiting for a Stripe payment
+* Security: Only photos that the visitor can open and that are for sale go in the cart, one by one, with Add all to cart on the favorites page, or picked for a multi-image product or package. The photo picker offers the same ones, from the galleries you allow for that product, and takes only as many as fit
+* Security: Every wrong gallery password, login and download passcode counts toward the limit on attempts
+* Security: Store credit and discount code uses are counted one order at a time, so a customer's credit and a code's number of uses are always right. An order paid on another site after its code ran out of uses says so in its log
+* Security: With WP Offload Media, gallery photos are sent to your bucket once they're finished, with their watermark and their own random file names. Run Regenerate Images to update photos you already have
 * Enhancement: A gallery that asks for an email skips that step for visitors who already gave theirs at another gallery or when agreeing to gallery terms, and adds them to its "Provided Emails" list. Logged-in customers are never asked, since their account email is used
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
 * Enhancement: Draft, pending, private and scheduled galleries can be picked as the parent gallery, in the gallery editor and in Quick Edit
@@ -271,6 +275,8 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: Image Protection keeps photos blurred after Cmd + Space (Spotlight) or a launcher shortcut until the visitor is back on the page, so a screenshot app opened from there can't capture them
 * Fix: A PayPal payment that PayPal is still holding (an eCheck, a payment under review, or a currency your PayPal account doesn't hold yet) keeps the order on Pending Payment with no receipt yet. Sunshine checks with PayPal every hour and completes the order once the money arrives, or marks it Failed if PayPal declines it
 * Fix: A PayPal payment that PayPal declines is no longer marked paid, and an order PayPal took the money for still completes when PayPal's answer to checkout gets lost
+* Fix: A customer who has already paid on the checkout page (Stripe, Square, Mercado Pago) gets their receipt instead of a message that something in their order is no longer available
+* Fix: Regenerate gives every photo size a new address, also for photos uploaded with plain file names or with secure file names off, so browsers and caches show the new look (like a watermark change) right away
 * Fix: When store credit, a gift card or a discount code runs out while a customer is paying, or their cart changes in another tab, checkout stops before charging them and shows the new total, instead of taking the old amount and leaving the order on Pending Payment with no receipt
 * Fix: Logged-in customers always see every photo they favorited, even after logging in on another browser or device (or when you switch into their account). Favorites from a password-protected gallery open and can be added to the cart without asking for the password again
 * Fix: "Notify customer via email" on a PayPal refund now emails the customer

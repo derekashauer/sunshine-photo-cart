@@ -4,6 +4,14 @@ if ( empty( $id ) ) {
 }
 $images = $gallery->get_images( array( 'nopaging' => true ) );
 if ( $images ) {
+	$images = array_filter(
+		$images,
+		function ( $image ) {
+			return $image->can_purchase();
+		}
+	);
+}
+if ( $images ) {
 	?>
 
 <div id="sunshine--multi-image-select--source-<?php echo esc_attr( $gallery->get_id() ); ?>--<?php echo esc_attr( $id ); ?>" class="sunshine--multi-image-select--source--list" data-product-type="<?php echo esc_attr( $product->get_type() ); ?>">

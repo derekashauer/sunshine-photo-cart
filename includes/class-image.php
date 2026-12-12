@@ -185,6 +185,7 @@ class SPC_Image extends Sunshine_Data {
 		return count( $this->get_comments() );
 	}
 
+	// Only says whether its gallery may be known about, see SPC_Gallery::can_view(). Use can_access() before showing or selling the photo.
 	public function can_view() {
 		if ( empty( $this->gallery ) ) {
 			$this->get_gallery();

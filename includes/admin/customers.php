@@ -493,7 +493,7 @@ function sunshine_customer_save() {
 
 	$post_data = wp_unslash( $_POST );
 
-	if ( empty( $post_data['sunshine_customer_save'] ) || ! wp_verify_nonce( $post_data['sunshine_customer_save'], 'sunshine_customer_save' ) ) {
+	if ( empty( $post_data['sunshine_customer_save'] ) || ! wp_verify_nonce( $post_data['sunshine_customer_save'], 'sunshine_customer_save' ) || ! current_user_can( 'sunshine_customers' ) ) {
 		return;
 	}
 

@@ -36,7 +36,7 @@ function sunshine_can_favorite_image( $image ) {
 }
 
 /**
- * The current customer's favorites they can open right now, for adding to the cart or sharing.
+ * The current customer's favorites they can open right now, for sharing.
  * The favorites list itself shows every saved favorite, including ones from galleries that have
  * since expired or been made private.
  *
@@ -44,6 +44,22 @@ function sunshine_can_favorite_image( $image ) {
  */
 function sunshine_get_accessible_favorites() {
 	return array_values( array_filter( (array) SPC()->customer->get_favorites(), 'sunshine_can_favorite_image' ) );
+}
+
+/**
+ * The current customer's favorites they can buy right now, for adding to the cart.
+ *
+ * @return SPC_Image[]
+ */
+function sunshine_get_purchasable_favorites() {
+	return array_values(
+		array_filter(
+			sunshine_get_accessible_favorites(),
+			function ( $image ) {
+				return $image->can_purchase();
+			}
+		)
+	);
 }
 
 function sunshine_delete_session_favorite( $image_id ) {

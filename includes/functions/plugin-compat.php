@@ -193,6 +193,65 @@ function sunshine_shortpixel_media_uploadhook( $handle, $media_item, $meta, $id 
 	return $handle;
 }
 
+/**
+ * Make WP Offload Media wait until Sunshine is done with a gallery photo.
+ *
+ * It sends a photo's files the moment WordPress saves them. That's before the sizes get their own
+ * random names and before the watermark, so the bucket had pictures without a watermark, and the
+ * original's address could be worked out from a size's address. Call this before making a photo's
+ * sizes. The photo is sent after 'sunshine_after_image_process'.
+ *
+ * @param int $attachment_id The photo, or 0 to stop waiting.
+ */
+function sunshine_offload_media_wait( $attachment_id ) {
+	$GLOBALS['sunshine_offload_media_waits_for'] = (int) $attachment_id;
+}
+
+add_filter( 'as3cf_pre_update_attachment_metadata', 'sunshine_offload_media_is_waiting', 10, 3 );
+function sunshine_offload_media_is_waiting( $cancel, $data, $attachment_id ) {
+	return ( ! empty( $GLOBALS['sunshine_offload_media_waits_for'] ) && (int) $attachment_id === $GLOBALS['sunshine_offload_media_waits_for'] ) ? true : $cancel;
+}
+
+// After the watermark (10), so the finished files are sent.
+add_action( 'sunshine_after_image_process', 'sunshine_offload_media_send', 900 );
+function sunshine_offload_media_send( $attachment_id ) {
+	global $as3cf;
+
+	sunshine_offload_media_wait( 0 );
+	if ( ! function_exists( 'as3cf_get_attachment_url' ) ) {
+		return;
+	}
+
+	$metadata = wp_get_attachment_metadata( $attachment_id, true );
+	$items    = 'DeliciousBrains\WP_Offload_Media\Items\Media_Library_Item';
+	$item     = method_exists( $items, 'offloaded_files' ) ? $items::get_by_source_id( $attachment_id ) : false;
+	if ( $item ) {
+		// Sending changes $item. The copy still knows where the old files are.
+		$before = clone $item;
+
+		// It never takes a size off its list, so do that for sizes the photo no longer has.
+		$keep = AS3CF_Utils::get_attachment_file_paths( $attachment_id, false, $metadata ) + array( 'original_image' => '' );
+		$item->set_objects( array_intersect_key( $item->objects(), $keep ) );
+	}
+
+	// Saving the photo's details is what makes it send the files.
+	wp_update_attachment_metadata( $attachment_id, $metadata );
+
+	// Regenerating or replacing a photo gives its files new names. Take the old ones out of the
+	// bucket once every new one is in it, unless another photo uses them too. WP Offload Media's own
+	// check for that looks at the new name, so it misses them after a replace.
+	// shortcut: after a failed upload the old sizes drop off its list, so the next Regenerate leaves
+	// them in the bucket. They're the same photo, watermarked, linked from nowhere.
+	$new   = array_column( isset( $metadata['sizes'] ) ? $metadata['sizes'] : array(), 'file' );
+	$new[] = wp_basename( get_attached_file( $attachment_id, true ) );
+	if ( $item && ! array_diff( $new, array_keys( $item->offloaded_files() ) ) && ! sunshine_file_is_shared( $attachment_id, $before->source_path() ) ) {
+		$old = array_diff_key( $before->offloaded_files(), $item->offloaded_files() );
+		if ( $old ) {
+			$as3cf->get_item_handler( 'remove-provider' )->handle( $before, array( 'offloaded_files' => $old ) );
+		}
+	}
+}
+
 // Image Optimization (Elementor) - No bypass hooks available.
 // This plugin uses wp_generate_attachment_metadata filter at priority 10.
 // We hook into the same filter at priority 9 (before theirs) to remove their hook for sunshine images.
