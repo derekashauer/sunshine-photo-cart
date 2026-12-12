@@ -258,14 +258,15 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Security: Every wrong gallery password, login and download passcode counts toward the limit on attempts
 * Security: Store credit and discount code uses are counted one order at a time, so a customer's credit and a code's number of uses are always right. An order paid on another site after its code ran out of uses says so in its log
 * Security: With WP Offload Media, gallery photos are sent to your bucket once they're finished, with their watermark and their own random file names. Run Regenerate Images to update photos you already have
+* Security: Only users who can manage customers can save changes on a customer's page
 * Enhancement: A gallery that asks for an email skips that step for visitors who already gave theirs at another gallery or when agreeing to gallery terms, and adds them to its "Provided Emails" list. Logged-in customers are never asked, since their account email is used
 * Enhancement: Customer and guest pages show profile and credits in a narrow column beside orders, favorites and activity, with totals across the top and no empty boxes
 * Enhancement: Draft, pending, private and scheduled galleries can be picked as the parent gallery, in the gallery editor and in Quick Edit
 * Enhancement: Photos use their own alt text when one is saved, in galleries, the cart, checkout and emails, instead of the photo's name. With Thumbnail Content set to Nothing, no alt text shows, as before
+* Change: Emails visitors give at a gallery are saved in lowercase, so someone who types theirs with different capital letters counts once
 * Fix: Customer order counts and order totals include paid orders and refunded orders where some money was kept, not pending, cancelled or fully refunded ones. Updating corrects both for existing customers
 * Fix: Photos from a gallery that expires (or closes with the gallery above it) after they're added to the cart are taken out of the cart
 * Fix: An order fully refunded in more than one part no longer counts as a sale on the dashboard, in reports or in customer counts
-* Change: Emails visitors give at a gallery are saved in lowercase, so someone who types theirs with different capital letters counts once
 * Fix: Image Protection blocks dragging a photo out of the gallery grid again
 * Fix: Page footer on a customer's page lines up with the rest of the screen
 * Fix: Customer page lists screenshot, save and print attempts and gallery terms agreements made as a guest with the same email
@@ -304,9 +305,9 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Fix: In block themes like Twenty Twenty-Five, gallery and photo pages use the theme's page template, so they no longer show blog parts like "Written by", the post date and "More posts". A template you made for galleries is still used
 * Fix: In block themes, a gallery's title no longer shows twice, and the theme's own copy of the cover photo is left out
 * Fix: The Classic and Cover layouts take over the whole gallery page in block themes when only Gallery Theme uses them, and with Alternate integration on
+* Fix: Regenerate Images keeps the photo sizes a WPML translation of the photo uses
 
 = 3.8.3 - December 1, 2026 =
-* New: Add from Print Lab (Products > Add from Print Lab) adds many sizes of a lab's product at once, priced with one rule
 * New: Image Protection (Settings > Galleries) shows a copyright notice when someone tries to screenshot, save or print, and can blur part of each photo on phones
 * New: Record attempts saves each screenshot or save try to the new Protection Log, with the gallery, photo and person
 * New: Home screen app lets clients add a gallery to their phone's home screen (Settings > Galleries > Home screen app)
