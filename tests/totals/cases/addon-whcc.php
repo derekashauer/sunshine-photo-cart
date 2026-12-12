@@ -298,7 +298,7 @@ $whcc_test(
 // a time, and the chosen design opens in the editor with the gallery's photos.
 $whcc_test(
 	'a card shows WHCC\'s designs, then opens in the editor with the one picked',
-	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_gallery, $whcc_sent, $whcc_pick ) {
+	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_gallery, $whcc_sent, $whcc_pick, $whcc_ajax, $whcc_return ) {
 		$product = $whcc_product( null, false, 'Cards' );
 		$ref     = get_post_meta( $product, 'whcc_product', true );
 		$gallery = $whcc_gallery( sunshine_get_default_price_level_id(), 2, true );
@@ -320,32 +320,18 @@ $whcc_test(
 		$t::same( true, false !== strpos( $html, 'data-next="P2"' ), 'with a way to the next page' );
 
 		// The window's requests for another theme or the next page.
-		$ask = function ( $theme, $cursor = '' ) use ( $product ) {
+		$ask = function ( $theme, $cursor = '' ) use ( $product, $whcc_ajax ) {
 			$_POST = array(
 				'security'   => wp_create_nonce( 'sunshinephotocart' ),
 				'product_id' => $product,
 				'theme'      => $theme,
 				'cursor'     => $cursor,
 			);
-			$ajax = '__return_true';
-			$die  = function () {
-				return function () {
-					throw new SPC_Totals_Test_Done();
-				};
-			};
-			add_filter( 'wp_doing_ajax', $ajax );
-			add_filter( 'wp_die_ajax_handler', $die );
-			ob_start();
 			try {
-				sunshine_whcc_ajax_designs();
-			} catch ( SPC_Totals_Test_Done $e ) {
-				// It always ends by sending a JSON response.
+				return $whcc_ajax( 'sunshine_whcc_ajax_designs' );
+			} finally {
+				$_POST = array();
 			}
-			$output = ob_get_clean();
-			remove_filter( 'wp_doing_ajax', $ajax );
-			remove_filter( 'wp_die_ajax_handler', $die );
-			$_POST = array();
-			return json_decode( $output, true );
 		};
 		$next = $ask( 'popular', 'P2' );
 		preg_match_all( '/data-design="([^"]+)"/', isset( $next['data']['html'] ) ? $next['data']['html'] : '', $more );
@@ -370,6 +356,29 @@ $whcc_test(
 		$built = $whcc_sent( 'POST', 'commerce/configured-products' );
 		$t::same( 2, count( $built ), 'another design is built new' );
 		$t::same( 'D_pop1', isset( $built[1]['body']['configuredProducts'][0]['designId'] ) ? $built[1]['body']['configuredProducts'][0]['designId'] : null, 'with that design' );
+
+		// A design id that's nothing usable gets an answer, not a second picker.
+		$_POST['whcc_design'] = '...';
+		$bad                  = $whcc_pick( $product, sunshine_get_image( $photos[0] ) );
+		$t::same( false, strpos( isset( $bad['html'] ) ? $bad['html'] : '', 'data-design' ), 'a bad design shows no picker: ' . wp_json_encode( $bad ) );
+		$t::same( 2, count( $whcc_sent( 'POST', 'commerce/configured-products' ) ), 'and builds nothing' );
+
+		// The Christmas card is finished, added to the cart and ordered, which empties the cart. The
+		// same design again is a new card, not the ordered one.
+		$_POST['whcc_design'] = 'D_xmas';
+		$xmas                 = array_search( 'D_xmas', wp_list_pluck( $whcc_lab['items'], 'design' ), true );
+		$whcc_lab['items'][ $xmas ]['valid']    = true;
+		$whcc_lab['items'][ $xmas ]['problems'] = array();
+		$t::same( true, null !== $whcc_return( $xmas ), 'the card is added to the cart' );
+		SPC()->cart->empty_cart();
+		$whcc_pick( $product, sunshine_get_image( $photos[0] ) );
+		$t::same( 3, count( $whcc_sent( 'POST', 'commerce/configured-products' ) ), 'after the order, the same design is a new card' );
+
+		// The photographer stops selling the photo the newest card was started on. That card could
+		// never come into the cart, so picking the design again builds a new one.
+		update_post_meta( $photos[0], 'sunshine_disable_purchase', 1 );
+		$whcc_pick( $product, sunshine_get_image( $photos[1] ) );
+		$t::same( 4, count( $whcc_sent( 'POST', 'commerce/configured-products' ) ), 'a card whose photo can\'t be bought isn\'t reopened' );
 		$_POST = array();
 	}
 );
