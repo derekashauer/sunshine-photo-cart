@@ -50,44 +50,28 @@ $whcc_test(
 // WHCC with that photo and opens WHCC's editor, the editor sends them back, and it's in the cart.
 $whcc_test(
 	'choosing a WHCC product on a photo builds it at WHCC and opens WHCC\'s editor',
-	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_gallery, $whcc_sent, $whcc_return, $whcc_line, $whcc_window_text ) {
+	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_gallery, $whcc_sent, $whcc_return, $whcc_line, $whcc_window_text, $whcc_pick ) {
 		$product = $whcc_product( null, false );
 		$ref     = get_post_meta( $product, 'whcc_product', true );
 		$gallery = $whcc_gallery( sunshine_get_default_price_level_id() );
 		$image   = sunshine_get_image( $gallery['photo'] );
-		// A test site can send WHCC a public photo of its own (sunshine_whcc_image_url). This
-		// checks the add-on's own link, so that filter is set aside while the item is built.
-		global $wp_filter;
-		$site_photo_filter = isset( $wp_filter['sunshine_whcc_image_url'] ) ? $wp_filter['sunshine_whcc_image_url'] : null;
-		unset( $wp_filter['sunshine_whcc_image_url'] );
 		// The product window asks from the page the customer is on: here, the gallery.
 		$gallery_url             = get_permalink( $gallery['id'] );
 		$_SERVER['HTTP_REFERER'] = $gallery_url;
 		try {
-			$result = sunshine_whcc_product_details( array( 'html' => '' ), sunshine_get_product( $product, $image->get_price_level() ), $image );
+			$result = $whcc_pick( $product, $image );
 		} finally {
 			unset( $_SERVER['HTTP_REFERER'] );
-			if ( $site_photo_filter ) {
-				$wp_filter['sunshine_whcc_image_url'] = $site_photo_filter;
-			}
 		}
 
 		$built = $whcc_sent( 'POST', 'commerce/configured-products' );
 		$t::same( 1, count( $built ), 'the item is built at WHCC once' );
 		$request = isset( $built[0]['body']['configuredProducts'][0] ) ? $built[0]['body']['configuredProducts'][0] : array();
 		$t::same( $ref, isset( $request['productId'] ) ? $request['productId'] : null, 'from the WHCC product the photographer chose' );
-		// Every field starts at its default or first choice WHCC allows. The canvas finish is left
-		// out because the surface is paper (WHCC refuses a choice for a surface not picked), and
-		// orientation is left to WHCC, which reads it from the photo.
-		$t::same(
-			array(
-				'size'    => '8x10',
-				'surface' => 'paper',
-				'paper'   => 'lustre',
-			),
-			isset( $request['selections'] ) ? $request['selections'] : null,
-			'starting choices'
-		);
+		// No choices are sent: WHCC fills in its own defaults, which always go together (ours didn't
+		// for canvas), and the customer changes them in the editor.
+		$t::same( array(), isset( $request['selections'] ) ? $request['selections'] : null, 'WHCC picks the starting choices' );
+		$t::same( 1, isset( $request['images'] ) ? count( $request['images'] ) : null, 'a print is made from the one photo picked' );
 		$photo_url = isset( $request['images'][0]['url'] ) ? $request['images'][0]['url'] : '';
 		$t::same( true, false !== strpos( $photo_url, 'sunshine_lab_file=' . $gallery['photo'] ), 'WHCC fetches the photo the customer picked from a signed link' );
 
@@ -98,9 +82,11 @@ $whcc_test(
 		$links = $whcc_sent( 'POST', 'commerce/configured-products/' . rawurlencode( $id ) . '/edit-link' );
 		$link  = isset( $links[0]['body'] ) ? $links[0]['body'] : array();
 		$t::same( 'https://editor.whcc.example/edit/' . rawurlencode( $id ) . '?session=spc', isset( $result['url'] ) ? $result['url'] : null, 'the customer is sent to WHCC\'s editor' );
-		// WHCC's own prices would not match the store's, quantity is set in the cart so the cart
-		// and WHCC never disagree, and the customer stays on this product with this photo.
-		$t::same( true, ! empty( $link['settings']['hidePricing'] ), "WHCC's prices are hidden" );
+		// The editor shows the store's price: WHCC's plus the product's 50% markup. Quantity is set
+		// in the cart so the cart and WHCC never disagree, and the customer stays on this product
+		// with this photo.
+		$t::same( 50, isset( $link['settings']['markupPercent'] ) ? $link['settings']['markupPercent'] : null, 'the editor adds the 50% markup to WHCC\'s prices' );
+		$t::same( false, isset( $link['settings']['hidePricing'] ), 'so its prices are shown' );
 		$t::same( false, isset( $link['settings']['quantitySelector'] ) ? $link['settings']['quantitySelector'] : null, 'no quantity in the editor' );
 		$t::same( true, ! empty( $link['settings']['disableUploads'] ), 'no other photos can be uploaded' );
 		$t::same( false, isset( $link['settings']['productSwitcher'] ) ? $link['settings']['productSwitcher'] : null, 'no switching to another product' );
@@ -136,7 +122,7 @@ $whcc_test(
 		$links_before      = $edit_links();
 		$items_before      = array_keys( $whcc_lab['items'] );
 		$whcc_lab['build'] = 'failed';
-		$result            = sunshine_whcc_product_details( array( 'html' => '' ), sunshine_get_product( $product, $image->get_price_level() ), $image );
+		$result            = $whcc_pick( $product, $image );
 		$failed_id         = current( array_diff( array_keys( $whcc_lab['items'] ), $items_before ) );
 		$t::same( true, false !== $failed_id, 'WHCC was asked to build it' );
 		$t::same( true, empty( $result['url'] ), 'the editor does not open when WHCC could not fetch the photo' );
@@ -162,12 +148,12 @@ $whcc_test(
 );
 
 // The product list shows each WHCC product "From" its cheapest size, so the customer sees a price
-// before opening WHCC's editor. WHCC's catalog has no prices, so the add-on builds each size at
-// WHCC with a gallery photo and prices them all in the background, then the list reads what it
-// saved: a customer's page never waits on WHCC.
+// before opening WHCC's editor. WHCC's catalog has no prices, so the add-on asks WHCC what each size
+// costs in the background (WHCC builds nothing to answer), then the list reads what it saved: a
+// customer's page never waits on WHCC.
 $whcc_test(
 	'the product list shows a WHCC product from its cheapest size',
-	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_gallery, $whcc_other_level, $whcc_sent ) {
+	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_other_level, $whcc_sent ) {
 		$product = $whcc_product( array( sunshine_get_default_price_level_id() => '50' ), false );
 		$ref     = get_post_meta( $product, 'whcc_product', true );
 		// The bigger size costs less here, so "cheapest" can't pass by being the default size.
@@ -175,19 +161,19 @@ $whcc_test(
 			'8x10'  => 10.00,
 			'11x14' => 6.00,
 		);
-		$whcc_gallery( sunshine_get_default_price_level_id() );
+
 		$item = sunshine_get_product( $product, sunshine_get_default_price_level_id() );
 
 		$t::same( 'See options', wp_strip_all_tags( $item->get_price_formatted() ), 'before WHCC has been asked, no price' );
 
 		$t::same( true, sunshine_whcc_refresh_size_prices( $ref ), 'WHCC\'s prices are saved' );
-		$built = $whcc_sent( 'POST', 'commerce/configured-products' );
-		$sizes = array();
-		foreach ( $built as $request ) {
-			$sizes[] = $request['body']['configuredProducts'][0]['selections']['size'];
+		$asked = $whcc_sent( 'POST', 'catalog/products/' . rawurlencode( $ref ) . '/explorer' );
+		$sent  = array();
+		foreach ( $asked as $request ) {
+			$sent[] = $request['body']['selections'];
 		}
-		$t::same( array( '8x10', '11x14' ), $sizes, 'each size is built once' );
-		$t::same( 1, count( $whcc_sent( 'POST', 'commerce/submissions/calculate' ) ), 'one price check covers every size' );
+		$t::same( array( array( 'size' => '8x10' ), array( 'size' => '11x14' ) ), $sent, 'WHCC is asked about each size once, with only the size: WHCC fills in the rest as it does when building' );
+		$t::same( 0, count( $whcc_sent( 'POST', 'commerce/configured-products' ) ), 'nothing is built at WHCC to find a price' );
 		$t::same(
 			array(
 				'11x14' => 6.0,
@@ -202,15 +188,88 @@ $whcc_test(
 		$t::same( 'From ' . html_entity_decode( wp_strip_all_tags( sunshine_price( 9 ) ), ENT_QUOTES, 'UTF-8' ), html_entity_decode( $shown, ENT_QUOTES, 'UTF-8' ), 'from the cheapest, 6.00 + 50%' );
 		$t::same( $asked, count( $whcc_lab['requests'] ), 'showing the price asks WHCC nothing' );
 
-		// A size WHCC won't make as built isn't a price to show, even when it's the cheapest.
+		// A size WHCC won't make with its defaults isn't a price to show, even when it's the cheapest.
 		$whcc_lab['catalog'][ $ref ]['size_invalid'] = array( '11x14' );
 		sunshine_whcc_refresh_size_prices( $ref );
-		$t::same( array( '8x10' => 10.0 ), sunshine_whcc_get_size_prices( $ref ), 'a size WHCC can\'t make as built is left out' );
+		$t::same( array( '8x10' => 10.0 ), sunshine_whcc_get_size_prices( $ref ), 'a size WHCC can\'t make is left out' );
 		$t::same( 'From ' . html_entity_decode( wp_strip_all_tags( sunshine_price( 15 ) ), ENT_QUOTES, 'UTF-8' ), html_entity_decode( wp_strip_all_tags( $item->get_price_formatted() ), ENT_QUOTES, 'UTF-8' ), 'so the list starts from the next one, 10.00 + 50%' );
 
 		// No markup at a price level: not sold there, so no price.
 		$other = $whcc_other_level();
 		$t::same( 'See options', wp_strip_all_tags( sunshine_get_product( $product, $other )->get_price_formatted( $other ) ), 'no price where the product has no markup' );
+	}
+);
+
+// WHCC's editor can add a markup to its prices, so the customer sees this store's price while they
+// choose a size. It only takes a whole percent from 1 to 1000 and shows US dollars before tax, so
+// whenever it would show a different price than the cart will charge, it shows none.
+$whcc_test(
+	'the editor shows the store\'s price only when it would be the same price',
+	function () use ( $t, $whcc_product, $whcc_other_level ) {
+		$level  = sunshine_get_default_price_level_id();
+		$markup = function ( $typed, $taxable = false ) use ( $whcc_product, $level ) {
+			return sunshine_whcc_editor_markup( sunshine_get_product( $whcc_product( array( $level => $typed ), $taxable ), $level ), $level );
+		};
+		$t::same( 50, $markup( '50' ), '50% is sent as 50' );
+		$t::same( 1000, $markup( '1000' ), 'up to 1000%' );
+		$t::same( 0, $markup( '12.5' ), '12.5% can\'t be sent, so prices are hidden' );
+		$t::same( 0, $markup( '0' ), 'no markup: WHCC takes 1 or more, so prices are hidden' );
+		$t::same( 0, $markup( '1500' ), 'over 1000%: hidden' );
+
+		$other = $whcc_other_level();
+		$t::same( 0, sunshine_whcc_editor_markup( sunshine_get_product( $whcc_product( array( $level => '50' ), false ), $other ), $other ), 'a price level with no markup: hidden' );
+
+		// The store shows prices with tax added: its price is more than the editor's.
+		$t::option( 'display_price', 'with_tax' );
+		$t::option( 'price_has_tax', 'no' );
+		$t::same( 0, $markup( '50', true ), 'a taxed product in a store that shows tax in its prices: hidden' );
+		$t::same( 50, $markup( '50', false ), 'an untaxed one: shown' );
+		$t::option( 'price_has_tax', 'yes' );
+		$t::same( 50, $markup( '50', true ), 'prices that already include tax: shown' );
+
+		$t::option( 'currency', 'EUR' );
+		$t::same( 0, $markup( '50' ), 'a store that doesn\'t sell in US dollars: hidden, as WHCC shows dollars' );
+	}
+);
+
+// Albums and books are finished in WHCC's editor, where the customer places the photos. The editor
+// only has the photos it was built with (uploads are off), so it gets the gallery's photos, with
+// the one the customer picked first.
+$whcc_test(
+	'an album opens in WHCC\'s editor with the gallery\'s photos',
+	function () use ( $t, &$whcc_lab, $whcc_product, $whcc_gallery, $whcc_sent, $whcc_pick ) {
+		$product = $whcc_product( null, false, 'Albums' );
+		$ref     = get_post_meta( $product, 'whcc_product', true );
+		$gallery = $whcc_gallery( sunshine_get_default_price_level_id(), 4 );
+		$photos  = $gallery['photos'];
+		// The customer can't buy the last photo, so it doesn't go to WHCC.
+		update_post_meta( $photos[3], 'sunshine_disable_purchase', 1 );
+
+		// The catalog is kept for 12 hours: start from the made-up WHCC's.
+		delete_transient( 'sunshine_whcc_catalog_' . sunshine_whcc_environment() );
+		$api = new SPC_WHCC_API();
+		$t::same( true, isset( $api->get_sellable_products()[ $ref ] ), 'albums can be sold' );
+
+		// The customer picks the album on the third photo.
+		$result = $whcc_pick( $product, sunshine_get_image( $photos[2] ) );
+		$built  = $whcc_sent( 'POST', 'commerce/configured-products' );
+		$sent   = array();
+		foreach ( isset( $built[0]['body']['configuredProducts'][0]['images'] ) ? $built[0]['body']['configuredProducts'][0]['images'] : array() as $photo ) {
+			preg_match( '/sunshine_lab_file=(\d+)/', $photo['url'], $match );
+			$sent[] = $match ? (int) $match[1] : 0;
+		}
+		$t::same( array( $photos[2], $photos[0], $photos[1] ), $sent, 'the photo picked first, then the rest of the gallery the customer can buy' );
+
+		// WHCC calls an album "failed" until it's filled in. That isn't a photo WHCC couldn't fetch,
+		// and the album's editor loads photos as they arrive, so it opens without waiting.
+		$t::same( true, ! empty( $result['url'] ), 'the editor opens: ' . wp_json_encode( $result ) );
+		$t::same( 0, count( $whcc_sent( 'GET', 'commerce/configured-products' ) ), 'without waiting on WHCC' );
+
+		// WHCC's price for an album leaves out its pages, so the list shows no "From" price.
+		$asked = count( $whcc_lab['requests'] );
+		$t::same( false, sunshine_whcc_refresh_size_prices( $ref ), 'no sizes are priced' );
+		$t::same( 0, count( $whcc_sent( 'POST', 'catalog/products/' . rawurlencode( $ref ) . '/explorer' ) ), 'WHCC isn\'t asked' );
+		$t::same( 'See options', wp_strip_all_tags( sunshine_get_product( $product, sunshine_get_default_price_level_id() )->get_price_formatted() ), 'the list says See options' );
 	}
 );
 
@@ -448,6 +507,7 @@ $whcc_test(
 		$links    = $whcc_sent( 'POST', 'commerce/configured-products/' . rawurlencode( $id ) . '/edit-link' );
 		$complete = isset( $links[0]['body']['redirects']['complete']['url'] ) ? $links[0]['body']['redirects']['complete']['url'] : '';
 		$t::same( true, false !== strpos( $complete, 'whcc_updated_item=' . $hash ), 'finishing comes back to this cart line' );
+		$t::same( 50, isset( $links[0]['body']['settings']['markupPercent'] ) ? $links[0]['body']['settings']['markupPercent'] : null, 'the editor shows the store\'s price here too' );
 
 		// In the editor: now a 16x20 at 40.00.
 		$whcc_lab['items'][ $id ]['name']   = '16×20 Photo Print';
