@@ -245,6 +245,9 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.8.5 =
+* Fix: PayPal buttons load at checkout on sites using Jetpack Boost's "Defer Non-Essential JavaScript", instead of showing the Submit Order button and an "Invalid payment" message
+
 = 3.8.4 - December 11, 2026 =
 * New: Customers screen has Registered and Guests tabs. Guests lists everyone without an account who ordered, gave their email to get into a gallery or agreed to gallery terms, with their own page showing their galleries, orders and records
 * New: Reopen an expired gallery for one person with a private link that works for as long as you pick, from the Expires column or the gallery's expiration setting, and optionally email it to them

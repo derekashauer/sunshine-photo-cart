@@ -322,6 +322,8 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		?>
 		<div id="sunshine--checkout--paypal-buttons"></div>
 		<script>
+			// Speed plugins like Jetpack Boost can move jQuery below this script, so wait until the page has loaded it.
+			function sunshine_paypal_checkout_start() {
 			jQuery( document ).ready(function($){
 				$( '#sunshine--checkout--paypal-buttons' ).hide(); // Hide it by default
 
@@ -350,6 +352,12 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				}
 
 			});
+			}
+			if ( document.readyState === 'loading' ) {
+				document.addEventListener( 'DOMContentLoaded', sunshine_paypal_checkout_start );
+			} else {
+				sunshine_paypal_checkout_start();
+			}
 
 			function sunshine_render_paypal_buttons() {
 
