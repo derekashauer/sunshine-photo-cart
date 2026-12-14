@@ -324,11 +324,23 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		<script>
 			// Speed plugins like Jetpack Boost can move jQuery below this script, so wait until the page has loaded it.
 			function sunshine_paypal_checkout_start() {
-			jQuery( document ).ready(function($){
-				$( '#sunshine--checkout--paypal-buttons' ).hide(); // Hide it by default
+				jQuery( document ).ready(function($){
+					$( '#sunshine--checkout--paypal-buttons' ).hide(); // Hide it by default
 
-				// Show PayPal buttons when selected as the option
-				$( document ).on( 'change', 'input[name="payment_method"]', function(){
+					// Show PayPal buttons when selected as the option
+					$( document ).on( 'change', 'input[name="payment_method"]', function(){
+						var sunshine_paypal_selected_payment_method = $( 'input[name="payment_method"]:checked' ).val();
+						if ( sunshine_paypal_selected_payment_method == 'paypal' ) {
+							sunshine_render_paypal_buttons();
+							$( '#sunshine--form--field--sunshine--checkout--submit' ).hide();
+							$( '#sunshine--checkout--paypal-buttons' ).show();
+						} else {
+							$( '#sunshine--form--field--sunshine--checkout--submit' ).show();
+							$( '#sunshine--checkout--paypal-buttons' ).hide();
+						}
+					});
+
+					// Check if PayPal selected on load
 					var sunshine_paypal_selected_payment_method = $( 'input[name="payment_method"]:checked' ).val();
 					if ( sunshine_paypal_selected_payment_method == 'paypal' ) {
 						sunshine_render_paypal_buttons();
@@ -338,20 +350,8 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 						$( '#sunshine--form--field--sunshine--checkout--submit' ).show();
 						$( '#sunshine--checkout--paypal-buttons' ).hide();
 					}
+
 				});
-
-				// Check if PayPal selected on load
-				var sunshine_paypal_selected_payment_method = $( 'input[name="payment_method"]:checked' ).val();
-				if ( sunshine_paypal_selected_payment_method == 'paypal' ) {
-					sunshine_render_paypal_buttons();
-					$( '#sunshine--form--field--sunshine--checkout--submit' ).hide();
-					$( '#sunshine--checkout--paypal-buttons' ).show();
-				} else {
-					$( '#sunshine--form--field--sunshine--checkout--submit' ).show();
-					$( '#sunshine--checkout--paypal-buttons' ).hide();
-				}
-
-			});
 			}
 			if ( document.readyState === 'loading' ) {
 				document.addEventListener( 'DOMContentLoaded', sunshine_paypal_checkout_start );
