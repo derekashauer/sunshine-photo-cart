@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-12T00:25:56+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:34:33+00:00\n"
 "PO-Revision-Date: 2026-02-27 15:49-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -2640,7 +2640,9 @@ msgstr "Ocultar promociones"
 msgid ""
 "Disable promos throughout Sunshine Photo Cart. Needs an active Basic, Plus "
 "or Pro plan."
-msgstr "Desactiva las promociones en todo Sunshine Photo Cart. Necesita un plan Basic, Plus o Pro activo."
+msgstr ""
+"Desactiva las promociones en todo Sunshine Photo Cart. Necesita un plan "
+"Basic, Plus o Pro activo."
 
 #: includes/admin/settings-fields.php:216
 #: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:227
@@ -2839,7 +2841,9 @@ msgstr "Imagen de procesamiento"
 msgid ""
 "Shown in place of photos that are still being processed. Leave empty to use "
 "the default."
-msgstr "Se muestra en lugar de las fotos que aún se están procesando. Déjalo vacío para usar la predeterminada."
+msgstr ""
+"Se muestra en lugar de las fotos que aún se están procesando. Déjalo vacío "
+"para usar la predeterminada."
 
 #: includes/admin/settings-fields.php:458
 msgid "Features"
@@ -4365,7 +4369,9 @@ msgstr "No seleccionar imágenes"
 msgid ""
 "Photos that could not be deleted: %s. They are still selected, so you can "
 "try again."
-msgstr "Fotos que no se pudieron eliminar: %s. Siguen seleccionadas, así que puedes intentarlo de nuevo."
+msgstr ""
+"Fotos que no se pudieron eliminar: %s. Siguen seleccionadas, así que puedes "
+"intentarlo de nuevo."
 
 #: includes/admin/sunshine-gallery.php:697
 msgid "Allowed Files"
@@ -4660,7 +4666,9 @@ msgstr "Copiado"
 msgid ""
 "Cancel this link? It stops working right away, even for anyone already using "
 "it."
-msgstr "¿Cancelar este enlace? Deja de funcionar al instante, incluso para quien ya lo esté usando."
+msgstr ""
+"¿Cancelar este enlace? Deja de funcionar al instante, incluso para quien ya "
+"lo esté usando."
 
 #: includes/admin/sunshine-gallery.php:2694
 msgid "Something went wrong. Please reload the page and try again."
@@ -4670,7 +4678,9 @@ msgstr "Algo ha salido mal. Recarga la página e inténtalo de nuevo."
 msgid ""
 "Make a private link that opens this expired gallery again for one person. It "
 "stays closed for everyone else."
-msgstr "Crea un enlace privado que vuelva a abrir esta galería caducada para una persona. Para todos los demás sigue cerrada."
+msgstr ""
+"Crea un enlace privado que vuelva a abrir esta galería caducada para una "
+"persona. Para todos los demás sigue cerrada."
 
 #: includes/admin/sunshine-gallery.php:2699
 msgid "Open for"
@@ -4726,7 +4736,9 @@ msgstr "Enlace creado. Funciona hasta %s."
 msgid ""
 "The Gallery Reopened email is turned off in Settings > Email, so nothing was "
 "sent. Copy the link to send it yourself."
-msgstr "El correo Galería reabierta está desactivado en Ajustes > Correo, así que no se ha enviado nada. Copia el enlace para enviarlo tú mismo."
+msgstr ""
+"El correo Galería reabierta está desactivado en Ajustes > Correo, así que no "
+"se ha enviado nada. Copia el enlace para enviarlo tú mismo."
 
 #. translators: %s is an email address
 #: includes/admin/sunshine-gallery.php:2773
@@ -4736,7 +4748,8 @@ msgstr "Enviado por correo a %s."
 
 #: includes/admin/sunshine-gallery.php:2775
 msgid "The email could not be sent. Copy the link to send it yourself."
-msgstr "No se ha podido enviar el correo. Copia el enlace para enviarlo tú mismo."
+msgstr ""
+"No se ha podido enviar el correo. Copia el enlace para enviarlo tú mismo."
 
 #: includes/admin/sunshine-gallery.php:2797
 #: includes/controllers/v1/class-rest-galleries-controller.php:188
@@ -5759,7 +5772,10 @@ msgid ""
 "The server did not finish this photo, so it may still have its old look. "
 "Regenerate again to redo it. If it keeps happening, ask your host to raise "
 "the memory and time limits."
-msgstr "El servidor no terminó esta foto, así que puede que conserve su aspecto anterior. Vuelve a regenerarla para rehacerla. Si sigue pasando, pide a tu hosting que aumente los límites de memoria y de tiempo."
+msgstr ""
+"El servidor no terminó esta foto, así que puede que conserve su aspecto "
+"anterior. Vuelve a regenerarla para rehacerla. Si sigue pasando, pide a tu "
+"hosting que aumente los límites de memoria y de tiempo."
 
 #: includes/admin/tools/regenerate.php:796
 msgid "Sub-galleries Found"
@@ -5982,7 +5998,9 @@ msgstr ""
 msgid ""
 "An item has been removed from your cart because its gallery is no longer "
 "available"
-msgstr "Se ha quitado un artículo de tu carrito porque su galería ya no está disponible"
+msgstr ""
+"Se ha quitado un artículo de tu carrito porque su galería ya no está "
+"disponible"
 
 #. translators: %s is the discount code
 #: includes/class-cart.php:797
@@ -6131,7 +6149,9 @@ msgstr "Inicia sesión o crea una cuenta para completar este pedido"
 msgid ""
 "Your order total changed from %1$s to %2$s, so you were not charged. Please "
 "review your order and try again."
-msgstr "El total de tu pedido cambió de %1$s a %2$s, así que no se te ha cobrado. Revisa tu pedido e inténtalo de nuevo."
+msgstr ""
+"El total de tu pedido cambió de %1$s a %2$s, así que no se te ha cobrado. "
+"Revisa tu pedido e inténtalo de nuevo."
 
 #: includes/class-cart.php:2729
 msgid "Customer is trying to pay again"
@@ -6185,7 +6205,10 @@ msgstr ""
 msgid ""
 "Discount code %s had no uses left when this order was paid. The payment was "
 "already taken, so the discount stayed on the order."
-msgstr "El código de descuento %s no tenía usos disponibles cuando se pagó este pedido. El pago ya estaba cobrado, así que el descuento se quedó en el pedido."
+msgstr ""
+"El código de descuento %s no tenía usos disponibles cuando se pagó este "
+"pedido. El pago ya estaba cobrado, así que el descuento se quedó en el "
+"pedido."
 
 #: includes/class-cart.php:3242
 msgid "Your store credit has changed. Please review your order and try again."
@@ -15142,7 +15165,9 @@ msgstr "Has sido desconectado"
 msgid ""
 "This gallery is closed because a gallery above it expired. Reopen that "
 "gallery instead."
-msgstr "Esta galería está cerrada porque ha caducado una galería superior. Reabre esa galería en su lugar."
+msgstr ""
+"Esta galería está cerrada porque ha caducado una galería superior. Reabre "
+"esa galería en su lugar."
 
 #: includes/class-gallery.php:763
 msgid "This gallery has not expired, so everyone can already see it."
@@ -15176,7 +15201,7 @@ msgstr "Pedido #%s"
 
 #. translators: %s is the refund amount formatted as price
 #. translators: %s: refund amount
-#: includes/class-order.php:986 includes/payment-methods/paypal.php:1195
+#: includes/class-order.php:986 includes/payment-methods/paypal.php:1203
 #: includes/payment-methods/square.php:2258
 #: includes/payment-methods/stripe.php:3985 class-authorizenet.php:586
 #: class-mollie.php:601 trait-mercadopago-common.php:274 class-payfast.php:1094
@@ -15731,7 +15756,9 @@ msgstr "Galería reabierta"
 msgid ""
 "Email sent to a customer with a private link that reopens an expired gallery "
 "for them"
-msgstr "Correo enviado a un cliente con un enlace privado que vuelve a abrir una galería caducada para él"
+msgstr ""
+"Correo enviado a un cliente con un enlace privado que vuelve a abrir una "
+"galería caducada para él"
 
 #. translators: %s is the gallery name
 #: includes/emails/class-email-gallery-reopened.php:11
@@ -15745,7 +15772,9 @@ msgstr "%s vuelve a estar abierta para ti"
 msgid ""
 "Good news! [gallery_name] has been reopened just for you, so you can take "
 "another look and order any photos you'd like."
-msgstr "¡Buenas noticias! [gallery_name] se ha reabierto solo para ti, así que puedes volver a echar un vistazo y pedir las fotos que quieras."
+msgstr ""
+"¡Buenas noticias! [gallery_name] se ha reabierto solo para ti, así que "
+"puedes volver a echar un vistazo y pedir las fotos que quieras."
 
 #: includes/emails/class-email-image-comment.php:8
 msgid "Image Comment (Admin)"
@@ -17281,7 +17310,7 @@ msgid "Submit payment via PayPal"
 msgstr "Realizar el pago a través de PayPal"
 
 #: includes/payment-methods/paypal-legacy.php:257
-#: includes/payment-methods/paypal.php:1111
+#: includes/payment-methods/paypal.php:1119
 #: includes/payment-methods/square.php:2067
 #: includes/payment-methods/stripe.php:3871 class-authorizenet.php:478
 #: class-mollie.php:478 class-mercadopago-pro.php:402 class-mercadopago.php:504
@@ -17290,7 +17319,7 @@ msgid "Transaction ID"
 msgstr "ID de Transacción"
 
 #: includes/payment-methods/paypal-legacy.php:260
-#: includes/payment-methods/paypal.php:1114
+#: includes/payment-methods/paypal.php:1122
 msgid "Transaction fees"
 msgstr "Tarifas de transacción"
 
@@ -17462,7 +17491,7 @@ msgid "Label"
 msgstr "Etiqueta"
 
 #: includes/payment-methods/paypal.php:177
-#: includes/payment-methods/paypal.php:1103
+#: includes/payment-methods/paypal.php:1111
 msgid "PayPal"
 msgstr "PayPal"
 
@@ -17532,26 +17561,28 @@ msgid ""
 msgstr ""
 "Esto se procesará como un pago de prueba y no se intercambiará dinero real"
 
-#: includes/payment-methods/paypal.php:383
-#: includes/payment-methods/paypal.php:406
-#: includes/payment-methods/paypal.php:674
+#: includes/payment-methods/paypal.php:391
+#: includes/payment-methods/paypal.php:414
+#: includes/payment-methods/paypal.php:682
 msgid "Could not connect to PayPal"
 msgstr "No se ha podido conectar con PayPal"
 
-#: includes/payment-methods/paypal.php:691
+#: includes/payment-methods/paypal.php:699
 #: includes/payment-methods/stripe.php:2114
 msgid ""
 "Your cart was changed in another tab, so you were not charged. Please review "
 "your order and try again."
-msgstr "Tu carrito se modificó en otra pestaña, así que no se te ha cobrado. Revisa tu pedido e inténtalo de nuevo."
+msgstr ""
+"Tu carrito se modificó en otra pestaña, así que no se te ha cobrado. Revisa "
+"tu pedido e inténtalo de nuevo."
 
-#: includes/payment-methods/paypal.php:699
-#: includes/payment-methods/paypal.php:709
-#: includes/payment-methods/paypal.php:772
+#: includes/payment-methods/paypal.php:707
+#: includes/payment-methods/paypal.php:717
+#: includes/payment-methods/paypal.php:780
 msgid "Failed to capture PayPal payment"
 msgstr "Error al capturar el pago de PayPal"
 
-#: includes/payment-methods/paypal.php:732
+#: includes/payment-methods/paypal.php:740
 #: includes/payment-methods/stripe.php:2960
 msgid ""
 "This payment has already been processed for a different order. Please "
@@ -17561,19 +17592,21 @@ msgstr ""
 "inténtalo de nuevo."
 
 #. translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED
-#: includes/payment-methods/paypal.php:747
+#: includes/payment-methods/paypal.php:755
 #, php-format
 msgid ""
 "PayPal payment %1$s was declined (status %2$s), so the order was not marked "
 "paid"
-msgstr "El pago de PayPal %1$s fue rechazado (estado %2$s), así que el pedido no se marcó como pagado"
+msgstr ""
+"El pago de PayPal %1$s fue rechazado (estado %2$s), así que el pedido no se "
+"marcó como pagado"
 
-#: includes/payment-methods/paypal.php:750
+#: includes/payment-methods/paypal.php:758
 #: includes/payment-methods/square.php:1712
 msgid "Your payment was declined. Please try again or use another way to pay."
 msgstr "Tu pago fue rechazado. Inténtalo de nuevo o usa otra forma de pago."
 
-#: includes/payment-methods/paypal.php:756
+#: includes/payment-methods/paypal.php:764
 #: includes/payment-methods/square.php:1714
 #: includes/payment-methods/stripe.php:2981
 msgid ""
@@ -17583,31 +17616,35 @@ msgstr ""
 "del sitio"
 
 #. translators: %s: PayPal's reason, like "The instrument presented was declined."
-#: includes/payment-methods/paypal.php:765
+#: includes/payment-methods/paypal.php:773
 #, php-format
 msgid "Failed to capture PayPal payment: %s"
 msgstr "No se pudo cobrar el pago de PayPal: %s"
 
-#: includes/payment-methods/paypal.php:770
+#: includes/payment-methods/paypal.php:778
 msgid ""
 "PayPal did not confirm your payment. Please check your PayPal account before "
 "trying again, so you are not charged twice."
-msgstr "PayPal no confirmó tu pago. Revisa tu cuenta de PayPal antes de volver a intentarlo, para que no se te cobre dos veces."
+msgstr ""
+"PayPal no confirmó tu pago. Revisa tu cuenta de PayPal antes de volver a "
+"intentarlo, para que no se te cobre dos veces."
 
-#: includes/payment-methods/paypal.php:792
+#: includes/payment-methods/paypal.php:800
 msgid ""
 "PayPal is still processing your payment. Your order will be confirmed by "
 "email once the payment clears."
-msgstr "PayPal todavía está procesando tu pago. Te confirmaremos el pedido por correo cuando el pago se complete."
+msgstr ""
+"PayPal todavía está procesando tu pago. Te confirmaremos el pedido por "
+"correo cuando el pago se complete."
 
 #. translators: %s is the payment method name
-#: includes/payment-methods/paypal.php:797
+#: includes/payment-methods/paypal.php:805
 #, php-format
 msgid "Payment processed by %s"
 msgstr "Pago procesado por %s"
 
 #. translators: 1: PayPal capture ID, 2: amount captured by PayPal
-#: includes/payment-methods/paypal.php:913
+#: includes/payment-methods/paypal.php:921
 #, php-format
 msgid ""
 "PayPal capture %1$s for %2$s does not match the order total, order was not "
@@ -17617,64 +17654,71 @@ msgstr ""
 "pedido no se completó"
 
 #. translators: 1: PayPal capture ID, 2: PayPal's reason for holding it, e.g. ECHECK or PENDING_REVIEW
-#: includes/payment-methods/paypal.php:927
+#: includes/payment-methods/paypal.php:935
 #, php-format
 msgid ""
 "PayPal is holding payment %1$s (reason: %2$s). The order stays Pending "
 "Payment until PayPal releases the money."
-msgstr "PayPal retiene el pago %1$s (motivo: %2$s). El pedido sigue en Pago pendiente hasta que PayPal libere el dinero."
+msgstr ""
+"PayPal retiene el pago %1$s (motivo: %2$s). El pedido sigue en Pago "
+"pendiente hasta que PayPal libere el dinero."
 
 #. translators: 1: order status name, e.g. Cancelled, 2: PayPal order ID
-#: includes/payment-methods/paypal.php:1020
+#: includes/payment-methods/paypal.php:1028
 #, php-format
 msgid ""
 "Order is %1$s, so Sunshine stopped checking PayPal for payment. Check PayPal "
 "order %2$s in case the money still arrives."
-msgstr "El pedido está %1$s, así que Sunshine dejó de comprobar el pago en PayPal. Revisa el pedido %2$s de PayPal por si el dinero aún llega."
+msgstr ""
+"El pedido está %1$s, así que Sunshine dejó de comprobar el pago en PayPal. "
+"Revisa el pedido %2$s de PayPal por si el dinero aún llega."
 
-#: includes/payment-methods/paypal.php:1029
+#: includes/payment-methods/paypal.php:1037
 msgid ""
 "Stopped checking PayPal for this payment after a month. Check the payment in "
 "PayPal."
-msgstr "Se dejó de comprobar el pago en PayPal tras un mes. Revisa el pago en PayPal."
+msgstr ""
+"Se dejó de comprobar el pago en PayPal tras un mes. Revisa el pago en PayPal."
 
 #. translators: %s: PayPal capture ID
-#: includes/payment-methods/paypal.php:1058
+#: includes/payment-methods/paypal.php:1066
 #, php-format
 msgid "PayPal released payment %s, order completed"
 msgstr "PayPal liberó el pago %s, pedido completado"
 
 #. translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED
-#: includes/payment-methods/paypal.php:1065
+#: includes/payment-methods/paypal.php:1073
 #, php-format
 msgid "PayPal did not accept payment %1$s (status %2$s)"
 msgstr "PayPal no aceptó el pago %1$s (estado %2$s)"
 
 #. translators: %s: PayPal's status for its order, e.g. APPROVED
-#: includes/payment-methods/paypal.php:1071
+#: includes/payment-methods/paypal.php:1079
 #, php-format
 msgid ""
 "PayPal has no taken payment for this order (PayPal order status: %s), "
 "stopped checking"
-msgstr "PayPal no ha cobrado ningún pago de este pedido (estado del pedido en PayPal: %s), se dejó de comprobar"
+msgstr ""
+"PayPal no ha cobrado ningún pago de este pedido (estado del pedido en "
+"PayPal: %s), se dejó de comprobar"
 
-#: includes/payment-methods/paypal.php:1117
+#: includes/payment-methods/paypal.php:1125
 msgid "Net amount"
 msgstr "Importe neto"
 
-#: includes/payment-methods/paypal.php:1120
+#: includes/payment-methods/paypal.php:1128
 msgid "Payment Source"
 msgstr "Fuente de pago"
 
-#: includes/payment-methods/paypal.php:1123
+#: includes/payment-methods/paypal.php:1131
 msgid "Capture ID"
 msgstr "ID de captura"
 
-#: includes/payment-methods/paypal.php:1131
+#: includes/payment-methods/paypal.php:1139
 msgid "Refund payment in PayPal"
 msgstr "Reembolso del pago en PayPal"
 
-#: includes/payment-methods/paypal.php:1139
+#: includes/payment-methods/paypal.php:1147
 #: includes/payment-methods/square.php:2133
 #: includes/payment-methods/stripe.php:3896 class-authorizenet.php:497
 #: class-mollie.php:507 trait-mercadopago-common.php:182 class-payfast.php:944
@@ -17682,7 +17726,7 @@ msgstr "Reembolso del pago en PayPal"
 msgid "Notify customer via email"
 msgstr "Notificar al cliente por correo electrónico"
 
-#: includes/payment-methods/paypal.php:1140
+#: includes/payment-methods/paypal.php:1148
 #: includes/payment-methods/square.php:2134
 #: includes/payment-methods/stripe.php:3897 class-authorizenet.php:498
 #: class-mollie.php:508 trait-mercadopago-common.php:183 class-payfast.php:945
@@ -17690,7 +17734,7 @@ msgstr "Notificar al cliente por correo electrónico"
 msgid "Full refund"
 msgstr "Reembolso íntegro"
 
-#: includes/payment-methods/paypal.php:1141
+#: includes/payment-methods/paypal.php:1149
 #: includes/payment-methods/square.php:2135
 #: includes/payment-methods/stripe.php:3898 class-authorizenet.php:499
 #: class-mollie.php:509 trait-mercadopago-common.php:184 class-payfast.php:946
@@ -17699,28 +17743,28 @@ msgid "Amount to refund"
 msgstr "Importe a devolver"
 
 #. translators: %s is the order ID
-#: includes/payment-methods/paypal.php:1188
+#: includes/payment-methods/paypal.php:1196
 #, php-format
 msgid "Order %s refund is pending in PayPal"
 msgstr "El reembolso del pedido %s está pendiente en PayPal"
 
-#: includes/payment-methods/paypal.php:1189
+#: includes/payment-methods/paypal.php:1197
 msgid "PayPal refund is pending"
 msgstr "Reembolso de PayPal pendiente"
 
 #. translators: %s: PayPal's reason, may be empty
-#: includes/payment-methods/paypal.php:1209
+#: includes/payment-methods/paypal.php:1217
 #, php-format
 msgid "PayPal failed to refund. %s"
 msgstr "PayPal no pudo hacer el reembolso. %s"
 
 #. translators: 1: order ID, 2: PayPal's reason, may be empty
-#: includes/payment-methods/paypal.php:1211
+#: includes/payment-methods/paypal.php:1219
 #, php-format
 msgid "Order %1$s failed refund in PayPal. %2$s"
 msgstr "El reembolso del pedido %1$s falló en PayPal. %2$s"
 
-#: includes/payment-methods/paypal.php:1255
+#: includes/payment-methods/paypal.php:1263
 #: includes/payment-methods/square.php:1686
 #: includes/payment-methods/square.php:2313
 #: includes/payment-methods/stripe.php:4006 class-mercadopago.php:533
@@ -19173,7 +19217,9 @@ msgstr "Ver Cliente"
 msgid ""
 "You can view and order from this gallery until %s. Use this link each time "
 "you visit."
-msgstr "Puedes ver esta galería y hacer pedidos hasta %s. Usa este enlace cada vez que la visites."
+msgstr ""
+"Puedes ver esta galería y hacer pedidos hasta %s. Usa este enlace cada vez "
+"que la visites."
 
 #: templates/email/gallery-reopened.php:12 themes/cover/header.php:31
 #: templates/email/download-ready.php:44
@@ -19357,7 +19403,8 @@ msgstr "No tiene permiso para ver esta galería"
 
 #: templates/gallery/processing.php:2
 msgid "Some photos are still being prepared. Check back soon to see them all."
-msgstr "Algunas fotos aún se están preparando. Vuelve pronto para verlas todas."
+msgstr ""
+"Algunas fotos aún se están preparando. Vuelve pronto para verlas todas."
 
 #. translators: %s is the date and time the visitor's reopen link ends
 #: templates/gallery/reopened.php:3
@@ -20286,12 +20333,17 @@ msgstr ""
 msgid ""
 "Authorize.net approved this as a test only and took no money, so the order "
 "was left unpaid. Turn off Test Mode in your Authorize.net account."
-msgstr "Authorize.net lo aprobó solo como prueba y no cobró dinero, así que el pedido se dejó sin pagar. Desactiva el Modo de prueba en tu cuenta de Authorize.net."
+msgstr ""
+"Authorize.net lo aprobó solo como prueba y no cobró dinero, así que el "
+"pedido se dejó sin pagar. Desactiva el Modo de prueba en tu cuenta de "
+"Authorize.net."
 
 #: class-authorizenet.php:364
 msgid ""
 "This store cannot take card payments right now, so your card was not charged."
-msgstr "Esta tienda no puede aceptar pagos con tarjeta ahora mismo, así que no se ha cobrado tu tarjeta."
+msgstr ""
+"Esta tienda no puede aceptar pagos con tarjeta ahora mismo, así que no se ha "
+"cobrado tu tarjeta."
 
 #: class-authorizenet.php:375
 msgid ""
@@ -20319,7 +20371,9 @@ msgstr ""
 msgid ""
 "Your Authorize.net account does not take payments in %s, so the card was not "
 "charged. Set the store to the currency of your Authorize.net account."
-msgstr "Tu cuenta de Authorize.net no acepta pagos en %s, así que no se cobró la tarjeta. Configura la tienda con la moneda de tu cuenta de Authorize.net."
+msgstr ""
+"Tu cuenta de Authorize.net no acepta pagos en %s, así que no se cobró la "
+"tarjeta. Configura la tienda con la moneda de tu cuenta de Authorize.net."
 
 #. translators: %1$s: error message, %2$s: error code
 #: class-authorizenet.php:405 class-authorizenet.php:408
@@ -20362,7 +20416,9 @@ msgstr "No se pudo reembolsar el pago en Authorize.net"
 msgid ""
 "Authorize.net did not answer, so no refund was recorded. Check the payment "
 "in your Authorize.net account before you try again."
-msgstr "Authorize.net no respondió, así que no se registró ningún reembolso. Revisa el pago en tu cuenta de Authorize.net antes de volver a intentarlo."
+msgstr ""
+"Authorize.net no respondió, así que no se registró ningún reembolso. Revisa "
+"el pago en tu cuenta de Authorize.net antes de volver a intentarlo."
 
 #. Plugin Name of the plugin
 #: automated-email-marketing.php
@@ -20484,7 +20540,9 @@ msgstr "Activador"
 msgid ""
 "Goes to the people tied to the galleries picked below. With no galleries "
 "picked, it goes to all your customers and guests."
-msgstr "Va a las personas vinculadas a las galerías elegidas abajo. Si no eliges ninguna galería, va a todos tus clientes e invitados."
+msgstr ""
+"Va a las personas vinculadas a las galerías elegidas abajo. Si no eliges "
+"ninguna galería, va a todos tus clientes e invitados."
 
 #: class-admin-automated-emails.php:82
 msgid "Goes to"
@@ -20628,7 +20686,9 @@ msgstr "Se está enviando ahora."
 msgid ""
 "No one. This date has passed, so it won't go out. Pick a later date to send "
 "it."
-msgstr "Nadie. Esta fecha ya pasó, así que no se enviará. Elige una fecha posterior para enviarlo."
+msgstr ""
+"Nadie. Esta fecha ya pasó, así que no se enviará. Elige una fecha posterior "
+"para enviarlo."
 
 #. translators: %s: number of people
 #: class-admin-automated-emails.php:392
@@ -20676,24 +20736,40 @@ msgstr "No se ha podido borrar la plantilla de correo."
 msgid "Cannot cancel: this entry has already been sent."
 msgstr "No se puede cancelar: esta entrada ya se ha enviado."
 
-#: class-rest-emails-controller.php:323
+#: class-rest-emails-controller.php:324
 msgid "Unknown `trigger`. See GET /emails/triggers for valid keys."
 msgstr ""
 "`trigger` desconocido. Consulta GET /emails/triggers para ver las claves "
 "válidas."
 
 #. translators: %s: list of choices, separated by commas
-#: class-rest-emails-controller.php:329
+#: class-rest-emails-controller.php:330
 #, php-format
 msgid "`recipients` can only have: %s."
 msgstr "`recipients` solo puede tener: %s."
 
-#: class-rest-emails-controller.php:343
+#: class-rest-emails-controller.php:344
 msgid "`send_date` must be a date and time like 2026-12-20 09:00."
 msgstr "`send_date` debe ser una fecha y hora como 2026-12-20 09:00."
 
+#: class-rest-emails-controller.php:350
+msgid "like {\"time\": 2, \"interval\": \"day\"}. Use 0 to send right away."
+msgstr "por ejemplo {\"time\": 2, \"interval\": \"day\"}. Usa 0 para enviarlo enseguida."
+
+#. translators: %s: an example, like {"time": 2, "interval": "day"}
+#: class-rest-emails-controller.php:354
+#, php-format
+msgid "`time` must be a number and a unit, %s"
+msgstr "`time` debe ser un número y una unidad, %s"
+
+#. translators: %s: an example, like {"time": 2, "interval": "day"}
+#: class-rest-emails-controller.php:363
+#, php-format
+msgid "This trigger needs a `time`, %s"
+msgstr "Este activador necesita un `time`, %s"
+
 #. translators: %s: field name, time or discount_time
-#: class-rest-emails-controller.php:351
+#: class-rest-emails-controller.php:370
 #, php-format
 msgid "`%s.interval` must be month, day or hour."
 msgstr "`%s.interval` debe ser month, day u hour."
@@ -21650,7 +21726,9 @@ msgstr "ID de foto %d"
 msgid ""
 "These photos could not be found when this download was made, so they are not "
 "in it:"
-msgstr "No se encontraron estas fotos cuando se hizo esta descarga, así que no están incluidas:"
+msgstr ""
+"No se encontraron estas fotos cuando se hizo esta descarga, así que no están "
+"incluidas:"
 
 #. translators: %s: the site's name
 #: class-download.php:829
@@ -21671,8 +21749,12 @@ msgid ""
 msgid_plural ""
 "These photos could not be found when a download was made from this order, so "
 "they were left out: %s. Send them to the customer another way."
-msgstr[0] "No se encontró esta foto cuando se hizo una descarga de este pedido, así que se dejó fuera: %s. Envíasela al cliente de otra forma."
-msgstr[1] "No se encontraron estas fotos cuando se hizo una descarga de este pedido, así que se dejaron fuera: %s. Envíaselas al cliente de otra forma."
+msgstr[0] ""
+"No se encontró esta foto cuando se hizo una descarga de este pedido, así que "
+"se dejó fuera: %s. Envíasela al cliente de otra forma."
+msgstr[1] ""
+"No se encontraron estas fotos cuando se hizo una descarga de este pedido, "
+"así que se dejaron fuera: %s. Envíaselas al cliente de otra forma."
 
 #. translators: %s: list of photo file names
 #: class-download.php:1107
@@ -22589,7 +22671,14 @@ msgid ""
 "orders, not test orders, before tax and shipping. Favorites and Last Visit "
 "are for signed-in customers; Last Visit needs the Advanced Sales Reports add-"
 "on and Unsubscribed needs Automated Emails."
-msgstr "Una fila por cada persona vinculada a cada galería: asignada a ella, que dio su correo para entrar o que la vio con la sesión iniciada. Las visitas solo se registran mientras el complemento Automated Emails está activo. Pedidos e Importe gastado cuentan los pedidos pagados, no los de prueba, antes de impuestos y envío. Favoritos y Última visita son para clientes con sesión iniciada; Última visita necesita el complemento Advanced Sales Reports y Dado de baja necesita Automated Emails."
+msgstr ""
+"Una fila por cada persona vinculada a cada galería: asignada a ella, que dio "
+"su correo para entrar o que la vio con la sesión iniciada. Las visitas solo "
+"se registran mientras el complemento Automated Emails está activo. Pedidos e "
+"Importe gastado cuentan los pedidos pagados, no los de prueba, antes de "
+"impuestos y envío. Favoritos y Última visita son para clientes con sesión "
+"iniciada; Última visita necesita el complemento Advanced Sales Reports y "
+"Dado de baja necesita Automated Emails."
 
 #: class-export-gallery-visitors.php:244
 msgid "Gallery Dates"
@@ -23076,7 +23165,9 @@ msgstr ""
 msgid ""
 "People who give their email at a gallery or for a free download get an email "
 "from MailChimp to confirm first."
-msgstr "Las personas que dan su correo en una galería o para una descarga gratuita reciben primero un correo de MailChimp para confirmarlo."
+msgstr ""
+"Las personas que dan su correo en una galería o para una descarga gratuita "
+"reciben primero un correo de MailChimp para confirmarlo."
 
 #: admin.php:67
 msgid ""
@@ -23403,7 +23494,9 @@ msgstr "Motivo de reembolso"
 #: class-mollie.php:549
 msgid ""
 "Refund could not be processed: the Mollie API key is missing or not valid"
-msgstr "No se pudo procesar el reembolso: falta la clave de API de Mollie o no es válida"
+msgstr ""
+"No se pudo procesar el reembolso: falta la clave de API de Mollie o no es "
+"válida"
 
 #: class-mollie.php:556
 msgid "Mollie says this payment cannot be refunded"
@@ -23413,7 +23506,9 @@ msgstr "Mollie dice que este pago no se puede reembolsar"
 msgid ""
 "Another refund for this order is still being processed. Try again in a "
 "minute."
-msgstr "Otro reembolso de este pedido aún se está procesando. Inténtalo de nuevo en un minuto."
+msgstr ""
+"Otro reembolso de este pedido aún se está procesando. Inténtalo de nuevo en "
+"un minuto."
 
 #. translators: %s: amount
 #: class-mollie.php:579
@@ -23526,7 +23621,9 @@ msgstr "Vende varios productos como un solo paquete"
 msgid ""
 "%s includes the photos of a whole gallery, so it can only be added to your "
 "cart from that gallery."
-msgstr "%s incluye las fotos de una galería entera, así que solo se puede añadir a tu carrito desde esa galería."
+msgstr ""
+"%s incluye las fotos de una galería entera, así que solo se puede añadir a "
+"tu carrito desde esa galería."
 
 #: admin/orders.php:110
 msgid "from"
@@ -23745,7 +23842,9 @@ msgstr "No se ha encontrado ningún producto"
 msgid ""
 "An option you picked is not available for %s. Please reload the page and try "
 "again."
-msgstr "Una opción que elegiste no está disponible para %s. Recarga la página e inténtalo de nuevo."
+msgstr ""
+"Una opción que elegiste no está disponible para %s. Recarga la página e "
+"inténtalo de nuevo."
 
 #. translators: 1: option name, 2: the most characters allowed
 #: frontend.php:213
@@ -23927,7 +24026,9 @@ msgstr "Descriptor de declaración"
 
 #: class-mercadopago-pro.php:83 class-mercadopago.php:116
 msgid "What shows on your customer credit card statement, up to 13 characters"
-msgstr "Lo que aparece en el extracto de la tarjeta de tu cliente, hasta 13 caracteres"
+msgstr ""
+"Lo que aparece en el extracto de la tarjeta de tu cliente, hasta 13 "
+"caracteres"
 
 #: class-mercadopago-pro.php:186 class-mercadopago-pro.php:213
 msgid "Could not prepare payment"
@@ -23984,7 +24085,9 @@ msgstr "No se ha podido procesar el pago, inténtelo de nuevo"
 
 #: class-mercadopago.php:154
 msgid "The card form is still loading. Please wait a moment and try again."
-msgstr "El formulario de la tarjeta aún se está cargando. Espera un momento e inténtalo de nuevo."
+msgstr ""
+"El formulario de la tarjeta aún se está cargando. Espera un momento e "
+"inténtalo de nuevo."
 
 #: class-mercadopago.php:320 class-mercadopago.php:333
 msgid "Invalid payment information"
@@ -24088,7 +24191,9 @@ msgstr "Complemento para Sunshine Photo Cart - Pasarela de pago: Payfast"
 msgid ""
 "Payfast only charges South African rand (ZAR), but your store is in %s. "
 "Payfast is hidden at checkout until the store currency is ZAR."
-msgstr "Payfast solo cobra en rand sudafricano (ZAR), pero tu tienda está en %s. Payfast se oculta en el pago hasta que la moneda de la tienda sea ZAR."
+msgstr ""
+"Payfast solo cobra en rand sudafricano (ZAR), pero tu tienda está en %s. "
+"Payfast se oculta en el pago hasta que la moneda de la tienda sea ZAR."
 
 #: class-payfast.php:64
 msgid "Live Merchant ID"
@@ -24342,7 +24447,11 @@ msgid ""
 "this as the Live Webhook URL and the Test Webhook URL. Orders are then "
 "marked paid even when the customer closes the page after paying, and refunds "
 "you make in Paystack show on the order."
-msgstr "En tu panel de Paystack, ve a Settings > API Keys & Webhooks y pega esto como Live Webhook URL y como Test Webhook URL. Así los pedidos se marcan como pagados aunque el cliente cierre la página después de pagar, y los reembolsos que hagas en Paystack aparecen en el pedido."
+msgstr ""
+"En tu panel de Paystack, ve a Settings > API Keys & Webhooks y pega esto "
+"como Live Webhook URL y como Test Webhook URL. Así los pedidos se marcan "
+"como pagados aunque el cliente cierre la página después de pagar, y los "
+"reembolsos que hagas en Paystack aparecen en el pedido."
 
 #: class-paystack.php:100
 msgid "Order already marked as paid"
@@ -24448,7 +24557,9 @@ msgstr "Este pedido ya está reembolsado por completo."
 msgid ""
 "Paystack did not answer, so no refund was recorded. Check the payment in "
 "your Paystack dashboard before you try again."
-msgstr "Paystack no respondió, así que no se registró ningún reembolso. Revisa el pago en tu panel de Paystack antes de volver a intentarlo."
+msgstr ""
+"Paystack no respondió, así que no se registró ningún reembolso. Revisa el "
+"pago en tu panel de Paystack antes de volver a intentarlo."
 
 #. translators: 1: payment gateway name, 2: reason the refund was turned down
 #: class-paystack.php:765 class-quickpay.php:738
@@ -24475,7 +24586,10 @@ msgstr "Complemento para Sunshine Photo Cart - Pasarela de pago: Quickpay"
 msgid ""
 "Orders paid with a QuickPay test card are only marked paid in Test mode. "
 "Real cards are still charged in Test mode."
-msgstr "Los pedidos pagados con una tarjeta de prueba de QuickPay solo se marcan como pagados en modo Test. Las tarjetas reales se siguen cobrando en modo Test."
+msgstr ""
+"Los pedidos pagados con una tarjeta de prueba de QuickPay solo se marcan "
+"como pagados en modo Test. Las tarjetas reales se siguen cobrando en modo "
+"Test."
 
 #: class-quickpay.php:56
 msgid "Merchant ID"
@@ -24567,7 +24681,9 @@ msgstr "Se ha procesado la captura de %s"
 msgid ""
 "This payment was made with a test card, but QuickPay is set to Live mode, so "
 "the order was left unpaid."
-msgstr "Este pago se hizo con una tarjeta de prueba, pero QuickPay está en modo Live, así que el pedido se dejó sin pagar."
+msgstr ""
+"Este pago se hizo con una tarjeta de prueba, pero QuickPay está en modo "
+"Live, así que el pedido se dejó sin pagar."
 
 #. translators: %s: error message
 #: class-quickpay.php:651
@@ -24585,7 +24701,9 @@ msgstr "No se pudo cobrar el pago en %1$s: %2$s"
 msgid ""
 "QuickPay did not answer, so no refund was recorded. Check the payment in "
 "QuickPay before you try again."
-msgstr "QuickPay no respondió, así que no se registró ningún reembolso. Revisa el pago en QuickPay antes de volver a intentarlo."
+msgstr ""
+"QuickPay no respondió, así que no se registró ningún reembolso. Revisa el "
+"pago en QuickPay antes de volver a intentarlo."
 
 #. Plugin Name of the plugin
 #: systempay.php
@@ -24722,7 +24840,9 @@ msgstr "Lo siento, %s está agotado. Quítalo de tu carrito."
 msgid ""
 "Not enough stock of %1$s: %2$d ordered, %3$d left. Another order took the "
 "rest."
-msgstr "No hay suficiente stock de %1$s: %2$d pedidos, quedan %3$d. Otro pedido se llevó el resto."
+msgstr ""
+"No hay suficiente stock de %1$s: %2$d pedidos, quedan %3$d. Otro pedido se "
+"llevó el resto."
 
 #: templates/product-details.php:50
 msgid "Sold out"
@@ -24995,7 +25115,9 @@ msgstr "%s ya en la cesta"
 msgid ""
 "Products included with your session were used on another order. Please "
 "review your order and try again."
-msgstr "Los productos incluidos con tu sesión se usaron en otro pedido. Revisa tu pedido e inténtalo de nuevo."
+msgstr ""
+"Los productos incluidos con tu sesión se usaron en otro pedido. Revisa tu "
+"pedido e inténtalo de nuevo."
 
 #. translators: 1: how many products the order got free, 2: how many of those were not left
 #: hooks.php:305
@@ -25004,7 +25126,10 @@ msgid ""
 "This order got %1$s products free as included with a session, but %2$s of "
 "them had already been used on another order. The difference was not "
 "collected."
-msgstr "Este pedido recibió %1$s productos gratis como incluidos con una sesión, pero %2$s de ellos ya se habían usado en otro pedido. No se cobró la diferencia."
+msgstr ""
+"Este pedido recibió %1$s productos gratis como incluidos con una sesión, "
+"pero %2$s de ellos ya se habían usado en otro pedido. No se cobró la "
+"diferencia."
 
 #. translators: 1: session date, 2: session time, 3: this order's name, like Order #12, 4: the name of the order that has the session
 #: hooks.php:327
@@ -25013,7 +25138,10 @@ msgid ""
 "%3$s paid for the session on %1$s at %2$s, but %4$s already has that time, "
 "so it stays with %4$s. Contact the customer on %3$s to choose another time, "
 "or refund the session fee."
-msgstr "%3$s pagó la sesión del %1$s a las %2$s, pero %4$s ya tiene esa hora, así que se queda con %4$s. Ponte en contacto con el cliente de %3$s para elegir otra hora, o reembolsa la tarifa de la sesión."
+msgstr ""
+"%3$s pagó la sesión del %1$s a las %2$s, pero %4$s ya tiene esa hora, así "
+"que se queda con %4$s. Ponte en contacto con el cliente de %3$s para elegir "
+"otra hora, o reembolsa la tarifa de la sesión."
 
 #. translators: 1: session date, 2: session time
 #: hooks.php:330
@@ -25022,7 +25150,10 @@ msgid ""
 "The session on %1$s at %2$s was not booked for this order because another "
 "order already has it. Contact the customer to choose another time, or refund "
 "the session."
-msgstr "La sesión del %1$s a las %2$s no se reservó para este pedido porque otro pedido ya la tiene. Ponte en contacto con el cliente para elegir otra hora, o reembolsa la sesión."
+msgstr ""
+"La sesión del %1$s a las %2$s no se reservó para este pedido porque otro "
+"pedido ya la tiene. Ponte en contacto con el cliente para elegir otra hora, "
+"o reembolsa la sesión."
 
 #: hooks.php:819
 msgid "Re-open this session"
@@ -25165,8 +25296,12 @@ msgid ""
 msgid_plural ""
 "%d images skipped (already offloaded, not finished processing, not in scope, "
 "or you can't edit them)."
-msgstr[0] "%d foto omitida (ya enviada a la nube, sin terminar de procesar, fuera del alcance, o no puedes editarla)."
-msgstr[1] "%d fotos omitidas (ya enviadas a la nube, sin terminar de procesar, fuera del alcance, o no puedes editarlas)."
+msgstr[0] ""
+"%d foto omitida (ya enviada a la nube, sin terminar de procesar, fuera del "
+"alcance, o no puedes editarla)."
+msgstr[1] ""
+"%d fotos omitidas (ya enviadas a la nube, sin terminar de procesar, fuera "
+"del alcance, o no puedes editarlas)."
 
 #. translators: %d: number of images that failed to offload
 #: admin/media-library.php:193
@@ -25198,7 +25333,9 @@ msgstr "Este archivo adjunto ya se ha descargado."
 msgid ""
 "This photo has not finished processing. It goes to cloud storage by itself "
 "once that is done."
-msgstr "Esta foto aún no ha terminado de procesarse. Pasará sola al almacenamiento en la nube cuando termine."
+msgstr ""
+"Esta foto aún no ha terminado de procesarse. Pasará sola al almacenamiento "
+"en la nube cuando termine."
 
 #: admin/media-library.php:244
 msgid "Local file not found"
@@ -25828,7 +25965,9 @@ msgstr ""
 msgid ""
 "Your storage does not allow public files, so every photo loads through a "
 "signed link. Visitors still see all photos."
-msgstr "Tu almacenamiento no permite archivos públicos, así que cada foto se carga mediante un enlace firmado. Los visitantes siguen viendo todas las fotos."
+msgstr ""
+"Tu almacenamiento no permite archivos públicos, así que cada foto se carga "
+"mediante un enlace firmado. Los visitantes siguen viendo todas las fotos."
 
 #: admin/settings.php:531
 msgid "File Management"
@@ -25918,13 +26057,17 @@ msgstr ""
 #: admin/settings.php:689
 msgid ""
 "Already saved. Leave this empty to keep it, or enter a new one to replace it."
-msgstr "Ya está guardado. Déjalo vacío para conservarlo, o escribe uno nuevo para reemplazarlo."
+msgstr ""
+"Ya está guardado. Déjalo vacío para conservarlo, o escribe uno nuevo para "
+"reemplazarlo."
 
 #: admin/settings.php:763
 msgid ""
 "Please use a public Endpoint URL that starts with https://. Only a site "
 "administrator can connect storage on a private network."
-msgstr "Usa una URL de endpoint pública que empiece por https://. Solo un administrador del sitio puede conectar almacenamiento en una red privada."
+msgstr ""
+"Usa una URL de endpoint pública que empiece por https://. Solo un "
+"administrador del sitio puede conectar almacenamiento en una red privada."
 
 #: admin/settings.php:866
 msgid ""
@@ -26727,8 +26870,12 @@ msgid ""
 msgid_plural ""
 "%1$sSunshine Cloud Storage:%2$s %3$d photos didn't upload to the cloud. "
 "They're still on your site."
-msgstr[0] "%1$sSunshine Cloud Storage:%2$s %3$d foto no se subió a la nube. Sigue en tu sitio."
-msgstr[1] "%1$sSunshine Cloud Storage:%2$s %3$d fotos no se subieron a la nube. Siguen en tu sitio."
+msgstr[0] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d foto no se subió a la nube. Sigue en tu "
+"sitio."
+msgstr[1] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d fotos no se subieron a la nube. Siguen "
+"en tu sitio."
 
 #: admin/tools.php:2180
 msgid "Try again"
@@ -27086,7 +27233,9 @@ msgstr "Error inesperado: %s"
 msgid ""
 "The server did not answer the way cloud storage does (HTTP %d). Please check "
 "your settings."
-msgstr "El servidor no respondió como lo hace el almacenamiento en la nube (HTTP %d). Revisa tus ajustes."
+msgstr ""
+"El servidor no respondió como lo hace el almacenamiento en la nube (HTTP "
+"%d). Revisa tus ajustes."
 
 #: includes/class-cloud-storage-import.php:269
 msgid "Image Source"
@@ -27811,7 +27960,10 @@ msgid ""
 "This order is not marked paid: another order used its gift card first, so %s "
 "is missing. Any other payment was taken. Collect what is missing and change "
 "the status, or cancel the order and refund the payment."
-msgstr "Este pedido no está marcado como pagado: otro pedido usó antes su tarjeta regalo, así que faltan %s. Se cobró cualquier otro pago. Cobra lo que falta y cambia el estado, o cancela el pedido y reembolsa el pago."
+msgstr ""
+"Este pedido no está marcado como pagado: otro pedido usó antes su tarjeta "
+"regalo, así que faltan %s. Se cobró cualquier otro pago. Cobra lo que falta "
+"y cambia el estado, o cancela el pedido y reembolsa el pago."
 
 #. translators: 1: gift card code, 2: amount the order used, 3: amount left on the card
 #: order-integration.php:423
@@ -28215,7 +28367,10 @@ msgid ""
 "Add this to ~/.codex/config.toml, then restart the ChatGPT app. Use its Work "
 "side, not Chat, and start with this prompt so it uses your site, not the "
 "browser."
-msgstr "Añade esto a ~/.codex/config.toml y reinicia la app de ChatGPT. Usa su lado Work, no Chat, y empieza con este prompt para que use tu sitio y no el navegador."
+msgstr ""
+"Añade esto a ~/.codex/config.toml y reinicia la app de ChatGPT. Usa su lado "
+"Work, no Chat, y empieza con este prompt para que use tu sitio y no el "
+"navegador."
 
 #: admin/class-admin-ai.php:459
 msgid "First prompt"
@@ -28227,7 +28382,9 @@ msgstr "Primer prompt"
 msgid ""
 "Use the MCP server named %s to list my five newest orders. Don't use the "
 "browser."
-msgstr "Usa el servidor MCP llamado %s para listar mis cinco pedidos más recientes. No uses el navegador."
+msgstr ""
+"Usa el servidor MCP llamado %s para listar mis cinco pedidos más recientes. "
+"No uses el navegador."
 
 #: admin/class-admin-ai.php:466
 msgid "Gemini CLI"
@@ -28908,43 +29065,47 @@ msgstr "Identificador único del recurso."
 msgid ""
 "Delete for good instead of moving to the trash, for every delete that "
 "doesn't set its own force."
-msgstr "Eliminar definitivamente en lugar de mover a la papelera, en cada eliminación que no defina su propio force."
+msgstr ""
+"Eliminar definitivamente en lugar de mover a la papelera, en cada "
+"eliminación que no defina su propio force."
 
 #: includes/class-rest-controller.php:149
 msgid "Whether to bypass the trash and force deletion."
 msgstr "Si se omite la papelera y se fuerza la eliminación."
 
-#: includes/class-rest-controller.php:199
+#: includes/class-rest-controller.php:213
 msgid ""
 "It was moved to the trash instead of being deleted for good. Another plugin "
 "on the site may have stopped the delete."
-msgstr "Se movió a la papelera en lugar de eliminarse definitivamente. Puede que otro plugin del sitio haya detenido la eliminación."
+msgstr ""
+"Se movió a la papelera en lugar de eliminarse definitivamente. Puede que "
+"otro plugin del sitio haya detenido la eliminación."
 
-#: includes/class-rest-controller.php:284
+#: includes/class-rest-controller.php:298
 msgid "Sort collection by object attribute."
 msgstr "Ordenar la colección por un atributo del objeto."
 
-#: includes/class-rest-controller.php:291
+#: includes/class-rest-controller.php:305
 msgid "Order sort attribute ascending or descending."
 msgstr "Orden ascendente o descendente del atributo de ordenación."
 
-#: includes/class-rest-controller.php:353
+#: includes/class-rest-controller.php:367
 msgid "This can't be created through the API."
 msgstr "Esto no se puede crear a través de la API."
 
 #. translators: %s: field name, price or shipping
-#: includes/class-rest-controller.php:540
+#: includes/class-rest-controller.php:554
 #, php-format
 msgid "`%s` must be a number, or blank for not sold at this level."
 msgstr "`%s` debe ser un número, o vacío si no se vende en este nivel."
 
 #. translators: %s: field name, price or shipping
-#: includes/class-rest-controller.php:545
+#: includes/class-rest-controller.php:559
 #, php-format
 msgid "`%s` can't be below zero."
 msgstr "`%s` no puede ser inferior a cero."
 
-#: includes/class-rest-controller.php:569
+#: includes/class-rest-controller.php:583
 msgid ""
 "This is the default. To change the default, mark another one as the default "
 "instead."
@@ -28952,11 +29113,11 @@ msgstr ""
 "Este es el predeterminado. Para cambiar el predeterminado, marca otro como "
 "predeterminado."
 
-#: includes/class-rest-controller.php:624
+#: includes/class-rest-controller.php:638
 msgid "`is_default` must be true or false."
 msgstr "`is_default` debe ser true o false."
 
-#: includes/class-rest-controller.php:636
+#: includes/class-rest-controller.php:650
 msgid ""
 "This is the default, so it can't be deleted. Mark another one as the default "
 "first."
@@ -28964,7 +29125,7 @@ msgstr ""
 "Este es el predeterminado, así que no se puede eliminar. Marca primero otro "
 "como predeterminado."
 
-#: includes/class-rest-controller.php:685
+#: includes/class-rest-controller.php:699
 msgid "Resource not found."
 msgstr "No se encontró el recurso."
 
@@ -29007,11 +29168,14 @@ msgstr "Cuántos días funciona el enlace, de 1 a 365."
 msgid ""
 "Email the link to this address with the Gallery Reopened email. Leave out to "
 "only make the link."
-msgstr "Envía el enlace por correo a esta dirección con el correo Gallery Reopened. Omítelo para solo crear el enlace."
+msgstr ""
+"Envía el enlace por correo a esta dirección con el correo Gallery Reopened. "
+"Omítelo para solo crear el enlace."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:103
 msgid "Reopen links need Sunshine Photo Cart 3.8.4 or newer."
-msgstr "Los enlaces de reapertura necesitan Sunshine Photo Cart 3.8.4 o posterior."
+msgstr ""
+"Los enlaces de reapertura necesitan Sunshine Photo Cart 3.8.4 o posterior."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:158
 #: includes/controllers/v1/class-rest-galleries-controller.php:235
@@ -29044,7 +29208,9 @@ msgstr ""
 msgid ""
 "A new gallery has no photos yet. Create the gallery, upload photos, then set "
 "featured_image."
-msgstr "Una galería nueva aún no tiene fotos. Crea la galería, sube fotos y luego define featured_image."
+msgstr ""
+"Una galería nueva aún no tiene fotos. Crea la galería, sube fotos y luego "
+"define featured_image."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:331
 msgid ""
@@ -29064,7 +29230,9 @@ msgstr "La imagen destacada debe ser un ID de foto, o 0 para quitarla."
 msgid ""
 "Photo %d is not in this gallery or its sub-galleries. Use a photo id from "
 "this gallery, or 0 to remove the featured image."
-msgstr "La foto %d no está en esta galería ni en sus subgalerías. Usa un ID de foto de esta galería, o 0 para quitar la imagen destacada."
+msgstr ""
+"La foto %d no está en esta galería ni en sus subgalerías. Usa un ID de foto "
+"de esta galería, o 0 para quitar la imagen destacada."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:502
 msgid ""
@@ -29243,7 +29411,10 @@ msgstr "No se pudo eliminar la imagen."
 msgid ""
 "Alt text for the photo on the gallery page. Empty means Sunshine uses the "
 "photo's name. Not used when Thumbnail Content is set to Nothing."
-msgstr "Texto alternativo de la foto en la página de la galería. Vacío significa que Sunshine usa el nombre de la foto. No se usa cuando Contenido de la miniatura está en Nada."
+msgstr ""
+"Texto alternativo de la foto en la página de la galería. Vacío significa que "
+"Sunshine usa el nombre de la foto. No se usa cuando Contenido de la "
+"miniatura está en Nada."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:77
 msgid ""
@@ -29270,26 +29441,34 @@ msgstr ""
 "cliente» de la pantalla del pedido."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:127
-msgid "The tracking number."
-msgstr "El número de seguimiento."
+msgid ""
+"The tracking number, as text: a long number sent as a JSON number loses "
+"digits."
+msgstr "El número de seguimiento, como texto: un número largo enviado como número JSON pierde dígitos."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:132
 msgid ""
 "The carrier, like UPS, USPS, FedEx or DHL. Those four get a tracking link "
 "made from the number."
-msgstr "El transportista, como UPS, USPS, FedEx o DHL. Con esos cuatro se crea un enlace de seguimiento a partir del número."
+msgstr ""
+"El transportista, como UPS, USPS, FedEx o DHL. Con esos cuatro se crea un "
+"enlace de seguimiento a partir del número."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:136
 msgid ""
 "A link to track the package. Needed for a carrier that isn't UPS, USPS, "
 "FedEx or DHL."
-msgstr "Un enlace para seguir el paquete. Necesario para un transportista que no sea UPS, USPS, FedEx o DHL."
+msgstr ""
+"Un enlace para seguir el paquete. Necesario para un transportista que no sea "
+"UPS, USPS, FedEx o DHL."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:140
 msgid ""
 "Email the customer their tracking (the Order Status Update email). Defaults "
 "to true."
-msgstr "Enviar al cliente su seguimiento por correo (el correo Order Status Update). Por defecto es true."
+msgstr ""
+"Enviar al cliente su seguimiento por correo (el correo Order Status Update). "
+"Por defecto es true."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:159
 msgid "Include each file's download link. The manifest link works either way."
@@ -29345,7 +29524,8 @@ msgstr "Seguimiento añadido mediante Connect: %1$s %2$s"
 
 #: includes/controllers/v1/class-rest-orders-controller.php:526
 msgid "Order tracking needs Sunshine Photo Cart 3.8.3 or newer."
-msgstr "El seguimiento de pedidos necesita Sunshine Photo Cart 3.8.3 o posterior."
+msgstr ""
+"El seguimiento de pedidos necesita Sunshine Photo Cart 3.8.3 o posterior."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:559
 msgid "Each tracking package must be an object with a tracking_number."
@@ -29353,20 +29533,25 @@ msgstr "Cada paquete de seguimiento debe ser un objeto con un tracking_number."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:566
 msgid "Each tracking package needs a tracking_number or a tracking_url."
-msgstr "Cada paquete de seguimiento necesita un tracking_number o un tracking_url."
+msgstr ""
+"Cada paquete de seguimiento necesita un tracking_number o un tracking_url."
 
 #. translators: %s: the tracking link that was sent
 #: includes/controllers/v1/class-rest-orders-controller.php:572
 #, php-format
 msgid ""
 "The tracking link %s must be a web address starting with http:// or https://."
-msgstr "El enlace de seguimiento %s debe ser una dirección web que empiece por http:// o https://."
+msgstr ""
+"El enlace de seguimiento %s debe ser una dirección web que empiece por "
+"http:// o https://."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:600
 msgid ""
 "tracking must be a list of packages, each with a tracking_number. Send an "
 "empty list to remove all tracking."
-msgstr "tracking debe ser una lista de paquetes, cada uno con un tracking_number. Envía una lista vacía para quitar todo el seguimiento."
+msgstr ""
+"tracking debe ser una lista de paquetes, cada uno con un tracking_number. "
+"Envía una lista vacía para quitar todo el seguimiento."
 
 #. translators: %s: a tracking number
 #: includes/controllers/v1/class-rest-orders-controller.php:614
@@ -29404,7 +29589,9 @@ msgstr "Cuándo se hizo el pedido (ISO 8601, en UTC)."
 msgid ""
 "When the order was placed, in the site's time zone with its offset (ISO "
 "8601)."
-msgstr "Cuándo se hizo el pedido, en la zona horaria del sitio con su desfase (ISO 8601)."
+msgstr ""
+"Cuándo se hizo el pedido, en la zona horaria del sitio con su desfase (ISO "
+"8601)."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:1209
 msgid ""
@@ -29430,13 +29617,18 @@ msgid ""
 "The packages the order went out in. Sending it replaces them all (an empty "
 "list removes them); POST /orders/{id}/tracking adds one. A new number emails "
 "the customer unless notify is false."
-msgstr "Los paquetes en los que salió el pedido. Al enviarlo se reemplazan todos (una lista vacía los quita); POST /orders/{id}/tracking añade uno. Un número nuevo envía un correo al cliente a menos que notify sea false."
+msgstr ""
+"Los paquetes en los que salió el pedido. Al enviarlo se reemplazan todos "
+"(una lista vacía los quita); POST /orders/{id}/tracking añade uno. Un número "
+"nuevo envía un correo al cliente a menos que notify sea false."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:1250
 msgid ""
 "The link to track the package: tracking_url, or one made from the carrier "
 "and number."
-msgstr "El enlace para seguir el paquete: tracking_url, o uno creado a partir del transportista y el número."
+msgstr ""
+"El enlace para seguir el paquete: tracking_url, o uno creado a partir del "
+"transportista y el número."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:1261
 msgid "Limit to orders for a customer (user id)."
@@ -30805,6 +30997,9 @@ msgstr ""
 "Photo Cart 3.8.2 o posterior. Actualiza Sunshine Photo Cart para activarlo. "
 "La vista en pared ya funciona."
 
+#~ msgid "The tracking number."
+#~ msgstr "El número de seguimiento."
+
 #~ msgid "No favorites"
 #~ msgstr "Sin favoritos"
 
@@ -30936,9 +31131,6 @@ msgstr ""
 
 #~ msgid "`amount` is required."
 #~ msgstr "Hace falta `amount`."
-
-#~ msgid "`amount` must be a number greater than 0."
-#~ msgstr "`amount` debe ser un número mayor que 0."
 
 #~ msgid "This gift card has no balance left."
 #~ msgstr "Esta tarjeta regalo no tiene saldo."

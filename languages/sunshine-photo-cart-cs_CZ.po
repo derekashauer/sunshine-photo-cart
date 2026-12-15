@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-12T00:25:56+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:34:33+00:00\n"
 "PO-Revision-Date: 2026-02-27 15:48-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -2621,7 +2621,9 @@ msgstr "Skrýt propagační akce"
 msgid ""
 "Disable promos throughout Sunshine Photo Cart. Needs an active Basic, Plus "
 "or Pro plan."
-msgstr "Vypni propagační akce v celém Sunshine Photo Cart. Potřebuje aktivní plán Basic, Plus nebo Pro."
+msgstr ""
+"Vypni propagační akce v celém Sunshine Photo Cart. Potřebuje aktivní plán "
+"Basic, Plus nebo Pro."
 
 #: includes/admin/settings-fields.php:216
 #: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:227
@@ -2819,7 +2821,9 @@ msgstr "Obrázek se zpracovává"
 msgid ""
 "Shown in place of photos that are still being processed. Leave empty to use "
 "the default."
-msgstr "Zobrazí se místo fotek, které se ještě zpracovávají. Nech prázdné, aby se použil výchozí."
+msgstr ""
+"Zobrazí se místo fotek, které se ještě zpracovávají. Nech prázdné, aby se "
+"použil výchozí."
 
 #: includes/admin/settings-fields.php:458
 msgid "Features"
@@ -4322,7 +4326,9 @@ msgstr "Nevybrat žádné obrázky"
 msgid ""
 "Photos that could not be deleted: %s. They are still selected, so you can "
 "try again."
-msgstr "Fotky, které se nepodařilo smazat: %s. Pořád jsou vybrané, takže to můžeš zkusit znovu."
+msgstr ""
+"Fotky, které se nepodařilo smazat: %s. Pořád jsou vybrané, takže to můžeš "
+"zkusit znovu."
 
 #: includes/admin/sunshine-gallery.php:697
 msgid "Allowed Files"
@@ -4615,7 +4621,8 @@ msgstr "Zkopírováno"
 msgid ""
 "Cancel this link? It stops working right away, even for anyone already using "
 "it."
-msgstr "Zrušit tento odkaz? Přestane fungovat hned, i pro ty, kdo ho právě používají."
+msgstr ""
+"Zrušit tento odkaz? Přestane fungovat hned, i pro ty, kdo ho právě používají."
 
 #: includes/admin/sunshine-gallery.php:2694
 msgid "Something went wrong. Please reload the page and try again."
@@ -4625,7 +4632,9 @@ msgstr "Něco se pokazilo. Načti stránku znovu a zkus to znovu."
 msgid ""
 "Make a private link that opens this expired gallery again for one person. It "
 "stays closed for everyone else."
-msgstr "Vytvoř soukromý odkaz, který tuto vypršelou galerii znovu otevře pro jednoho člověka. Pro všechny ostatní zůstane zavřená."
+msgstr ""
+"Vytvoř soukromý odkaz, který tuto vypršelou galerii znovu otevře pro jednoho "
+"člověka. Pro všechny ostatní zůstane zavřená."
 
 #: includes/admin/sunshine-gallery.php:2699
 msgid "Open for"
@@ -4681,7 +4690,9 @@ msgstr "Odkaz je hotový. Funguje do %s."
 msgid ""
 "The Gallery Reopened email is turned off in Settings > Email, so nothing was "
 "sent. Copy the link to send it yourself."
-msgstr "Email „Galerie znovu otevřena“ je vypnutý v Nastavení > Email, takže se nic neodeslalo. Zkopíruj odkaz a pošli ho sám."
+msgstr ""
+"Email „Galerie znovu otevřena“ je vypnutý v Nastavení > Email, takže se nic "
+"neodeslalo. Zkopíruj odkaz a pošli ho sám."
 
 #. translators: %s is an email address
 #: includes/admin/sunshine-gallery.php:2773
@@ -5709,7 +5720,10 @@ msgid ""
 "The server did not finish this photo, so it may still have its old look. "
 "Regenerate again to redo it. If it keeps happening, ask your host to raise "
 "the memory and time limits."
-msgstr "Server tuto fotku nedokončil, takže může mít pořád starý vzhled. Spusť obnovení znovu, aby se udělala znovu. Pokud se to opakuje, požádej svůj hosting o zvýšení limitů paměti a času."
+msgstr ""
+"Server tuto fotku nedokončil, takže může mít pořád starý vzhled. Spusť "
+"obnovení znovu, aby se udělala znovu. Pokud se to opakuje, požádej svůj "
+"hosting o zvýšení limitů paměti a času."
 
 #: includes/admin/tools/regenerate.php:796
 msgid "Sub-galleries Found"
@@ -5937,7 +5951,8 @@ msgstr ""
 msgid ""
 "An item has been removed from your cart because its gallery is no longer "
 "available"
-msgstr "Položka byla odebrána z tvého košíku, protože její galerie už není dostupná"
+msgstr ""
+"Položka byla odebrána z tvého košíku, protože její galerie už není dostupná"
 
 #. translators: %s is the discount code
 #: includes/class-cart.php:797
@@ -6087,7 +6102,9 @@ msgstr "Pro dokončení této objednávky se přihlas nebo si vytvoř účet"
 msgid ""
 "Your order total changed from %1$s to %2$s, so you were not charged. Please "
 "review your order and try again."
-msgstr "Celková částka tvé objednávky se změnila z %1$s na %2$s, takže ti nebylo nic naúčtováno. Zkontroluj objednávku a zkus to znovu."
+msgstr ""
+"Celková částka tvé objednávky se změnila z %1$s na %2$s, takže ti nebylo nic "
+"naúčtováno. Zkontroluj objednávku a zkus to znovu."
 
 #: includes/class-cart.php:2729
 msgid "Customer is trying to pay again"
@@ -6141,7 +6158,9 @@ msgstr ""
 msgid ""
 "Discount code %s had no uses left when this order was paid. The payment was "
 "already taken, so the discount stayed on the order."
-msgstr "Slevový kód %s už neměl žádná zbývající použití, když byla tato objednávka zaplacena. Platba už byla přijata, takže sleva na objednávce zůstala."
+msgstr ""
+"Slevový kód %s už neměl žádná zbývající použití, když byla tato objednávka "
+"zaplacena. Platba už byla přijata, takže sleva na objednávce zůstala."
 
 #: includes/class-cart.php:3242
 msgid "Your store credit has changed. Please review your order and try again."
@@ -15097,7 +15116,9 @@ msgstr "Byli jste odhlášeni"
 msgid ""
 "This gallery is closed because a gallery above it expired. Reopen that "
 "gallery instead."
-msgstr "Tato galerie je zavřená, protože vypršela galerie nad ní. Znovu otevři raději tu."
+msgstr ""
+"Tato galerie je zavřená, protože vypršela galerie nad ní. Znovu otevři "
+"raději tu."
 
 #: includes/class-gallery.php:763
 msgid "This gallery has not expired, so everyone can already see it."
@@ -15131,7 +15152,7 @@ msgstr "Objednávka #%s"
 
 #. translators: %s is the refund amount formatted as price
 #. translators: %s: refund amount
-#: includes/class-order.php:986 includes/payment-methods/paypal.php:1195
+#: includes/class-order.php:986 includes/payment-methods/paypal.php:1203
 #: includes/payment-methods/square.php:2258
 #: includes/payment-methods/stripe.php:3985 class-authorizenet.php:586
 #: class-mollie.php:601 trait-mercadopago-common.php:274 class-payfast.php:1094
@@ -15678,7 +15699,9 @@ msgstr "Galerie znovu otevřena"
 msgid ""
 "Email sent to a customer with a private link that reopens an expired gallery "
 "for them"
-msgstr "Email zákazníkovi se soukromým odkazem, který pro něj znovu otevře vypršelou galerii"
+msgstr ""
+"Email zákazníkovi se soukromým odkazem, který pro něj znovu otevře vypršelou "
+"galerii"
 
 #. translators: %s is the gallery name
 #: includes/emails/class-email-gallery-reopened.php:11
@@ -15692,7 +15715,9 @@ msgstr "%s je pro tebe zase otevřená"
 msgid ""
 "Good news! [gallery_name] has been reopened just for you, so you can take "
 "another look and order any photos you'd like."
-msgstr "Dobré zprávy! [gallery_name] byla znovu otevřena jen pro tebe, takže se můžeš znovu podívat a objednat všechny fotky, které chceš."
+msgstr ""
+"Dobré zprávy! [gallery_name] byla znovu otevřena jen pro tebe, takže se "
+"můžeš znovu podívat a objednat všechny fotky, které chceš."
 
 #: includes/emails/class-email-image-comment.php:8
 msgid "Image Comment (Admin)"
@@ -17222,7 +17247,7 @@ msgid "Submit payment via PayPal"
 msgstr "Proveďte platbu přes PayPal"
 
 #: includes/payment-methods/paypal-legacy.php:257
-#: includes/payment-methods/paypal.php:1111
+#: includes/payment-methods/paypal.php:1119
 #: includes/payment-methods/square.php:2067
 #: includes/payment-methods/stripe.php:3871 class-authorizenet.php:478
 #: class-mollie.php:478 class-mercadopago-pro.php:402 class-mercadopago.php:504
@@ -17231,7 +17256,7 @@ msgid "Transaction ID"
 msgstr "ID transakce"
 
 #: includes/payment-methods/paypal-legacy.php:260
-#: includes/payment-methods/paypal.php:1114
+#: includes/payment-methods/paypal.php:1122
 msgid "Transaction fees"
 msgstr "Transakční poplatky"
 
@@ -17403,7 +17428,7 @@ msgid "Label"
 msgstr "Štítek"
 
 #: includes/payment-methods/paypal.php:177
-#: includes/payment-methods/paypal.php:1103
+#: includes/payment-methods/paypal.php:1111
 msgid "PayPal"
 msgstr "PayPal"
 
@@ -17474,26 +17499,28 @@ msgstr ""
 "Tato platba bude zpracována jako testovací a nedojde k výměně skutečných "
 "peněz"
 
-#: includes/payment-methods/paypal.php:383
-#: includes/payment-methods/paypal.php:406
-#: includes/payment-methods/paypal.php:674
+#: includes/payment-methods/paypal.php:391
+#: includes/payment-methods/paypal.php:414
+#: includes/payment-methods/paypal.php:682
 msgid "Could not connect to PayPal"
 msgstr "Nelze se připojit ke službě PayPal"
 
-#: includes/payment-methods/paypal.php:691
+#: includes/payment-methods/paypal.php:699
 #: includes/payment-methods/stripe.php:2114
 msgid ""
 "Your cart was changed in another tab, so you were not charged. Please review "
 "your order and try again."
-msgstr "Tvůj košík se změnil v jiné záložce, takže ti nebylo nic naúčtováno. Zkontroluj objednávku a zkus to znovu."
+msgstr ""
+"Tvůj košík se změnil v jiné záložce, takže ti nebylo nic naúčtováno. "
+"Zkontroluj objednávku a zkus to znovu."
 
-#: includes/payment-methods/paypal.php:699
-#: includes/payment-methods/paypal.php:709
-#: includes/payment-methods/paypal.php:772
+#: includes/payment-methods/paypal.php:707
+#: includes/payment-methods/paypal.php:717
+#: includes/payment-methods/paypal.php:780
 msgid "Failed to capture PayPal payment"
 msgstr "Nepodařilo se zachytit platbu PayPal"
 
-#: includes/payment-methods/paypal.php:732
+#: includes/payment-methods/paypal.php:740
 #: includes/payment-methods/stripe.php:2960
 msgid ""
 "This payment has already been processed for a different order. Please "
@@ -17503,20 +17530,22 @@ msgstr ""
 "zkuste to znovu."
 
 #. translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED
-#: includes/payment-methods/paypal.php:747
+#: includes/payment-methods/paypal.php:755
 #, php-format
 msgid ""
 "PayPal payment %1$s was declined (status %2$s), so the order was not marked "
 "paid"
-msgstr "Platba PayPal %1$s byla zamítnuta (stav %2$s), takže objednávka nebyla označena jako zaplacená"
+msgstr ""
+"Platba PayPal %1$s byla zamítnuta (stav %2$s), takže objednávka nebyla "
+"označena jako zaplacená"
 
-#: includes/payment-methods/paypal.php:750
+#: includes/payment-methods/paypal.php:758
 #: includes/payment-methods/square.php:1712
 msgid "Your payment was declined. Please try again or use another way to pay."
 msgstr ""
 "Tvoje platba byla zamítnuta. Zkus to znovu nebo vyber jiný způsob platby."
 
-#: includes/payment-methods/paypal.php:756
+#: includes/payment-methods/paypal.php:764
 #: includes/payment-methods/square.php:1714
 #: includes/payment-methods/stripe.php:2981
 msgid ""
@@ -17526,31 +17555,35 @@ msgstr ""
 "majitele webu"
 
 #. translators: %s: PayPal's reason, like "The instrument presented was declined."
-#: includes/payment-methods/paypal.php:765
+#: includes/payment-methods/paypal.php:773
 #, php-format
 msgid "Failed to capture PayPal payment: %s"
 msgstr "Platbu PayPal se nepodařilo zachytit: %s"
 
-#: includes/payment-methods/paypal.php:770
+#: includes/payment-methods/paypal.php:778
 msgid ""
 "PayPal did not confirm your payment. Please check your PayPal account before "
 "trying again, so you are not charged twice."
-msgstr "PayPal tvou platbu nepotvrdil. Než to zkusíš znovu, zkontroluj svůj účet PayPal, aby ti nebylo naúčtováno dvakrát."
+msgstr ""
+"PayPal tvou platbu nepotvrdil. Než to zkusíš znovu, zkontroluj svůj účet "
+"PayPal, aby ti nebylo naúčtováno dvakrát."
 
-#: includes/payment-methods/paypal.php:792
+#: includes/payment-methods/paypal.php:800
 msgid ""
 "PayPal is still processing your payment. Your order will be confirmed by "
 "email once the payment clears."
-msgstr "PayPal ještě zpracovává tvou platbu. Jakmile platba projde, objednávka ti bude potvrzena emailem."
+msgstr ""
+"PayPal ještě zpracovává tvou platbu. Jakmile platba projde, objednávka ti "
+"bude potvrzena emailem."
 
 #. translators: %s is the payment method name
-#: includes/payment-methods/paypal.php:797
+#: includes/payment-methods/paypal.php:805
 #, php-format
 msgid "Payment processed by %s"
 msgstr "Platba zpracovaná %s"
 
 #. translators: 1: PayPal capture ID, 2: amount captured by PayPal
-#: includes/payment-methods/paypal.php:913
+#: includes/payment-methods/paypal.php:921
 #, php-format
 msgid ""
 "PayPal capture %1$s for %2$s does not match the order total, order was not "
@@ -17560,64 +17593,72 @@ msgstr ""
 "objednávka nebyla dokončena"
 
 #. translators: 1: PayPal capture ID, 2: PayPal's reason for holding it, e.g. ECHECK or PENDING_REVIEW
-#: includes/payment-methods/paypal.php:927
+#: includes/payment-methods/paypal.php:935
 #, php-format
 msgid ""
 "PayPal is holding payment %1$s (reason: %2$s). The order stays Pending "
 "Payment until PayPal releases the money."
-msgstr "PayPal drží platbu %1$s (důvod: %2$s). Objednávka zůstane ve stavu „Čeká na platbu“, dokud PayPal peníze neuvolní."
+msgstr ""
+"PayPal drží platbu %1$s (důvod: %2$s). Objednávka zůstane ve stavu „Čeká na "
+"platbu“, dokud PayPal peníze neuvolní."
 
 #. translators: 1: order status name, e.g. Cancelled, 2: PayPal order ID
-#: includes/payment-methods/paypal.php:1020
+#: includes/payment-methods/paypal.php:1028
 #, php-format
 msgid ""
 "Order is %1$s, so Sunshine stopped checking PayPal for payment. Check PayPal "
 "order %2$s in case the money still arrives."
-msgstr "Objednávka má stav %1$s, takže Sunshine přestal v PayPalu kontrolovat platbu. Zkontroluj objednávku PayPal %2$s pro případ, že peníze ještě dorazí."
+msgstr ""
+"Objednávka má stav %1$s, takže Sunshine přestal v PayPalu kontrolovat "
+"platbu. Zkontroluj objednávku PayPal %2$s pro případ, že peníze ještě dorazí."
 
-#: includes/payment-methods/paypal.php:1029
+#: includes/payment-methods/paypal.php:1037
 msgid ""
 "Stopped checking PayPal for this payment after a month. Check the payment in "
 "PayPal."
-msgstr "Kontrola této platby v PayPalu byla po měsíci zastavena. Zkontroluj platbu v PayPalu."
+msgstr ""
+"Kontrola této platby v PayPalu byla po měsíci zastavena. Zkontroluj platbu v "
+"PayPalu."
 
 #. translators: %s: PayPal capture ID
-#: includes/payment-methods/paypal.php:1058
+#: includes/payment-methods/paypal.php:1066
 #, php-format
 msgid "PayPal released payment %s, order completed"
 msgstr "PayPal uvolnil platbu %s, objednávka dokončena"
 
 #. translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED
-#: includes/payment-methods/paypal.php:1065
+#: includes/payment-methods/paypal.php:1073
 #, php-format
 msgid "PayPal did not accept payment %1$s (status %2$s)"
 msgstr "PayPal nepřijal platbu %1$s (stav %2$s)"
 
 #. translators: %s: PayPal's status for its order, e.g. APPROVED
-#: includes/payment-methods/paypal.php:1071
+#: includes/payment-methods/paypal.php:1079
 #, php-format
 msgid ""
 "PayPal has no taken payment for this order (PayPal order status: %s), "
 "stopped checking"
-msgstr "PayPal pro tuto objednávku nemá přijatou platbu (stav objednávky v PayPalu: %s), kontrola zastavena"
+msgstr ""
+"PayPal pro tuto objednávku nemá přijatou platbu (stav objednávky v PayPalu: "
+"%s), kontrola zastavena"
 
-#: includes/payment-methods/paypal.php:1117
+#: includes/payment-methods/paypal.php:1125
 msgid "Net amount"
 msgstr "Čistá částka"
 
-#: includes/payment-methods/paypal.php:1120
+#: includes/payment-methods/paypal.php:1128
 msgid "Payment Source"
 msgstr "Zdroj platby"
 
-#: includes/payment-methods/paypal.php:1123
+#: includes/payment-methods/paypal.php:1131
 msgid "Capture ID"
 msgstr "ID zachycení"
 
-#: includes/payment-methods/paypal.php:1131
+#: includes/payment-methods/paypal.php:1139
 msgid "Refund payment in PayPal"
 msgstr "Vrácení platby v systému PayPal"
 
-#: includes/payment-methods/paypal.php:1139
+#: includes/payment-methods/paypal.php:1147
 #: includes/payment-methods/square.php:2133
 #: includes/payment-methods/stripe.php:3896 class-authorizenet.php:497
 #: class-mollie.php:507 trait-mercadopago-common.php:182 class-payfast.php:944
@@ -17625,7 +17666,7 @@ msgstr "Vrácení platby v systému PayPal"
 msgid "Notify customer via email"
 msgstr "Upozornit zákazníka e-mailem"
 
-#: includes/payment-methods/paypal.php:1140
+#: includes/payment-methods/paypal.php:1148
 #: includes/payment-methods/square.php:2134
 #: includes/payment-methods/stripe.php:3897 class-authorizenet.php:498
 #: class-mollie.php:508 trait-mercadopago-common.php:183 class-payfast.php:945
@@ -17633,7 +17674,7 @@ msgstr "Upozornit zákazníka e-mailem"
 msgid "Full refund"
 msgstr "Plná náhrada"
 
-#: includes/payment-methods/paypal.php:1141
+#: includes/payment-methods/paypal.php:1149
 #: includes/payment-methods/square.php:2135
 #: includes/payment-methods/stripe.php:3898 class-authorizenet.php:499
 #: class-mollie.php:509 trait-mercadopago-common.php:184 class-payfast.php:946
@@ -17642,28 +17683,28 @@ msgid "Amount to refund"
 msgstr "Částka k vrácení"
 
 #. translators: %s is the order ID
-#: includes/payment-methods/paypal.php:1188
+#: includes/payment-methods/paypal.php:1196
 #, php-format
 msgid "Order %s refund is pending in PayPal"
 msgstr "Objednávka %s čeká na vrácení peněz ve službě PayPal"
 
-#: includes/payment-methods/paypal.php:1189
+#: includes/payment-methods/paypal.php:1197
 msgid "PayPal refund is pending"
 msgstr "Čeká se na vrácení peněz ze služby PayPal"
 
 #. translators: %s: PayPal's reason, may be empty
-#: includes/payment-methods/paypal.php:1209
+#: includes/payment-methods/paypal.php:1217
 #, php-format
 msgid "PayPal failed to refund. %s"
 msgstr "PayPal nedokázal vrátit peníze. %s"
 
 #. translators: 1: order ID, 2: PayPal's reason, may be empty
-#: includes/payment-methods/paypal.php:1211
+#: includes/payment-methods/paypal.php:1219
 #, php-format
 msgid "Order %1$s failed refund in PayPal. %2$s"
 msgstr "Vrácení peněz za objednávku %1$s v PayPalu selhalo. %2$s"
 
-#: includes/payment-methods/paypal.php:1255
+#: includes/payment-methods/paypal.php:1263
 #: includes/payment-methods/square.php:1686
 #: includes/payment-methods/square.php:2313
 #: includes/payment-methods/stripe.php:4006 class-mercadopago.php:533
@@ -19097,7 +19138,9 @@ msgstr "Zobrazit zákazníka"
 msgid ""
 "You can view and order from this gallery until %s. Use this link each time "
 "you visit."
-msgstr "V této galerii můžeš prohlížet a objednávat do %s. Při každé návštěvě použij tento odkaz."
+msgstr ""
+"V této galerii můžeš prohlížet a objednávat do %s. Při každé návštěvě použij "
+"tento odkaz."
 
 #: templates/email/gallery-reopened.php:12 themes/cover/header.php:31
 #: templates/email/download-ready.php:44
@@ -20202,12 +20245,17 @@ msgstr ""
 msgid ""
 "Authorize.net approved this as a test only and took no money, so the order "
 "was left unpaid. Turn off Test Mode in your Authorize.net account."
-msgstr "Authorize.net to schválil jen jako test a nestrhl žádné peníze, takže objednávka zůstala nezaplacená. Vypni testovací režim ve svém účtu Authorize.net."
+msgstr ""
+"Authorize.net to schválil jen jako test a nestrhl žádné peníze, takže "
+"objednávka zůstala nezaplacená. Vypni testovací režim ve svém účtu "
+"Authorize.net."
 
 #: class-authorizenet.php:364
 msgid ""
 "This store cannot take card payments right now, so your card was not charged."
-msgstr "Tento obchod teď nemůže přijímat platby kartou, takže tvá karta nebyla zatížena."
+msgstr ""
+"Tento obchod teď nemůže přijímat platby kartou, takže tvá karta nebyla "
+"zatížena."
 
 #: class-authorizenet.php:375
 msgid ""
@@ -20235,7 +20283,9 @@ msgstr ""
 msgid ""
 "Your Authorize.net account does not take payments in %s, so the card was not "
 "charged. Set the store to the currency of your Authorize.net account."
-msgstr "Tvůj účet Authorize.net nepřijímá platby v %s, takže karta nebyla zatížena. Nastav obchodu měnu svého účtu Authorize.net."
+msgstr ""
+"Tvůj účet Authorize.net nepřijímá platby v %s, takže karta nebyla zatížena. "
+"Nastav obchodu měnu svého účtu Authorize.net."
 
 #. translators: %1$s: error message, %2$s: error code
 #: class-authorizenet.php:405 class-authorizenet.php:408
@@ -20276,7 +20326,9 @@ msgstr "Platbu se nepodařilo vrátit v Authorize.net"
 msgid ""
 "Authorize.net did not answer, so no refund was recorded. Check the payment "
 "in your Authorize.net account before you try again."
-msgstr "Authorize.net neodpověděl, takže se nezaznamenalo žádné vrácení peněz. Než to zkusíš znovu, zkontroluj platbu ve svém účtu Authorize.net."
+msgstr ""
+"Authorize.net neodpověděl, takže se nezaznamenalo žádné vrácení peněz. Než "
+"to zkusíš znovu, zkontroluj platbu ve svém účtu Authorize.net."
 
 #. Plugin Name of the plugin
 #: automated-email-marketing.php
@@ -20398,7 +20450,9 @@ msgstr "Spouštěč"
 msgid ""
 "Goes to the people tied to the galleries picked below. With no galleries "
 "picked, it goes to all your customers and guests."
-msgstr "Odejde lidem spojeným s galeriemi vybranými níže. Pokud nejsou vybrány žádné galerie, odejde všem tvým zákazníkům a hostům."
+msgstr ""
+"Odejde lidem spojeným s galeriemi vybranými níže. Pokud nejsou vybrány žádné "
+"galerie, odejde všem tvým zákazníkům a hostům."
 
 #: class-admin-automated-emails.php:82
 msgid "Goes to"
@@ -20535,7 +20589,9 @@ msgstr "Právě se odesílá."
 msgid ""
 "No one. This date has passed, so it won't go out. Pick a later date to send "
 "it."
-msgstr "Nikdo. Toto datum už uplynulo, takže se nic neodešle. Vyber pozdější datum, aby se email odeslal."
+msgstr ""
+"Nikdo. Toto datum už uplynulo, takže se nic neodešle. Vyber pozdější datum, "
+"aby se email odeslal."
 
 #. translators: %s: number of people
 #: class-admin-automated-emails.php:392
@@ -20582,22 +20638,38 @@ msgstr "Emailovou šablonu se nepodařilo smazat."
 msgid "Cannot cancel: this entry has already been sent."
 msgstr "Nelze zrušit: tento záznam už byl odeslán."
 
-#: class-rest-emails-controller.php:323
+#: class-rest-emails-controller.php:324
 msgid "Unknown `trigger`. See GET /emails/triggers for valid keys."
 msgstr "Neznámý `trigger`. Platné klíče najdeš v GET /emails/triggers."
 
 #. translators: %s: list of choices, separated by commas
-#: class-rest-emails-controller.php:329
+#: class-rest-emails-controller.php:330
 #, php-format
 msgid "`recipients` can only have: %s."
 msgstr "`recipients` může obsahovat jen: %s."
 
-#: class-rest-emails-controller.php:343
+#: class-rest-emails-controller.php:344
 msgid "`send_date` must be a date and time like 2026-12-20 09:00."
 msgstr "`send_date` musí být datum a čas, například 2026-12-20 09:00."
 
+#: class-rest-emails-controller.php:350
+msgid "like {\"time\": 2, \"interval\": \"day\"}. Use 0 to send right away."
+msgstr "například {\"time\": 2, \"interval\": \"day\"}. Použij 0 pro okamžité odeslání."
+
+#. translators: %s: an example, like {"time": 2, "interval": "day"}
+#: class-rest-emails-controller.php:354
+#, php-format
+msgid "`time` must be a number and a unit, %s"
+msgstr "`time` musí být číslo a jednotka, %s"
+
+#. translators: %s: an example, like {"time": 2, "interval": "day"}
+#: class-rest-emails-controller.php:363
+#, php-format
+msgid "This trigger needs a `time`, %s"
+msgstr "Tento spouštěč potřebuje `time`, %s"
+
 #. translators: %s: field name, time or discount_time
-#: class-rest-emails-controller.php:351
+#: class-rest-emails-controller.php:370
 #, php-format
 msgid "`%s.interval` must be month, day or hour."
 msgstr "`%s.interval` musí být month, day nebo hour."
@@ -21551,7 +21623,9 @@ msgstr "ID fotky %d"
 msgid ""
 "These photos could not be found when this download was made, so they are not "
 "in it:"
-msgstr "Tyto fotky se při vytváření tohoto stažení nepodařilo najít, takže v něm nejsou:"
+msgstr ""
+"Tyto fotky se při vytváření tohoto stažení nepodařilo najít, takže v něm "
+"nejsou:"
 
 #. translators: %s: the site's name
 #: class-download.php:829
@@ -21572,9 +21646,15 @@ msgid ""
 msgid_plural ""
 "These photos could not be found when a download was made from this order, so "
 "they were left out: %s. Send them to the customer another way."
-msgstr[0] "Tuto fotku se nepodařilo najít, když se z této objednávky vytvářelo stažení, takže byla vynechána: %s. Pošli ji zákazníkovi jiným způsobem."
-msgstr[1] "Tyto fotky se nepodařilo najít, když se z této objednávky vytvářelo stažení, takže byly vynechány: %s. Pošli je zákazníkovi jiným způsobem."
-msgstr[2] "Tyto fotky se nepodařilo najít, když se z této objednávky vytvářelo stažení, takže byly vynechány: %s. Pošli je zákazníkovi jiným způsobem."
+msgstr[0] ""
+"Tuto fotku se nepodařilo najít, když se z této objednávky vytvářelo stažení, "
+"takže byla vynechána: %s. Pošli ji zákazníkovi jiným způsobem."
+msgstr[1] ""
+"Tyto fotky se nepodařilo najít, když se z této objednávky vytvářelo stažení, "
+"takže byly vynechány: %s. Pošli je zákazníkovi jiným způsobem."
+msgstr[2] ""
+"Tyto fotky se nepodařilo najít, když se z této objednávky vytvářelo stažení, "
+"takže byly vynechány: %s. Pošli je zákazníkovi jiným způsobem."
 
 #. translators: %s: list of photo file names
 #: class-download.php:1107
@@ -22462,7 +22542,14 @@ msgid ""
 "orders, not test orders, before tax and shipping. Favorites and Last Visit "
 "are for signed-in customers; Last Visit needs the Advanced Sales Reports add-"
 "on and Unsubscribed needs Automated Emails."
-msgstr "Jeden řádek pro každého člověka u každé galerie: přiřazeného k ní, který zadal email, aby se dostal dovnitř, nebo ji zobrazil při přihlášení. Zobrazení se zaznamenávají jen tehdy, když je aktivní doplněk Automatické e-maily. Objednávky a Utracená částka počítají zaplacené objednávky, ne testovací, před daní a dopravou. Oblíbené a Poslední návštěva jsou pro přihlášené zákazníky; Poslední návštěva potřebuje doplněk Advanced Sales Reports a Odhlášeno potřebuje Automatické e-maily."
+msgstr ""
+"Jeden řádek pro každého člověka u každé galerie: přiřazeného k ní, který "
+"zadal email, aby se dostal dovnitř, nebo ji zobrazil při přihlášení. "
+"Zobrazení se zaznamenávají jen tehdy, když je aktivní doplněk Automatické e-"
+"maily. Objednávky a Utracená částka počítají zaplacené objednávky, ne "
+"testovací, před daní a dopravou. Oblíbené a Poslední návštěva jsou pro "
+"přihlášené zákazníky; Poslední návštěva potřebuje doplněk Advanced Sales "
+"Reports a Odhlášeno potřebuje Automatické e-maily."
 
 #: class-export-gallery-visitors.php:244
 msgid "Gallery Dates"
@@ -22949,7 +23036,9 @@ msgstr ""
 msgid ""
 "People who give their email at a gallery or for a free download get an email "
 "from MailChimp to confirm first."
-msgstr "Lidé, kteří zadají svůj email v galerii nebo pro bezplatné stažení, nejdřív dostanou email od MailChimp k potvrzení."
+msgstr ""
+"Lidé, kteří zadají svůj email v galerii nebo pro bezplatné stažení, nejdřív "
+"dostanou email od MailChimp k potvrzení."
 
 #: admin.php:67
 msgid ""
@@ -23269,7 +23358,8 @@ msgstr "Důvod vrácení"
 #: class-mollie.php:549
 msgid ""
 "Refund could not be processed: the Mollie API key is missing or not valid"
-msgstr "Vrácení peněz se nepodařilo zpracovat: API klíč Mollie chybí nebo není platný"
+msgstr ""
+"Vrácení peněz se nepodařilo zpracovat: API klíč Mollie chybí nebo není platný"
 
 #: class-mollie.php:556
 msgid "Mollie says this payment cannot be refunded"
@@ -23279,7 +23369,9 @@ msgstr "Mollie hlásí, že tuto platbu nelze vrátit"
 msgid ""
 "Another refund for this order is still being processed. Try again in a "
 "minute."
-msgstr "Další vrácení peněz u této objednávky se ještě zpracovává. Zkus to znovu za minutu."
+msgstr ""
+"Další vrácení peněz u této objednávky se ještě zpracovává. Zkus to znovu za "
+"minutu."
 
 #. translators: %s: amount
 #: class-mollie.php:579
@@ -23391,7 +23483,9 @@ msgstr "Prodávej více produktů jako jeden balíček"
 msgid ""
 "%s includes the photos of a whole gallery, so it can only be added to your "
 "cart from that gallery."
-msgstr "%s obsahuje fotky celé galerie, takže ho lze přidat do košíku jen z té galerie."
+msgstr ""
+"%s obsahuje fotky celé galerie, takže ho lze přidat do košíku jen z té "
+"galerie."
 
 #: admin/orders.php:110
 msgid "from"
@@ -23607,7 +23701,8 @@ msgstr ""
 msgid ""
 "An option you picked is not available for %s. Please reload the page and try "
 "again."
-msgstr "Zvolená možnost není pro %s dostupná. Načti stránku znovu a zkus to znovu."
+msgstr ""
+"Zvolená možnost není pro %s dostupná. Načti stránku znovu a zkus to znovu."
 
 #. translators: 1: option name, 2: the most characters allowed
 #: frontend.php:213
@@ -23949,7 +24044,9 @@ msgstr "Doplněk pro Sunshine Photo Cart - Platební brána: Payfast"
 msgid ""
 "Payfast only charges South African rand (ZAR), but your store is in %s. "
 "Payfast is hidden at checkout until the store currency is ZAR."
-msgstr "Payfast účtuje jen v jihoafrických randech (ZAR), ale tvůj obchod je v %s. Payfast je při placení skrytý, dokud nebude měna obchodu ZAR."
+msgstr ""
+"Payfast účtuje jen v jihoafrických randech (ZAR), ale tvůj obchod je v %s. "
+"Payfast je při placení skrytý, dokud nebude měna obchodu ZAR."
 
 #: class-payfast.php:64
 msgid "Live Merchant ID"
@@ -24199,7 +24296,11 @@ msgid ""
 "this as the Live Webhook URL and the Test Webhook URL. Orders are then "
 "marked paid even when the customer closes the page after paying, and refunds "
 "you make in Paystack show on the order."
-msgstr "V panelu Paystack jdi do Settings > API Keys & Webhooks a vlož to jako Live Webhook URL i Test Webhook URL. Objednávky se pak označí jako zaplacené, i když zákazník po zaplacení zavře stránku, a vrácení peněz, které uděláš v Paystack, se zobrazí u objednávky."
+msgstr ""
+"V panelu Paystack jdi do Settings > API Keys & Webhooks a vlož to jako Live "
+"Webhook URL i Test Webhook URL. Objednávky se pak označí jako zaplacené, i "
+"když zákazník po zaplacení zavře stránku, a vrácení peněz, které uděláš v "
+"Paystack, se zobrazí u objednávky."
 
 #: class-paystack.php:100
 msgid "Order already marked as paid"
@@ -24305,7 +24406,9 @@ msgstr "Tato objednávka už byla plně vrácena."
 msgid ""
 "Paystack did not answer, so no refund was recorded. Check the payment in "
 "your Paystack dashboard before you try again."
-msgstr "Paystack neodpověděl, takže se nezaznamenalo žádné vrácení peněz. Než to zkusíš znovu, zkontroluj platbu v panelu Paystack."
+msgstr ""
+"Paystack neodpověděl, takže se nezaznamenalo žádné vrácení peněz. Než to "
+"zkusíš znovu, zkontroluj platbu v panelu Paystack."
 
 #. translators: 1: payment gateway name, 2: reason the refund was turned down
 #: class-paystack.php:765 class-quickpay.php:738
@@ -24332,7 +24435,9 @@ msgstr "Doplněk pro Sunshine Photo Cart - Platební brána: Quickpay"
 msgid ""
 "Orders paid with a QuickPay test card are only marked paid in Test mode. "
 "Real cards are still charged in Test mode."
-msgstr "Objednávky zaplacené testovací kartou QuickPay se označí jako zaplacené jen v testovacím režimu. Skutečné karty se v testovacím režimu pořád zatěžují."
+msgstr ""
+"Objednávky zaplacené testovací kartou QuickPay se označí jako zaplacené jen "
+"v testovacím režimu. Skutečné karty se v testovacím režimu pořád zatěžují."
 
 #: class-quickpay.php:56
 msgid "Merchant ID"
@@ -24424,7 +24529,9 @@ msgstr "Zachycení bylo zpracováno pro %s"
 msgid ""
 "This payment was made with a test card, but QuickPay is set to Live mode, so "
 "the order was left unpaid."
-msgstr "Tato platba byla provedena testovací kartou, ale QuickPay je v režimu Live, takže objednávka zůstala nezaplacená."
+msgstr ""
+"Tato platba byla provedena testovací kartou, ale QuickPay je v režimu Live, "
+"takže objednávka zůstala nezaplacená."
 
 #. translators: %s: error message
 #: class-quickpay.php:651
@@ -24442,7 +24549,9 @@ msgstr "Platbu v %1$s se nepodařilo zachytit: %2$s"
 msgid ""
 "QuickPay did not answer, so no refund was recorded. Check the payment in "
 "QuickPay before you try again."
-msgstr "QuickPay neodpověděl, takže se nezaznamenalo žádné vrácení peněz. Než to zkusíš znovu, zkontroluj platbu v QuickPay."
+msgstr ""
+"QuickPay neodpověděl, takže se nezaznamenalo žádné vrácení peněz. Než to "
+"zkusíš znovu, zkontroluj platbu v QuickPay."
 
 #. Plugin Name of the plugin
 #: systempay.php
@@ -24578,7 +24687,9 @@ msgstr "Bohužel, %s je vyprodáno. Odeber to z košíku."
 msgid ""
 "Not enough stock of %1$s: %2$d ordered, %3$d left. Another order took the "
 "rest."
-msgstr "Není dost zásob produktu %1$s: objednáno %2$d, zbývá %3$d. Zbytek vzala jiná objednávka."
+msgstr ""
+"Není dost zásob produktu %1$s: objednáno %2$d, zbývá %3$d. Zbytek vzala jiná "
+"objednávka."
 
 #: templates/product-details.php:50
 msgid "Sold out"
@@ -24844,7 +24955,9 @@ msgstr "%s již v košíku"
 msgid ""
 "Products included with your session were used on another order. Please "
 "review your order and try again."
-msgstr "Produkty zahrnuté v tvém focení už byly použity u jiné objednávky. Zkontroluj objednávku a zkus to znovu."
+msgstr ""
+"Produkty zahrnuté v tvém focení už byly použity u jiné objednávky. "
+"Zkontroluj objednávku a zkus to znovu."
 
 #. translators: 1: how many products the order got free, 2: how many of those were not left
 #: hooks.php:305
@@ -24853,7 +24966,9 @@ msgid ""
 "This order got %1$s products free as included with a session, but %2$s of "
 "them had already been used on another order. The difference was not "
 "collected."
-msgstr "Tato objednávka dostala %1$s produktů zdarma jako součást focení, ale %2$s z nich už bylo použito u jiné objednávky. Rozdíl nebyl vybrán."
+msgstr ""
+"Tato objednávka dostala %1$s produktů zdarma jako součást focení, ale %2$s z "
+"nich už bylo použito u jiné objednávky. Rozdíl nebyl vybrán."
 
 #. translators: 1: session date, 2: session time, 3: this order's name, like Order #12, 4: the name of the order that has the session
 #: hooks.php:327
@@ -24862,7 +24977,10 @@ msgid ""
 "%3$s paid for the session on %1$s at %2$s, but %4$s already has that time, "
 "so it stays with %4$s. Contact the customer on %3$s to choose another time, "
 "or refund the session fee."
-msgstr "%3$s zaplatila focení dne %1$s v %2$s, ale %4$s už tento čas má, takže zůstává u %4$s. Kontaktuj zákazníka z %3$s, aby si vybral jiný čas, nebo vrať poplatek za focení."
+msgstr ""
+"%3$s zaplatila focení dne %1$s v %2$s, ale %4$s už tento čas má, takže "
+"zůstává u %4$s. Kontaktuj zákazníka z %3$s, aby si vybral jiný čas, nebo "
+"vrať poplatek za focení."
 
 #. translators: 1: session date, 2: session time
 #: hooks.php:330
@@ -24871,7 +24989,10 @@ msgid ""
 "The session on %1$s at %2$s was not booked for this order because another "
 "order already has it. Contact the customer to choose another time, or refund "
 "the session."
-msgstr "Focení dne %1$s v %2$s nebylo pro tuto objednávku rezervováno, protože ho už má jiná objednávka. Kontaktuj zákazníka, aby si vybral jiný čas, nebo focení vrať."
+msgstr ""
+"Focení dne %1$s v %2$s nebylo pro tuto objednávku rezervováno, protože ho už "
+"má jiná objednávka. Kontaktuj zákazníka, aby si vybral jiný čas, nebo focení "
+"vrať."
 
 #: hooks.php:819
 msgid "Re-open this session"
@@ -25017,9 +25138,15 @@ msgid ""
 msgid_plural ""
 "%d images skipped (already offloaded, not finished processing, not in scope, "
 "or you can't edit them)."
-msgstr[0] "%d obrázek přeskočen (už je přenesený, ještě není zpracovaný, je mimo rozsah nebo ho nemůžeš upravit)."
-msgstr[1] "%d obrázky přeskočeny (už jsou přenesené, ještě nejsou zpracované, jsou mimo rozsah nebo je nemůžeš upravit)."
-msgstr[2] "%d obrázků přeskočeno (už jsou přenesené, ještě nejsou zpracované, jsou mimo rozsah nebo je nemůžeš upravit)."
+msgstr[0] ""
+"%d obrázek přeskočen (už je přenesený, ještě není zpracovaný, je mimo rozsah "
+"nebo ho nemůžeš upravit)."
+msgstr[1] ""
+"%d obrázky přeskočeny (už jsou přenesené, ještě nejsou zpracované, jsou mimo "
+"rozsah nebo je nemůžeš upravit)."
+msgstr[2] ""
+"%d obrázků přeskočeno (už jsou přenesené, ještě nejsou zpracované, jsou mimo "
+"rozsah nebo je nemůžeš upravit)."
 
 #. translators: %d: number of images that failed to offload
 #: admin/media-library.php:193
@@ -25052,7 +25179,9 @@ msgstr "Tento příloh je již vyložen."
 msgid ""
 "This photo has not finished processing. It goes to cloud storage by itself "
 "once that is done."
-msgstr "Tato fotka ještě není zpracovaná. Do cloudového úložiště se přenese sama, jakmile se to dokončí."
+msgstr ""
+"Tato fotka ještě není zpracovaná. Do cloudového úložiště se přenese sama, "
+"jakmile se to dokončí."
 
 #: admin/media-library.php:244
 msgid "Local file not found"
@@ -25672,7 +25801,9 @@ msgstr ""
 msgid ""
 "Your storage does not allow public files, so every photo loads through a "
 "signed link. Visitors still see all photos."
-msgstr "Tvé úložiště nepovoluje veřejné soubory, takže se každá fotka načítá přes podepsaný odkaz. Návštěvníci pořád vidí všechny fotky."
+msgstr ""
+"Tvé úložiště nepovoluje veřejné soubory, takže se každá fotka načítá přes "
+"podepsaný odkaz. Návštěvníci pořád vidí všechny fotky."
 
 #: admin/settings.php:531
 msgid "File Management"
@@ -25760,13 +25891,16 @@ msgstr ""
 #: admin/settings.php:689
 msgid ""
 "Already saved. Leave this empty to keep it, or enter a new one to replace it."
-msgstr "Už je uloženo. Nech prázdné, aby zůstalo, nebo zadej nové, které ho nahradí."
+msgstr ""
+"Už je uloženo. Nech prázdné, aby zůstalo, nebo zadej nové, které ho nahradí."
 
 #: admin/settings.php:763
 msgid ""
 "Please use a public Endpoint URL that starts with https://. Only a site "
 "administrator can connect storage on a private network."
-msgstr "Použij veřejnou adresu Endpoint URL, která začíná https://. Úložiště v soukromé síti může připojit jen správce webu."
+msgstr ""
+"Použij veřejnou adresu Endpoint URL, která začíná https://. Úložiště v "
+"soukromé síti může připojit jen správce webu."
 
 #: admin/settings.php:866
 msgid ""
@@ -26543,9 +26677,15 @@ msgid ""
 msgid_plural ""
 "%1$sSunshine Cloud Storage:%2$s %3$d photos didn't upload to the cloud. "
 "They're still on your site."
-msgstr[0] "%1$sSunshine Cloud Storage:%2$s %3$d fotka se nenahrála do cloudu. Pořád je na tvém webu."
-msgstr[1] "%1$sSunshine Cloud Storage:%2$s %3$d fotky se nenahrály do cloudu. Pořád jsou na tvém webu."
-msgstr[2] "%1$sSunshine Cloud Storage:%2$s %3$d fotek se nenahrálo do cloudu. Pořád jsou na tvém webu."
+msgstr[0] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d fotka se nenahrála do cloudu. Pořád je "
+"na tvém webu."
+msgstr[1] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d fotky se nenahrály do cloudu. Pořád "
+"jsou na tvém webu."
+msgstr[2] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d fotek se nenahrálo do cloudu. Pořád "
+"jsou na tvém webu."
 
 #: admin/tools.php:2180
 msgid "Try again"
@@ -26894,7 +27034,9 @@ msgstr "Neočekávaná chyba: %s"
 msgid ""
 "The server did not answer the way cloud storage does (HTTP %d). Please check "
 "your settings."
-msgstr "Server neodpověděl tak, jak to dělá cloudové úložiště (HTTP %d). Zkontroluj svá nastavení."
+msgstr ""
+"Server neodpověděl tak, jak to dělá cloudové úložiště (HTTP %d). Zkontroluj "
+"svá nastavení."
 
 #: includes/class-cloud-storage-import.php:269
 msgid "Image Source"
@@ -27610,7 +27752,11 @@ msgid ""
 "This order is not marked paid: another order used its gift card first, so %s "
 "is missing. Any other payment was taken. Collect what is missing and change "
 "the status, or cancel the order and refund the payment."
-msgstr "Tato objednávka není označena jako zaplacená: jiná objednávka použila její dárkovou kartu jako první, takže chybí %s. Jakákoli další platba byla přijata. Vyber chybějící částku a změň stav, nebo objednávku zruš a platbu vrať."
+msgstr ""
+"Tato objednávka není označena jako zaplacená: jiná objednávka použila její "
+"dárkovou kartu jako první, takže chybí %s. Jakákoli další platba byla "
+"přijata. Vyber chybějící částku a změň stav, nebo objednávku zruš a platbu "
+"vrať."
 
 #. translators: 1: gift card code, 2: amount the order used, 3: amount left on the card
 #: order-integration.php:423
@@ -28016,7 +28162,10 @@ msgid ""
 "Add this to ~/.codex/config.toml, then restart the ChatGPT app. Use its Work "
 "side, not Chat, and start with this prompt so it uses your site, not the "
 "browser."
-msgstr "Přidej to do ~/.codex/config.toml a pak restartuj aplikaci ChatGPT. Použij její část Work, ne Chat, a začni tímto promptem, aby použila tvůj web, ne prohlížeč."
+msgstr ""
+"Přidej to do ~/.codex/config.toml a pak restartuj aplikaci ChatGPT. Použij "
+"její část Work, ne Chat, a začni tímto promptem, aby použila tvůj web, ne "
+"prohlížeč."
 
 #: admin/class-admin-ai.php:459
 msgid "First prompt"
@@ -28028,7 +28177,9 @@ msgstr "První prompt"
 msgid ""
 "Use the MCP server named %s to list my five newest orders. Don't use the "
 "browser."
-msgstr "Použij MCP server s názvem %s a vypiš mých pět nejnovějších objednávek. Nepoužívej prohlížeč."
+msgstr ""
+"Použij MCP server s názvem %s a vypiš mých pět nejnovějších objednávek. "
+"Nepoužívej prohlížeč."
 
 #: admin/class-admin-ai.php:466
 msgid "Gemini CLI"
@@ -28714,60 +28865,64 @@ msgstr "Jedinečný identifikátor zdroje."
 msgid ""
 "Delete for good instead of moving to the trash, for every delete that "
 "doesn't set its own force."
-msgstr "Smazat natrvalo místo přesunutí do koše, u každého mazání, které nenastavuje vlastní force."
+msgstr ""
+"Smazat natrvalo místo přesunutí do koše, u každého mazání, které nenastavuje "
+"vlastní force."
 
 #: includes/class-rest-controller.php:149
 msgid "Whether to bypass the trash and force deletion."
 msgstr "Zda obejít koš a vynutit smazání."
 
-#: includes/class-rest-controller.php:199
+#: includes/class-rest-controller.php:213
 msgid ""
 "It was moved to the trash instead of being deleted for good. Another plugin "
 "on the site may have stopped the delete."
-msgstr "Bylo přesunuto do koše místo trvalého smazání. Smazání mohl zastavit jiný plugin na webu."
+msgstr ""
+"Bylo přesunuto do koše místo trvalého smazání. Smazání mohl zastavit jiný "
+"plugin na webu."
 
-#: includes/class-rest-controller.php:284
+#: includes/class-rest-controller.php:298
 msgid "Sort collection by object attribute."
 msgstr "Seřadit kolekci podle atributu objektu."
 
-#: includes/class-rest-controller.php:291
+#: includes/class-rest-controller.php:305
 msgid "Order sort attribute ascending or descending."
 msgstr "Atribut řazení vzestupně nebo sestupně."
 
-#: includes/class-rest-controller.php:353
+#: includes/class-rest-controller.php:367
 msgid "This can't be created through the API."
 msgstr "Toto nelze vytvořit přes API."
 
 #. translators: %s: field name, price or shipping
-#: includes/class-rest-controller.php:540
+#: includes/class-rest-controller.php:554
 #, php-format
 msgid "`%s` must be a number, or blank for not sold at this level."
 msgstr "`%s` musí být číslo, nebo prázdné, pokud se na této úrovni neprodává."
 
 #. translators: %s: field name, price or shipping
-#: includes/class-rest-controller.php:545
+#: includes/class-rest-controller.php:559
 #, php-format
 msgid "`%s` can't be below zero."
 msgstr "`%s` nemůže být záporné."
 
-#: includes/class-rest-controller.php:569
+#: includes/class-rest-controller.php:583
 msgid ""
 "This is the default. To change the default, mark another one as the default "
 "instead."
 msgstr "Toto je výchozí. Chceš-li změnit výchozí, označ jako výchozí jiné."
 
-#: includes/class-rest-controller.php:624
+#: includes/class-rest-controller.php:638
 msgid "`is_default` must be true or false."
 msgstr "`is_default` musí být true nebo false."
 
-#: includes/class-rest-controller.php:636
+#: includes/class-rest-controller.php:650
 msgid ""
 "This is the default, so it can't be deleted. Mark another one as the default "
 "first."
 msgstr ""
 "Toto je výchozí, takže ho nelze smazat. Nejdřív označ jako výchozí jiné."
 
-#: includes/class-rest-controller.php:685
+#: includes/class-rest-controller.php:699
 msgid "Resource not found."
 msgstr "Zdroj nebyl nalezen."
 
@@ -28810,11 +28965,14 @@ msgstr "Kolik dní odkaz funguje, od 1 do 365."
 msgid ""
 "Email the link to this address with the Gallery Reopened email. Leave out to "
 "only make the link."
-msgstr "Pošli odkaz na tuto adresu emailem „Galerie znovu otevřena“. Vynech, aby se vytvořil jen odkaz."
+msgstr ""
+"Pošli odkaz na tuto adresu emailem „Galerie znovu otevřena“. Vynech, aby se "
+"vytvořil jen odkaz."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:103
 msgid "Reopen links need Sunshine Photo Cart 3.8.4 or newer."
-msgstr "Odkazy pro znovuotevření vyžadují Sunshine Photo Cart 3.8.4 nebo novější."
+msgstr ""
+"Odkazy pro znovuotevření vyžadují Sunshine Photo Cart 3.8.4 nebo novější."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:158
 #: includes/controllers/v1/class-rest-galleries-controller.php:235
@@ -28847,7 +29005,9 @@ msgstr ""
 msgid ""
 "A new gallery has no photos yet. Create the gallery, upload photos, then set "
 "featured_image."
-msgstr "Nová galerie ještě nemá žádné fotky. Vytvoř galerii, nahraj fotky a pak nastav featured_image."
+msgstr ""
+"Nová galerie ještě nemá žádné fotky. Vytvoř galerii, nahraj fotky a pak "
+"nastav featured_image."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:331
 msgid ""
@@ -28866,7 +29026,9 @@ msgstr "Hlavní obrázek musí být ID fotky, nebo 0 pro odebrání."
 msgid ""
 "Photo %d is not in this gallery or its sub-galleries. Use a photo id from "
 "this gallery, or 0 to remove the featured image."
-msgstr "Fotka %d není v této galerii ani v jejích podgaleriích. Použij ID fotky z této galerie, nebo 0 pro odebrání hlavního obrázku."
+msgstr ""
+"Fotka %d není v této galerii ani v jejích podgaleriích. Použij ID fotky z "
+"této galerie, nebo 0 pro odebrání hlavního obrázku."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:502
 msgid ""
@@ -29041,7 +29203,9 @@ msgstr "Obrázek se nepodařilo smazat."
 msgid ""
 "Alt text for the photo on the gallery page. Empty means Sunshine uses the "
 "photo's name. Not used when Thumbnail Content is set to Nothing."
-msgstr "Alternativní text fotky na stránce galerie. Prázdné znamená, že Sunshine použije název fotky. Nepoužije se, když je Obsah miniatury nastaven na Nic."
+msgstr ""
+"Alternativní text fotky na stránce galerie. Prázdné znamená, že Sunshine "
+"použije název fotky. Nepoužije se, když je Obsah miniatury nastaven na Nic."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:77
 msgid ""
@@ -29068,26 +29232,34 @@ msgstr ""
 "na obrazovce objednávky."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:127
-msgid "The tracking number."
-msgstr "Sledovací číslo."
+msgid ""
+"The tracking number, as text: a long number sent as a JSON number loses "
+"digits."
+msgstr "Sledovací číslo jako text: dlouhé číslo poslané jako JSON číslo ztratí číslice."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:132
 msgid ""
 "The carrier, like UPS, USPS, FedEx or DHL. Those four get a tracking link "
 "made from the number."
-msgstr "Dopravce, například UPS, USPS, FedEx nebo DHL. U těchto čtyř se z čísla vytvoří odkaz pro sledování."
+msgstr ""
+"Dopravce, například UPS, USPS, FedEx nebo DHL. U těchto čtyř se z čísla "
+"vytvoří odkaz pro sledování."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:136
 msgid ""
 "A link to track the package. Needed for a carrier that isn't UPS, USPS, "
 "FedEx or DHL."
-msgstr "Odkaz pro sledování zásilky. Potřebný pro dopravce, který není UPS, USPS, FedEx ani DHL."
+msgstr ""
+"Odkaz pro sledování zásilky. Potřebný pro dopravce, který není UPS, USPS, "
+"FedEx ani DHL."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:140
 msgid ""
 "Email the customer their tracking (the Order Status Update email). Defaults "
 "to true."
-msgstr "Pošli zákazníkovi jeho sledování emailem (email „Aktualizace stavu objednávky“). Výchozí hodnota je true."
+msgstr ""
+"Pošli zákazníkovi jeho sledování emailem (email „Aktualizace stavu "
+"objednávky“). Výchozí hodnota je true."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:159
 msgid "Include each file's download link. The manifest link works either way."
@@ -29157,13 +29329,17 @@ msgstr "Každá sledovaná zásilka potřebuje tracking_number nebo tracking_url
 #, php-format
 msgid ""
 "The tracking link %s must be a web address starting with http:// or https://."
-msgstr "Odkaz pro sledování %s musí být webová adresa začínající http:// nebo https://."
+msgstr ""
+"Odkaz pro sledování %s musí být webová adresa začínající http:// nebo "
+"https://."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:600
 msgid ""
 "tracking must be a list of packages, each with a tracking_number. Send an "
 "empty list to remove all tracking."
-msgstr "tracking musí být seznam zásilek, každá s tracking_number. Pošli prázdný seznam, aby se všechno sledování odstranilo."
+msgstr ""
+"tracking musí být seznam zásilek, každá s tracking_number. Pošli prázdný "
+"seznam, aby se všechno sledování odstranilo."
 
 #. translators: %s: a tracking number
 #: includes/controllers/v1/class-rest-orders-controller.php:614
@@ -29198,7 +29374,8 @@ msgstr "Kdy byla objednávka vytvořena (ISO 8601, v UTC)."
 msgid ""
 "When the order was placed, in the site's time zone with its offset (ISO "
 "8601)."
-msgstr "Kdy byla objednávka podána, v časové zóně webu s jejím posunem (ISO 8601)."
+msgstr ""
+"Kdy byla objednávka podána, v časové zóně webu s jejím posunem (ISO 8601)."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:1209
 msgid ""
@@ -29224,13 +29401,18 @@ msgid ""
 "The packages the order went out in. Sending it replaces them all (an empty "
 "list removes them); POST /orders/{id}/tracking adds one. A new number emails "
 "the customer unless notify is false."
-msgstr "Zásilky, ve kterých objednávka odešla. Jejich odeslání nahradí všechny (prázdný seznam je odstraní); POST /orders/{id}/tracking přidá jednu. Nové číslo pošle zákazníkovi email, pokud notify není false."
+msgstr ""
+"Zásilky, ve kterých objednávka odešla. Jejich odeslání nahradí všechny "
+"(prázdný seznam je odstraní); POST /orders/{id}/tracking přidá jednu. Nové "
+"číslo pošle zákazníkovi email, pokud notify není false."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:1250
 msgid ""
 "The link to track the package: tracking_url, or one made from the carrier "
 "and number."
-msgstr "Odkaz pro sledování zásilky: tracking_url, nebo odkaz vytvořený z dopravce a čísla."
+msgstr ""
+"Odkaz pro sledování zásilky: tracking_url, nebo odkaz vytvořený z dopravce a "
+"čísla."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:1261
 msgid "Limit to orders for a customer (user id)."
@@ -30584,6 +30766,9 @@ msgstr ""
 "nebo novější. Aktualizuj Sunshine Photo Cart, abys ho zapnul/a. Náhled na "
 "zdi funguje už teď."
 
+#~ msgid "The tracking number."
+#~ msgstr "Sledovací číslo."
+
 #~ msgid "No favorites"
 #~ msgstr "Žádné oblíbené položky"
 
@@ -30710,9 +30895,6 @@ msgstr ""
 
 #~ msgid "`amount` is required."
 #~ msgstr "Je vyžadován `amount`."
-
-#~ msgid "`amount` must be a number greater than 0."
-#~ msgstr "`amount` musí být číslo větší než 0."
 
 #~ msgid "This gift card has no balance left."
 #~ msgstr "Na této dárkové kartě nezbývá žádný zůstatek."
