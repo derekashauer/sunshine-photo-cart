@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-12T00:25:56+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:34:33+00:00\n"
 "PO-Revision-Date: 2026-02-27 15:50-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -2645,7 +2645,9 @@ msgstr "Piilota promootiot"
 msgid ""
 "Disable promos throughout Sunshine Photo Cart. Needs an active Basic, Plus "
 "or Pro plan."
-msgstr "Poista mainokset käytöstä koko Sunshine Photo Cartissa. Vaatii aktiivisen Basic-, Plus- tai Pro-paketin."
+msgstr ""
+"Poista mainokset käytöstä koko Sunshine Photo Cartissa. Vaatii aktiivisen "
+"Basic-, Plus- tai Pro-paketin."
 
 #: includes/admin/settings-fields.php:216
 #: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:227
@@ -2842,7 +2844,9 @@ msgstr "Käsittelykuva"
 msgid ""
 "Shown in place of photos that are still being processed. Leave empty to use "
 "the default."
-msgstr "Näytetään niiden kuvien tilalla, joita vielä käsitellään. Jätä tyhjäksi käyttääksesi oletusta."
+msgstr ""
+"Näytetään niiden kuvien tilalla, joita vielä käsitellään. Jätä tyhjäksi "
+"käyttääksesi oletusta."
 
 #: includes/admin/settings-fields.php:458
 msgid "Features"
@@ -4350,7 +4354,9 @@ msgstr "Valitse ei kuvia"
 msgid ""
 "Photos that could not be deleted: %s. They are still selected, so you can "
 "try again."
-msgstr "Kuvia, joita ei voitu poistaa: %s. Ne ovat edelleen valittuina, joten voit yrittää uudelleen."
+msgstr ""
+"Kuvia, joita ei voitu poistaa: %s. Ne ovat edelleen valittuina, joten voit "
+"yrittää uudelleen."
 
 #: includes/admin/sunshine-gallery.php:697
 msgid "Allowed Files"
@@ -4644,7 +4650,9 @@ msgstr "Kopioitu"
 msgid ""
 "Cancel this link? It stops working right away, even for anyone already using "
 "it."
-msgstr "Perutaanko tämä linkki? Se lakkaa toimimasta heti, myös niille, jotka jo käyttävät sitä."
+msgstr ""
+"Perutaanko tämä linkki? Se lakkaa toimimasta heti, myös niille, jotka jo "
+"käyttävät sitä."
 
 #: includes/admin/sunshine-gallery.php:2694
 msgid "Something went wrong. Please reload the page and try again."
@@ -4654,7 +4662,9 @@ msgstr "Jokin meni pieleen. Lataa sivu uudelleen ja yritä uudestaan."
 msgid ""
 "Make a private link that opens this expired gallery again for one person. It "
 "stays closed for everyone else."
-msgstr "Luo yksityinen linkki, joka avaa tämän vanhentuneen gallerian uudelleen yhdelle henkilölle. Muille se pysyy suljettuna."
+msgstr ""
+"Luo yksityinen linkki, joka avaa tämän vanhentuneen gallerian uudelleen "
+"yhdelle henkilölle. Muille se pysyy suljettuna."
 
 #: includes/admin/sunshine-gallery.php:2699
 msgid "Open for"
@@ -4710,7 +4720,9 @@ msgstr "Linkki luotu. Se toimii %s asti."
 msgid ""
 "The Gallery Reopened email is turned off in Settings > Email, so nothing was "
 "sent. Copy the link to send it yourself."
-msgstr "Gallery Reopened -sähköposti on pois päältä kohdassa Asetukset > Sähköposti, joten mitään ei lähetetty. Kopioi linkki ja lähetä se itse."
+msgstr ""
+"Gallery Reopened -sähköposti on pois päältä kohdassa Asetukset > Sähköposti, "
+"joten mitään ei lähetetty. Kopioi linkki ja lähetä se itse."
 
 #. translators: %s is an email address
 #: includes/admin/sunshine-gallery.php:2773
@@ -5738,7 +5750,10 @@ msgid ""
 "The server did not finish this photo, so it may still have its old look. "
 "Regenerate again to redo it. If it keeps happening, ask your host to raise "
 "the memory and time limits."
-msgstr "Palvelin ei saanut tätä kuvaa valmiiksi, joten se voi näyttää vielä vanhalta. Luo se uudelleen tehdäksesi sen uudestaan. Jos tämä toistuu, pyydä palveluntarjoajaasi nostamaan muisti- ja aikarajoja."
+msgstr ""
+"Palvelin ei saanut tätä kuvaa valmiiksi, joten se voi näyttää vielä "
+"vanhalta. Luo se uudelleen tehdäksesi sen uudestaan. Jos tämä toistuu, pyydä "
+"palveluntarjoajaasi nostamaan muisti- ja aikarajoja."
 
 #: includes/admin/tools/regenerate.php:796
 msgid "Sub-galleries Found"
@@ -5961,7 +5976,8 @@ msgstr ""
 msgid ""
 "An item has been removed from your cart because its gallery is no longer "
 "available"
-msgstr "Tuote poistettiin ostoskorista, koska sen galleria ei ole enää saatavilla"
+msgstr ""
+"Tuote poistettiin ostoskorista, koska sen galleria ei ole enää saatavilla"
 
 #. translators: %s is the discount code
 #: includes/class-cart.php:797
@@ -6111,7 +6127,9 @@ msgstr "Kirjaudu sisään tai luo tili viimeistelläksesi tämän tilauksen"
 msgid ""
 "Your order total changed from %1$s to %2$s, so you were not charged. Please "
 "review your order and try again."
-msgstr "Tilauksesi loppusumma muuttui summasta %1$s summaan %2$s, joten sinulta ei veloitettu mitään. Tarkista tilauksesi ja yritä uudelleen."
+msgstr ""
+"Tilauksesi loppusumma muuttui summasta %1$s summaan %2$s, joten sinulta ei "
+"veloitettu mitään. Tarkista tilauksesi ja yritä uudelleen."
 
 #: includes/class-cart.php:2729
 msgid "Customer is trying to pay again"
@@ -6164,7 +6182,9 @@ msgstr ""
 msgid ""
 "Discount code %s had no uses left when this order was paid. The payment was "
 "already taken, so the discount stayed on the order."
-msgstr "Alennuskoodilla %s ei ollut käyttökertoja jäljellä, kun tämä tilaus maksettiin. Maksu oli jo veloitettu, joten alennus jäi tilaukseen."
+msgstr ""
+"Alennuskoodilla %s ei ollut käyttökertoja jäljellä, kun tämä tilaus "
+"maksettiin. Maksu oli jo veloitettu, joten alennus jäi tilaukseen."
 
 #: includes/class-cart.php:3242
 msgid "Your store credit has changed. Please review your order and try again."
@@ -15124,7 +15144,9 @@ msgstr "Olet kirjautunut ulos"
 msgid ""
 "This gallery is closed because a gallery above it expired. Reopen that "
 "gallery instead."
-msgstr "Tämä galleria on suljettu, koska sen yläpuolella oleva galleria on vanhentunut. Avaa sen sijaan se galleria uudelleen."
+msgstr ""
+"Tämä galleria on suljettu, koska sen yläpuolella oleva galleria on "
+"vanhentunut. Avaa sen sijaan se galleria uudelleen."
 
 #: includes/class-gallery.php:763
 msgid "This gallery has not expired, so everyone can already see it."
@@ -15158,7 +15180,7 @@ msgstr "Tilaus %s"
 
 #. translators: %s is the refund amount formatted as price
 #. translators: %s: refund amount
-#: includes/class-order.php:986 includes/payment-methods/paypal.php:1195
+#: includes/class-order.php:986 includes/payment-methods/paypal.php:1203
 #: includes/payment-methods/square.php:2258
 #: includes/payment-methods/stripe.php:3985 class-authorizenet.php:586
 #: class-mollie.php:601 trait-mercadopago-common.php:274 class-payfast.php:1094
@@ -15707,7 +15729,9 @@ msgstr "Galleria avattu uudelleen"
 msgid ""
 "Email sent to a customer with a private link that reopens an expired gallery "
 "for them"
-msgstr "Asiakkaalle lähetetty sähköposti, jossa on yksityinen linkki, joka avaa vanhentuneen gallerian uudelleen hänelle"
+msgstr ""
+"Asiakkaalle lähetetty sähköposti, jossa on yksityinen linkki, joka avaa "
+"vanhentuneen gallerian uudelleen hänelle"
 
 #. translators: %s is the gallery name
 #: includes/emails/class-email-gallery-reopened.php:11
@@ -15721,7 +15745,9 @@ msgstr "%s on taas auki sinulle"
 msgid ""
 "Good news! [gallery_name] has been reopened just for you, so you can take "
 "another look and order any photos you'd like."
-msgstr "Hyviä uutisia! [gallery_name] on avattu uudelleen juuri sinulle, joten voit katsoa sen vielä kerran ja tilata haluamasi kuvat."
+msgstr ""
+"Hyviä uutisia! [gallery_name] on avattu uudelleen juuri sinulle, joten voit "
+"katsoa sen vielä kerran ja tilata haluamasi kuvat."
 
 #: includes/emails/class-email-image-comment.php:8
 msgid "Image Comment (Admin)"
@@ -17244,7 +17270,7 @@ msgid "Submit payment via PayPal"
 msgstr "Suorita maksu PayPalilla"
 
 #: includes/payment-methods/paypal-legacy.php:257
-#: includes/payment-methods/paypal.php:1111
+#: includes/payment-methods/paypal.php:1119
 #: includes/payment-methods/square.php:2067
 #: includes/payment-methods/stripe.php:3871 class-authorizenet.php:478
 #: class-mollie.php:478 class-mercadopago-pro.php:402 class-mercadopago.php:504
@@ -17253,7 +17279,7 @@ msgid "Transaction ID"
 msgstr "Tapahtuman ID"
 
 #: includes/payment-methods/paypal-legacy.php:260
-#: includes/payment-methods/paypal.php:1114
+#: includes/payment-methods/paypal.php:1122
 msgid "Transaction fees"
 msgstr "Transaktiomaksut"
 
@@ -17425,7 +17451,7 @@ msgid "Label"
 msgstr "Kentän nimi"
 
 #: includes/payment-methods/paypal.php:177
-#: includes/payment-methods/paypal.php:1103
+#: includes/payment-methods/paypal.php:1111
 msgid "PayPal"
 msgstr "PayPal"
 
@@ -17493,26 +17519,28 @@ msgid ""
 "This will be processed as a test payment and no real money will be exchanged"
 msgstr "Tämä käsitellään testimaksuna, eikä oikeaa rahaa vaihdeta"
 
-#: includes/payment-methods/paypal.php:383
-#: includes/payment-methods/paypal.php:406
-#: includes/payment-methods/paypal.php:674
+#: includes/payment-methods/paypal.php:391
+#: includes/payment-methods/paypal.php:414
+#: includes/payment-methods/paypal.php:682
 msgid "Could not connect to PayPal"
 msgstr "PayPaliin ei voitu muodostaa yhteyttä"
 
-#: includes/payment-methods/paypal.php:691
+#: includes/payment-methods/paypal.php:699
 #: includes/payment-methods/stripe.php:2114
 msgid ""
 "Your cart was changed in another tab, so you were not charged. Please review "
 "your order and try again."
-msgstr "Ostoskoriasi muutettiin toisessa välilehdessä, joten sinulta ei veloitettu mitään. Tarkista tilauksesi ja yritä uudelleen."
+msgstr ""
+"Ostoskoriasi muutettiin toisessa välilehdessä, joten sinulta ei veloitettu "
+"mitään. Tarkista tilauksesi ja yritä uudelleen."
 
-#: includes/payment-methods/paypal.php:699
-#: includes/payment-methods/paypal.php:709
-#: includes/payment-methods/paypal.php:772
+#: includes/payment-methods/paypal.php:707
+#: includes/payment-methods/paypal.php:717
+#: includes/payment-methods/paypal.php:780
 msgid "Failed to capture PayPal payment"
 msgstr "PayPal-maksun kaappaaminen epäonnistui"
 
-#: includes/payment-methods/paypal.php:732
+#: includes/payment-methods/paypal.php:740
 #: includes/payment-methods/stripe.php:2960
 msgid ""
 "This payment has already been processed for a different order. Please "
@@ -17522,19 +17550,21 @@ msgstr ""
 "yritä uudelleen."
 
 #. translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED
-#: includes/payment-methods/paypal.php:747
+#: includes/payment-methods/paypal.php:755
 #, php-format
 msgid ""
 "PayPal payment %1$s was declined (status %2$s), so the order was not marked "
 "paid"
-msgstr "PayPal-maksu %1$s hylättiin (tila %2$s), joten tilausta ei merkitty maksetuksi"
+msgstr ""
+"PayPal-maksu %1$s hylättiin (tila %2$s), joten tilausta ei merkitty "
+"maksetuksi"
 
-#: includes/payment-methods/paypal.php:750
+#: includes/payment-methods/paypal.php:758
 #: includes/payment-methods/square.php:1712
 msgid "Your payment was declined. Please try again or use another way to pay."
 msgstr "Maksusi hylättiin. Yritä uudelleen tai valitse toinen maksutapa."
 
-#: includes/payment-methods/paypal.php:756
+#: includes/payment-methods/paypal.php:764
 #: includes/payment-methods/square.php:1714
 #: includes/payment-methods/stripe.php:2981
 msgid ""
@@ -17543,31 +17573,35 @@ msgstr ""
 "Maksusi ei vastannut tilauksen loppusummaa, ota yhteyttä sivuston omistajaan"
 
 #. translators: %s: PayPal's reason, like "The instrument presented was declined."
-#: includes/payment-methods/paypal.php:765
+#: includes/payment-methods/paypal.php:773
 #, php-format
 msgid "Failed to capture PayPal payment: %s"
 msgstr "PayPal-maksun veloitus epäonnistui: %s"
 
-#: includes/payment-methods/paypal.php:770
+#: includes/payment-methods/paypal.php:778
 msgid ""
 "PayPal did not confirm your payment. Please check your PayPal account before "
 "trying again, so you are not charged twice."
-msgstr "PayPal ei vahvistanut maksuasi. Tarkista PayPal-tilisi ennen kuin yrität uudelleen, ettei sinua veloiteta kahdesti."
+msgstr ""
+"PayPal ei vahvistanut maksuasi. Tarkista PayPal-tilisi ennen kuin yrität "
+"uudelleen, ettei sinua veloiteta kahdesti."
 
-#: includes/payment-methods/paypal.php:792
+#: includes/payment-methods/paypal.php:800
 msgid ""
 "PayPal is still processing your payment. Your order will be confirmed by "
 "email once the payment clears."
-msgstr "PayPal käsittelee maksuasi vielä. Tilaus vahvistetaan sähköpostilla, kun maksu on mennyt läpi."
+msgstr ""
+"PayPal käsittelee maksuasi vielä. Tilaus vahvistetaan sähköpostilla, kun "
+"maksu on mennyt läpi."
 
 #. translators: %s is the payment method name
-#: includes/payment-methods/paypal.php:797
+#: includes/payment-methods/paypal.php:805
 #, php-format
 msgid "Payment processed by %s"
 msgstr "Maksun on käsitellyt %s"
 
 #. translators: 1: PayPal capture ID, 2: amount captured by PayPal
-#: includes/payment-methods/paypal.php:913
+#: includes/payment-methods/paypal.php:921
 #, php-format
 msgid ""
 "PayPal capture %1$s for %2$s does not match the order total, order was not "
@@ -17577,64 +17611,73 @@ msgstr ""
 "viimeistelty"
 
 #. translators: 1: PayPal capture ID, 2: PayPal's reason for holding it, e.g. ECHECK or PENDING_REVIEW
-#: includes/payment-methods/paypal.php:927
+#: includes/payment-methods/paypal.php:935
 #, php-format
 msgid ""
 "PayPal is holding payment %1$s (reason: %2$s). The order stays Pending "
 "Payment until PayPal releases the money."
-msgstr "PayPal pitää maksua %1$s pidossa (syy: %2$s). Tilaus pysyy tilassa Odottaa maksua, kunnes PayPal vapauttaa rahat."
+msgstr ""
+"PayPal pitää maksua %1$s pidossa (syy: %2$s). Tilaus pysyy tilassa Odottaa "
+"maksua, kunnes PayPal vapauttaa rahat."
 
 #. translators: 1: order status name, e.g. Cancelled, 2: PayPal order ID
-#: includes/payment-methods/paypal.php:1020
+#: includes/payment-methods/paypal.php:1028
 #, php-format
 msgid ""
 "Order is %1$s, so Sunshine stopped checking PayPal for payment. Check PayPal "
 "order %2$s in case the money still arrives."
-msgstr "Tilaus on tilassa %1$s, joten Sunshine lopetti maksun tarkistamisen PayPalista. Tarkista PayPal-tilaus %2$s siltä varalta, että raha vielä saapuu."
+msgstr ""
+"Tilaus on tilassa %1$s, joten Sunshine lopetti maksun tarkistamisen "
+"PayPalista. Tarkista PayPal-tilaus %2$s siltä varalta, että raha vielä "
+"saapuu."
 
-#: includes/payment-methods/paypal.php:1029
+#: includes/payment-methods/paypal.php:1037
 msgid ""
 "Stopped checking PayPal for this payment after a month. Check the payment in "
 "PayPal."
-msgstr "Maksun tarkistaminen PayPalista lopetettiin kuukauden jälkeen. Tarkista maksu PayPalista."
+msgstr ""
+"Maksun tarkistaminen PayPalista lopetettiin kuukauden jälkeen. Tarkista "
+"maksu PayPalista."
 
 #. translators: %s: PayPal capture ID
-#: includes/payment-methods/paypal.php:1058
+#: includes/payment-methods/paypal.php:1066
 #, php-format
 msgid "PayPal released payment %s, order completed"
 msgstr "PayPal vapautti maksun %s, tilaus valmis"
 
 #. translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED
-#: includes/payment-methods/paypal.php:1065
+#: includes/payment-methods/paypal.php:1073
 #, php-format
 msgid "PayPal did not accept payment %1$s (status %2$s)"
 msgstr "PayPal ei hyväksynyt maksua %1$s (tila %2$s)"
 
 #. translators: %s: PayPal's status for its order, e.g. APPROVED
-#: includes/payment-methods/paypal.php:1071
+#: includes/payment-methods/paypal.php:1079
 #, php-format
 msgid ""
 "PayPal has no taken payment for this order (PayPal order status: %s), "
 "stopped checking"
-msgstr "PayPalilla ei ole veloitettua maksua tälle tilaukselle (PayPal-tilauksen tila: %s), tarkistus lopetettiin"
+msgstr ""
+"PayPalilla ei ole veloitettua maksua tälle tilaukselle (PayPal-tilauksen "
+"tila: %s), tarkistus lopetettiin"
 
-#: includes/payment-methods/paypal.php:1117
+#: includes/payment-methods/paypal.php:1125
 msgid "Net amount"
 msgstr "Nettomäärä"
 
-#: includes/payment-methods/paypal.php:1120
+#: includes/payment-methods/paypal.php:1128
 msgid "Payment Source"
 msgstr "Maksun lähde"
 
-#: includes/payment-methods/paypal.php:1123
+#: includes/payment-methods/paypal.php:1131
 msgid "Capture ID"
 msgstr "Capture ID"
 
-#: includes/payment-methods/paypal.php:1131
+#: includes/payment-methods/paypal.php:1139
 msgid "Refund payment in PayPal"
 msgstr "Palauta maksu PayPalissa"
 
-#: includes/payment-methods/paypal.php:1139
+#: includes/payment-methods/paypal.php:1147
 #: includes/payment-methods/square.php:2133
 #: includes/payment-methods/stripe.php:3896 class-authorizenet.php:497
 #: class-mollie.php:507 trait-mercadopago-common.php:182 class-payfast.php:944
@@ -17642,7 +17685,7 @@ msgstr "Palauta maksu PayPalissa"
 msgid "Notify customer via email"
 msgstr "Ilmoita asiakkaalle sähköpostitse"
 
-#: includes/payment-methods/paypal.php:1140
+#: includes/payment-methods/paypal.php:1148
 #: includes/payment-methods/square.php:2134
 #: includes/payment-methods/stripe.php:3897 class-authorizenet.php:498
 #: class-mollie.php:508 trait-mercadopago-common.php:183 class-payfast.php:945
@@ -17650,7 +17693,7 @@ msgstr "Ilmoita asiakkaalle sähköpostitse"
 msgid "Full refund"
 msgstr "Täysi palautus"
 
-#: includes/payment-methods/paypal.php:1141
+#: includes/payment-methods/paypal.php:1149
 #: includes/payment-methods/square.php:2135
 #: includes/payment-methods/stripe.php:3898 class-authorizenet.php:499
 #: class-mollie.php:509 trait-mercadopago-common.php:184 class-payfast.php:946
@@ -17659,28 +17702,28 @@ msgid "Amount to refund"
 msgstr "Tuen määrä"
 
 #. translators: %s is the order ID
-#: includes/payment-methods/paypal.php:1188
+#: includes/payment-methods/paypal.php:1196
 #, php-format
 msgid "Order %s refund is pending in PayPal"
 msgstr "Tilauksen %s palautus on vireillä PayPalissa"
 
-#: includes/payment-methods/paypal.php:1189
+#: includes/payment-methods/paypal.php:1197
 msgid "PayPal refund is pending"
 msgstr "PayPal-palautus on vireillä"
 
 #. translators: %s: PayPal's reason, may be empty
-#: includes/payment-methods/paypal.php:1209
+#: includes/payment-methods/paypal.php:1217
 #, php-format
 msgid "PayPal failed to refund. %s"
 msgstr "PayPal-hyvitys epäonnistui. %s"
 
 #. translators: 1: order ID, 2: PayPal's reason, may be empty
-#: includes/payment-methods/paypal.php:1211
+#: includes/payment-methods/paypal.php:1219
 #, php-format
 msgid "Order %1$s failed refund in PayPal. %2$s"
 msgstr "Tilauksen %1$s hyvitys epäonnistui PayPalissa. %2$s"
 
-#: includes/payment-methods/paypal.php:1255
+#: includes/payment-methods/paypal.php:1263
 #: includes/payment-methods/square.php:1686
 #: includes/payment-methods/square.php:2313
 #: includes/payment-methods/stripe.php:4006 class-mercadopago.php:533
@@ -19117,7 +19160,9 @@ msgstr "Näytä asiakas"
 msgid ""
 "You can view and order from this gallery until %s. Use this link each time "
 "you visit."
-msgstr "Voit katsoa tätä galleriaa ja tilata siitä %s asti. Käytä tätä linkkiä aina, kun vierailet."
+msgstr ""
+"Voit katsoa tätä galleriaa ja tilata siitä %s asti. Käytä tätä linkkiä aina, "
+"kun vierailet."
 
 #: templates/email/gallery-reopened.php:12 themes/cover/header.php:31
 #: templates/email/download-ready.php:44
@@ -20230,12 +20275,17 @@ msgstr ""
 msgid ""
 "Authorize.net approved this as a test only and took no money, so the order "
 "was left unpaid. Turn off Test Mode in your Authorize.net account."
-msgstr "Authorize.net hyväksyi tämän vain testinä eikä veloittanut rahaa, joten tilaus jätettiin maksamatta. Poista testitila käytöstä Authorize.net-tililläsi."
+msgstr ""
+"Authorize.net hyväksyi tämän vain testinä eikä veloittanut rahaa, joten "
+"tilaus jätettiin maksamatta. Poista testitila käytöstä Authorize.net-"
+"tililläsi."
 
 #: class-authorizenet.php:364
 msgid ""
 "This store cannot take card payments right now, so your card was not charged."
-msgstr "Tämä kauppa ei voi juuri nyt ottaa korttimaksuja vastaan, joten korttiasi ei veloitettu."
+msgstr ""
+"Tämä kauppa ei voi juuri nyt ottaa korttimaksuja vastaan, joten korttiasi ei "
+"veloitettu."
 
 #: class-authorizenet.php:375
 msgid ""
@@ -20263,7 +20313,9 @@ msgstr ""
 msgid ""
 "Your Authorize.net account does not take payments in %s, so the card was not "
 "charged. Set the store to the currency of your Authorize.net account."
-msgstr "Authorize.net-tilisi ei ota maksuja valuutassa %s, joten korttia ei veloitettu. Aseta kaupan valuutaksi Authorize.net-tilisi valuutta."
+msgstr ""
+"Authorize.net-tilisi ei ota maksuja valuutassa %s, joten korttia ei "
+"veloitettu. Aseta kaupan valuutaksi Authorize.net-tilisi valuutta."
 
 #. translators: %1$s: error message, %2$s: error code
 #: class-authorizenet.php:405 class-authorizenet.php:408
@@ -20304,7 +20356,9 @@ msgstr "Maksun palautus Authorize.netissä epäonnistui"
 msgid ""
 "Authorize.net did not answer, so no refund was recorded. Check the payment "
 "in your Authorize.net account before you try again."
-msgstr "Authorize.net ei vastannut, joten hyvitystä ei kirjattu. Tarkista maksu Authorize.net-tililtäsi ennen kuin yrität uudelleen."
+msgstr ""
+"Authorize.net ei vastannut, joten hyvitystä ei kirjattu. Tarkista maksu "
+"Authorize.net-tililtäsi ennen kuin yrität uudelleen."
 
 #. Plugin Name of the plugin
 #: automated-email-marketing.php
@@ -20427,7 +20481,9 @@ msgstr "Liipaisin"
 msgid ""
 "Goes to the people tied to the galleries picked below. With no galleries "
 "picked, it goes to all your customers and guests."
-msgstr "Menee alla valittuihin gallerioihin liittyville henkilöille. Jos gallerioita ei ole valittu, se menee kaikille asiakkaillesi ja vieraillesi."
+msgstr ""
+"Menee alla valittuihin gallerioihin liittyville henkilöille. Jos gallerioita "
+"ei ole valittu, se menee kaikille asiakkaillesi ja vieraillesi."
 
 #: class-admin-automated-emails.php:82
 msgid "Goes to"
@@ -20569,7 +20625,9 @@ msgstr "Lähtee nyt."
 msgid ""
 "No one. This date has passed, so it won't go out. Pick a later date to send "
 "it."
-msgstr "Ei kukaan. Tämä päivämäärä on mennyt, joten sitä ei lähetetä. Valitse myöhempi päivämäärä lähettääksesi sen."
+msgstr ""
+"Ei kukaan. Tämä päivämäärä on mennyt, joten sitä ei lähetetä. Valitse "
+"myöhempi päivämäärä lähettääksesi sen."
 
 #. translators: %s: number of people
 #: class-admin-automated-emails.php:392
@@ -20615,24 +20673,42 @@ msgstr "Sähköpostipohjaa ei voitu poistaa."
 msgid "Cannot cancel: this entry has already been sent."
 msgstr "Ei voi peruuttaa: tämä merkintä on jo lähetetty."
 
-#: class-rest-emails-controller.php:323
+#: class-rest-emails-controller.php:324
 msgid "Unknown `trigger`. See GET /emails/triggers for valid keys."
 msgstr ""
 "Tuntematon `trigger`. Katso kelvolliset avaimet osoitteesta GET /emails/"
 "triggers."
 
 #. translators: %s: list of choices, separated by commas
-#: class-rest-emails-controller.php:329
+#: class-rest-emails-controller.php:330
 #, php-format
 msgid "`recipients` can only have: %s."
 msgstr "`recipients` voi sisältää vain: %s."
 
-#: class-rest-emails-controller.php:343
+#: class-rest-emails-controller.php:344
 msgid "`send_date` must be a date and time like 2026-12-20 09:00."
-msgstr "`send_date` täytyy olla päivämäärä ja kellonaika, esimerkiksi 2026-12-20 09:00."
+msgstr ""
+"`send_date` täytyy olla päivämäärä ja kellonaika, esimerkiksi 2026-12-20 "
+"09:00."
+
+#: class-rest-emails-controller.php:350
+msgid "like {\"time\": 2, \"interval\": \"day\"}. Use 0 to send right away."
+msgstr "esim. {\"time\": 2, \"interval\": \"day\"}. Käytä 0, niin se lähtee heti."
+
+#. translators: %s: an example, like {"time": 2, "interval": "day"}
+#: class-rest-emails-controller.php:354
+#, php-format
+msgid "`time` must be a number and a unit, %s"
+msgstr "`time` pitää olla luku ja yksikkö, %s"
+
+#. translators: %s: an example, like {"time": 2, "interval": "day"}
+#: class-rest-emails-controller.php:363
+#, php-format
+msgid "This trigger needs a `time`, %s"
+msgstr "Tämä liipaisin tarvitsee `time`-arvon, %s"
 
 #. translators: %s: field name, time or discount_time
-#: class-rest-emails-controller.php:351
+#: class-rest-emails-controller.php:370
 #, php-format
 msgid "`%s.interval` must be month, day or hour."
 msgstr "`%s.interval` täytyy olla month, day tai hour."
@@ -21574,7 +21650,8 @@ msgstr "Kuvan tunnus %d"
 msgid ""
 "These photos could not be found when this download was made, so they are not "
 "in it:"
-msgstr "Näitä kuvia ei löytynyt tätä latausta tehtäessä, joten ne eivät ole mukana:"
+msgstr ""
+"Näitä kuvia ei löytynyt tätä latausta tehtäessä, joten ne eivät ole mukana:"
 
 #. translators: %s: the site's name
 #: class-download.php:829
@@ -21595,8 +21672,12 @@ msgid ""
 msgid_plural ""
 "These photos could not be found when a download was made from this order, so "
 "they were left out: %s. Send them to the customer another way."
-msgstr[0] "Tätä kuvaa ei löytynyt, kun tästä tilauksesta tehtiin lataus, joten se jätettiin pois: %s. Lähetä se asiakkaalle jotain muuta kautta."
-msgstr[1] "Näitä kuvia ei löytynyt, kun tästä tilauksesta tehtiin lataus, joten ne jätettiin pois: %s. Lähetä ne asiakkaalle jotain muuta kautta."
+msgstr[0] ""
+"Tätä kuvaa ei löytynyt, kun tästä tilauksesta tehtiin lataus, joten se "
+"jätettiin pois: %s. Lähetä se asiakkaalle jotain muuta kautta."
+msgstr[1] ""
+"Näitä kuvia ei löytynyt, kun tästä tilauksesta tehtiin lataus, joten ne "
+"jätettiin pois: %s. Lähetä ne asiakkaalle jotain muuta kautta."
 
 #. translators: %s: list of photo file names
 #: class-download.php:1107
@@ -22490,7 +22571,15 @@ msgid ""
 "orders, not test orders, before tax and shipping. Favorites and Last Visit "
 "are for signed-in customers; Last Visit needs the Advanced Sales Reports add-"
 "on and Unsubscribed needs Automated Emails."
-msgstr "Yksi rivi jokaista gallerian ja henkilön yhdistelmää kohden: henkilö, joka on määritetty galleriaan, antanut sähköpostinsa päästäkseen sisään tai katsonut sitä kirjautuneena. Katselut tallennetaan vain, kun Automated Emails -lisäosa on käytössä. Tilaukset ja Käytetty summa laskevat maksetut tilaukset, eivät testitilauksia, ennen veroja ja toimitusta. Suosikit ja Viimeisin vierailu koskevat kirjautuneita asiakkaita; Viimeisin vierailu vaatii Advanced Sales Reports -lisäosan ja Tilaus peruttu vaatii Automated Emails -lisäosan."
+msgstr ""
+"Yksi rivi jokaista gallerian ja henkilön yhdistelmää kohden: henkilö, joka "
+"on määritetty galleriaan, antanut sähköpostinsa päästäkseen sisään tai "
+"katsonut sitä kirjautuneena. Katselut tallennetaan vain, kun Automated "
+"Emails -lisäosa on käytössä. Tilaukset ja Käytetty summa laskevat maksetut "
+"tilaukset, eivät testitilauksia, ennen veroja ja toimitusta. Suosikit ja "
+"Viimeisin vierailu koskevat kirjautuneita asiakkaita; Viimeisin vierailu "
+"vaatii Advanced Sales Reports -lisäosan ja Tilaus peruttu vaatii Automated "
+"Emails -lisäosan."
 
 #: class-export-gallery-visitors.php:244
 msgid "Gallery Dates"
@@ -22977,7 +23066,9 @@ msgstr ""
 msgid ""
 "People who give their email at a gallery or for a free download get an email "
 "from MailChimp to confirm first."
-msgstr "Henkilöt, jotka antavat sähköpostinsa galleriassa tai ilmaista latausta varten, saavat ensin vahvistussähköpostin MailChimpiltä."
+msgstr ""
+"Henkilöt, jotka antavat sähköpostinsa galleriassa tai ilmaista latausta "
+"varten, saavat ensin vahvistussähköpostin MailChimpiltä."
 
 #: admin.php:67
 msgid ""
@@ -23308,7 +23399,9 @@ msgstr "Mollie kertoo, ettei tätä maksua voi hyvittää"
 msgid ""
 "Another refund for this order is still being processed. Try again in a "
 "minute."
-msgstr "Toista tämän tilauksen hyvitystä käsitellään vielä. Yritä uudelleen minuutin kuluttua."
+msgstr ""
+"Toista tämän tilauksen hyvitystä käsitellään vielä. Yritä uudelleen minuutin "
+"kuluttua."
 
 #. translators: %s: amount
 #: class-mollie.php:579
@@ -23420,7 +23513,9 @@ msgstr "Myy useita tuotteita yhtenä pakettina"
 msgid ""
 "%s includes the photos of a whole gallery, so it can only be added to your "
 "cart from that gallery."
-msgstr "%s sisältää kokonaisen gallerian kuvat, joten sen voi lisätä ostoskoriin vain kyseisestä galleriasta."
+msgstr ""
+"%s sisältää kokonaisen gallerian kuvat, joten sen voi lisätä ostoskoriin "
+"vain kyseisestä galleriasta."
 
 #: admin/orders.php:110
 msgid "from"
@@ -23632,7 +23727,9 @@ msgstr "Tuotevaihtoehdon hinnan asettaminen epäonnistui - tuotetta ei löytynyt
 msgid ""
 "An option you picked is not available for %s. Please reload the page and try "
 "again."
-msgstr "Valitsemasi vaihtoehto ei ole saatavilla tuotteelle %s. Lataa sivu uudelleen ja yritä uudestaan."
+msgstr ""
+"Valitsemasi vaihtoehto ei ole saatavilla tuotteelle %s. Lataa sivu uudelleen "
+"ja yritä uudestaan."
 
 #. translators: 1: option name, 2: the most characters allowed
 #: frontend.php:213
@@ -23975,7 +24072,9 @@ msgstr "Sunshine Photo Cart -lisäosa - Maksutapa: Payfast"
 msgid ""
 "Payfast only charges South African rand (ZAR), but your store is in %s. "
 "Payfast is hidden at checkout until the store currency is ZAR."
-msgstr "Payfast veloittaa vain Etelä-Afrikan randeja (ZAR), mutta kauppasi valuutta on %s. Payfast piilotetaan kassalta, kunnes kaupan valuutta on ZAR."
+msgstr ""
+"Payfast veloittaa vain Etelä-Afrikan randeja (ZAR), mutta kauppasi valuutta "
+"on %s. Payfast piilotetaan kassalta, kunnes kaupan valuutta on ZAR."
 
 #: class-payfast.php:64
 msgid "Live Merchant ID"
@@ -24227,7 +24326,11 @@ msgid ""
 "this as the Live Webhook URL and the Test Webhook URL. Orders are then "
 "marked paid even when the customer closes the page after paying, and refunds "
 "you make in Paystack show on the order."
-msgstr "Siirry Paystackin hallintapaneelissa kohtaan Settings > API Keys & Webhooks ja liitä tämä sekä Live Webhook URL- että Test Webhook URL -kenttään. Silloin tilaukset merkitään maksetuiksi, vaikka asiakas sulkisi sivun maksun jälkeen, ja Paystackissa tekemäsi hyvitykset näkyvät tilauksessa."
+msgstr ""
+"Siirry Paystackin hallintapaneelissa kohtaan Settings > API Keys & Webhooks "
+"ja liitä tämä sekä Live Webhook URL- että Test Webhook URL -kenttään. "
+"Silloin tilaukset merkitään maksetuiksi, vaikka asiakas sulkisi sivun maksun "
+"jälkeen, ja Paystackissa tekemäsi hyvitykset näkyvät tilauksessa."
 
 #: class-paystack.php:100
 msgid "Order already marked as paid"
@@ -24333,7 +24436,9 @@ msgstr "Tämä tilaus on jo hyvitetty kokonaan."
 msgid ""
 "Paystack did not answer, so no refund was recorded. Check the payment in "
 "your Paystack dashboard before you try again."
-msgstr "Paystack ei vastannut, joten hyvitystä ei kirjattu. Tarkista maksu Paystackin hallintapaneelista ennen kuin yrität uudelleen."
+msgstr ""
+"Paystack ei vastannut, joten hyvitystä ei kirjattu. Tarkista maksu "
+"Paystackin hallintapaneelista ennen kuin yrität uudelleen."
 
 #. translators: 1: payment gateway name, 2: reason the refund was turned down
 #: class-paystack.php:765 class-quickpay.php:738
@@ -24360,7 +24465,9 @@ msgstr "Sunshine Photo Cart -lisäosa - Maksutapa: Quickpay"
 msgid ""
 "Orders paid with a QuickPay test card are only marked paid in Test mode. "
 "Real cards are still charged in Test mode."
-msgstr "QuickPayn testikortilla maksetut tilaukset merkitään maksetuiksi vain Test-tilassa. Oikeita kortteja veloitetaan silti Test-tilassa."
+msgstr ""
+"QuickPayn testikortilla maksetut tilaukset merkitään maksetuiksi vain Test-"
+"tilassa. Oikeita kortteja veloitetaan silti Test-tilassa."
 
 #: class-quickpay.php:56
 msgid "Merchant ID"
@@ -24452,7 +24559,9 @@ msgstr "Kaappaus on käsitelty %s"
 msgid ""
 "This payment was made with a test card, but QuickPay is set to Live mode, so "
 "the order was left unpaid."
-msgstr "Tämä maksu tehtiin testikortilla, mutta QuickPay on Live-tilassa, joten tilaus jätettiin maksamatta."
+msgstr ""
+"Tämä maksu tehtiin testikortilla, mutta QuickPay on Live-tilassa, joten "
+"tilaus jätettiin maksamatta."
 
 #. translators: %s: error message
 #: class-quickpay.php:651
@@ -24470,7 +24579,9 @@ msgstr "Maksua ei voitu veloittaa palvelussa %1$s: %2$s"
 msgid ""
 "QuickPay did not answer, so no refund was recorded. Check the payment in "
 "QuickPay before you try again."
-msgstr "QuickPay ei vastannut, joten hyvitystä ei kirjattu. Tarkista maksu QuickPayssa ennen kuin yrität uudelleen."
+msgstr ""
+"QuickPay ei vastannut, joten hyvitystä ei kirjattu. Tarkista maksu "
+"QuickPayssa ennen kuin yrität uudelleen."
 
 #. Plugin Name of the plugin
 #: systempay.php
@@ -24609,7 +24720,9 @@ msgstr "Valitettavasti %s on loppuunmyyty. Poista se ostoskoristasi."
 msgid ""
 "Not enough stock of %1$s: %2$d ordered, %3$d left. Another order took the "
 "rest."
-msgstr "%1$s ei ole tarpeeksi varastossa: tilattu %2$d, jäljellä %3$d. Toinen tilaus vei loput."
+msgstr ""
+"%1$s ei ole tarpeeksi varastossa: tilattu %2$d, jäljellä %3$d. Toinen tilaus "
+"vei loput."
 
 #: templates/product-details.php:50
 msgid "Sold out"
@@ -24881,7 +24994,9 @@ msgstr "%s jo ostoskorissa"
 msgid ""
 "Products included with your session were used on another order. Please "
 "review your order and try again."
-msgstr "Istuntoosi sisältyneet tuotteet käytettiin toisessa tilauksessa. Tarkista tilauksesi ja yritä uudelleen."
+msgstr ""
+"Istuntoosi sisältyneet tuotteet käytettiin toisessa tilauksessa. Tarkista "
+"tilauksesi ja yritä uudelleen."
 
 #. translators: 1: how many products the order got free, 2: how many of those were not left
 #: hooks.php:305
@@ -24890,7 +25005,9 @@ msgid ""
 "This order got %1$s products free as included with a session, but %2$s of "
 "them had already been used on another order. The difference was not "
 "collected."
-msgstr "Tämä tilaus sai %1$s tuotetta ilmaiseksi istuntoon sisältyvinä, mutta %2$s niistä oli jo käytetty toisessa tilauksessa. Erotusta ei veloitettu."
+msgstr ""
+"Tämä tilaus sai %1$s tuotetta ilmaiseksi istuntoon sisältyvinä, mutta %2$s "
+"niistä oli jo käytetty toisessa tilauksessa. Erotusta ei veloitettu."
 
 #. translators: 1: session date, 2: session time, 3: this order's name, like Order #12, 4: the name of the order that has the session
 #: hooks.php:327
@@ -24899,7 +25016,10 @@ msgid ""
 "%3$s paid for the session on %1$s at %2$s, but %4$s already has that time, "
 "so it stays with %4$s. Contact the customer on %3$s to choose another time, "
 "or refund the session fee."
-msgstr "%3$s maksoi istunnon %1$s kello %2$s, mutta tilauksella %4$s on jo tuo aika, joten se jää tilaukselle %4$s. Ota yhteyttä tilauksen %3$s asiakkaaseen valitaksesi toisen ajan tai hyvitä istunnon maksu."
+msgstr ""
+"%3$s maksoi istunnon %1$s kello %2$s, mutta tilauksella %4$s on jo tuo aika, "
+"joten se jää tilaukselle %4$s. Ota yhteyttä tilauksen %3$s asiakkaaseen "
+"valitaksesi toisen ajan tai hyvitä istunnon maksu."
 
 #. translators: 1: session date, 2: session time
 #: hooks.php:330
@@ -24908,7 +25028,10 @@ msgid ""
 "The session on %1$s at %2$s was not booked for this order because another "
 "order already has it. Contact the customer to choose another time, or refund "
 "the session."
-msgstr "Istuntoa %1$s kello %2$s ei varattu tälle tilaukselle, koska toisella tilauksella on jo se aika. Ota yhteyttä asiakkaaseen valitaksesi toisen ajan tai hyvitä istunto."
+msgstr ""
+"Istuntoa %1$s kello %2$s ei varattu tälle tilaukselle, koska toisella "
+"tilauksella on jo se aika. Ota yhteyttä asiakkaaseen valitaksesi toisen ajan "
+"tai hyvitä istunto."
 
 #: hooks.php:819
 msgid "Re-open this session"
@@ -25050,8 +25173,12 @@ msgid ""
 msgid_plural ""
 "%d images skipped (already offloaded, not finished processing, not in scope, "
 "or you can't edit them)."
-msgstr[0] "%d kuva ohitettu (jo siirretty, ei vielä käsitelty loppuun, ei kuulu kohteisiin tai et voi muokata sitä)."
-msgstr[1] "%d kuvaa ohitettu (jo siirretty, ei vielä käsitelty loppuun, ei kuulu kohteisiin tai et voi muokata niitä)."
+msgstr[0] ""
+"%d kuva ohitettu (jo siirretty, ei vielä käsitelty loppuun, ei kuulu "
+"kohteisiin tai et voi muokata sitä)."
+msgstr[1] ""
+"%d kuvaa ohitettu (jo siirretty, ei vielä käsitelty loppuun, ei kuulu "
+"kohteisiin tai et voi muokata niitä)."
 
 #. translators: %d: number of images that failed to offload
 #: admin/media-library.php:193
@@ -25083,7 +25210,9 @@ msgstr "Tämä liite on jo purettu."
 msgid ""
 "This photo has not finished processing. It goes to cloud storage by itself "
 "once that is done."
-msgstr "Tämän kuvan käsittely ei ole vielä valmis. Se siirtyy pilvitallennukseen itsestään, kun käsittely on valmis."
+msgstr ""
+"Tämän kuvan käsittely ei ole vielä valmis. Se siirtyy pilvitallennukseen "
+"itsestään, kun käsittely on valmis."
 
 #: admin/media-library.php:244
 msgid "Local file not found"
@@ -25708,7 +25837,9 @@ msgstr ""
 msgid ""
 "Your storage does not allow public files, so every photo loads through a "
 "signed link. Visitors still see all photos."
-msgstr "Tallennustilasi ei salli julkisia tiedostoja, joten jokainen kuva ladataan allekirjoitetun linkin kautta. Kävijät näkevät silti kaikki kuvat."
+msgstr ""
+"Tallennustilasi ei salli julkisia tiedostoja, joten jokainen kuva ladataan "
+"allekirjoitetun linkin kautta. Kävijät näkevät silti kaikki kuvat."
 
 #: admin/settings.php:531
 msgid "File Management"
@@ -25797,13 +25928,17 @@ msgstr ""
 #: admin/settings.php:689
 msgid ""
 "Already saved. Leave this empty to keep it, or enter a new one to replace it."
-msgstr "Jo tallennettu. Jätä tyhjäksi säilyttääksesi sen tai anna uusi korvataksesi sen."
+msgstr ""
+"Jo tallennettu. Jätä tyhjäksi säilyttääksesi sen tai anna uusi korvataksesi "
+"sen."
 
 #: admin/settings.php:763
 msgid ""
 "Please use a public Endpoint URL that starts with https://. Only a site "
 "administrator can connect storage on a private network."
-msgstr "Käytä julkista Endpoint-URL-osoitetta, joka alkaa https://. Vain sivuston ylläpitäjä voi yhdistää tallennustilan yksityisessä verkossa."
+msgstr ""
+"Käytä julkista Endpoint-URL-osoitetta, joka alkaa https://. Vain sivuston "
+"ylläpitäjä voi yhdistää tallennustilan yksityisessä verkossa."
 
 #: admin/settings.php:866
 msgid ""
@@ -26581,8 +26716,12 @@ msgid ""
 msgid_plural ""
 "%1$sSunshine Cloud Storage:%2$s %3$d photos didn't upload to the cloud. "
 "They're still on your site."
-msgstr[0] "%1$sSunshine Cloud Storage:%2$s %3$d kuvaa ei ladattu pilveen. Se on edelleen sivustollasi."
-msgstr[1] "%1$sSunshine Cloud Storage:%2$s %3$d kuvaa ei ladattu pilveen. Ne ovat edelleen sivustollasi."
+msgstr[0] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d kuvaa ei ladattu pilveen. Se on "
+"edelleen sivustollasi."
+msgstr[1] ""
+"%1$sSunshine Cloud Storage:%2$s %3$d kuvaa ei ladattu pilveen. Ne ovat "
+"edelleen sivustollasi."
 
 #: admin/tools.php:2180
 msgid "Try again"
@@ -26934,7 +27073,9 @@ msgstr "Odottamaton virhe: %s"
 msgid ""
 "The server did not answer the way cloud storage does (HTTP %d). Please check "
 "your settings."
-msgstr "Palvelin ei vastannut niin kuin pilvitallennus vastaa (HTTP %d). Tarkista asetuksesi."
+msgstr ""
+"Palvelin ei vastannut niin kuin pilvitallennus vastaa (HTTP %d). Tarkista "
+"asetuksesi."
 
 #: includes/class-cloud-storage-import.php:269
 msgid "Image Source"
@@ -27654,7 +27795,10 @@ msgid ""
 "This order is not marked paid: another order used its gift card first, so %s "
 "is missing. Any other payment was taken. Collect what is missing and change "
 "the status, or cancel the order and refund the payment."
-msgstr "Tätä tilausta ei ole merkitty maksetuksi: toinen tilaus käytti sen lahjakortin ensin, joten %s puuttuu. Muu maksu on veloitettu. Veloita puuttuva summa ja vaihda tila tai peruuta tilaus ja hyvitä maksu."
+msgstr ""
+"Tätä tilausta ei ole merkitty maksetuksi: toinen tilaus käytti sen "
+"lahjakortin ensin, joten %s puuttuu. Muu maksu on veloitettu. Veloita "
+"puuttuva summa ja vaihda tila tai peruuta tilaus ja hyvitä maksu."
 
 #. translators: 1: gift card code, 2: amount the order used, 3: amount left on the card
 #: order-integration.php:423
@@ -28059,7 +28203,10 @@ msgid ""
 "Add this to ~/.codex/config.toml, then restart the ChatGPT app. Use its Work "
 "side, not Chat, and start with this prompt so it uses your site, not the "
 "browser."
-msgstr "Lisää tämä tiedostoon ~/.codex/config.toml ja käynnistä ChatGPT-sovellus uudelleen. Käytä sen Work-puolta, älä Chatia, ja aloita tällä kehotteella, jotta se käyttää sivustoasi eikä selainta."
+msgstr ""
+"Lisää tämä tiedostoon ~/.codex/config.toml ja käynnistä ChatGPT-sovellus "
+"uudelleen. Käytä sen Work-puolta, älä Chatia, ja aloita tällä kehotteella, "
+"jotta se käyttää sivustoasi eikä selainta."
 
 #: admin/class-admin-ai.php:459
 msgid "First prompt"
@@ -28071,7 +28218,9 @@ msgstr "Ensimmäinen kehote"
 msgid ""
 "Use the MCP server named %s to list my five newest orders. Don't use the "
 "browser."
-msgstr "Käytä MCP-palvelinta nimeltä %s listataksesi viisi uusinta tilaustani. Älä käytä selainta."
+msgstr ""
+"Käytä MCP-palvelinta nimeltä %s listataksesi viisi uusinta tilaustani. Älä "
+"käytä selainta."
 
 #: admin/class-admin-ai.php:466
 msgid "Gemini CLI"
@@ -28750,44 +28899,48 @@ msgstr "Resurssin yksilöivä tunniste."
 msgid ""
 "Delete for good instead of moving to the trash, for every delete that "
 "doesn't set its own force."
-msgstr "Poista pysyvästi roskakoriin siirtämisen sijaan jokaisessa poistossa, joka ei aseta omaa force-arvoaan."
+msgstr ""
+"Poista pysyvästi roskakoriin siirtämisen sijaan jokaisessa poistossa, joka "
+"ei aseta omaa force-arvoaan."
 
 #: includes/class-rest-controller.php:149
 msgid "Whether to bypass the trash and force deletion."
 msgstr "Ohitetaanko roskakori ja pakotetaanko poisto."
 
-#: includes/class-rest-controller.php:199
+#: includes/class-rest-controller.php:213
 msgid ""
 "It was moved to the trash instead of being deleted for good. Another plugin "
 "on the site may have stopped the delete."
-msgstr "Se siirrettiin roskakoriin eikä poistettu pysyvästi. Jokin sivuston toinen lisäosa on voinut estää poiston."
+msgstr ""
+"Se siirrettiin roskakoriin eikä poistettu pysyvästi. Jokin sivuston toinen "
+"lisäosa on voinut estää poiston."
 
-#: includes/class-rest-controller.php:284
+#: includes/class-rest-controller.php:298
 msgid "Sort collection by object attribute."
 msgstr "Lajittele kokoelma objektin määritteen mukaan."
 
-#: includes/class-rest-controller.php:291
+#: includes/class-rest-controller.php:305
 msgid "Order sort attribute ascending or descending."
 msgstr "Lajittelumääritteen järjestys nousevana tai laskevana."
 
-#: includes/class-rest-controller.php:353
+#: includes/class-rest-controller.php:367
 msgid "This can't be created through the API."
 msgstr "Tätä ei voi luoda API:n kautta."
 
 #. translators: %s: field name, price or shipping
-#: includes/class-rest-controller.php:540
+#: includes/class-rest-controller.php:554
 #, php-format
 msgid "`%s` must be a number, or blank for not sold at this level."
 msgstr ""
 "`%s`-arvon pitää olla luku, tai tyhjä, jos tuotetta ei myydä tällä tasolla."
 
 #. translators: %s: field name, price or shipping
-#: includes/class-rest-controller.php:545
+#: includes/class-rest-controller.php:559
 #, php-format
 msgid "`%s` can't be below zero."
 msgstr "`%s` ei voi olla alle nollan."
 
-#: includes/class-rest-controller.php:569
+#: includes/class-rest-controller.php:583
 msgid ""
 "This is the default. To change the default, mark another one as the default "
 "instead."
@@ -28795,18 +28948,18 @@ msgstr ""
 "Tämä on oletus. Voit vaihtaa oletuksen merkitsemällä sen sijaan toisen "
 "oletukseksi."
 
-#: includes/class-rest-controller.php:624
+#: includes/class-rest-controller.php:638
 msgid "`is_default` must be true or false."
 msgstr "`is_default` täytyy olla true tai false."
 
-#: includes/class-rest-controller.php:636
+#: includes/class-rest-controller.php:650
 msgid ""
 "This is the default, so it can't be deleted. Mark another one as the default "
 "first."
 msgstr ""
 "Tämä on oletus, joten sitä ei voi poistaa. Merkitse ensin toinen oletukseksi."
 
-#: includes/class-rest-controller.php:685
+#: includes/class-rest-controller.php:699
 msgid "Resource not found."
 msgstr "Resurssia ei löytynyt."
 
@@ -28850,11 +29003,15 @@ msgstr "Kuinka monta päivää linkki toimii, 1–365."
 msgid ""
 "Email the link to this address with the Gallery Reopened email. Leave out to "
 "only make the link."
-msgstr "Lähetä linkki tähän osoitteeseen Gallery Reopened -sähköpostilla. Jätä pois, jos haluat vain luoda linkin."
+msgstr ""
+"Lähetä linkki tähän osoitteeseen Gallery Reopened -sähköpostilla. Jätä pois, "
+"jos haluat vain luoda linkin."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:103
 msgid "Reopen links need Sunshine Photo Cart 3.8.4 or newer."
-msgstr "Uudelleenavauslinkit vaativat Sunshine Photo Cartin version 3.8.4 tai uudemman."
+msgstr ""
+"Uudelleenavauslinkit vaativat Sunshine Photo Cartin version 3.8.4 tai "
+"uudemman."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:158
 #: includes/controllers/v1/class-rest-galleries-controller.php:235
@@ -28888,7 +29045,9 @@ msgstr ""
 msgid ""
 "A new gallery has no photos yet. Create the gallery, upload photos, then set "
 "featured_image."
-msgstr "Uudessa galleriassa ei ole vielä kuvia. Luo galleria, lataa kuvat ja aseta sitten featured_image."
+msgstr ""
+"Uudessa galleriassa ei ole vielä kuvia. Luo galleria, lataa kuvat ja aseta "
+"sitten featured_image."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:331
 msgid ""
@@ -28908,7 +29067,9 @@ msgstr "Esittelykuvan täytyy olla kuvan tunnus tai 0 sen poistamiseksi."
 msgid ""
 "Photo %d is not in this gallery or its sub-galleries. Use a photo id from "
 "this gallery, or 0 to remove the featured image."
-msgstr "Kuva %d ei ole tässä galleriassa eikä sen alagallerioissa. Käytä tämän gallerian kuvan tunnusta tai 0 poistaaksesi esittelykuvan."
+msgstr ""
+"Kuva %d ei ole tässä galleriassa eikä sen alagallerioissa. Käytä tämän "
+"gallerian kuvan tunnusta tai 0 poistaaksesi esittelykuvan."
 
 #: includes/controllers/v1/class-rest-galleries-controller.php:502
 msgid ""
@@ -29085,7 +29246,9 @@ msgstr "Kuvaa ei voitu poistaa."
 msgid ""
 "Alt text for the photo on the gallery page. Empty means Sunshine uses the "
 "photo's name. Not used when Thumbnail Content is set to Nothing."
-msgstr "Kuvan vaihtoehtoinen teksti galleriasivulla. Tyhjänä Sunshine käyttää kuvan nimeä. Ei käytössä, kun Pienoiskuvan sisältö on Ei mitään."
+msgstr ""
+"Kuvan vaihtoehtoinen teksti galleriasivulla. Tyhjänä Sunshine käyttää kuvan "
+"nimeä. Ei käytössä, kun Pienoiskuvan sisältö on Ei mitään."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:77
 msgid ""
@@ -29112,26 +29275,34 @@ msgstr ""
 "asiakkaalle\" -valintaruutu."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:127
-msgid "The tracking number."
-msgstr "Seurantanumero."
+msgid ""
+"The tracking number, as text: a long number sent as a JSON number loses "
+"digits."
+msgstr "Seurantanumero tekstinä: pitkä numero, joka lähetetään JSON-lukuna, menettää numeroita."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:132
 msgid ""
 "The carrier, like UPS, USPS, FedEx or DHL. Those four get a tracking link "
 "made from the number."
-msgstr "Kuljetusyhtiö, esimerkiksi UPS, USPS, FedEx tai DHL. Näille neljälle tehdään seurantalinkki numerosta."
+msgstr ""
+"Kuljetusyhtiö, esimerkiksi UPS, USPS, FedEx tai DHL. Näille neljälle tehdään "
+"seurantalinkki numerosta."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:136
 msgid ""
 "A link to track the package. Needed for a carrier that isn't UPS, USPS, "
 "FedEx or DHL."
-msgstr "Linkki paketin seurantaan. Tarvitaan muille kuljetusyhtiöille kuin UPS, USPS, FedEx tai DHL."
+msgstr ""
+"Linkki paketin seurantaan. Tarvitaan muille kuljetusyhtiöille kuin UPS, "
+"USPS, FedEx tai DHL."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:140
 msgid ""
 "Email the customer their tracking (the Order Status Update email). Defaults "
 "to true."
-msgstr "Lähetä asiakkaalle seurantatiedot sähköpostilla (Order Status Update -sähköposti). Oletus on true."
+msgstr ""
+"Lähetä asiakkaalle seurantatiedot sähköpostilla (Order Status Update "
+"-sähköposti). Oletus on true."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:159
 msgid "Include each file's download link. The manifest link works either way."
@@ -29187,28 +29358,34 @@ msgstr "Seuranta lisätty Connectin kautta: %1$s %2$s"
 
 #: includes/controllers/v1/class-rest-orders-controller.php:526
 msgid "Order tracking needs Sunshine Photo Cart 3.8.3 or newer."
-msgstr "Tilausten seuranta vaatii Sunshine Photo Cartin version 3.8.3 tai uudemman."
+msgstr ""
+"Tilausten seuranta vaatii Sunshine Photo Cartin version 3.8.3 tai uudemman."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:559
 msgid "Each tracking package must be an object with a tracking_number."
-msgstr "Jokaisen seurantapaketin täytyy olla objekti, jossa on tracking_number."
+msgstr ""
+"Jokaisen seurantapaketin täytyy olla objekti, jossa on tracking_number."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:566
 msgid "Each tracking package needs a tracking_number or a tracking_url."
-msgstr "Jokaiselle seurantapaketille tarvitaan tracking_number tai tracking_url."
+msgstr ""
+"Jokaiselle seurantapaketille tarvitaan tracking_number tai tracking_url."
 
 #. translators: %s: the tracking link that was sent
 #: includes/controllers/v1/class-rest-orders-controller.php:572
 #, php-format
 msgid ""
 "The tracking link %s must be a web address starting with http:// or https://."
-msgstr "Seurantalinkin %s täytyy olla verkko-osoite, joka alkaa http:// tai https://."
+msgstr ""
+"Seurantalinkin %s täytyy olla verkko-osoite, joka alkaa http:// tai https://."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:600
 msgid ""
 "tracking must be a list of packages, each with a tracking_number. Send an "
 "empty list to remove all tracking."
-msgstr "tracking täytyy olla lista paketeista, joista jokaisella on tracking_number. Lähetä tyhjä lista poistaaksesi kaiken seurannan."
+msgstr ""
+"tracking täytyy olla lista paketeista, joista jokaisella on tracking_number. "
+"Lähetä tyhjä lista poistaaksesi kaiken seurannan."
 
 #. translators: %s: a tracking number
 #: includes/controllers/v1/class-rest-orders-controller.php:614
@@ -29245,7 +29422,8 @@ msgstr "Milloin tilaus tehtiin (ISO 8601, UTC-ajassa)."
 msgid ""
 "When the order was placed, in the site's time zone with its offset (ISO "
 "8601)."
-msgstr "Milloin tilaus tehtiin, sivuston aikavyöhykkeellä aikaerolla (ISO 8601)."
+msgstr ""
+"Milloin tilaus tehtiin, sivuston aikavyöhykkeellä aikaerolla (ISO 8601)."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:1209
 msgid ""
@@ -29271,13 +29449,18 @@ msgid ""
 "The packages the order went out in. Sending it replaces them all (an empty "
 "list removes them); POST /orders/{id}/tracking adds one. A new number emails "
 "the customer unless notify is false."
-msgstr "Paketit, joissa tilaus lähti. Sen lähettäminen korvaa ne kaikki (tyhjä lista poistaa ne); POST /orders/{id}/tracking lisää yhden. Uusi numero lähettää asiakkaalle sähköpostin, ellei notify ole false."
+msgstr ""
+"Paketit, joissa tilaus lähti. Sen lähettäminen korvaa ne kaikki (tyhjä lista "
+"poistaa ne); POST /orders/{id}/tracking lisää yhden. Uusi numero lähettää "
+"asiakkaalle sähköpostin, ellei notify ole false."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:1250
 msgid ""
 "The link to track the package: tracking_url, or one made from the carrier "
 "and number."
-msgstr "Linkki paketin seurantaan: tracking_url tai kuljetusyhtiöstä ja numerosta tehty linkki."
+msgstr ""
+"Linkki paketin seurantaan: tracking_url tai kuljetusyhtiöstä ja numerosta "
+"tehty linkki."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:1261
 msgid "Limit to orders for a customer (user id)."
@@ -30643,6 +30826,9 @@ msgstr ""
 "uudemman. Päivitä Sunshine Photo Cart ottaaksesi sen käyttöön. "
 "Seinäesikatselu toimii jo nyt."
 
+#~ msgid "The tracking number."
+#~ msgstr "Seurantanumero."
+
 #~ msgid "No favorites"
 #~ msgstr "Ei suosikkeja"
 
@@ -30773,9 +30959,6 @@ msgstr ""
 
 #~ msgid "`amount` is required."
 #~ msgstr "`amount` vaaditaan."
-
-#~ msgid "`amount` must be a number greater than 0."
-#~ msgstr "`amount` on oltava nollaa suurempi luku."
 
 #~ msgid "This gift card has no balance left."
 #~ msgstr "Tällä lahjakortilla ei ole saldoa jäljellä."
