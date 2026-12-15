@@ -894,7 +894,7 @@ class SPC_Order extends Sunshine_Data {
 	}
 
 	public function get_invoice_permalink() {
-		return apply_filters( 'sunshine_order_invoice_permalink', wp_nonce_url( $this->get_permalink(), 'order_invoice_' . $this->get_id(), 'order_invoice' ) );
+		return apply_filters( 'sunshine_order_invoice_permalink', wp_nonce_url( $this->get_permalink(), 'order_invoice_' . $this->get_id(), 'order_invoice' ), $this );
 	}
 
 	public function get_comments() {
