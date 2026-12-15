@@ -246,7 +246,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = 3.8.5 =
-* Fix: PayPal buttons load at checkout on sites using Jetpack Boost's "Defer Non-Essential JavaScript", instead of showing the Submit Order button and an "Invalid payment" message
+* Fix: Checkout steps and PayPal buttons work on sites using Jetpack Boost's "Defer Non-Essential JavaScript", instead of showing the Submit Order button and an "Invalid payment" message
 * Dev: The `sunshine_order_invoice_permalink` filter now also passes the order, so you can point the customer "View invoice" links (order page, account, emails) at an invoice made somewhere else
 
 = 3.8.4 - December 11, 2026 =

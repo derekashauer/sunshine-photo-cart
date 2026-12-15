@@ -133,6 +133,15 @@ function sunshine_photon_skip_image( $valid, $url, $tag ) {
 	return $valid;
 }
 
+// Jetpack Boost "Defer Non-Essential JavaScript" can leave checkout scripts above jQuery, which breaks the checkout steps and payment buttons.
+add_filter( 'jetpack_boost_should_defer_js', 'sunshine_jetpack_boost_skip_checkout' );
+function sunshine_jetpack_boost_skip_checkout( $defer ) {
+	if ( is_sunshine_page( 'checkout' ) ) {
+		return false;
+	}
+	return $defer;
+}
+
 // EWWW bypass optimizer if in a sunshine folder.
 add_filter( 'ewww_image_optimizer_bypass', 'sunshine_ewww_image_optimizer_bypass', 10, 2 );
 function sunshine_ewww_image_optimizer_bypass( $bypass, $file ) {
