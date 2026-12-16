@@ -2569,9 +2569,10 @@ function sunshine_s3_offload_pre_upload_attachment( $abort, $post_id, $metadata 
  * @param string      $label   Link text.
  * @param string      $classes Extra classes, like "button".
  * @param string      $email   Optional. Who it's for: the popup opens set to email them.
+ * @param string      $icon    Optional. A dashicon class to show in place of the text, like "dashicons-unlock".
  * @return string Escaped HTML.
  */
-function sunshine_gallery_reopen_open_link( $gallery, $label, $classes = '', $email = '' ) {
+function sunshine_gallery_reopen_open_link( $gallery, $label, $classes = '', $email = '', $icon = '' ) {
 	// Allowed customers of a private gallery are suggested in the popup's email box.
 	$users = array();
 	if ( 'private' === $gallery->get_status() ) {
@@ -2589,7 +2590,7 @@ function sunshine_gallery_reopen_open_link( $gallery, $label, $classes = '', $em
 			}
 		}
 	}
-	return '<a href="#" class="sunshine-gallery-reopen-open ' . esc_attr( $classes ) . '" data-gallery="' . esc_attr( $gallery->get_id() ) . '" data-name="' . esc_attr( $gallery->get_name() ) . '" data-users="' . esc_attr( wp_json_encode( $users ) ) . '" data-email="' . esc_attr( $email ) . '">' . esc_html( $label ) . '</a>';
+	return '<a href="#" class="sunshine-gallery-reopen-open ' . esc_attr( $classes ) . '" data-gallery="' . esc_attr( $gallery->get_id() ) . '" data-name="' . esc_attr( $gallery->get_name() ) . '" data-users="' . esc_attr( wp_json_encode( $users ) ) . '" data-email="' . esc_attr( $email ) . '"' . ( $icon ? ' title="' . esc_attr( $label ) . '"' : '' ) . '>' . ( $icon ? '<span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html( $label ) . '</span>' : esc_html( $label ) ) . '</a>';
 }
 
 /**

@@ -299,10 +299,10 @@ function sunshine_admin_customer_galleries_table( $galleries, $email ) {
 				<td class="sunshine-customer-gallery-actions">
 					<?php
 					if ( $expired && current_user_can( 'edit_post', $gallery->get_id() ) ) {
-						echo sunshine_gallery_reopen_open_link( $gallery, __( 'Reopen', 'sunshine-photo-cart' ), '', $email ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the function.
+						echo sunshine_gallery_reopen_open_link( $gallery, __( 'Reopen', 'sunshine-photo-cart' ), '', $email, 'dashicons-unlock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the function.
 					}
 					?>
-					<a href="<?php echo esc_url( $gallery->get_permalink() ); ?>" target="_blank"><?php esc_html_e( 'View', 'sunshine-photo-cart' ); ?></a>
+					<a href="<?php echo esc_url( $gallery->get_permalink() ); ?>" target="_blank" title="<?php esc_attr_e( 'View', 'sunshine-photo-cart' ); ?>"><span class="dashicons dashicons-visibility" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'View', 'sunshine-photo-cart' ); ?></span></a>
 				</td>
 			</tr>
 		<?php } ?>
