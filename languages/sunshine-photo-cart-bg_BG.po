@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-15T20:34:33+00:00\n"
+"POT-Creation-Date: 2026-12-16T01:40:32+00:00\n"
 "PO-Revision-Date: 2026-02-27 15:47-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -229,7 +229,7 @@ msgstr "Документация"
 #: includes/admin/sunshine-gallery.php:2348
 #: includes/class-payment-method.php:421
 #: includes/payment-methods/stripe.php:587 templates/admin/header.php:64
-#: class-admin-automated-emails.php:212
+#: class-admin-automated-emails.php:233
 msgid "Learn more"
 msgstr "Научете още"
 
@@ -586,7 +586,7 @@ msgstr "Не е намерен файл с лог."
 #: includes/admin/class-customers-table.php:43
 #: includes/admin/class-privacy.php:272 includes/admin/class-privacy.php:415
 #: includes/admin/settings-fields.php:1641
-#: includes/admin/sunshine-gallery.php:2719 includes/class-cart.php:1740
+#: includes/admin/sunshine-gallery.php:2722 includes/class-cart.php:1740
 #: includes/functions/account.php:636
 #: includes/payment-methods/paypal-legacy.php:50
 #: includes/payment-methods/paypal-legacy.php:63
@@ -611,12 +611,12 @@ msgid "Name"
 msgstr "Име"
 
 #: includes/admin/class-customers-guests-table.php:39
-#: includes/admin/customers.php:266 includes/admin/reports.php:47
+#: includes/admin/customers.php:268 includes/admin/reports.php:47
 #: includes/admin/settings-fields.php:337
 #: includes/admin/settings-fields.php:1019
 #: includes/admin/sunshine-order.php:434
 #: includes/class-sunshinephotocart.php:384 includes/functions/account.php:475
-#: reports.php:5 class-admin-automated-emails.php:149 hooks.php:764
+#: reports.php:5 class-admin-automated-emails.php:150 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:82
 #: includes/controllers/v1/class-rest-settings-controller.php:500
@@ -625,8 +625,8 @@ msgstr "Галерии"
 
 #: includes/admin/class-customers-guests-table.php:40
 #: includes/admin/class-customers-table.php:45 includes/admin/customers.php:203
-#: includes/admin/customers.php:296 includes/admin/customers.php:448
-#: includes/admin/customers.php:620 includes/admin/reports.php:45
+#: includes/admin/customers.php:322 includes/admin/customers.php:474
+#: includes/admin/customers.php:642 includes/admin/reports.php:45
 #: includes/admin/settings-fields.php:313
 #: includes/admin/settings-fields.php:1161 includes/admin/tools.php:31
 #: includes/class-sunshinephotocart.php:548
@@ -652,8 +652,8 @@ msgstr "Последна поръчка"
 msgid "No guests found"
 msgstr "Не са намерени гости"
 
-#: includes/admin/class-customers-table.php:44 includes/admin/customers.php:454
-#: includes/admin/customers.php:644 includes/admin/install.php:442
+#: includes/admin/class-customers-table.php:44 includes/admin/customers.php:480
+#: includes/admin/customers.php:666 includes/admin/install.php:442
 #: includes/admin/settings-fields.php:261
 #: includes/admin/sunshine-gallery.php:199 includes/class-frontend.php:1083
 #: templates/multi-image-select/select-images.php:38
@@ -1400,7 +1400,7 @@ msgstr "Номер на поръчка"
 #: includes/admin/sunshine-order.php:429 includes/admin/sunshine-order.php:767
 #: templates/account/orders.php:6 templates/admin/order-items.php:61
 #: templates/invoice/admin.php:132 templates/order/details.php:18
-#: gallery.php:223 class-admin-automated-emails.php:68 admin/customers.php:22
+#: gallery.php:223 class-admin-automated-emails.php:82 admin/customers.php:22
 #: admin/schedule.php:27 class-admin-gift-cards.php:190
 msgid "Date"
 msgstr "Дата"
@@ -1415,7 +1415,7 @@ msgstr "Статус"
 msgid "Billing Name"
 msgstr "Име за фактуриране"
 
-#: includes/admin/class-privacy.php:275 includes/admin/customers.php:526
+#: includes/admin/class-privacy.php:275 includes/admin/customers.php:552
 #: includes/class-cart.php:2053 templates/invoice/admin.php:195
 msgid "Billing Address"
 msgstr "Адрес на плащане"
@@ -1424,7 +1424,7 @@ msgstr "Адрес на плащане"
 msgid "Shipping Name"
 msgstr "Име на доставчика"
 
-#: includes/admin/class-privacy.php:284 includes/admin/customers.php:519
+#: includes/admin/class-privacy.php:284 includes/admin/customers.php:545
 #: includes/class-cart.php:1907 includes/template-hooks.php:476
 #: templates/invoice/admin.php:192
 msgid "Shipping Address"
@@ -1436,7 +1436,7 @@ msgid "Customer Notes"
 msgstr "Бележки на клиента"
 
 #: includes/admin/class-privacy.php:293 includes/admin/customers.php:206
-#: includes/admin/customers.php:451 includes/admin/sunshine-order.php:989
+#: includes/admin/customers.php:477 includes/admin/sunshine-order.php:989
 #: templates/account/orders.php:7 templates/cart/item.php:19
 #: templates/checkout/summary.php:16 templates/invoice/admin.php:136
 #: templates/invoice/admin.php:245 templates/order/item.php:18
@@ -1542,15 +1542,15 @@ msgstr "Търсене на клиенти"
 msgid "No guest found with this email."
 msgstr "Не е намерен гост с този имейл."
 
-#: includes/admin/customers.php:197 includes/admin/customers.php:440
+#: includes/admin/customers.php:197 includes/admin/customers.php:466
 msgid "View Comments"
 msgstr "Виж коментари"
 
-#: includes/admin/customers.php:198 includes/admin/customers.php:441
+#: includes/admin/customers.php:198 includes/admin/customers.php:467
 msgid "Send Email"
 msgstr "Изпрати"
 
-#: includes/admin/customers.php:207 includes/admin/customers.php:452
+#: includes/admin/customers.php:207 includes/admin/customers.php:478
 #: templates/email/summary.php:36
 msgid "Avg Order"
 msgstr "Средна стойност на поръчката"
@@ -1559,36 +1559,34 @@ msgstr "Средна стойност на поръчката"
 msgid "Guest has been updated"
 msgstr "Гостът е обновен"
 
-#: includes/admin/customers.php:256 class-export-gallery-visitors.php:78
-msgid "Gave email"
-msgstr "Дал имейл"
+#. translators: %s is the date the gallery expired, like Dec 12, 2026
+#: includes/admin/customers.php:295
+#, php-format
+msgid "Expired %s"
+msgstr "Изтекла на %s"
 
-#: includes/admin/customers.php:257
-msgid "Agreed to terms"
-msgstr "Съгласил се с условията"
+#: includes/admin/customers.php:303 includes/admin/sunshine-gallery.php:358
+msgid "Reopen"
+msgstr "Отвори отново"
 
-#: includes/admin/customers.php:258
-msgid "Ordered"
-msgstr "Поръчал"
-
-#: includes/admin/customers.php:281
+#: includes/admin/customers.php:306
 msgid "View"
 msgstr "Преглед"
 
-#: includes/admin/customers.php:332
+#: includes/admin/customers.php:358
 msgid "Gallery Terms Agreements"
 msgstr "Съгласия с условията на галерията"
 
-#: includes/admin/customers.php:348
+#: includes/admin/customers.php:374
 msgid "Screenshot, Save and Print Attempts"
 msgstr "Опити за екранна снимка, запазване и печат"
 
-#: includes/admin/customers.php:362
+#: includes/admin/customers.php:388
 msgid "No orders"
 msgstr "Няма поръчки"
 
 #. translators: %d: number of orders
-#: includes/admin/customers.php:385
+#: includes/admin/customers.php:411
 #, php-format
 msgid "View all %d order"
 msgid_plural "View all %d orders"
@@ -1596,58 +1594,58 @@ msgstr[0] "Виж %d поръчка"
 msgstr[1] "Виж всички %d поръчки"
 
 #. translators: %s: date the customer's account was made
-#: includes/admin/customers.php:432
+#: includes/admin/customers.php:458
 #, php-format
 msgid "Customer since %s"
 msgstr "Клиент от %s"
 
-#: includes/admin/customers.php:442
+#: includes/admin/customers.php:468
 msgid "Edit user"
 msgstr "Редактиране на потребител"
 
-#: includes/admin/customers.php:456
+#: includes/admin/customers.php:482
 msgid "Last active"
 msgstr "Последна активност"
 
-#: includes/admin/customers.php:509
+#: includes/admin/customers.php:535
 msgid "Customer has been updated"
 msgstr "Клиентът е актуализиран"
 
-#: includes/admin/customers.php:517
+#: includes/admin/customers.php:543
 msgid "Profile"
 msgstr "Профил"
 
-#: includes/admin/customers.php:523
+#: includes/admin/customers.php:549
 msgid "No shipping address collected for this customer"
 msgstr "За този клиент не е събран адрес за доставка"
 
-#: includes/admin/customers.php:530
+#: includes/admin/customers.php:556
 msgid "No billing address collected for this customer"
 msgstr "За този клиент не е събран адрес за фактуриране"
 
-#: includes/admin/customers.php:545 includes/admin/customers.php:547
+#: includes/admin/customers.php:571 includes/admin/customers.php:573
 #: class-export-orders.php:580 light-blue.php:130 admin/products.php:101
 #: admin/products.php:142 hooks.php:983
 msgid "Credits"
 msgstr "Кредити"
 
-#: includes/admin/customers.php:559
+#: includes/admin/customers.php:585
 msgid "Save credits"
 msgstr "Запазване на кредити"
 
-#: includes/admin/customers.php:575
+#: includes/admin/customers.php:601
 msgid "Assigned Private Galleries"
 msgstr "Присвоени частни галерии"
 
-#: includes/admin/customers.php:648 includes/admin/sunshine-order.php:179
+#: includes/admin/customers.php:670 includes/admin/sunshine-order.php:179
 msgid "Filter by gallery"
 msgstr "Филтриране по галерия"
 
-#: includes/admin/customers.php:655 templates/share.php:10
+#: includes/admin/customers.php:677 templates/share.php:10
 msgid "Copied!"
 msgstr "Копирано!"
 
-#: includes/admin/customers.php:655
+#: includes/admin/customers.php:677
 msgid "Copy file names"
 msgstr "Копиране на имената на файловете"
 
@@ -2358,7 +2356,7 @@ msgstr "Още лаборатории за печат"
 #: includes/admin/sunshine-product-category.php:169
 #: includes/class-sunshinephotocart.php:436
 #: includes/class-sunshinephotocart.php:448 hooks.php:43 reports.php:4
-#: class-admin-automated-emails.php:112 price-levels.php:48
+#: class-admin-automated-emails.php:113 price-levels.php:48
 #: admin/products.php:54 includes/class-api-webhooks.php:91
 msgid "Products"
 msgstr "Продукти"
@@ -2611,7 +2609,7 @@ msgstr ""
 "Plus или Pro."
 
 #: includes/admin/settings-fields.php:216
-#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:227
+#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:248
 #: class-admin-discounts.php:204 sell-anything.php:39
 #: class-admin-gift-cards.php:64
 #: includes/controllers/v1/class-rest-settings-controller.php:444
@@ -4206,10 +4204,6 @@ msgstr "Заглавие"
 msgid "Expires"
 msgstr "Изтича"
 
-#: includes/admin/sunshine-gallery.php:358
-msgid "Reopen"
-msgstr "Отвори отново"
-
 #: includes/admin/sunshine-gallery.php:390 admin/orders.php:52
 msgid "Drop files here"
 msgstr "Пуснете файловете тук"
@@ -4566,61 +4560,61 @@ msgstr "Гост"
 msgid "Add gallery name"
 msgstr "Добавяне на име на галерията"
 
-#: includes/admin/sunshine-gallery.php:2608
+#: includes/admin/sunshine-gallery.php:2610
 msgid "Reopen for someone"
 msgstr "Отвори отново за някого"
 
-#: includes/admin/sunshine-gallery.php:2642
+#: includes/admin/sunshine-gallery.php:2644
 msgid "For"
 msgstr "За"
 
-#: includes/admin/sunshine-gallery.php:2642
+#: includes/admin/sunshine-gallery.php:2644
 msgid "Open until"
 msgstr "Отворена до"
 
-#: includes/admin/sunshine-gallery.php:2642 admin/class-admin-webhooks.php:135
+#: includes/admin/sunshine-gallery.php:2644 admin/class-admin-webhooks.php:135
 msgid "Actions"
 msgstr "Действия"
 
-#: includes/admin/sunshine-gallery.php:2657
+#: includes/admin/sunshine-gallery.php:2659
 msgid "Anyone with the link"
 msgstr "Всеки с връзката"
 
-#: includes/admin/sunshine-gallery.php:2663
-#: includes/admin/sunshine-gallery.php:2715
+#: includes/admin/sunshine-gallery.php:2665
+#: includes/admin/sunshine-gallery.php:2718
 msgid "Copy link"
 msgstr "Копиране на връзката"
 
-#: includes/admin/sunshine-gallery.php:2664 admin/class-admin-webhooks.php:421
+#: includes/admin/sunshine-gallery.php:2666 admin/class-admin-webhooks.php:421
 #: includes/admin-order.php:38 includes/admin-rooms.php:351
 msgid "Cancel"
 msgstr "Отказ"
 
-#: includes/admin/sunshine-gallery.php:2686
+#: includes/admin/sunshine-gallery.php:2689
 msgid "1 day"
 msgstr "1 ден"
 
-#: includes/admin/sunshine-gallery.php:2687
+#: includes/admin/sunshine-gallery.php:2690
 msgid "3 days"
 msgstr "3 дни"
 
-#: includes/admin/sunshine-gallery.php:2688
+#: includes/admin/sunshine-gallery.php:2691
 msgid "1 week"
 msgstr "1 седмица"
 
-#: includes/admin/sunshine-gallery.php:2689
+#: includes/admin/sunshine-gallery.php:2692
 msgid "2 weeks"
 msgstr "2 седмици"
 
-#: includes/admin/sunshine-gallery.php:2690
+#: includes/admin/sunshine-gallery.php:2693
 msgid "1 month"
 msgstr "1 месец"
 
-#: includes/admin/sunshine-gallery.php:2694 admin/class-admin-ai.php:632
+#: includes/admin/sunshine-gallery.php:2697 admin/class-admin-ai.php:632
 msgid "Copied"
 msgstr "Копирано"
 
-#: includes/admin/sunshine-gallery.php:2694
+#: includes/admin/sunshine-gallery.php:2697
 msgid ""
 "Cancel this link? It stops working right away, even for anyone already using "
 "it."
@@ -4628,11 +4622,11 @@ msgstr ""
 "Да отмениш ли тази връзка? Тя спира да работи веднага, дори за тези, които я "
 "ползват в момента."
 
-#: includes/admin/sunshine-gallery.php:2694
+#: includes/admin/sunshine-gallery.php:2697
 msgid "Something went wrong. Please reload the page and try again."
 msgstr "Нещо се обърка. Презареди страницата и опитай отново."
 
-#: includes/admin/sunshine-gallery.php:2697
+#: includes/admin/sunshine-gallery.php:2700
 msgid ""
 "Make a private link that opens this expired gallery again for one person. It "
 "stays closed for everyone else."
@@ -4640,57 +4634,57 @@ msgstr ""
 "Направи частна връзка, която отваря отново тази изтекла галерия за един "
 "човек. За всички останали остава затворена."
 
-#: includes/admin/sunshine-gallery.php:2699
+#: includes/admin/sunshine-gallery.php:2702
 msgid "Open for"
 msgstr "Отворена за"
 
-#: includes/admin/sunshine-gallery.php:2704 product-integration.php:42
+#: includes/admin/sunshine-gallery.php:2707 product-integration.php:42
 msgid "Custom"
 msgstr "Персонализирано"
 
 #. translators: %s is a box to type the number of days in
-#: includes/admin/sunshine-gallery.php:2709
+#: includes/admin/sunshine-gallery.php:2712
 #, php-format
 msgid "%s days"
 msgstr "%s дни"
 
 #. translators: %s is a box to type the number of days in
-#: includes/admin/sunshine-gallery.php:2709
+#: includes/admin/sunshine-gallery.php:2712
 msgid "Number of days"
 msgstr "Брой дни"
 
-#: includes/admin/sunshine-gallery.php:2714
+#: includes/admin/sunshine-gallery.php:2717
 msgid "Share it by"
 msgstr "Сподели чрез"
 
-#: includes/admin/sunshine-gallery.php:2716
+#: includes/admin/sunshine-gallery.php:2719
 msgid "Send email"
 msgstr "Изпрати имейл"
 
-#: includes/admin/sunshine-gallery.php:2725
+#: includes/admin/sunshine-gallery.php:2728
 msgid "Create link"
 msgstr "Създай връзка"
 
-#: includes/admin/sunshine-gallery.php:2732
+#: includes/admin/sunshine-gallery.php:2735
 msgid "Reopen link"
 msgstr "Връзка за повторно отваряне"
 
-#: includes/admin/sunshine-gallery.php:2733 templates/share.php:3
+#: includes/admin/sunshine-gallery.php:2736 templates/share.php:3
 #: admin/class-admin-ai.php:622
 msgid "Copy"
 msgstr "Копиране"
 
-#: includes/admin/sunshine-gallery.php:2736
+#: includes/admin/sunshine-gallery.php:2739
 msgid "Done"
 msgstr "Готово"
 
 #. translators: %s is the date and time the link stops working
-#: includes/admin/sunshine-gallery.php:2767
+#: includes/admin/sunshine-gallery.php:2770
 #, php-format
 msgid "Link made. It works until %s."
 msgstr "Връзката е създадена. Работи до %s."
 
-#: includes/admin/sunshine-gallery.php:2770
+#: includes/admin/sunshine-gallery.php:2773
 msgid ""
 "The Gallery Reopened email is turned off in Settings > Email, so nothing was "
 "sent. Copy the link to send it yourself."
@@ -4699,22 +4693,22 @@ msgstr ""
 "нищо не е изпратено. Копирай връзката и я изпрати ръчно."
 
 #. translators: %s is an email address
-#: includes/admin/sunshine-gallery.php:2773
+#: includes/admin/sunshine-gallery.php:2776
 #, php-format
 msgid "Emailed to %s."
 msgstr "Изпратено по имейл на %s."
 
-#: includes/admin/sunshine-gallery.php:2775
+#: includes/admin/sunshine-gallery.php:2778
 msgid "The email could not be sent. Copy the link to send it yourself."
 msgstr "Имейлът не можа да бъде изпратен. Копирай връзката и я изпрати ръчно."
 
-#: includes/admin/sunshine-gallery.php:2797
+#: includes/admin/sunshine-gallery.php:2800
 #: includes/controllers/v1/class-rest-galleries-controller.php:188
 msgid "That link was already cancelled or has ended."
 msgstr "Тази връзка вече е отменена или е изтекла."
 
 #: includes/admin/sunshine-order.php:111 includes/admin/tools.php:80
-#: common.php:582
+#: common.php:583
 msgid "All"
 msgstr "Всички"
 
@@ -15113,7 +15107,7 @@ msgstr "Кодът за достъп до галерията е грешен, о
 msgid "You have been logged out"
 msgstr "Излезли сте от системата"
 
-#: includes/class-gallery.php:760
+#: includes/class-gallery.php:778
 msgid ""
 "This gallery is closed because a gallery above it expired. Reopen that "
 "gallery instead."
@@ -15121,15 +15115,15 @@ msgstr ""
 "Тази галерия е затворена, защото галерия над нея е изтекла. Отвори отново "
 "онази галерия."
 
-#: includes/class-gallery.php:763
+#: includes/class-gallery.php:780
 msgid "This gallery has not expired, so everyone can already see it."
 msgstr "Тази галерия не е изтекла, така че всички вече могат да я виждат."
 
-#: includes/class-gallery.php:767
+#: includes/class-gallery.php:784
 msgid "Pick how long the link works, from 1 to 365 days."
 msgstr "Избери колко дълго работи връзката, от 1 до 365 дни."
 
-#: includes/class-gallery.php:775
+#: includes/class-gallery.php:792
 msgid "Please enter a valid email address."
 msgstr "Въведи валиден имейл адрес."
 
@@ -15426,7 +15420,7 @@ msgid "Choose from the most used categories"
 msgstr "Изберете от най-използваните категории"
 
 #: includes/class-sunshinephotocart.php:514
-#: class-admin-automated-emails.php:178
+#: class-admin-automated-emails.php:179
 msgid "Price Levels"
 msgstr "Нива на цените"
 
@@ -15688,7 +15682,7 @@ msgstr "Разписка за %1$s от %2$s"
 
 #: includes/emails/class-email-customer-receipt.php:57
 #: templates/email/customer-receipt.php:14 templates/email/order-comment.php:17
-#: templates/email/order-status.php:15 class-automated-email-send.php:165
+#: templates/email/order-status.php:15 class-automated-email-send.php:184
 msgid "View order"
 msgstr "Преглед на поръчката"
 
@@ -19273,7 +19267,7 @@ msgstr "Твоето име"
 msgid "Your Email"
 msgstr "Твоят имейл"
 
-#: templates/favorites/share.php:15 class-admin-automated-emails.php:140
+#: templates/favorites/share.php:15 class-admin-automated-emails.php:141
 msgid "Recipients"
 msgstr "Получатели"
 
@@ -20371,7 +20365,7 @@ msgstr ""
 "Подсили комуникацията си с автоматични имейли, съобразени с това как "
 "клиентите ти използват галериите, за по-личен подход"
 
-#: admin.php:5 admin.php:314 class-admin-automated-emails.php:21 common.php:5
+#: admin.php:5 admin.php:314 class-admin-automated-emails.php:19 common.php:5
 #: common.php:17
 msgid "Automated Emails"
 msgstr "Автоматизирани имейли"
@@ -20464,15 +20458,19 @@ msgstr "Планирано"
 msgid "Not sent, unsubscribed"
 msgstr "Не е изпратено, отписан"
 
-#: class-admin-automated-emails.php:29 class-admin-automated-emails.php:44
+#: class-admin-automated-emails.php:27 class-admin-automated-emails.php:58
 msgid "Template Tags"
 msgstr "Етикети на шаблона"
 
-#: class-admin-automated-emails.php:62
+#: class-admin-automated-emails.php:43
+msgid "Sending"
+msgstr "Изпращане"
+
+#: class-admin-automated-emails.php:76
 msgid "Trigger"
 msgstr "Тригер"
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:84
 msgid ""
 "Goes to the people tied to the galleries picked below. With no galleries "
 "picked, it goes to all your customers and guests."
@@ -20480,15 +20478,11 @@ msgstr ""
 "Отива до хората, свързани с избраните по-долу галерии. Ако не са избрани "
 "галерии, отива до всичките ти клиенти и гости."
 
-#: class-admin-automated-emails.php:82
-msgid "Goes to"
-msgstr "Отива до"
-
-#: class-admin-automated-emails.php:95
+#: class-admin-automated-emails.php:96
 msgid "Number of tries"
 msgstr "Брой опити"
 
-#: class-admin-automated-emails.php:100
+#: class-admin-automated-emails.php:101
 msgid ""
 "Send once someone reaches this many tries in a gallery. Each person gets it "
 "once per gallery. Needs Record attempts turned on in Image Protection "
@@ -20498,7 +20492,7 @@ msgstr ""
 "получава веднъж за галерия. Изисква „Записвай опитите“ да е включено в "
 "настройките за защита на изображенията."
 
-#: class-admin-automated-emails.php:114
+#: class-admin-automated-emails.php:115
 msgid ""
 "Only send this email when the order has one of these. Leave empty to send "
 "for any order."
@@ -20506,30 +20500,30 @@ msgstr ""
 "Изпращай този имейл само когато поръчката има някое от тези. Остави празно, "
 "за да се изпраща за всяка поръчка."
 
-#: class-admin-automated-emails.php:126 admin/schedule.php:28
+#: class-admin-automated-emails.php:127 admin/schedule.php:28
 msgid "Time"
 msgstr "Време"
 
-#: class-admin-automated-emails.php:128
+#: class-admin-automated-emails.php:129
 msgid "How long after/before the trigger should the email be sent?"
 msgstr "Колко време след/преди задействането трябва да се изпрати имейлът?"
 
-#: class-admin-automated-emails.php:145
+#: class-admin-automated-emails.php:146
 msgid "Select user attributes to determine who should receive this email"
 msgstr ""
 "Изберете атрибути на потребителя, за да определите кой трябва да получи този "
 "имейл"
 
-#: class-admin-automated-emails.php:145
+#: class-admin-automated-emails.php:146
 msgid "See examples"
 msgstr "Вижте примери"
 
-#: class-admin-automated-emails.php:152 hooks.php:157
+#: class-admin-automated-emails.php:153 hooks.php:157
 #: class-export-orders.php:653
 msgid "Search for a gallery"
 msgstr "Търсене на галерия"
 
-#: class-admin-automated-emails.php:153
+#: class-admin-automated-emails.php:154
 msgid ""
 "Only send this email for the selected galleries. Child galleries are "
 "included automatically. Leave empty to send for all galleries."
@@ -20537,7 +20531,7 @@ msgstr ""
 "Изпращай този имейл само за избраните галерии. Подгалериите се включват "
 "автоматично. Остави празно, за да се изпраща за всички галерии."
 
-#: class-admin-automated-emails.php:181
+#: class-admin-automated-emails.php:182
 msgid ""
 "Only send this email for galleries using the selected price levels. Leave "
 "empty to send for all price levels."
@@ -20545,11 +20539,21 @@ msgstr ""
 "Изпращай този имейл само за галерии с избраните ценови нива. Остави празно, "
 "за да се изпраща за всички ценови нива."
 
-#: class-admin-automated-emails.php:196
+#: class-admin-automated-emails.php:198
+msgid "Reopen expired galleries"
+msgstr "Отвори отново изтеклите галерии"
+
+#: class-admin-automated-emails.php:203
+msgid ""
+"Days. The [gallery_links] tag gives each person their own link back into "
+"their expired galleries."
+msgstr "Дни. Тагът [gallery_links] дава на всеки негова собствена връзка обратно към изтеклите му галерии."
+
+#: class-admin-automated-emails.php:217
 msgid "Discount (optional)"
 msgstr "Отстъпка (по избор)"
 
-#: class-admin-automated-emails.php:198
+#: class-admin-automated-emails.php:219
 msgid ""
 "A unique coupon code will be generated based on the settings of the selected "
 "coupon and assigned to the specific user being emailed"
@@ -20558,11 +20562,11 @@ msgstr ""
 "избрания купон и ще бъде присвоен на конкретния потребител, на когото е "
 "изпратен имейл"
 
-#: class-admin-automated-emails.php:202
+#: class-admin-automated-emails.php:223
 msgid "Discount Expiration (Optional)"
 msgstr "Срок на валидност на отстъпката (по избор)"
 
-#: class-admin-automated-emails.php:204
+#: class-admin-automated-emails.php:225
 msgid ""
 "How long should the coupon code be valid for after being created? This will "
 "override any expiration date settings of the selected discount code"
@@ -20570,11 +20574,11 @@ msgstr ""
 "Колко време трябва да е валиден купонът след създаването му? Това ще замени "
 "всички настройки за срок на валидност на избрания код за отстъпка"
 
-#: class-admin-automated-emails.php:210
+#: class-admin-automated-emails.php:231
 msgid "Notice, not marketing"
 msgstr "Известие, не маркетинг"
 
-#: class-admin-automated-emails.php:212
+#: class-admin-automated-emails.php:233
 msgid ""
 "For reminders that do not sell anything. No unsubscribe link, and "
 "unsubscribed customers still get it."
@@ -20583,58 +20587,46 @@ msgstr ""
 "клиенти пак го получават."
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:294
+#: class-admin-automated-emails.php:315
 #, php-format
 msgid "All %s"
 msgstr "Всички %s"
 
-#: class-admin-automated-emails.php:325
+#: class-admin-automated-emails.php:346
 msgid "Deleted product"
 msgstr "Изтрит продукт"
 
-#: class-admin-automated-emails.php:328
+#: class-admin-automated-emails.php:349
 msgid "Deleted category"
 msgstr "Изтрита категория"
 
-#: class-admin-automated-emails.php:334
+#: class-admin-automated-emails.php:355
 msgid "Any product"
 msgstr "Всеки продукт"
 
-#: class-admin-automated-emails.php:369
-msgid "Save to see how many people."
-msgstr "Запази, за да видиш колко хора са."
-
 #. translators: %s: date and time the email went out
-#: class-admin-automated-emails.php:376
+#: class-admin-automated-emails.php:395
 #, php-format
-msgid "Went out %s."
-msgstr "Изпратен на %s."
+msgid "Went out %s"
+msgstr "Изпратен на %s"
 
-#: class-admin-automated-emails.php:378
-msgid "Going out now."
-msgstr "Изпраща се в момента."
+#: class-admin-automated-emails.php:398
+msgid "Going out now"
+msgstr "Изпраща се сега"
 
-#: class-admin-automated-emails.php:380
-msgid ""
-"No one. This date has passed, so it won't go out. Pick a later date to send "
-"it."
-msgstr ""
-"Никой. Тази дата е минала, затова няма да бъде изпратен. Избери по-късна "
-"дата, за да се изпрати."
+#: class-admin-automated-emails.php:401
+msgid "This date has passed, so it won't go out. Pick a later date to send it."
+msgstr "Тази дата мина, затова няма да бъде изпратен. Избери по-късна дата, за да го изпратиш."
 
-#. translators: %s: number of people
-#: class-admin-automated-emails.php:392
-#, php-format
-msgid "About %s person right now."
-msgid_plural "About %s people right now."
-msgstr[0] "Около %s човек в момента."
-msgstr[1] "Около %s души в момента."
-
-#: class-admin-automated-emails.php:410
+#: class-admin-automated-emails.php:428
 msgid "Gallery tags"
 msgstr "Етикети на галерията"
 
-#: class-admin-automated-emails.php:419
+#: class-admin-automated-emails.php:431
+msgid "Links to each of their galleries"
+msgstr "Връзки към всяка от галериите им"
+
+#: class-admin-automated-emails.php:438
 msgid "Order tags"
 msgstr "Етикети на поръчката"
 
@@ -20646,7 +20638,7 @@ msgstr "Автоматизирана електронна поща"
 msgid "This is a general template for automated emails"
 msgstr "Това е общ шаблон за автоматични имейли"
 
-#: class-automated-email-send.php:73
+#: class-automated-email-send.php:76
 msgid "Unsubscribe from these emails"
 msgstr "Отпиши се от тези имейли"
 
@@ -20682,7 +20674,9 @@ msgstr "`send_date` трябва да е дата и час, например 20
 
 #: class-rest-emails-controller.php:350
 msgid "like {\"time\": 2, \"interval\": \"day\"}. Use 0 to send right away."
-msgstr "например {\"time\": 2, \"interval\": \"day\"}. Използвай 0, за да се изпрати веднага."
+msgstr ""
+"например {\"time\": 2, \"interval\": \"day\"}. Използвай 0, за да се изпрати "
+"веднага."
 
 #. translators: %s: an example, like {"time": 2, "interval": "day"}
 #: class-rest-emails-controller.php:354
@@ -20828,31 +20822,31 @@ msgstr "%1$s за %2$s"
 msgid "Queue processed!"
 msgstr "Обработване на опашката!"
 
-#: common.php:583
+#: common.php:584
 msgid "User has favorites"
 msgstr "Потребителят има любими"
 
-#: common.php:584
+#: common.php:585
 msgid "User has no favorites"
 msgstr "Потребителят няма любими"
 
-#: common.php:585
+#: common.php:586
 msgid "User has items in cart"
 msgstr "Потребителят има елементи в количката"
 
-#: common.php:586
+#: common.php:587
 msgid "User has no items in cart"
 msgstr "Потребителят няма продукти в количката"
 
-#: common.php:587
+#: common.php:588
 msgid "User has ordered"
 msgstr "Потребителят е поръчал"
 
-#: common.php:588
+#: common.php:589
 msgid "User has no orders"
 msgstr "Потребителят няма поръчки"
 
-#: common.php:589
+#: common.php:590
 msgid "User has not ordered item from gallery"
 msgstr "Потребителят не е поръчал артикул от галерията"
 
@@ -20867,6 +20861,16 @@ msgstr "Създайте първия си автоматичен имейл"
 #: templates/admin/no-emails.php:7
 msgid "Creating automated emails in Sunshine Photo Cart"
 msgstr "Създаване на автоматични имейли в Sunshine Photo Cart"
+
+#. translators: %s is the date and time the link stops working
+#: templates/email/gallery-links.php:19
+#, php-format
+msgid "Open for you until %s"
+msgstr "Отворена за теб до %s"
+
+#: templates/email/gallery-links.php:26
+msgid "Use these links each time you visit."
+msgstr "Използвай тези връзки всеки път, когато влизаш."
 
 #: unsubscribe.php:131
 msgid "Invalid link"
@@ -22554,6 +22558,10 @@ msgstr "Последно посещение"
 #: class-export-gallery-visitors.php:77
 msgid "Assigned"
 msgstr "Назначен"
+
+#: class-export-gallery-visitors.php:78
+msgid "Gave email"
+msgstr "Дал имейл"
 
 #: class-export-gallery-visitors.php:79
 msgid "Viewed"
@@ -29306,7 +29314,9 @@ msgstr ""
 msgid ""
 "The tracking number, as text: a long number sent as a JSON number loses "
 "digits."
-msgstr "Номерът за проследяване като текст: дълъг номер, изпратен като JSON число, губи цифри."
+msgstr ""
+"Номерът за проследяване като текст: дълъг номер, изпратен като JSON число, "
+"губи цифри."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:132
 msgid ""
@@ -30849,6 +30859,24 @@ msgstr ""
 "Crop & Wall Preview: изрязването от клиенти изисква Sunshine Photo Cart "
 "3.8.2 или по-нова версия. Обнови Sunshine Photo Cart, за да го включиш. "
 "Прегледът на стена работи още сега."
+
+#~ msgid "Agreed to terms"
+#~ msgstr "Съгласил се с условията"
+
+#~ msgid "Ordered"
+#~ msgstr "Поръчал"
+
+#~ msgid "Goes to"
+#~ msgstr "Отива до"
+
+#~ msgid "Save to see how many people."
+#~ msgstr "Запази, за да видиш колко хора са."
+
+#, php-format
+#~ msgid "About %s person right now."
+#~ msgid_plural "About %s people right now."
+#~ msgstr[0] "Около %s човек в момента."
+#~ msgstr[1] "Около %s души в момента."
 
 #~ msgid "The tracking number."
 #~ msgstr "Номерът за проследяване."

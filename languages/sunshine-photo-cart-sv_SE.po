@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-15T20:34:33+00:00\n"
+"POT-Creation-Date: 2026-12-16T01:40:32+00:00\n"
 "PO-Revision-Date: 2026-03-02 21:19-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -231,7 +231,7 @@ msgstr "Dokumentation"
 #: includes/admin/sunshine-gallery.php:2348
 #: includes/class-payment-method.php:421
 #: includes/payment-methods/stripe.php:587 templates/admin/header.php:64
-#: class-admin-automated-emails.php:212
+#: class-admin-automated-emails.php:233
 msgid "Learn more"
 msgstr "Läs mer"
 
@@ -589,7 +589,7 @@ msgstr "Loggfilen hittades inte."
 #: includes/admin/class-customers-table.php:43
 #: includes/admin/class-privacy.php:272 includes/admin/class-privacy.php:415
 #: includes/admin/settings-fields.php:1641
-#: includes/admin/sunshine-gallery.php:2719 includes/class-cart.php:1740
+#: includes/admin/sunshine-gallery.php:2722 includes/class-cart.php:1740
 #: includes/functions/account.php:636
 #: includes/payment-methods/paypal-legacy.php:50
 #: includes/payment-methods/paypal-legacy.php:63
@@ -614,12 +614,12 @@ msgid "Name"
 msgstr "Namn"
 
 #: includes/admin/class-customers-guests-table.php:39
-#: includes/admin/customers.php:266 includes/admin/reports.php:47
+#: includes/admin/customers.php:268 includes/admin/reports.php:47
 #: includes/admin/settings-fields.php:337
 #: includes/admin/settings-fields.php:1019
 #: includes/admin/sunshine-order.php:434
 #: includes/class-sunshinephotocart.php:384 includes/functions/account.php:475
-#: reports.php:5 class-admin-automated-emails.php:149 hooks.php:764
+#: reports.php:5 class-admin-automated-emails.php:150 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:82
 #: includes/controllers/v1/class-rest-settings-controller.php:500
@@ -628,8 +628,8 @@ msgstr "Gallerier"
 
 #: includes/admin/class-customers-guests-table.php:40
 #: includes/admin/class-customers-table.php:45 includes/admin/customers.php:203
-#: includes/admin/customers.php:296 includes/admin/customers.php:448
-#: includes/admin/customers.php:620 includes/admin/reports.php:45
+#: includes/admin/customers.php:322 includes/admin/customers.php:474
+#: includes/admin/customers.php:642 includes/admin/reports.php:45
 #: includes/admin/settings-fields.php:313
 #: includes/admin/settings-fields.php:1161 includes/admin/tools.php:31
 #: includes/class-sunshinephotocart.php:548
@@ -655,8 +655,8 @@ msgstr "Senaste beställning"
 msgid "No guests found"
 msgstr "Inga gäster hittades"
 
-#: includes/admin/class-customers-table.php:44 includes/admin/customers.php:454
-#: includes/admin/customers.php:644 includes/admin/install.php:442
+#: includes/admin/class-customers-table.php:44 includes/admin/customers.php:480
+#: includes/admin/customers.php:666 includes/admin/install.php:442
 #: includes/admin/settings-fields.php:261
 #: includes/admin/sunshine-gallery.php:199 includes/class-frontend.php:1083
 #: templates/multi-image-select/select-images.php:38
@@ -1401,7 +1401,7 @@ msgstr "Ordernummer"
 #: includes/admin/sunshine-order.php:429 includes/admin/sunshine-order.php:767
 #: templates/account/orders.php:6 templates/admin/order-items.php:61
 #: templates/invoice/admin.php:132 templates/order/details.php:18
-#: gallery.php:223 class-admin-automated-emails.php:68 admin/customers.php:22
+#: gallery.php:223 class-admin-automated-emails.php:82 admin/customers.php:22
 #: admin/schedule.php:27 class-admin-gift-cards.php:190
 msgid "Date"
 msgstr "Datum"
@@ -1416,7 +1416,7 @@ msgstr "Status"
 msgid "Billing Name"
 msgstr "Faktureringsnamn"
 
-#: includes/admin/class-privacy.php:275 includes/admin/customers.php:526
+#: includes/admin/class-privacy.php:275 includes/admin/customers.php:552
 #: includes/class-cart.php:2053 templates/invoice/admin.php:195
 msgid "Billing Address"
 msgstr "Fakturaadress"
@@ -1425,7 +1425,7 @@ msgstr "Fakturaadress"
 msgid "Shipping Name"
 msgstr "Fraktnamn"
 
-#: includes/admin/class-privacy.php:284 includes/admin/customers.php:519
+#: includes/admin/class-privacy.php:284 includes/admin/customers.php:545
 #: includes/class-cart.php:1907 includes/template-hooks.php:476
 #: templates/invoice/admin.php:192
 msgid "Shipping Address"
@@ -1437,7 +1437,7 @@ msgid "Customer Notes"
 msgstr "Kundnoteringar"
 
 #: includes/admin/class-privacy.php:293 includes/admin/customers.php:206
-#: includes/admin/customers.php:451 includes/admin/sunshine-order.php:989
+#: includes/admin/customers.php:477 includes/admin/sunshine-order.php:989
 #: templates/account/orders.php:7 templates/cart/item.php:19
 #: templates/checkout/summary.php:16 templates/invoice/admin.php:136
 #: templates/invoice/admin.php:245 templates/order/item.php:18
@@ -1543,15 +1543,15 @@ msgstr "Sök kontakter"
 msgid "No guest found with this email."
 msgstr "Ingen gäst hittades med den här e-postadressen."
 
-#: includes/admin/customers.php:197 includes/admin/customers.php:440
+#: includes/admin/customers.php:197 includes/admin/customers.php:466
 msgid "View Comments"
 msgstr "Visa kommentarer"
 
-#: includes/admin/customers.php:198 includes/admin/customers.php:441
+#: includes/admin/customers.php:198 includes/admin/customers.php:467
 msgid "Send Email"
 msgstr "Skicka E-post"
 
-#: includes/admin/customers.php:207 includes/admin/customers.php:452
+#: includes/admin/customers.php:207 includes/admin/customers.php:478
 #: templates/email/summary.php:36
 msgid "Avg Order"
 msgstr "Genomsnittlig order"
@@ -1560,36 +1560,34 @@ msgstr "Genomsnittlig order"
 msgid "Guest has been updated"
 msgstr "Gästen har uppdaterats"
 
-#: includes/admin/customers.php:256 class-export-gallery-visitors.php:78
-msgid "Gave email"
-msgstr "Gav e-post"
+#. translators: %s is the date the gallery expired, like Dec 12, 2026
+#: includes/admin/customers.php:295
+#, php-format
+msgid "Expired %s"
+msgstr "Gick ut %s"
 
-#: includes/admin/customers.php:257
-msgid "Agreed to terms"
-msgstr "Godkände villkoren"
+#: includes/admin/customers.php:303 includes/admin/sunshine-gallery.php:358
+msgid "Reopen"
+msgstr "Öppna igen"
 
-#: includes/admin/customers.php:258
-msgid "Ordered"
-msgstr "Beställde"
-
-#: includes/admin/customers.php:281
+#: includes/admin/customers.php:306
 msgid "View"
 msgstr "Visa"
 
-#: includes/admin/customers.php:332
+#: includes/admin/customers.php:358
 msgid "Gallery Terms Agreements"
 msgstr "Godkännanden av gallerivillkor"
 
-#: includes/admin/customers.php:348
+#: includes/admin/customers.php:374
 msgid "Screenshot, Save and Print Attempts"
 msgstr "Försök med skärmdump, spara och skriv ut"
 
-#: includes/admin/customers.php:362
+#: includes/admin/customers.php:388
 msgid "No orders"
 msgstr "Inga ordrar"
 
 #. translators: %d: number of orders
-#: includes/admin/customers.php:385
+#: includes/admin/customers.php:411
 #, php-format
 msgid "View all %d order"
 msgid_plural "View all %d orders"
@@ -1597,58 +1595,58 @@ msgstr[0] "Visa alla %d beställning"
 msgstr[1] "Visa alla %d beställningar"
 
 #. translators: %s: date the customer's account was made
-#: includes/admin/customers.php:432
+#: includes/admin/customers.php:458
 #, php-format
 msgid "Customer since %s"
 msgstr "Kund sedan %s"
 
-#: includes/admin/customers.php:442
+#: includes/admin/customers.php:468
 msgid "Edit user"
 msgstr "Redigera användare"
 
-#: includes/admin/customers.php:456
+#: includes/admin/customers.php:482
 msgid "Last active"
 msgstr "Senast aktiv"
 
-#: includes/admin/customers.php:509
+#: includes/admin/customers.php:535
 msgid "Customer has been updated"
 msgstr "Kunden har uppdaterats"
 
-#: includes/admin/customers.php:517
+#: includes/admin/customers.php:543
 msgid "Profile"
 msgstr "Profil"
 
-#: includes/admin/customers.php:523
+#: includes/admin/customers.php:549
 msgid "No shipping address collected for this customer"
 msgstr "Ingen leveransadress samlad för denna kund"
 
-#: includes/admin/customers.php:530
+#: includes/admin/customers.php:556
 msgid "No billing address collected for this customer"
 msgstr "Ingen faktureringsadress har samlats in för denna kund"
 
-#: includes/admin/customers.php:545 includes/admin/customers.php:547
+#: includes/admin/customers.php:571 includes/admin/customers.php:573
 #: class-export-orders.php:580 light-blue.php:130 admin/products.php:101
 #: admin/products.php:142 hooks.php:983
 msgid "Credits"
 msgstr "Medverkande"
 
-#: includes/admin/customers.php:559
+#: includes/admin/customers.php:585
 msgid "Save credits"
 msgstr "Spara krediter"
 
-#: includes/admin/customers.php:575
+#: includes/admin/customers.php:601
 msgid "Assigned Private Galleries"
 msgstr "Tilldelade privata gallerier"
 
-#: includes/admin/customers.php:648 includes/admin/sunshine-order.php:179
+#: includes/admin/customers.php:670 includes/admin/sunshine-order.php:179
 msgid "Filter by gallery"
 msgstr "Filtrera efter galleri"
 
-#: includes/admin/customers.php:655 templates/share.php:10
+#: includes/admin/customers.php:677 templates/share.php:10
 msgid "Copied!"
 msgstr "Kopierad!"
 
-#: includes/admin/customers.php:655
+#: includes/admin/customers.php:677
 msgid "Copy file names"
 msgstr "Kopiera filnamn"
 
@@ -2356,7 +2354,7 @@ msgstr "Fler fotolabb"
 #: includes/admin/sunshine-product-category.php:169
 #: includes/class-sunshinephotocart.php:436
 #: includes/class-sunshinephotocart.php:448 hooks.php:43 reports.php:4
-#: class-admin-automated-emails.php:112 price-levels.php:48
+#: class-admin-automated-emails.php:113 price-levels.php:48
 #: admin/products.php:54 includes/class-api-webhooks.php:91
 msgid "Products"
 msgstr "Produkter"
@@ -2609,7 +2607,7 @@ msgstr ""
 "eller Pro-plan."
 
 #: includes/admin/settings-fields.php:216
-#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:227
+#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:248
 #: class-admin-discounts.php:204 sell-anything.php:39
 #: class-admin-gift-cards.php:64
 #: includes/controllers/v1/class-rest-settings-controller.php:444
@@ -4183,10 +4181,6 @@ msgstr "Titel"
 msgid "Expires"
 msgstr "Förfaller"
 
-#: includes/admin/sunshine-gallery.php:358
-msgid "Reopen"
-msgstr "Öppna igen"
-
 #: includes/admin/sunshine-gallery.php:390 admin/orders.php:52
 msgid "Drop files here"
 msgstr "Släpp filer här"
@@ -4540,61 +4534,61 @@ msgstr "Gäst"
 msgid "Add gallery name"
 msgstr "Lägg till galleriets namn"
 
-#: includes/admin/sunshine-gallery.php:2608
+#: includes/admin/sunshine-gallery.php:2610
 msgid "Reopen for someone"
 msgstr "Öppna igen för någon"
 
-#: includes/admin/sunshine-gallery.php:2642
+#: includes/admin/sunshine-gallery.php:2644
 msgid "For"
 msgstr "För"
 
-#: includes/admin/sunshine-gallery.php:2642
+#: includes/admin/sunshine-gallery.php:2644
 msgid "Open until"
 msgstr "Öppet till"
 
-#: includes/admin/sunshine-gallery.php:2642 admin/class-admin-webhooks.php:135
+#: includes/admin/sunshine-gallery.php:2644 admin/class-admin-webhooks.php:135
 msgid "Actions"
 msgstr "Åtgärder"
 
-#: includes/admin/sunshine-gallery.php:2657
+#: includes/admin/sunshine-gallery.php:2659
 msgid "Anyone with the link"
 msgstr "Alla som har länken"
 
-#: includes/admin/sunshine-gallery.php:2663
-#: includes/admin/sunshine-gallery.php:2715
+#: includes/admin/sunshine-gallery.php:2665
+#: includes/admin/sunshine-gallery.php:2718
 msgid "Copy link"
 msgstr "Kopiera länk"
 
-#: includes/admin/sunshine-gallery.php:2664 admin/class-admin-webhooks.php:421
+#: includes/admin/sunshine-gallery.php:2666 admin/class-admin-webhooks.php:421
 #: includes/admin-order.php:38 includes/admin-rooms.php:351
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: includes/admin/sunshine-gallery.php:2686
+#: includes/admin/sunshine-gallery.php:2689
 msgid "1 day"
 msgstr "1 dag"
 
-#: includes/admin/sunshine-gallery.php:2687
+#: includes/admin/sunshine-gallery.php:2690
 msgid "3 days"
 msgstr "3 dagar"
 
-#: includes/admin/sunshine-gallery.php:2688
+#: includes/admin/sunshine-gallery.php:2691
 msgid "1 week"
 msgstr "1 vecka"
 
-#: includes/admin/sunshine-gallery.php:2689
+#: includes/admin/sunshine-gallery.php:2692
 msgid "2 weeks"
 msgstr "2 veckor"
 
-#: includes/admin/sunshine-gallery.php:2690
+#: includes/admin/sunshine-gallery.php:2693
 msgid "1 month"
 msgstr "1 månad"
 
-#: includes/admin/sunshine-gallery.php:2694 admin/class-admin-ai.php:632
+#: includes/admin/sunshine-gallery.php:2697 admin/class-admin-ai.php:632
 msgid "Copied"
 msgstr "Kopierat"
 
-#: includes/admin/sunshine-gallery.php:2694
+#: includes/admin/sunshine-gallery.php:2697
 msgid ""
 "Cancel this link? It stops working right away, even for anyone already using "
 "it."
@@ -4602,11 +4596,11 @@ msgstr ""
 "Avbryt den här länken? Den slutar fungera direkt, även för den som redan "
 "använder den."
 
-#: includes/admin/sunshine-gallery.php:2694
+#: includes/admin/sunshine-gallery.php:2697
 msgid "Something went wrong. Please reload the page and try again."
 msgstr "Något gick fel. Ladda om sidan och försök igen."
 
-#: includes/admin/sunshine-gallery.php:2697
+#: includes/admin/sunshine-gallery.php:2700
 msgid ""
 "Make a private link that opens this expired gallery again for one person. It "
 "stays closed for everyone else."
@@ -4614,57 +4608,57 @@ msgstr ""
 "Skapa en privat länk som öppnar det här utgångna galleriet igen för en "
 "person. Det förblir stängt för alla andra."
 
-#: includes/admin/sunshine-gallery.php:2699
+#: includes/admin/sunshine-gallery.php:2702
 msgid "Open for"
 msgstr "Öppet i"
 
-#: includes/admin/sunshine-gallery.php:2704 product-integration.php:42
+#: includes/admin/sunshine-gallery.php:2707 product-integration.php:42
 msgid "Custom"
 msgstr "Anpassad"
 
 #. translators: %s is a box to type the number of days in
-#: includes/admin/sunshine-gallery.php:2709
+#: includes/admin/sunshine-gallery.php:2712
 #, php-format
 msgid "%s days"
 msgstr "%s dagar"
 
 #. translators: %s is a box to type the number of days in
-#: includes/admin/sunshine-gallery.php:2709
+#: includes/admin/sunshine-gallery.php:2712
 msgid "Number of days"
 msgstr "Antal dagar"
 
-#: includes/admin/sunshine-gallery.php:2714
+#: includes/admin/sunshine-gallery.php:2717
 msgid "Share it by"
 msgstr "Dela via"
 
-#: includes/admin/sunshine-gallery.php:2716
+#: includes/admin/sunshine-gallery.php:2719
 msgid "Send email"
 msgstr "Skicka e-post"
 
-#: includes/admin/sunshine-gallery.php:2725
+#: includes/admin/sunshine-gallery.php:2728
 msgid "Create link"
 msgstr "Skapa länk"
 
-#: includes/admin/sunshine-gallery.php:2732
+#: includes/admin/sunshine-gallery.php:2735
 msgid "Reopen link"
 msgstr "Länk för att öppna igen"
 
-#: includes/admin/sunshine-gallery.php:2733 templates/share.php:3
+#: includes/admin/sunshine-gallery.php:2736 templates/share.php:3
 #: admin/class-admin-ai.php:622
 msgid "Copy"
 msgstr "Kopiera"
 
-#: includes/admin/sunshine-gallery.php:2736
+#: includes/admin/sunshine-gallery.php:2739
 msgid "Done"
 msgstr "Klar"
 
 #. translators: %s is the date and time the link stops working
-#: includes/admin/sunshine-gallery.php:2767
+#: includes/admin/sunshine-gallery.php:2770
 #, php-format
 msgid "Link made. It works until %s."
 msgstr "Länken är skapad. Den fungerar till %s."
 
-#: includes/admin/sunshine-gallery.php:2770
+#: includes/admin/sunshine-gallery.php:2773
 msgid ""
 "The Gallery Reopened email is turned off in Settings > Email, so nothing was "
 "sent. Copy the link to send it yourself."
@@ -4673,23 +4667,23 @@ msgstr ""
 "så inget skickades. Kopiera länken och skicka den själv."
 
 #. translators: %s is an email address
-#: includes/admin/sunshine-gallery.php:2773
+#: includes/admin/sunshine-gallery.php:2776
 #, php-format
 msgid "Emailed to %s."
 msgstr "Skickat till %s."
 
-#: includes/admin/sunshine-gallery.php:2775
+#: includes/admin/sunshine-gallery.php:2778
 msgid "The email could not be sent. Copy the link to send it yourself."
 msgstr ""
 "E-postmeddelandet kunde inte skickas. Kopiera länken och skicka den själv."
 
-#: includes/admin/sunshine-gallery.php:2797
+#: includes/admin/sunshine-gallery.php:2800
 #: includes/controllers/v1/class-rest-galleries-controller.php:188
 msgid "That link was already cancelled or has ended."
 msgstr "Den länken var redan avbruten eller har tagit slut."
 
 #: includes/admin/sunshine-order.php:111 includes/admin/tools.php:80
-#: common.php:582
+#: common.php:583
 msgid "All"
 msgstr "Alla"
 
@@ -15080,7 +15074,7 @@ msgstr "Åtkomstkoden till galleriet är felaktig, försök igen"
 msgid "You have been logged out"
 msgstr "Du har loggats ut"
 
-#: includes/class-gallery.php:760
+#: includes/class-gallery.php:778
 msgid ""
 "This gallery is closed because a gallery above it expired. Reopen that "
 "gallery instead."
@@ -15088,15 +15082,15 @@ msgstr ""
 "Det här galleriet är stängt eftersom ett galleri ovanför det har gått ut. "
 "Öppna det galleriet igen i stället."
 
-#: includes/class-gallery.php:763
+#: includes/class-gallery.php:780
 msgid "This gallery has not expired, so everyone can already see it."
 msgstr "Det här galleriet har inte gått ut, så alla kan redan se det."
 
-#: includes/class-gallery.php:767
+#: includes/class-gallery.php:784
 msgid "Pick how long the link works, from 1 to 365 days."
 msgstr "Välj hur länge länken fungerar, från 1 till 365 dagar."
 
-#: includes/class-gallery.php:775
+#: includes/class-gallery.php:792
 msgid "Please enter a valid email address."
 msgstr "Ange en giltig e-postadress."
 
@@ -15393,7 +15387,7 @@ msgid "Choose from the most used categories"
 msgstr "Välj bland de mest populära kategorier"
 
 #: includes/class-sunshinephotocart.php:514
-#: class-admin-automated-emails.php:178
+#: class-admin-automated-emails.php:179
 msgid "Price Levels"
 msgstr "Prisnivåer"
 
@@ -15656,7 +15650,7 @@ msgstr "Kvitto för %1$s från %2$s"
 
 #: includes/emails/class-email-customer-receipt.php:57
 #: templates/email/customer-receipt.php:14 templates/email/order-comment.php:17
-#: templates/email/order-status.php:15 class-automated-email-send.php:165
+#: templates/email/order-status.php:15 class-automated-email-send.php:184
 msgid "View order"
 msgstr "Visa order"
 
@@ -19226,7 +19220,7 @@ msgstr "Ditt namn"
 msgid "Your Email"
 msgstr "Din e-post"
 
-#: templates/favorites/share.php:15 class-admin-automated-emails.php:140
+#: templates/favorites/share.php:15 class-admin-automated-emails.php:141
 msgid "Recipients"
 msgstr "Mottagare"
 
@@ -20328,7 +20322,7 @@ msgstr ""
 "Stärk din kontakt med automatiska mejl, anpassade efter kundernas aktivitet "
 "i galleriet för en personlig känsla"
 
-#: admin.php:5 admin.php:314 class-admin-automated-emails.php:21 common.php:5
+#: admin.php:5 admin.php:314 class-admin-automated-emails.php:19 common.php:5
 #: common.php:17
 msgid "Automated Emails"
 msgstr "Automatiserade e-postmeddelanden"
@@ -20423,15 +20417,19 @@ msgstr "Schemalagt"
 msgid "Not sent, unsubscribed"
 msgstr "Inte skickat, avregistrerad"
 
-#: class-admin-automated-emails.php:29 class-admin-automated-emails.php:44
+#: class-admin-automated-emails.php:27 class-admin-automated-emails.php:58
 msgid "Template Tags"
 msgstr "Malltaggar"
 
-#: class-admin-automated-emails.php:62
+#: class-admin-automated-emails.php:43
+msgid "Sending"
+msgstr "Utskick"
+
+#: class-admin-automated-emails.php:76
 msgid "Trigger"
 msgstr "Utlösare"
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:84
 msgid ""
 "Goes to the people tied to the galleries picked below. With no galleries "
 "picked, it goes to all your customers and guests."
@@ -20439,15 +20437,11 @@ msgstr ""
 "Går till personerna som hör till gallerierna du väljer nedan. Om inga "
 "gallerier är valda går det till alla dina kunder och gäster."
 
-#: class-admin-automated-emails.php:82
-msgid "Goes to"
-msgstr "Går till"
-
-#: class-admin-automated-emails.php:95
+#: class-admin-automated-emails.php:96
 msgid "Number of tries"
 msgstr "Antal försök"
 
-#: class-admin-automated-emails.php:100
+#: class-admin-automated-emails.php:101
 msgid ""
 "Send once someone reaches this many tries in a gallery. Each person gets it "
 "once per gallery. Needs Record attempts turned on in Image Protection "
@@ -20457,7 +20451,7 @@ msgstr ""
 "gång per galleri. Kräver att Registrera försök är på i inställningarna för "
 "Bildskydd."
 
-#: class-admin-automated-emails.php:114
+#: class-admin-automated-emails.php:115
 msgid ""
 "Only send this email when the order has one of these. Leave empty to send "
 "for any order."
@@ -20465,29 +20459,29 @@ msgstr ""
 "Skicka bara det här mejlet när beställningen har något av dessa. Lämna tomt "
 "för att skicka för alla beställningar."
 
-#: class-admin-automated-emails.php:126 admin/schedule.php:28
+#: class-admin-automated-emails.php:127 admin/schedule.php:28
 msgid "Time"
 msgstr "Tid"
 
-#: class-admin-automated-emails.php:128
+#: class-admin-automated-emails.php:129
 msgid "How long after/before the trigger should the email be sent?"
 msgstr "Hur lång tid efter/innan utlösningen ska e-postmeddelandet skickas?"
 
-#: class-admin-automated-emails.php:145
+#: class-admin-automated-emails.php:146
 msgid "Select user attributes to determine who should receive this email"
 msgstr ""
 "Välj användarattribut för att avgöra vem som ska få detta e-postmeddelande"
 
-#: class-admin-automated-emails.php:145
+#: class-admin-automated-emails.php:146
 msgid "See examples"
 msgstr "Se exempel"
 
-#: class-admin-automated-emails.php:152 hooks.php:157
+#: class-admin-automated-emails.php:153 hooks.php:157
 #: class-export-orders.php:653
 msgid "Search for a gallery"
 msgstr "Sök efter ett galleri"
 
-#: class-admin-automated-emails.php:153
+#: class-admin-automated-emails.php:154
 msgid ""
 "Only send this email for the selected galleries. Child galleries are "
 "included automatically. Leave empty to send for all galleries."
@@ -20495,7 +20489,7 @@ msgstr ""
 "Skicka bara det här mejlet för de valda gallerierna. Undergallerier "
 "inkluderas automatiskt. Lämna tomt för att skicka för alla gallerier."
 
-#: class-admin-automated-emails.php:181
+#: class-admin-automated-emails.php:182
 msgid ""
 "Only send this email for galleries using the selected price levels. Leave "
 "empty to send for all price levels."
@@ -20503,11 +20497,21 @@ msgstr ""
 "Skicka bara det här mejlet för gallerier som använder de valda prisnivåerna. "
 "Lämna tomt för att skicka för alla prisnivåer."
 
-#: class-admin-automated-emails.php:196
+#: class-admin-automated-emails.php:198
+msgid "Reopen expired galleries"
+msgstr "Öppna utgångna gallerier igen"
+
+#: class-admin-automated-emails.php:203
+msgid ""
+"Days. The [gallery_links] tag gives each person their own link back into "
+"their expired galleries."
+msgstr "Dagar. Taggen [gallery_links] ger varje person en egen länk tillbaka till sina utgångna gallerier."
+
+#: class-admin-automated-emails.php:217
 msgid "Discount (optional)"
 msgstr "Rabatt (valfritt)"
 
-#: class-admin-automated-emails.php:198
+#: class-admin-automated-emails.php:219
 msgid ""
 "A unique coupon code will be generated based on the settings of the selected "
 "coupon and assigned to the specific user being emailed"
@@ -20516,11 +20520,11 @@ msgstr ""
 "valda kupongen och tilldelas den specifika användaren som får e-"
 "postmeddelandet"
 
-#: class-admin-automated-emails.php:202
+#: class-admin-automated-emails.php:223
 msgid "Discount Expiration (Optional)"
 msgstr "Utgångsdatum för rabatt (valfritt)"
 
-#: class-admin-automated-emails.php:204
+#: class-admin-automated-emails.php:225
 msgid ""
 "How long should the coupon code be valid for after being created? This will "
 "override any expiration date settings of the selected discount code"
@@ -20529,11 +20533,11 @@ msgstr ""
 "kommer att åsidosätta eventuella inställningar för utgångsdatum för den "
 "valda rabattkoden"
 
-#: class-admin-automated-emails.php:210
+#: class-admin-automated-emails.php:231
 msgid "Notice, not marketing"
 msgstr "Meddelande, inte marknadsföring"
 
-#: class-admin-automated-emails.php:212
+#: class-admin-automated-emails.php:233
 msgid ""
 "For reminders that do not sell anything. No unsubscribe link, and "
 "unsubscribed customers still get it."
@@ -20542,58 +20546,46 @@ msgstr ""
 "kunder som har avprenumererat får det ändå."
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:294
+#: class-admin-automated-emails.php:315
 #, php-format
 msgid "All %s"
 msgstr "Alla %s"
 
-#: class-admin-automated-emails.php:325
+#: class-admin-automated-emails.php:346
 msgid "Deleted product"
 msgstr "Borttagen produkt"
 
-#: class-admin-automated-emails.php:328
+#: class-admin-automated-emails.php:349
 msgid "Deleted category"
 msgstr "Borttagen kategori"
 
-#: class-admin-automated-emails.php:334
+#: class-admin-automated-emails.php:355
 msgid "Any product"
 msgstr "Valfri produkt"
 
-#: class-admin-automated-emails.php:369
-msgid "Save to see how many people."
-msgstr "Spara för att se hur många personer."
-
 #. translators: %s: date and time the email went out
-#: class-admin-automated-emails.php:376
+#: class-admin-automated-emails.php:395
 #, php-format
-msgid "Went out %s."
-msgstr "Skickades %s."
+msgid "Went out %s"
+msgstr "Skickades %s"
 
-#: class-admin-automated-emails.php:378
-msgid "Going out now."
-msgstr "Skickas nu."
+#: class-admin-automated-emails.php:398
+msgid "Going out now"
+msgstr "Skickas nu"
 
-#: class-admin-automated-emails.php:380
-msgid ""
-"No one. This date has passed, so it won't go out. Pick a later date to send "
-"it."
-msgstr ""
-"Ingen. Datumet har passerat, så det skickas inte. Välj ett senare datum för "
-"att skicka det."
+#: class-admin-automated-emails.php:401
+msgid "This date has passed, so it won't go out. Pick a later date to send it."
+msgstr "Det här datumet har passerat, så det skickas inte. Välj ett senare datum för att skicka det."
 
-#. translators: %s: number of people
-#: class-admin-automated-emails.php:392
-#, php-format
-msgid "About %s person right now."
-msgid_plural "About %s people right now."
-msgstr[0] "Ungefär %s person just nu."
-msgstr[1] "Ungefär %s personer just nu."
-
-#: class-admin-automated-emails.php:410
+#: class-admin-automated-emails.php:428
 msgid "Gallery tags"
 msgstr "Galleritaggar"
 
-#: class-admin-automated-emails.php:419
+#: class-admin-automated-emails.php:431
+msgid "Links to each of their galleries"
+msgstr "Länkar till vart och ett av deras gallerier"
+
+#: class-admin-automated-emails.php:438
 msgid "Order tags"
 msgstr "Beställningstaggar"
 
@@ -20605,7 +20597,7 @@ msgstr "Automatiserad e-post"
 msgid "This is a general template for automated emails"
 msgstr "Detta är en allmän mall för automatiserade e-postmeddelanden"
 
-#: class-automated-email-send.php:73
+#: class-automated-email-send.php:76
 msgid "Unsubscribe from these emails"
 msgstr "Avregistrera dig från de här mejlen"
 
@@ -20642,7 +20634,8 @@ msgstr ""
 
 #: class-rest-emails-controller.php:350
 msgid "like {\"time\": 2, \"interval\": \"day\"}. Use 0 to send right away."
-msgstr "t.ex. {\"time\": 2, \"interval\": \"day\"}. Använd 0 för att skicka direkt."
+msgstr ""
+"t.ex. {\"time\": 2, \"interval\": \"day\"}. Använd 0 för att skicka direkt."
 
 #. translators: %s: an example, like {"time": 2, "interval": "day"}
 #: class-rest-emails-controller.php:354
@@ -20788,31 +20781,31 @@ msgstr "%1$s för %2$s"
 msgid "Queue processed!"
 msgstr "Kö bearbetad!"
 
-#: common.php:583
+#: common.php:584
 msgid "User has favorites"
 msgstr "Användaren har favoriter"
 
-#: common.php:584
+#: common.php:585
 msgid "User has no favorites"
 msgstr "Användaren har inga favoriter"
 
-#: common.php:585
+#: common.php:586
 msgid "User has items in cart"
 msgstr "Användaren har artiklar i varukorgen"
 
-#: common.php:586
+#: common.php:587
 msgid "User has no items in cart"
 msgstr "Användaren har inga artiklar i varukorgen"
 
-#: common.php:587
+#: common.php:588
 msgid "User has ordered"
 msgstr "Användaren har beställt"
 
-#: common.php:588
+#: common.php:589
 msgid "User has no orders"
 msgstr "Användaren har inga order"
 
-#: common.php:589
+#: common.php:590
 msgid "User has not ordered item from gallery"
 msgstr "Användaren har inte beställt något från galleriet"
 
@@ -20827,6 +20820,16 @@ msgstr "Skapa ditt första automatiserade e-postmeddelande"
 #: templates/admin/no-emails.php:7
 msgid "Creating automated emails in Sunshine Photo Cart"
 msgstr "Skapa automatiserade e-postmeddelanden i Sunshine Photo Cart"
+
+#. translators: %s is the date and time the link stops working
+#: templates/email/gallery-links.php:19
+#, php-format
+msgid "Open for you until %s"
+msgstr "Öppet för dig till %s"
+
+#: templates/email/gallery-links.php:26
+msgid "Use these links each time you visit."
+msgstr "Använd de här länkarna varje gång du besöker."
 
 #: unsubscribe.php:131
 msgid "Invalid link"
@@ -22508,6 +22511,10 @@ msgstr "Senaste besök"
 #: class-export-gallery-visitors.php:77
 msgid "Assigned"
 msgstr "Tilldelad"
+
+#: class-export-gallery-visitors.php:78
+msgid "Gave email"
+msgstr "Gav e-post"
 
 #: class-export-gallery-visitors.php:79
 msgid "Viewed"
@@ -29206,7 +29213,9 @@ msgstr ""
 msgid ""
 "The tracking number, as text: a long number sent as a JSON number loses "
 "digits."
-msgstr "Spårningsnumret som text: ett långt nummer som skickas som ett JSON-tal tappar siffror."
+msgstr ""
+"Spårningsnumret som text: ett långt nummer som skickas som ett JSON-tal "
+"tappar siffror."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:132
 msgid ""
@@ -30748,6 +30757,24 @@ msgstr ""
 "Crop & Wall Preview: kundbeskärning kräver Sunshine Photo Cart 3.8.2 eller "
 "senare. Uppdatera Sunshine Photo Cart för att slå på den. "
 "Väggförhandsvisningen fungerar redan nu."
+
+#~ msgid "Agreed to terms"
+#~ msgstr "Godkände villkoren"
+
+#~ msgid "Ordered"
+#~ msgstr "Beställde"
+
+#~ msgid "Goes to"
+#~ msgstr "Går till"
+
+#~ msgid "Save to see how many people."
+#~ msgstr "Spara för att se hur många personer."
+
+#, php-format
+#~ msgid "About %s person right now."
+#~ msgid_plural "About %s people right now."
+#~ msgstr[0] "Ungefär %s person just nu."
+#~ msgstr[1] "Ungefär %s personer just nu."
 
 #~ msgid "The tracking number."
 #~ msgstr "Spårningsnumret."

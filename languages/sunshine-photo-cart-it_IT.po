@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-15T20:34:33+00:00\n"
+"POT-Creation-Date: 2026-12-16T01:40:32+00:00\n"
 "PO-Revision-Date: 2026-03-02 20:29-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -233,7 +233,7 @@ msgstr "Documentazione"
 #: includes/admin/sunshine-gallery.php:2348
 #: includes/class-payment-method.php:421
 #: includes/payment-methods/stripe.php:587 templates/admin/header.php:64
-#: class-admin-automated-emails.php:212
+#: class-admin-automated-emails.php:233
 msgid "Learn more"
 msgstr "Scopri di più"
 
@@ -597,7 +597,7 @@ msgstr "File di log non trovato."
 #: includes/admin/class-customers-table.php:43
 #: includes/admin/class-privacy.php:272 includes/admin/class-privacy.php:415
 #: includes/admin/settings-fields.php:1641
-#: includes/admin/sunshine-gallery.php:2719 includes/class-cart.php:1740
+#: includes/admin/sunshine-gallery.php:2722 includes/class-cart.php:1740
 #: includes/functions/account.php:636
 #: includes/payment-methods/paypal-legacy.php:50
 #: includes/payment-methods/paypal-legacy.php:63
@@ -622,12 +622,12 @@ msgid "Name"
 msgstr "Nome"
 
 #: includes/admin/class-customers-guests-table.php:39
-#: includes/admin/customers.php:266 includes/admin/reports.php:47
+#: includes/admin/customers.php:268 includes/admin/reports.php:47
 #: includes/admin/settings-fields.php:337
 #: includes/admin/settings-fields.php:1019
 #: includes/admin/sunshine-order.php:434
 #: includes/class-sunshinephotocart.php:384 includes/functions/account.php:475
-#: reports.php:5 class-admin-automated-emails.php:149 hooks.php:764
+#: reports.php:5 class-admin-automated-emails.php:150 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:82
 #: includes/controllers/v1/class-rest-settings-controller.php:500
@@ -636,8 +636,8 @@ msgstr "Gallerie"
 
 #: includes/admin/class-customers-guests-table.php:40
 #: includes/admin/class-customers-table.php:45 includes/admin/customers.php:203
-#: includes/admin/customers.php:296 includes/admin/customers.php:448
-#: includes/admin/customers.php:620 includes/admin/reports.php:45
+#: includes/admin/customers.php:322 includes/admin/customers.php:474
+#: includes/admin/customers.php:642 includes/admin/reports.php:45
 #: includes/admin/settings-fields.php:313
 #: includes/admin/settings-fields.php:1161 includes/admin/tools.php:31
 #: includes/class-sunshinephotocart.php:548
@@ -663,8 +663,8 @@ msgstr "Ultimo ordine"
 msgid "No guests found"
 msgstr "Nessun ospite trovato"
 
-#: includes/admin/class-customers-table.php:44 includes/admin/customers.php:454
-#: includes/admin/customers.php:644 includes/admin/install.php:442
+#: includes/admin/class-customers-table.php:44 includes/admin/customers.php:480
+#: includes/admin/customers.php:666 includes/admin/install.php:442
 #: includes/admin/settings-fields.php:261
 #: includes/admin/sunshine-gallery.php:199 includes/class-frontend.php:1083
 #: templates/multi-image-select/select-images.php:38
@@ -1442,7 +1442,7 @@ msgstr "Numero Ordine"
 #: includes/admin/sunshine-order.php:429 includes/admin/sunshine-order.php:767
 #: templates/account/orders.php:6 templates/admin/order-items.php:61
 #: templates/invoice/admin.php:132 templates/order/details.php:18
-#: gallery.php:223 class-admin-automated-emails.php:68 admin/customers.php:22
+#: gallery.php:223 class-admin-automated-emails.php:82 admin/customers.php:22
 #: admin/schedule.php:27 class-admin-gift-cards.php:190
 msgid "Date"
 msgstr "Data"
@@ -1457,7 +1457,7 @@ msgstr "Stato"
 msgid "Billing Name"
 msgstr "Nome fatturazione"
 
-#: includes/admin/class-privacy.php:275 includes/admin/customers.php:526
+#: includes/admin/class-privacy.php:275 includes/admin/customers.php:552
 #: includes/class-cart.php:2053 templates/invoice/admin.php:195
 msgid "Billing Address"
 msgstr "Indirizzo di fatturazione"
@@ -1466,7 +1466,7 @@ msgstr "Indirizzo di fatturazione"
 msgid "Shipping Name"
 msgstr "Nome di spedizione"
 
-#: includes/admin/class-privacy.php:284 includes/admin/customers.php:519
+#: includes/admin/class-privacy.php:284 includes/admin/customers.php:545
 #: includes/class-cart.php:1907 includes/template-hooks.php:476
 #: templates/invoice/admin.php:192
 msgid "Shipping Address"
@@ -1478,7 +1478,7 @@ msgid "Customer Notes"
 msgstr "Note Cliente"
 
 #: includes/admin/class-privacy.php:293 includes/admin/customers.php:206
-#: includes/admin/customers.php:451 includes/admin/sunshine-order.php:989
+#: includes/admin/customers.php:477 includes/admin/sunshine-order.php:989
 #: templates/account/orders.php:7 templates/cart/item.php:19
 #: templates/checkout/summary.php:16 templates/invoice/admin.php:136
 #: templates/invoice/admin.php:245 templates/order/item.php:18
@@ -1584,15 +1584,15 @@ msgstr "Cerca cliente"
 msgid "No guest found with this email."
 msgstr "Nessun ospite trovato con questa email."
 
-#: includes/admin/customers.php:197 includes/admin/customers.php:440
+#: includes/admin/customers.php:197 includes/admin/customers.php:466
 msgid "View Comments"
 msgstr "Vedi commenti"
 
-#: includes/admin/customers.php:198 includes/admin/customers.php:441
+#: includes/admin/customers.php:198 includes/admin/customers.php:467
 msgid "Send Email"
 msgstr "Invia Email"
 
-#: includes/admin/customers.php:207 includes/admin/customers.php:452
+#: includes/admin/customers.php:207 includes/admin/customers.php:478
 #: templates/email/summary.php:36
 msgid "Avg Order"
 msgstr "Ordine medio"
@@ -1601,36 +1601,34 @@ msgstr "Ordine medio"
 msgid "Guest has been updated"
 msgstr "L'ospite è stato aggiornato"
 
-#: includes/admin/customers.php:256 class-export-gallery-visitors.php:78
-msgid "Gave email"
-msgstr "Ha dato l'email"
+#. translators: %s is the date the gallery expired, like Dec 12, 2026
+#: includes/admin/customers.php:295
+#, php-format
+msgid "Expired %s"
+msgstr "Scaduta il %s"
 
-#: includes/admin/customers.php:257
-msgid "Agreed to terms"
-msgstr "Ha accettato i termini"
+#: includes/admin/customers.php:303 includes/admin/sunshine-gallery.php:358
+msgid "Reopen"
+msgstr "Riapri"
 
-#: includes/admin/customers.php:258
-msgid "Ordered"
-msgstr "Ha ordinato"
-
-#: includes/admin/customers.php:281
+#: includes/admin/customers.php:306
 msgid "View"
 msgstr "Visualizza"
 
-#: includes/admin/customers.php:332
+#: includes/admin/customers.php:358
 msgid "Gallery Terms Agreements"
 msgstr "Accettazioni delle condizioni della galleria"
 
-#: includes/admin/customers.php:348
+#: includes/admin/customers.php:374
 msgid "Screenshot, Save and Print Attempts"
 msgstr "Tentativi di screenshot, salvataggio e stampa"
 
-#: includes/admin/customers.php:362
+#: includes/admin/customers.php:388
 msgid "No orders"
 msgstr "Ordine di vendita"
 
 #. translators: %d: number of orders
-#: includes/admin/customers.php:385
+#: includes/admin/customers.php:411
 #, php-format
 msgid "View all %d order"
 msgid_plural "View all %d orders"
@@ -1638,59 +1636,59 @@ msgstr[0] "Vedi %d ordine"
 msgstr[1] "Vedi tutti i %d ordini"
 
 #. translators: %s: date the customer's account was made
-#: includes/admin/customers.php:432
+#: includes/admin/customers.php:458
 #, php-format
 msgid "Customer since %s"
 msgstr "Cliente dal %s"
 
-#: includes/admin/customers.php:442
+#: includes/admin/customers.php:468
 msgid "Edit user"
 msgstr "Modifica utente"
 
-#: includes/admin/customers.php:456
+#: includes/admin/customers.php:482
 msgid "Last active"
 msgstr "Ultima attività"
 
-#: includes/admin/customers.php:509
+#: includes/admin/customers.php:535
 msgid "Customer has been updated"
 msgstr "Il cliente è stato aggiornato"
 
-#: includes/admin/customers.php:517
+#: includes/admin/customers.php:543
 msgid "Profile"
 msgstr "Profilo"
 
-#: includes/admin/customers.php:523
+#: includes/admin/customers.php:549
 msgid "No shipping address collected for this customer"
 msgstr "Non è stato rilevato alcun indirizzo di spedizione per questo cliente"
 
-#: includes/admin/customers.php:530
+#: includes/admin/customers.php:556
 msgid "No billing address collected for this customer"
 msgstr ""
 "Non è stato rilevato alcun indirizzo di fatturazione per questo cliente"
 
-#: includes/admin/customers.php:545 includes/admin/customers.php:547
+#: includes/admin/customers.php:571 includes/admin/customers.php:573
 #: class-export-orders.php:580 light-blue.php:130 admin/products.php:101
 #: admin/products.php:142 hooks.php:983
 msgid "Credits"
 msgstr "Crediti"
 
-#: includes/admin/customers.php:559
+#: includes/admin/customers.php:585
 msgid "Save credits"
 msgstr "Risparmiate i crediti"
 
-#: includes/admin/customers.php:575
+#: includes/admin/customers.php:601
 msgid "Assigned Private Galleries"
 msgstr "Gallerie private assegnate"
 
-#: includes/admin/customers.php:648 includes/admin/sunshine-order.php:179
+#: includes/admin/customers.php:670 includes/admin/sunshine-order.php:179
 msgid "Filter by gallery"
 msgstr "Filtrare per galleria"
 
-#: includes/admin/customers.php:655 templates/share.php:10
+#: includes/admin/customers.php:677 templates/share.php:10
 msgid "Copied!"
 msgstr "Copiato!"
 
-#: includes/admin/customers.php:655
+#: includes/admin/customers.php:677
 msgid "Copy file names"
 msgstr "Copia i nomi dei file"
 
@@ -2402,7 +2400,7 @@ msgstr "Altri laboratori di stampa"
 #: includes/admin/sunshine-product-category.php:169
 #: includes/class-sunshinephotocart.php:436
 #: includes/class-sunshinephotocart.php:448 hooks.php:43 reports.php:4
-#: class-admin-automated-emails.php:112 price-levels.php:48
+#: class-admin-automated-emails.php:113 price-levels.php:48
 #: admin/products.php:54 includes/class-api-webhooks.php:91
 msgid "Products"
 msgstr "Prodotti"
@@ -2656,7 +2654,7 @@ msgstr ""
 "o Pro attivo."
 
 #: includes/admin/settings-fields.php:216
-#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:227
+#: includes/admin/sunshine-product.php:103 class-admin-automated-emails.php:248
 #: class-admin-discounts.php:204 sell-anything.php:39
 #: class-admin-gift-cards.php:64
 #: includes/controllers/v1/class-rest-settings-controller.php:444
@@ -4266,10 +4264,6 @@ msgstr "Titolo"
 msgid "Expires"
 msgstr "Scade"
 
-#: includes/admin/sunshine-gallery.php:358
-msgid "Reopen"
-msgstr "Riapri"
-
 #: includes/admin/sunshine-gallery.php:390 admin/orders.php:52
 msgid "Drop files here"
 msgstr "Trascina i file qui"
@@ -4634,61 +4628,61 @@ msgstr "Ospite"
 msgid "Add gallery name"
 msgstr "Aggiungere il nome della galleria"
 
-#: includes/admin/sunshine-gallery.php:2608
+#: includes/admin/sunshine-gallery.php:2610
 msgid "Reopen for someone"
 msgstr "Riapri per qualcuno"
 
-#: includes/admin/sunshine-gallery.php:2642
+#: includes/admin/sunshine-gallery.php:2644
 msgid "For"
 msgstr "Per"
 
-#: includes/admin/sunshine-gallery.php:2642
+#: includes/admin/sunshine-gallery.php:2644
 msgid "Open until"
 msgstr "Aperta fino al"
 
-#: includes/admin/sunshine-gallery.php:2642 admin/class-admin-webhooks.php:135
+#: includes/admin/sunshine-gallery.php:2644 admin/class-admin-webhooks.php:135
 msgid "Actions"
 msgstr "Azioni"
 
-#: includes/admin/sunshine-gallery.php:2657
+#: includes/admin/sunshine-gallery.php:2659
 msgid "Anyone with the link"
 msgstr "Chiunque abbia il link"
 
-#: includes/admin/sunshine-gallery.php:2663
-#: includes/admin/sunshine-gallery.php:2715
+#: includes/admin/sunshine-gallery.php:2665
+#: includes/admin/sunshine-gallery.php:2718
 msgid "Copy link"
 msgstr "Copia link"
 
-#: includes/admin/sunshine-gallery.php:2664 admin/class-admin-webhooks.php:421
+#: includes/admin/sunshine-gallery.php:2666 admin/class-admin-webhooks.php:421
 #: includes/admin-order.php:38 includes/admin-rooms.php:351
 msgid "Cancel"
 msgstr "Annulla"
 
-#: includes/admin/sunshine-gallery.php:2686
+#: includes/admin/sunshine-gallery.php:2689
 msgid "1 day"
 msgstr "1 giorno"
 
-#: includes/admin/sunshine-gallery.php:2687
+#: includes/admin/sunshine-gallery.php:2690
 msgid "3 days"
 msgstr "3 giorni"
 
-#: includes/admin/sunshine-gallery.php:2688
+#: includes/admin/sunshine-gallery.php:2691
 msgid "1 week"
 msgstr "1 settimana"
 
-#: includes/admin/sunshine-gallery.php:2689
+#: includes/admin/sunshine-gallery.php:2692
 msgid "2 weeks"
 msgstr "2 settimane"
 
-#: includes/admin/sunshine-gallery.php:2690
+#: includes/admin/sunshine-gallery.php:2693
 msgid "1 month"
 msgstr "1 mese"
 
-#: includes/admin/sunshine-gallery.php:2694 admin/class-admin-ai.php:632
+#: includes/admin/sunshine-gallery.php:2697 admin/class-admin-ai.php:632
 msgid "Copied"
 msgstr "Copiato"
 
-#: includes/admin/sunshine-gallery.php:2694
+#: includes/admin/sunshine-gallery.php:2697
 msgid ""
 "Cancel this link? It stops working right away, even for anyone already using "
 "it."
@@ -4696,11 +4690,11 @@ msgstr ""
 "Annullare questo link? Smette di funzionare subito, anche per chi lo sta già "
 "usando."
 
-#: includes/admin/sunshine-gallery.php:2694
+#: includes/admin/sunshine-gallery.php:2697
 msgid "Something went wrong. Please reload the page and try again."
 msgstr "Qualcosa è andato storto. Ricarica la pagina e riprova."
 
-#: includes/admin/sunshine-gallery.php:2697
+#: includes/admin/sunshine-gallery.php:2700
 msgid ""
 "Make a private link that opens this expired gallery again for one person. It "
 "stays closed for everyone else."
@@ -4708,57 +4702,57 @@ msgstr ""
 "Crea un link privato che riapre questa galleria scaduta per una sola "
 "persona. Resta chiusa per tutti gli altri."
 
-#: includes/admin/sunshine-gallery.php:2699
+#: includes/admin/sunshine-gallery.php:2702
 msgid "Open for"
 msgstr "Aperta per"
 
-#: includes/admin/sunshine-gallery.php:2704 product-integration.php:42
+#: includes/admin/sunshine-gallery.php:2707 product-integration.php:42
 msgid "Custom"
 msgstr "Personalizzato"
 
 #. translators: %s is a box to type the number of days in
-#: includes/admin/sunshine-gallery.php:2709
+#: includes/admin/sunshine-gallery.php:2712
 #, php-format
 msgid "%s days"
 msgstr "%s giorni"
 
 #. translators: %s is a box to type the number of days in
-#: includes/admin/sunshine-gallery.php:2709
+#: includes/admin/sunshine-gallery.php:2712
 msgid "Number of days"
 msgstr "Numero di giorni"
 
-#: includes/admin/sunshine-gallery.php:2714
+#: includes/admin/sunshine-gallery.php:2717
 msgid "Share it by"
 msgstr "Condividilo via"
 
-#: includes/admin/sunshine-gallery.php:2716
+#: includes/admin/sunshine-gallery.php:2719
 msgid "Send email"
 msgstr "Invia email"
 
-#: includes/admin/sunshine-gallery.php:2725
+#: includes/admin/sunshine-gallery.php:2728
 msgid "Create link"
 msgstr "Crea link"
 
-#: includes/admin/sunshine-gallery.php:2732
+#: includes/admin/sunshine-gallery.php:2735
 msgid "Reopen link"
 msgstr "Link di riapertura"
 
-#: includes/admin/sunshine-gallery.php:2733 templates/share.php:3
+#: includes/admin/sunshine-gallery.php:2736 templates/share.php:3
 #: admin/class-admin-ai.php:622
 msgid "Copy"
 msgstr "Copia"
 
-#: includes/admin/sunshine-gallery.php:2736
+#: includes/admin/sunshine-gallery.php:2739
 msgid "Done"
 msgstr "Fatto"
 
 #. translators: %s is the date and time the link stops working
-#: includes/admin/sunshine-gallery.php:2767
+#: includes/admin/sunshine-gallery.php:2770
 #, php-format
 msgid "Link made. It works until %s."
 msgstr "Link creato. Funziona fino al %s."
 
-#: includes/admin/sunshine-gallery.php:2770
+#: includes/admin/sunshine-gallery.php:2773
 msgid ""
 "The Gallery Reopened email is turned off in Settings > Email, so nothing was "
 "sent. Copy the link to send it yourself."
@@ -4767,22 +4761,22 @@ msgstr ""
 "è stato inviato nulla. Copia il link per inviarlo tu."
 
 #. translators: %s is an email address
-#: includes/admin/sunshine-gallery.php:2773
+#: includes/admin/sunshine-gallery.php:2776
 #, php-format
 msgid "Emailed to %s."
 msgstr "Email inviata a %s."
 
-#: includes/admin/sunshine-gallery.php:2775
+#: includes/admin/sunshine-gallery.php:2778
 msgid "The email could not be sent. Copy the link to send it yourself."
 msgstr "Non è stato possibile inviare l'email. Copia il link per inviarlo tu."
 
-#: includes/admin/sunshine-gallery.php:2797
+#: includes/admin/sunshine-gallery.php:2800
 #: includes/controllers/v1/class-rest-galleries-controller.php:188
 msgid "That link was already cancelled or has ended."
 msgstr "Quel link era già stato annullato o è scaduto."
 
 #: includes/admin/sunshine-order.php:111 includes/admin/tools.php:80
-#: common.php:582
+#: common.php:583
 msgid "All"
 msgstr "Tutti"
 
@@ -15185,7 +15179,7 @@ msgstr "Il codice di accesso alla galleria non è corretto, riprovare"
 msgid "You have been logged out"
 msgstr "L'utente è stato disconnesso"
 
-#: includes/class-gallery.php:760
+#: includes/class-gallery.php:778
 msgid ""
 "This gallery is closed because a gallery above it expired. Reopen that "
 "gallery instead."
@@ -15193,15 +15187,15 @@ msgstr ""
 "Questa galleria è chiusa perché una galleria sopra di essa è scaduta. Riapri "
 "quella galleria invece."
 
-#: includes/class-gallery.php:763
+#: includes/class-gallery.php:780
 msgid "This gallery has not expired, so everyone can already see it."
 msgstr "Questa galleria non è scaduta, quindi tutti possono già vederla."
 
-#: includes/class-gallery.php:767
+#: includes/class-gallery.php:784
 msgid "Pick how long the link works, from 1 to 365 days."
 msgstr "Scegli per quanto tempo funziona il link, da 1 a 365 giorni."
 
-#: includes/class-gallery.php:775
+#: includes/class-gallery.php:792
 msgid "Please enter a valid email address."
 msgstr "Inserisci un indirizzo email valido."
 
@@ -15500,7 +15494,7 @@ msgid "Choose from the most used categories"
 msgstr "Scegli tra le categorie più utilizzate"
 
 #: includes/class-sunshinephotocart.php:514
-#: class-admin-automated-emails.php:178
+#: class-admin-automated-emails.php:179
 msgid "Price Levels"
 msgstr "Livelli di prezzo"
 
@@ -15764,7 +15758,7 @@ msgstr "Ricevuta di %1$s da %2$s"
 
 #: includes/emails/class-email-customer-receipt.php:57
 #: templates/email/customer-receipt.php:14 templates/email/order-comment.php:17
-#: templates/email/order-status.php:15 class-automated-email-send.php:165
+#: templates/email/order-status.php:15 class-automated-email-send.php:184
 msgid "View order"
 msgstr "Visualizza ordine"
 
@@ -19351,7 +19345,7 @@ msgstr "Il tuo nome"
 msgid "Your Email"
 msgstr "La tua email"
 
-#: templates/favorites/share.php:15 class-admin-automated-emails.php:140
+#: templates/favorites/share.php:15 class-admin-automated-emails.php:141
 msgid "Recipients"
 msgstr "Destinatari"
 
@@ -20463,7 +20457,7 @@ msgstr ""
 "Dai più forza alla tua comunicazione con email automatiche, costruite su "
 "come i tuoi clienti interagiscono con le loro gallerie per un tocco personale"
 
-#: admin.php:5 admin.php:314 class-admin-automated-emails.php:21 common.php:5
+#: admin.php:5 admin.php:314 class-admin-automated-emails.php:19 common.php:5
 #: common.php:17
 msgid "Automated Emails"
 msgstr "Email automatiche"
@@ -20557,15 +20551,19 @@ msgstr "Programmata"
 msgid "Not sent, unsubscribed"
 msgstr "Non inviata, disiscritto"
 
-#: class-admin-automated-emails.php:29 class-admin-automated-emails.php:44
+#: class-admin-automated-emails.php:27 class-admin-automated-emails.php:58
 msgid "Template Tags"
 msgstr "Modelli Tags"
 
-#: class-admin-automated-emails.php:62
+#: class-admin-automated-emails.php:43
+msgid "Sending"
+msgstr "Invio"
+
+#: class-admin-automated-emails.php:76
 msgid "Trigger"
 msgstr "Trigger"
 
-#: class-admin-automated-emails.php:70
+#: class-admin-automated-emails.php:84
 msgid ""
 "Goes to the people tied to the galleries picked below. With no galleries "
 "picked, it goes to all your customers and guests."
@@ -20573,15 +20571,11 @@ msgstr ""
 "Va alle persone collegate alle gallerie scelte qui sotto. Se non scegli "
 "nessuna galleria, va a tutti i tuoi clienti e ospiti."
 
-#: class-admin-automated-emails.php:82
-msgid "Goes to"
-msgstr "Va a"
-
-#: class-admin-automated-emails.php:95
+#: class-admin-automated-emails.php:96
 msgid "Number of tries"
 msgstr "Numero di tentativi"
 
-#: class-admin-automated-emails.php:100
+#: class-admin-automated-emails.php:101
 msgid ""
 "Send once someone reaches this many tries in a gallery. Each person gets it "
 "once per gallery. Needs Record attempts turned on in Image Protection "
@@ -20591,7 +20585,7 @@ msgstr ""
 "galleria. Ogni persona la riceve una volta per galleria. Richiede Registra i "
 "tentativi attivo nelle impostazioni di Protezione delle immagini."
 
-#: class-admin-automated-emails.php:114
+#: class-admin-automated-emails.php:115
 msgid ""
 "Only send this email when the order has one of these. Leave empty to send "
 "for any order."
@@ -20599,30 +20593,30 @@ msgstr ""
 "Invia questa email solo quando l'ordine ha uno di questi. Lascia vuoto per "
 "inviarla per qualsiasi ordine."
 
-#: class-admin-automated-emails.php:126 admin/schedule.php:28
+#: class-admin-automated-emails.php:127 admin/schedule.php:28
 msgid "Time"
 msgstr "Orario"
 
-#: class-admin-automated-emails.php:128
+#: class-admin-automated-emails.php:129
 msgid "How long after/before the trigger should the email be sent?"
 msgstr "Quanto tempo dopo/prima dell'attivazione deve essere inviata l'e-mail?"
 
-#: class-admin-automated-emails.php:145
+#: class-admin-automated-emails.php:146
 msgid "Select user attributes to determine who should receive this email"
 msgstr ""
 "Selezionate gli attributi dell'utente per determinare chi deve ricevere "
 "questa e-mail"
 
-#: class-admin-automated-emails.php:145
+#: class-admin-automated-emails.php:146
 msgid "See examples"
 msgstr "Vedi esempi"
 
-#: class-admin-automated-emails.php:152 hooks.php:157
+#: class-admin-automated-emails.php:153 hooks.php:157
 #: class-export-orders.php:653
 msgid "Search for a gallery"
 msgstr "Ricerca di una galleria"
 
-#: class-admin-automated-emails.php:153
+#: class-admin-automated-emails.php:154
 msgid ""
 "Only send this email for the selected galleries. Child galleries are "
 "included automatically. Leave empty to send for all galleries."
@@ -20631,7 +20625,7 @@ msgstr ""
 "vengono incluse automaticamente. Lascia vuoto per inviarla per tutte le "
 "gallerie."
 
-#: class-admin-automated-emails.php:181
+#: class-admin-automated-emails.php:182
 msgid ""
 "Only send this email for galleries using the selected price levels. Leave "
 "empty to send for all price levels."
@@ -20639,11 +20633,21 @@ msgstr ""
 "Invia questa email solo per le gallerie che usano i livelli di prezzo "
 "selezionati. Lascia vuoto per inviarla per tutti i livelli di prezzo."
 
-#: class-admin-automated-emails.php:196
+#: class-admin-automated-emails.php:198
+msgid "Reopen expired galleries"
+msgstr "Riapri le gallerie scadute"
+
+#: class-admin-automated-emails.php:203
+msgid ""
+"Days. The [gallery_links] tag gives each person their own link back into "
+"their expired galleries."
+msgstr "Giorni. Il tag [gallery_links] dà a ogni persona il suo link per tornare nelle sue gallerie scadute."
+
+#: class-admin-automated-emails.php:217
 msgid "Discount (optional)"
 msgstr "Sconto (opzionale)"
 
-#: class-admin-automated-emails.php:198
+#: class-admin-automated-emails.php:219
 msgid ""
 "A unique coupon code will be generated based on the settings of the selected "
 "coupon and assigned to the specific user being emailed"
@@ -20651,11 +20655,11 @@ msgstr ""
 "Verrà generato un codice coupon univoco in base alle impostazioni del coupon "
 "selezionato e assegnato all'utente specifico che viene inviato via email"
 
-#: class-admin-automated-emails.php:202
+#: class-admin-automated-emails.php:223
 msgid "Discount Expiration (Optional)"
 msgstr "Scadenza dello sconto (opzionale)"
 
-#: class-admin-automated-emails.php:204
+#: class-admin-automated-emails.php:225
 msgid ""
 "How long should the coupon code be valid for after being created? This will "
 "override any expiration date settings of the selected discount code"
@@ -20664,11 +20668,11 @@ msgstr ""
 "Questo annulla le impostazioni della data di scadenza del codice sconto "
 "selezionato"
 
-#: class-admin-automated-emails.php:210
+#: class-admin-automated-emails.php:231
 msgid "Notice, not marketing"
 msgstr "Avviso, non marketing"
 
-#: class-admin-automated-emails.php:212
+#: class-admin-automated-emails.php:233
 msgid ""
 "For reminders that do not sell anything. No unsubscribe link, and "
 "unsubscribed customers still get it."
@@ -20677,58 +20681,46 @@ msgstr ""
 "iscrizione, e i clienti che si sono disiscritti la ricevono comunque."
 
 #. translators: %s: product category name
-#: class-admin-automated-emails.php:294
+#: class-admin-automated-emails.php:315
 #, php-format
 msgid "All %s"
 msgstr "Tutti: %s"
 
-#: class-admin-automated-emails.php:325
+#: class-admin-automated-emails.php:346
 msgid "Deleted product"
 msgstr "Prodotto eliminato"
 
-#: class-admin-automated-emails.php:328
+#: class-admin-automated-emails.php:349
 msgid "Deleted category"
 msgstr "Categoria eliminata"
 
-#: class-admin-automated-emails.php:334
+#: class-admin-automated-emails.php:355
 msgid "Any product"
 msgstr "Qualsiasi prodotto"
 
-#: class-admin-automated-emails.php:369
-msgid "Save to see how many people."
-msgstr "Salva per vedere quante persone."
-
 #. translators: %s: date and time the email went out
-#: class-admin-automated-emails.php:376
+#: class-admin-automated-emails.php:395
 #, php-format
-msgid "Went out %s."
-msgstr "Inviata il %s."
+msgid "Went out %s"
+msgstr "Inviata il %s"
 
-#: class-admin-automated-emails.php:378
-msgid "Going out now."
-msgstr "In invio ora."
+#: class-admin-automated-emails.php:398
+msgid "Going out now"
+msgstr "In invio ora"
 
-#: class-admin-automated-emails.php:380
-msgid ""
-"No one. This date has passed, so it won't go out. Pick a later date to send "
-"it."
-msgstr ""
-"Nessuno. Questa data è passata, quindi non verrà inviata. Scegli una data "
-"successiva per inviarla."
+#: class-admin-automated-emails.php:401
+msgid "This date has passed, so it won't go out. Pick a later date to send it."
+msgstr "Questa data è passata, quindi non verrà inviata. Scegli una data successiva per inviarla."
 
-#. translators: %s: number of people
-#: class-admin-automated-emails.php:392
-#, php-format
-msgid "About %s person right now."
-msgid_plural "About %s people right now."
-msgstr[0] "Circa %s persona in questo momento."
-msgstr[1] "Circa %s persone in questo momento."
-
-#: class-admin-automated-emails.php:410
+#: class-admin-automated-emails.php:428
 msgid "Gallery tags"
 msgstr "Tag della galleria"
 
-#: class-admin-automated-emails.php:419
+#: class-admin-automated-emails.php:431
+msgid "Links to each of their galleries"
+msgstr "Link a ciascuna delle loro gallerie"
+
+#: class-admin-automated-emails.php:438
 msgid "Order tags"
 msgstr "Tag dell'ordine"
 
@@ -20740,7 +20732,7 @@ msgstr "Email automatizzate"
 msgid "This is a general template for automated emails"
 msgstr "Questo è un modello generale per le e-mail automatiche"
 
-#: class-automated-email-send.php:73
+#: class-automated-email-send.php:76
 msgid "Unsubscribe from these emails"
 msgstr "Disiscriviti da queste email"
 
@@ -20777,7 +20769,8 @@ msgstr "`send_date` deve essere una data e un'ora come 2026-12-20 09:00."
 
 #: class-rest-emails-controller.php:350
 msgid "like {\"time\": 2, \"interval\": \"day\"}. Use 0 to send right away."
-msgstr "ad esempio {\"time\": 2, \"interval\": \"day\"}. Usa 0 per inviarla subito."
+msgstr ""
+"ad esempio {\"time\": 2, \"interval\": \"day\"}. Usa 0 per inviarla subito."
 
 #. translators: %s: an example, like {"time": 2, "interval": "day"}
 #: class-rest-emails-controller.php:354
@@ -20923,31 +20916,31 @@ msgstr "%1$s per %2$s"
 msgid "Queue processed!"
 msgstr "Coda elaborata!"
 
-#: common.php:583
+#: common.php:584
 msgid "User has favorites"
 msgstr "L'utente ha dei preferiti"
 
-#: common.php:584
+#: common.php:585
 msgid "User has no favorites"
 msgstr "L'utente non ha preferiti"
 
-#: common.php:585
+#: common.php:586
 msgid "User has items in cart"
 msgstr "L'utente ha articoli nel carrello"
 
-#: common.php:586
+#: common.php:587
 msgid "User has no items in cart"
 msgstr "L'utente non ha nessun articolo nel carrello"
 
-#: common.php:587
+#: common.php:588
 msgid "User has ordered"
 msgstr "L'utente ha ordinato"
 
-#: common.php:588
+#: common.php:589
 msgid "User has no orders"
 msgstr "L'utente non ha ordini"
 
-#: common.php:589
+#: common.php:590
 msgid "User has not ordered item from gallery"
 msgstr "L'utente non ha ordinato un articolo dalla galleria"
 
@@ -20962,6 +20955,16 @@ msgstr "Create la vostra prima e-mail automatica"
 #: templates/admin/no-emails.php:7
 msgid "Creating automated emails in Sunshine Photo Cart"
 msgstr "Creazione di e-mail automatiche in Sunshine Photo Cart"
+
+#. translators: %s is the date and time the link stops working
+#: templates/email/gallery-links.php:19
+#, php-format
+msgid "Open for you until %s"
+msgstr "Aperta per te fino al %s"
+
+#: templates/email/gallery-links.php:26
+msgid "Use these links each time you visit."
+msgstr "Usa questi link ogni volta che passi."
 
 #: unsubscribe.php:131
 msgid "Invalid link"
@@ -22676,6 +22679,10 @@ msgstr "Ultima visita"
 #: class-export-gallery-visitors.php:77
 msgid "Assigned"
 msgstr "Assegnato"
+
+#: class-export-gallery-visitors.php:78
+msgid "Gave email"
+msgstr "Ha dato l'email"
 
 #: class-export-gallery-visitors.php:79
 msgid "Viewed"
@@ -29472,7 +29479,9 @@ msgstr ""
 msgid ""
 "The tracking number, as text: a long number sent as a JSON number loses "
 "digits."
-msgstr "Il numero di tracciamento, come testo: un numero lungo inviato come numero JSON perde cifre."
+msgstr ""
+"Il numero di tracciamento, come testo: un numero lungo inviato come numero "
+"JSON perde cifre."
 
 #: includes/controllers/v1/class-rest-orders-controller.php:132
 msgid ""
@@ -31033,6 +31042,24 @@ msgstr ""
 "Crop & Wall Preview: il ritaglio da parte dei clienti richiede Sunshine "
 "Photo Cart 3.8.2 o successivo. Aggiorna Sunshine Photo Cart per attivarlo. "
 "L'anteprima sulla parete funziona già ora."
+
+#~ msgid "Agreed to terms"
+#~ msgstr "Ha accettato i termini"
+
+#~ msgid "Ordered"
+#~ msgstr "Ha ordinato"
+
+#~ msgid "Goes to"
+#~ msgstr "Va a"
+
+#~ msgid "Save to see how many people."
+#~ msgstr "Salva per vedere quante persone."
+
+#, php-format
+#~ msgid "About %s person right now."
+#~ msgid_plural "About %s people right now."
+#~ msgstr[0] "Circa %s persona in questo momento."
+#~ msgstr[1] "Circa %s persone in questo momento."
 
 #~ msgid "The tracking number."
 #~ msgstr "Il numero di tracciamento."
