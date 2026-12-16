@@ -247,38 +247,63 @@ function sunshine_guest_save() {
 
 add_action( 'sunshine_guest_tab_galleries', 'sunshine_guest_tab_galleries' );
 /**
- * Galleries the guest is tied to, and how.
+ * Galleries the guest is tied to.
  *
  * @param array $guest Guest from sunshine_get_guests().
  */
 function sunshine_guest_tab_galleries( $guest ) {
-	$sources   = array(
-		'email'   => __( 'Gave email', 'sunshine-photo-cart' ),
-		'terms'   => __( 'Agreed to terms', 'sunshine-photo-cart' ),
-		'ordered' => __( 'Ordered', 'sunshine-photo-cart' ),
-	);
-	$galleries = $guest['galleries'];
-	if ( ! $galleries ) {
+	if ( ! $guest['galleries'] ) {
 		return;
 	}
-	krsort( $galleries );
+	$gallery_ids = array_keys( $guest['galleries'] );
+	rsort( $gallery_ids );
+	$galleries = array();
+	foreach ( $gallery_ids as $gallery_id ) {
+		$gallery = sunshine_get_gallery( $gallery_id );
+		if ( $gallery && $gallery->get_id() ) {
+			$galleries[] = $gallery;
+		}
+	}
 	?>
 	<h2 id="galleries"><?php esc_html_e( 'Galleries', 'sunshine-photo-cart' ); ?> (<?php echo esc_html( count( $galleries ) ); ?>)</h2>
+	<?php
+	sunshine_admin_customer_galleries_table( $galleries, $guest['email'] );
+}
+
+/**
+ * A customer's or guest's galleries, each with a link to view it. An expired one says when it
+ * expired and can be reopened for this person, with their email filled in.
+ *
+ * @param SPC_Gallery[] $galleries Galleries.
+ * @param string        $email     The person's email.
+ */
+function sunshine_admin_customer_galleries_table( $galleries, $email ) {
+	?>
 	<table>
 		<?php
-		foreach ( $galleries as $gallery_id => $gallery_sources ) {
-			$gallery = sunshine_get_gallery( $gallery_id );
-			if ( ! $gallery || ! $gallery->get_id() ) {
-				continue;
-			}
-			$how = array();
-			foreach ( $gallery_sources as $source ) {
-				$how[] = $sources[ $source ];
-			}
+		foreach ( $galleries as $gallery ) {
+			$expired = $gallery->has_expiration_passed();
 			?>
 			<tr>
-				<td><a href="<?php echo esc_url( admin_url( 'post.php?post=' . $gallery->get_id() . '&action=edit' ) ); ?>"><?php echo esc_html( $gallery->get_name() ); ?></a><br><span class="sunshine-customer-note"><?php echo esc_html( implode( ', ', $how ) ); ?></span></td>
-				<td><a href="<?php echo esc_url( $gallery->get_permalink() ); ?>" target="_blank"><?php esc_html_e( 'View', 'sunshine-photo-cart' ); ?></a></td>
+				<td>
+					<a href="<?php echo esc_url( admin_url( 'post.php?post=' . $gallery->get_id() . '&action=edit' ) ); ?>"><?php echo esc_html( $gallery->get_name() ); ?></a>
+					<?php if ( $expired ) { ?>
+						<br><span class="sunshine-customer-expired">
+						<?php
+						/* translators: %s is the date the gallery expired, like Dec 12, 2026 */
+						echo esc_html( sprintf( __( 'Expired %s', 'sunshine-photo-cart' ), $gallery->get_expiration_date_formatted( 'M j, Y' ) ) );
+						?>
+						</span>
+					<?php } ?>
+				</td>
+				<td class="sunshine-customer-gallery-actions">
+					<?php
+					if ( $expired && current_user_can( 'edit_post', $gallery->get_id() ) ) {
+						echo sunshine_gallery_reopen_open_link( $gallery, __( 'Reopen', 'sunshine-photo-cart' ), '', $email, 'dashicons-unlock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the function.
+					}
+					?>
+					<a href="<?php echo esc_url( $gallery->get_permalink() ); ?>" target="_blank" title="<?php esc_attr_e( 'View', 'sunshine-photo-cart' ); ?>"><span class="dashicons dashicons-visibility" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'View', 'sunshine-photo-cart' ); ?></span></a>
+				</td>
 			</tr>
 		<?php } ?>
 	</table>
@@ -573,12 +598,8 @@ function sunshine_customer_tab_galleries( $customer ) {
 	}
 	?>
 	<h2 id="galleries"><?php esc_html_e( 'Assigned Private Galleries', 'sunshine-photo-cart' ); ?> (<?php echo esc_html( count( $galleries ) ); ?>)</h2>
-	<ul>
-		<?php foreach ( $galleries as $gallery ) { ?>
-			<li><a href="<?php echo esc_url( admin_url( 'post.php?post=' . $gallery->get_id() . '&action=edit' ) ); ?>"><?php echo esc_html( $gallery->get_name() ); ?></a></li>
-		<?php } ?>
-	</ul>
 	<?php
+	sunshine_admin_customer_galleries_table( $galleries, $customer->get_email() );
 }
 
 /**

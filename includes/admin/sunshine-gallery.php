@@ -2568,9 +2568,11 @@ function sunshine_s3_offload_pre_upload_attachment( $abort, $post_id, $metadata 
  * @param SPC_Gallery $gallery The gallery.
  * @param string      $label   Link text.
  * @param string      $classes Extra classes, like "button".
+ * @param string      $email   Optional. Who it's for: the popup opens set to email them.
+ * @param string      $icon    Optional. A dashicon class to show in place of the text, like "dashicons-unlock".
  * @return string Escaped HTML.
  */
-function sunshine_gallery_reopen_open_link( $gallery, $label, $classes = '' ) {
+function sunshine_gallery_reopen_open_link( $gallery, $label, $classes = '', $email = '', $icon = '' ) {
 	// Allowed customers of a private gallery are suggested in the popup's email box.
 	$users = array();
 	if ( 'private' === $gallery->get_status() ) {
@@ -2588,7 +2590,7 @@ function sunshine_gallery_reopen_open_link( $gallery, $label, $classes = '' ) {
 			}
 		}
 	}
-	return '<a href="#" class="sunshine-gallery-reopen-open ' . esc_attr( $classes ) . '" data-gallery="' . esc_attr( $gallery->get_id() ) . '" data-name="' . esc_attr( $gallery->get_name() ) . '" data-users="' . esc_attr( wp_json_encode( $users ) ) . '">' . esc_html( $label ) . '</a>';
+	return '<a href="#" class="sunshine-gallery-reopen-open ' . esc_attr( $classes ) . '" data-gallery="' . esc_attr( $gallery->get_id() ) . '" data-name="' . esc_attr( $gallery->get_name() ) . '" data-users="' . esc_attr( wp_json_encode( $users ) ) . '" data-email="' . esc_attr( $email ) . '"' . ( $icon ? ' title="' . esc_attr( $label ) . '"' : '' ) . '>' . ( $icon ? '<span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html( $label ) . '</span>' : esc_html( $label ) ) . '</a>';
 }
 
 /**
@@ -2672,7 +2674,8 @@ function sunshine_gallery_reopen_links_list( $gallery ) {
 add_action( 'admin_enqueue_scripts', 'sunshine_gallery_reopen_enqueue' );
 function sunshine_gallery_reopen_enqueue() {
 	$screen = get_current_screen();
-	if ( $screen && 'sunshine-gallery' === $screen->post_type && in_array( $screen->base, array( 'edit', 'post' ), true ) ) {
+	// The gallery list, the gallery edit screen, and the Customers screen's customer and guest pages.
+	if ( $screen && 'sunshine-gallery' === $screen->post_type && in_array( $screen->base, array( 'edit', 'post', 'sunshine-gallery_page_sunshine-customers' ), true ) ) {
 		add_thickbox();
 		add_action( 'admin_footer', 'sunshine_gallery_reopen_modal' );
 	}

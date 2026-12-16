@@ -786,6 +786,11 @@ table#sunshine-orders-table,
 #sunshine-customer-page h2 + h3 { margin-top: 0; }
 #sunshine-customer-page .sunshine-customer-tab > :last-child { margin-bottom: 0; }
 .sunshine-customer-note { color: #646970; }
+.sunshine-customer-expired { color: #b32d2e; }
+.sunshine-customer-tab td.sunshine-customer-gallery-actions { white-space: nowrap; }
+.sunshine-customer-gallery-actions a { color: #8c8f94; text-decoration: none; }
+.sunshine-customer-gallery-actions a:hover, .sunshine-customer-gallery-actions a:focus { color: #50575e; }
+.sunshine-customer-gallery-actions .sunshine-gallery-reopen-open { margin-right: 8px; }
 .sunshine-customer-field { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .sunshine-customer-field input { width: 120px; }
 .sunshine-customer-more { margin: 10px 0 0; }
