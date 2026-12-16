@@ -685,7 +685,7 @@ function sunshine_customer_tab_favorites( $customer ) {
 		$image->output();
 		echo '<span>' . esc_html( $image->get_file_name() ) . '</span>';
 		if ( $image->get_gallery_id() ) {
-			echo '<em><a href="' . esc_url( admin_url( 'edit.php?post_id=' . $image->get_gallery_id() ) ) . '">' . esc_html( $image->get_gallery_name() ) . '</a></em>';
+			echo '<em><a href="' . esc_url( admin_url( 'post.php?post=' . $image->get_gallery_id() . '&action=edit' ) ) . '">' . esc_html( $image->get_gallery_name() ) . '</a></em>';
 		}
 		echo '</div>';
 	}

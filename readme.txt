@@ -245,6 +245,9 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.8.6 =
+* Fix: On a customer's page, the gallery name under each favorite opens that gallery's edit screen instead of an empty Posts list
+
 = 3.8.5 - December 15, 2026 =
 * New: A customer's or guest's page on the Customers screen shows when each expired gallery expired, with a padlock icon that opens the reopen popup set to email them, their email already filled in
 * Fix: Checkout steps and PayPal buttons work on sites using Jetpack Boost's "Defer Non-Essential JavaScript", instead of showing the Submit Order button and an "Invalid payment" message
