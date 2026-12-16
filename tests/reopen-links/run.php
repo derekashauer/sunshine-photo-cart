@@ -154,6 +154,13 @@ update_post_meta( $locked, 'password', 'spc-reopen-secret' );
 wp_set_current_user( 0 );
 $wedding_url = get_permalink( $wedding );
 
+WP_CLI::log( 'Which gallery keeps it closed (customer and guest pages reopen that one)' );
+$closed_by = sunshine_get_gallery( $portraits )->get_expired_gallery();
+spc_reopen_check( 'a sub-gallery with no date of its own is closed by the expired gallery above it', $closed_by && $wedding === $closed_by->get_id() );
+$closed_by = sunshine_get_gallery( $reception )->get_expired_gallery();
+spc_reopen_check( 'a sub-gallery whose own date passed is closed by itself, not the gallery above', $closed_by && $reception === $closed_by->get_id() );
+spc_reopen_check( 'a gallery whose date has not come is not closed', false === sunshine_get_gallery( $open )->get_expired_gallery() );
+
 WP_CLI::log( 'Visitors with and without a link' );
 $link = sunshine_get_gallery( $wedding )->add_reopen_link( 7, 'client@example.com' );
 spc_reopen_check( 'the link ends 7 days from now', abs( time() + 7 * DAY_IN_SECONDS - $link['end'] ) < 5, (string) $link['end'] );

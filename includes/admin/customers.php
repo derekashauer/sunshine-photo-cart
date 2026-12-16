@@ -271,8 +271,9 @@ function sunshine_guest_tab_galleries( $guest ) {
 }
 
 /**
- * A customer's or guest's galleries, each with a link to view it. An expired one says when it
- * expired and can be reopened for this person, with their email filled in.
+ * A customer's or guest's galleries, each with a link to view it. An expired one, or one closed
+ * because a gallery above it expired, says when that happened and can be reopened for this
+ * person, with their email filled in.
  *
  * @param SPC_Gallery[] $galleries Galleries.
  * @param string        $email     The person's email.
@@ -282,7 +283,7 @@ function sunshine_admin_customer_galleries_table( $galleries, $email ) {
 	<table>
 		<?php
 		foreach ( $galleries as $gallery ) {
-			$expired = $gallery->has_expiration_passed();
+			$expired = $gallery->get_expired_gallery();
 			?>
 			<tr>
 				<td>
@@ -291,15 +292,15 @@ function sunshine_admin_customer_galleries_table( $galleries, $email ) {
 						<br><span class="sunshine-customer-expired">
 						<?php
 						/* translators: %s is the date the gallery expired, like Dec 12, 2026 */
-						echo esc_html( sprintf( __( 'Expired %s', 'sunshine-photo-cart' ), $gallery->get_expiration_date_formatted( 'M j, Y' ) ) );
+						echo esc_html( sprintf( __( 'Expired %s', 'sunshine-photo-cart' ), $expired->get_expiration_date_formatted( get_option( 'date_format' ) ) ) );
 						?>
 						</span>
 					<?php } ?>
 				</td>
 				<td class="sunshine-customer-gallery-actions">
 					<?php
-					if ( $expired && current_user_can( 'edit_post', $gallery->get_id() ) ) {
-						echo sunshine_gallery_reopen_open_link( $gallery, __( 'Reopen', 'sunshine-photo-cart' ), '', $email, 'dashicons-unlock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the function.
+					if ( $expired && current_user_can( 'edit_post', $expired->get_id() ) ) {
+						echo sunshine_gallery_reopen_open_link( $expired, __( 'Reopen', 'sunshine-photo-cart' ), '', $email, 'dashicons-unlock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the function.
 					}
 					?>
 					<a href="<?php echo esc_url( $gallery->get_permalink() ); ?>" target="_blank" title="<?php esc_attr_e( 'View', 'sunshine-photo-cart' ); ?>"><span class="dashicons dashicons-visibility" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'View', 'sunshine-photo-cart' ); ?></span></a>
