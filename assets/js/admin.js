@@ -204,6 +204,12 @@ jQuery( document ).ready(function($) {
 			list.append( $( '<option>' ).val( user.email ).attr( 'label', user.name ).text( user.name ) );
 		});
 
+		// Opened for one person, as from their customer page: email it to them.
+		if ( opener.data( 'email' ) ) {
+			form.find( 'input[name="send"][value="email"]' ).prop( 'checked', true );
+			form.find( '.sunshine-gallery-reopen-email' ).show().find( 'input' ).val( opener.data( 'email' ) ).prop( 'required', true );
+		}
+
 		var title = $( '<div>' ).text( opener.data( 'name' ) ).html();
 		tb_show( title, '#TB_inline?width=480&height=380&inlineId=sunshine-gallery-reopen-modal' );
 		sunshine_reopen_fit();

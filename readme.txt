@@ -246,6 +246,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = 3.8.5 =
+* New: A customer's or guest's page on the Customers screen shows when each expired gallery expired, with a "Reopen" link that opens the reopen popup set to email them, their email already filled in
 * Fix: Checkout steps and PayPal buttons work on sites using Jetpack Boost's "Defer Non-Essential JavaScript", instead of showing the Submit Order button and an "Invalid payment" message
 * Dev: The `sunshine_order_invoice_permalink` filter now also passes the order, so you can point the customer "View invoice" links (order page, account, emails) at an invoice made somewhere else
 
