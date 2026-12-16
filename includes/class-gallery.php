@@ -661,6 +661,26 @@ class SPC_Gallery extends Sunshine_Data {
 	}
 
 	/**
+	 * The gallery whose expiration date has gone by and keeps this one closed: this gallery, or
+	 * the nearest gallery above it. Reopening that one opens this one. Like has_expiration_passed(),
+	 * this ignores who is looking.
+	 *
+	 * @return SPC_Gallery|false
+	 */
+	public function get_expired_gallery() {
+		if ( $this->has_expiration_passed() ) {
+			return $this;
+		}
+		foreach ( get_ancestors( $this->get_id(), 'sunshine-gallery', 'post_type' ) as $ancestor_id ) {
+			$ancestor = sunshine_get_gallery( $ancestor_id );
+			if ( $ancestor && $ancestor->has_expiration_passed() ) {
+				return $ancestor;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Reopen links that haven't ended yet. Each one lets whoever opens it back into this
 	 * expired gallery, and the galleries inside it, until its end time.
 	 *
@@ -754,11 +774,8 @@ class SPC_Gallery extends Sunshine_Data {
 	 */
 	public function reopen( $days, $email = null ) {
 		if ( ! $this->has_expiration_passed() ) {
-			foreach ( get_ancestors( $this->get_id(), 'sunshine-gallery', 'post_type' ) as $ancestor_id ) {
-				$ancestor = sunshine_get_gallery( $ancestor_id );
-				if ( $ancestor && $ancestor->has_expiration_passed() ) {
-					return new WP_Error( 'sunshine_gallery_parent_expired', __( 'This gallery is closed because a gallery above it expired. Reopen that gallery instead.', 'sunshine-photo-cart' ) );
-				}
+			if ( $this->get_expired_gallery() ) {
+				return new WP_Error( 'sunshine_gallery_parent_expired', __( 'This gallery is closed because a gallery above it expired. Reopen that gallery instead.', 'sunshine-photo-cart' ) );
 			}
 			return new WP_Error( 'sunshine_gallery_not_expired', __( 'This gallery has not expired, so everyone can already see it.', 'sunshine-photo-cart' ) );
 		}
