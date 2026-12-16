@@ -6,7 +6,7 @@ Tags: client photo gallery, photo proofing, client proofing, sell photos, client
 Requires at least: 5.9
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.8.4
+Stable tag: 3.8.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -245,7 +245,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 3.8.5 =
+= 3.8.5 - December 15, 2026 =
 * New: A customer's or guest's page on the Customers screen shows when each expired gallery expired, with a padlock icon that opens the reopen popup set to email them, their email already filled in
 * Fix: Checkout steps and PayPal buttons work on sites using Jetpack Boost's "Defer Non-Essential JavaScript", instead of showing the Submit Order button and an "Invalid payment" message
 * Dev: The `sunshine_order_invoice_permalink` filter now also passes the order, so you can point the customer "View invoice" links (order page, account, emails) at an invoice made somewhere else
