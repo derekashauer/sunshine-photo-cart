@@ -218,6 +218,18 @@ do_action( 'sunshine_order_add_comment', $order_comment, $test_order->get_id() )
 $sent = spc_mail_last();
 spc_mail_check( 'the comment is filled in', false !== strpos( $sent['message'], ';comment=Your prints shipped today;' ) );
 spc_mail_check_tags( 'Order Comment', $listed, $email, $sent['message'] );
+// The email adds the comment below the Message on its own. When the Message already has [comment], it
+// used to show twice, the first copy run together as one paragraph (ticket #11944).
+spc_mail_check( 'the comment shows once when the Message has [comment]', 1 === substr_count( $sent['message'], 'Your prints shipped today' ), substr_count( $sent['message'], 'Your prints shipped today' ) );
+$two_paragraphs = (object) array( 'comment_content' => "First paragraph\n\nSecond paragraph" );
+spc_mail_option( 'email_order-comment_message', "Hello,\n\n[comment]" );
+do_action( 'sunshine_order_add_comment', $two_paragraphs, $test_order->get_id() );
+$sent = spc_mail_last();
+spc_mail_check( 'a [comment] in the Message keeps its paragraph breaks', 1 === preg_match( '#id="custom-message"[^>]*>\s*<p[^>]*>Hello,</p>\s*<p[^>]*>First paragraph</p>\s*<p[^>]*>Second paragraph</p>#', $sent['message'] ) );
+spc_mail_option( 'email_order-comment_message', 'Hello,' );
+do_action( 'sunshine_order_add_comment', $order_comment, $test_order->get_id() );
+$sent = spc_mail_last();
+spc_mail_check( 'the comment still shows once when the Message has no [comment]', 1 === substr_count( $sent['message'], 'Your prints shipped today' ), substr_count( $sent['message'], 'Your prints shipped today' ) );
 
 /*
  * Favorites (Custom Recipient).
