@@ -1,6 +1,13 @@
 <?php
 class SPC_Email_Order_Comment extends SPC_Email {
 
+	/**
+	 * The comment being sent, for a [comment] tag in the Message.
+	 *
+	 * @var string
+	 */
+	private $comment_text = '';
+
 	function init() {
 
 		$this->id          = 'order-comment';
@@ -37,9 +44,12 @@ class SPC_Email_Order_Comment extends SPC_Email {
 
 			$this->add_recipient( $customer_email_address );
 
+			$this->comment_text = $comment->comment_content;
+
+			// A Message with [comment] already shows the comment, so the template's own comment box stays empty.
 			$args = array(
 				'order'   => $order,
-				'comment' => $comment->comment_content,
+				'comment' => ( false !== strpos( parent::get_message(), '[comment]' ) ) ? '' : $comment->comment_content,
 			);
 			$this->add_args( $args );
 
@@ -58,6 +68,16 @@ class SPC_Email_Order_Comment extends SPC_Email {
 
 		}
 
+	}
+
+	/**
+	 * The Message with the comment in place of [comment].
+	 *
+	 * @return string
+	 */
+	public function get_message() {
+		// Put the comment in before the template adds paragraphs, so its paragraph breaks stay.
+		return str_replace( '[comment]', $this->comment_text, parent::get_message() );
 	}
 
 }
