@@ -246,6 +246,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = 3.8.6 =
+* Security: Code a post's author adds to a button can no longer run when Sunshine opens a popup or loads more photos, so a Contributor can't run code in a visitor's or admin's browser
 * Fix: On a customer's page, the gallery name under each favorite opens that gallery's edit screen instead of an empty Posts list
 * Fix: When the Order Comment email's Message has the [comment] tag, the comment shows there once, with its paragraph breaks, instead of twice
 
