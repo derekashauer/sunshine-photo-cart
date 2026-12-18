@@ -15,10 +15,10 @@ function sunshine_open_modal( data, label = '' ) {
 			jQuery( '#sunshine--modal--overlay' ).removeClass( 'sunshine--loading' );
 			if ( result.success ) {
 				if ( result.data.html ) {
-					if ( ! data.close ) {
-						data.close = '';
-					}
-					jQuery( 'body' ).append( '<div id="sunshine--modal" role="dialog" aria-label="' + label + '" data-close="' + data.close + '"><button id="sunshine--modal--close"></button><div id="sunshine--modal--content">' + result.data.html + '</div></div>' );
+					// label and data.close can come from page content, so set them as attributes, never as HTML.
+					jQuery( '<div id="sunshine--modal" role="dialog"><button id="sunshine--modal--close"></button><div id="sunshine--modal--content">' + result.data.html + '</div></div>' )
+						.attr( { 'aria-label': label, 'data-close': data.close || '' } )
+						.appendTo( 'body' );
 				}
 				jQuery( '#sunshine--modal' ).addClass( 'sunshine--modal--' + data.hook );
 				jQuery( document ).trigger( data.hook );
@@ -1512,7 +1512,7 @@ document.addEventListener('DOMContentLoaded', function() {
 							sunshine_pagination_button.setAttribute('data-page', currentPage);
 
 							// Trigger the button click using jQuery
-							jQuery('#sunshine--pagination--load-more').trigger('click');
+							jQuery('#sunshine--pagination--load-more').triggerHandler('click'); // Only its own handler: page content can fake this button.
 							currentPage++;
 
 					}
@@ -1546,7 +1546,7 @@ document.addEventListener('DOMContentLoaded', function() {
 							sunshine_galleries_pagination_button.setAttribute('data-page', currentPage);
 
 							// Trigger the button click using jQuery
-							jQuery('#sunshine--galleries-pagination--load-more').trigger('click');
+							jQuery('#sunshine--galleries-pagination--load-more').triggerHandler('click'); // Only its own handler: page content can fake this button.
 							currentPage++;
 
 					}
