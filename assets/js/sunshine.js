@@ -18,9 +18,9 @@ function sunshine_open_modal( data, label = '' ) {
 					// label and data.close can come from page content, so set them as attributes, never as HTML.
 					jQuery( '<div id="sunshine--modal" role="dialog"><button id="sunshine--modal--close"></button><div id="sunshine--modal--content">' + result.data.html + '</div></div>' )
 						.attr( { 'aria-label': label, 'data-close': data.close || '' } )
+						.addClass( 'sunshine--modal--' + data.hook )
 						.appendTo( 'body' );
 				}
-				jQuery( '#sunshine--modal' ).addClass( 'sunshine--modal--' + data.hook );
 				jQuery( document ).trigger( data.hook );
 			} else {
 				var content = 'Could not load content';
@@ -948,11 +948,13 @@ jQuery( document ).ready(function($){
         // Remove error just in case it exists
         $( '.sunshine--error' ).remove();
 
-        let security = $( 'input[name="sunshine_image_comment_nonce"]' ).val();
-        let image_id = $( 'input[name="sunshine_image_id"]' ).val();
-        let name = $( 'input[name="sunshine_comment_name"]' ).val();
-        let email = $( 'input[name="sunshine_comment_email"]' ).val();
-        let content = $( this ).find( 'textarea[name="sunshine_comment_content"]' ).val(); // This form's box, not a look-alike in the post
+        // Every field from this form, not a look-alike in the post
+        let form = $( this );
+        let security = form.find( 'input[name="sunshine_image_comment_nonce"]' ).val();
+        let image_id = form.find( 'input[name="sunshine_image_id"]' ).val();
+        let name = form.find( 'input[name="sunshine_comment_name"]' ).val();
+        let email = form.find( 'input[name="sunshine_comment_email"]' ).val();
+        let content = form.find( 'textarea[name="sunshine_comment_content"]' ).val();
 
         // Mini cart set to loading
         $( '#sunshine--image--comments--add-form' ).addClass( 'sunshine--loading' );
@@ -973,7 +975,7 @@ jQuery( document ).ready(function($){
                 if ( result.success ) {
                     $( '#sunshine--image--comments--list' ).append( result.data.html );
                     // Reset the form fields
-                    $( '#sunshine--image--comments--add-form textarea[name="sunshine_comment_content"]' ).val( '' );
+                    form.find( 'textarea[name="sunshine_comment_content"]' ).val( '' );
 
                     // TODO: Increase comment counts where needed on page
                     $( '.sunshine--image-' + image_id + ' .sunshine--comments .sunshine--count, #sunshine--image-' + image_id + ' .sunshine--comments .sunshine--count' ).html( result.data.count );
@@ -1209,12 +1211,14 @@ jQuery( document ).ready(function($){
         // Remove error just in case it exists
         $( '.sunshine--error' ).remove();
 
+        // Every field from this form, not a look-alike in the post
+        let form = $( this );
         var recipients = [];
         let email;
-        $( 'input[name="sunshine_favorites_share_recipients[]"]:checked' ).each(function(){
+        form.find( 'input[name="sunshine_favorites_share_recipients[]"]:checked' ).each(function(){
             recipients.push( $( this ).val() );
             if ( $( this ).val() == 'custom' ) {
-                email = $( 'input[name="sunshine_favorites_share_custom_recipient_email"]' ).val();
+                email = form.find( 'input[name="sunshine_favorites_share_custom_recipient_email"]' ).val();
             }
         });
         if ( recipients.length == 0 ) {
@@ -1222,8 +1226,8 @@ jQuery( document ).ready(function($){
             return false;
         }
 
-        let note = $( this ).find( 'textarea[name="sunshine_favorites_share_note"]' ).val(); // This form's box, not a look-alike in the post
-        let security = $( 'input[name="sunshine_favorites_share"]' ).val();
+        let note = form.find( 'textarea[name="sunshine_favorites_share_note"]' ).val();
+        let security = form.find( 'input[name="sunshine_favorites_share"]' ).val();
 
         // Form set to loading
         $( '#sunshine--favorites--share' ).addClass( 'sunshine--loading' );
@@ -1238,8 +1242,8 @@ jQuery( document ).ready(function($){
                 email: email,
                 note: note,
                 security: security,
-                sender_name: $( 'input[name="sunshine_favorites_share_sender_name"]' ).val() || '',
-                sender_email: $( 'input[name="sunshine_favorites_share_sender_email"]' ).val() || ''
+                sender_name: form.find( 'input[name="sunshine_favorites_share_sender_name"]' ).val() || '',
+                sender_email: form.find( 'input[name="sunshine_favorites_share_sender_email"]' ).val() || ''
             },
             success: function( result, textStatus, XMLHttpRequest) {
                 if ( result.success ) {

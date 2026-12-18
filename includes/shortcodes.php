@@ -186,7 +186,7 @@ function sunshine_search_shortcode( $atts ) {
 	$gallery = '';
 	if ( ! empty( $atts['gallery'] ) ) {
 		$g = sunshine_get_gallery( intval( $atts['gallery'] ) );
-		if ( $g && $g->get_id() && ( 'publish' === get_post_status( $g->get_id() ) || current_user_can( 'edit_post', $g->get_id() ) ) ) {
+		if ( $g && $g->get_id() && $g->can_view() && ( 'publish' === get_post_status( $g->get_id() ) || current_user_can( 'edit_post', $g->get_id() ) ) ) {
 			$gallery = $g;
 		}
 	}
