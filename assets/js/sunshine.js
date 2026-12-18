@@ -47,6 +47,8 @@ var sunshine_favorites_tray = ( typeof sunshine_photo_cart !== 'undefined' && su
 
 function sunshine_add_favorite( image_id ) {
 
+	image_id = parseInt( image_id, 10 ); // Used in selectors below; a post's button could hold any text
+
 	// Guest without guest_favorites_mode: show the guest choice modal
 	if ( ! parseInt( sunshine_photo_cart.is_logged_in ) && ! parseInt( sunshine_photo_cart.guest_favorites_mode ) ) {
 		sunshine_show_guest_favorites_modal( image_id );
@@ -950,7 +952,7 @@ jQuery( document ).ready(function($){
         let image_id = $( 'input[name="sunshine_image_id"]' ).val();
         let name = $( 'input[name="sunshine_comment_name"]' ).val();
         let email = $( 'input[name="sunshine_comment_email"]' ).val();
-        let content = $( 'textarea[name="sunshine_comment_content"]' ).val();
+        let content = $( this ).find( 'textarea[name="sunshine_comment_content"]' ).val(); // This form's box, not a look-alike in the post
 
         // Mini cart set to loading
         $( '#sunshine--image--comments--add-form' ).addClass( 'sunshine--loading' );
@@ -971,7 +973,7 @@ jQuery( document ).ready(function($){
                 if ( result.success ) {
                     $( '#sunshine--image--comments--list' ).append( result.data.html );
                     // Reset the form fields
-                    $( 'textarea[name="sunshine_comment_content"]' ).val( '' );
+                    $( '#sunshine--image--comments--add-form textarea[name="sunshine_comment_content"]' ).val( '' );
 
                     // TODO: Increase comment counts where needed on page
                     $( '.sunshine--image-' + image_id + ' .sunshine--comments .sunshine--count, #sunshine--image-' + image_id + ' .sunshine--comments .sunshine--count' ).html( result.data.count );
@@ -1220,7 +1222,7 @@ jQuery( document ).ready(function($){
             return false;
         }
 
-        let note = $( 'textarea[name="sunshine_favorites_share_note"]' ).val();
+        let note = $( this ).find( 'textarea[name="sunshine_favorites_share_note"]' ).val(); // This form's box, not a look-alike in the post
         let security = $( 'input[name="sunshine_favorites_share"]' ).val();
 
         // Form set to loading
