@@ -4,7 +4,7 @@
 </div>
 <script>
 jQuery( 'body' ).on( 'click', '#sunshine--image--share--url button', function(){
-	var copyText = document.getElementById( "image_url" );
+	var copyText = jQuery( this ).siblings( 'input' )[0]; // Not by id: a post can hold another #image_url.
 	copyText.select();
 	document.execCommand( "copy" );
 	jQuery( this ).html( '<?php echo esc_js( __( 'Copied!', 'sunshine-photo-cart' ) ); ?>' );
