@@ -6,7 +6,7 @@ Tags: client photo gallery, photo proofing, client proofing, sell photos, client
 Requires at least: 5.9
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.8.5
+Stable tag: 3.8.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -245,7 +245,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 3.8.6 =
+= 3.8.6 - December 21, 2026 =
 * Security: Code a post's author adds to a button can no longer run when Sunshine opens a popup or loads more photos, so a Contributor can't run code in a visitor's or admin's browser
 * Security: The comment, share and favorites forms only read their own fields, so look-alike fields added to a post can't change what's sent
 * Security: The [sunshine_search] shortcode only shows a gallery's name to visitors who can see that gallery, so drafts and private galleries stay hidden
