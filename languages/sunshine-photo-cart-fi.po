@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-16T01:40:32+00:00\n"
+"POT-Creation-Date: 2026-12-21T23:34:20+00:00\n"
 "PO-Revision-Date: 2026-02-27 15:50-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -590,8 +590,8 @@ msgstr "Lokitiedostoa ei löytynyt."
 #: includes/admin/class-customers-table.php:43
 #: includes/admin/class-privacy.php:272 includes/admin/class-privacy.php:415
 #: includes/admin/settings-fields.php:1641
-#: includes/admin/sunshine-gallery.php:2722 includes/class-cart.php:1740
-#: includes/functions/account.php:636
+#: includes/admin/sunshine-gallery.php:2722 includes/class-cart.php:1745
+#: includes/functions/account.php:644
 #: includes/payment-methods/paypal-legacy.php:50
 #: includes/payment-methods/paypal-legacy.php:63
 #: templates/admin/order-items.php:69 templates/email/signup.php:9
@@ -619,7 +619,7 @@ msgstr "Nimi"
 #: includes/admin/settings-fields.php:337
 #: includes/admin/settings-fields.php:1019
 #: includes/admin/sunshine-order.php:434
-#: includes/class-sunshinephotocart.php:384 includes/functions/account.php:475
+#: includes/class-sunshinephotocart.php:384 includes/functions/account.php:485
 #: reports.php:5 class-admin-automated-emails.php:150 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
 #: class-export-orders.php:558 includes/class-api-webhooks.php:82
@@ -634,7 +634,7 @@ msgstr "Galleriat"
 #: includes/admin/settings-fields.php:313
 #: includes/admin/settings-fields.php:1161 includes/admin/tools.php:31
 #: includes/class-sunshinephotocart.php:548
-#: includes/class-sunshinephotocart.php:560 includes/functions/account.php:470
+#: includes/class-sunshinephotocart.php:560 includes/functions/account.php:480
 #: templates/email/summary.php:30 class-reports-customers-table.php:35
 #: class-reports-galleries-table.php:37 class-reports-products-table.php:35
 #: gallery.php:225 gallery.php:252 templates/account/downloads.php:19
@@ -1348,7 +1348,7 @@ msgstr ""
 
 #: includes/admin/class-privacy.php:206 includes/admin/class-privacy.php:273
 #: includes/admin/settings-fields.php:1191
-#: includes/admin/settings-fields.php:1201 includes/class-cart.php:1767
+#: includes/admin/settings-fields.php:1201 includes/class-cart.php:1772
 #: templates/invoice/admin.php:165 templates/order/details.php:13
 #: class-export-customers.php:18 class-export-orders.php:531
 msgid "Phone"
@@ -1456,7 +1456,7 @@ msgid "Billing Name"
 msgstr "Nimi"
 
 #: includes/admin/class-privacy.php:275 includes/admin/customers.php:552
-#: includes/class-cart.php:2053 templates/invoice/admin.php:195
+#: includes/class-cart.php:2058 templates/invoice/admin.php:195
 msgid "Billing Address"
 msgstr "Laskutusosoite"
 
@@ -1465,7 +1465,7 @@ msgid "Shipping Name"
 msgstr "Toimituksen nimi"
 
 #: includes/admin/class-privacy.php:284 includes/admin/customers.php:545
-#: includes/class-cart.php:1907 includes/template-hooks.php:476
+#: includes/class-cart.php:1912 includes/template-hooks.php:476
 #: templates/invoice/admin.php:192
 msgid "Shipping Address"
 msgstr "Toimitusosoite"
@@ -1788,7 +1788,7 @@ msgstr[1] "alagalleriaa"
 #. translators: %s is the section name
 #: includes/admin/gallery-navigator.php:184
 #: includes/admin/gallery-navigator.php:348
-#: includes/admin/sunshine-order.php:630 includes/class-cart.php:2197
+#: includes/admin/sunshine-order.php:630 includes/class-cart.php:2202
 #: includes/admin-rooms.php:167
 msgid "Edit"
 msgstr "Muokkaa"
@@ -2708,11 +2708,11 @@ msgstr ""
 msgid "View Order"
 msgstr "Näytä tilaus"
 
-#: includes/admin/settings-fields.php:329 includes/functions/account.php:480
+#: includes/admin/settings-fields.php:329 includes/functions/account.php:490
 msgid "Addresses"
 msgstr "Osoitteet"
 
-#: includes/admin/settings-fields.php:345 includes/functions/account.php:485
+#: includes/admin/settings-fields.php:345 includes/functions/account.php:495
 msgid "Account Details"
 msgstr "Tilin tiedot"
 
@@ -2728,7 +2728,7 @@ msgid "Reset Password"
 msgstr "Palauta salasana"
 
 #: includes/admin/settings-fields.php:369 includes/class-frontend.php:645
-#: includes/functions/account.php:490
+#: includes/functions/account.php:500
 msgid "Logout"
 msgstr "Kirjaudu ulos"
 
@@ -3671,7 +3671,7 @@ msgstr "Muut alat"
 
 #: includes/admin/settings-fields.php:1192
 #: includes/admin/settings-fields.php:1202
-#: includes/admin/sunshine-order.php:878 includes/class-cart.php:2084
+#: includes/admin/sunshine-order.php:878 includes/class-cart.php:2089
 #: templates/email/admin-receipt.php:145
 #: templates/email/customer-receipt.php:149
 #: templates/email/order-status.php:119 templates/order/details.php:59
@@ -4907,7 +4907,7 @@ msgid "Add another package"
 msgstr "Lisää toinen paketti"
 
 #: includes/admin/sunshine-order.php:734
-#: includes/controllers/v1/class-rest-orders-controller.php:372
+#: includes/controllers/v1/class-rest-orders-controller.php:366
 msgid "Tracking updated"
 msgstr "Seuranta päivitetty"
 
@@ -5108,7 +5108,7 @@ msgstr "Ei vielä lokimerkintöjä"
 
 #. translators: %s is the customer email address
 #: includes/admin/sunshine-order.php:1333 includes/class-order.php:1077
-#: includes/controllers/v1/class-rest-orders-controller.php:729
+#: includes/controllers/v1/class-rest-orders-controller.php:743
 #, php-format
 msgid "Order status notification email sent to %s"
 msgstr "Tilausilmoitus sähköpostitse osoitteeseen %s"
@@ -5974,12 +5974,12 @@ msgstr ""
 "Tuote poistettiin ostoskorista, koska sen galleria ei ole enää saatavilla"
 
 #. translators: %s is the discount code
-#: includes/class-cart.php:797
+#: includes/class-cart.php:802
 #, php-format
 msgid "Discount \"%s\" removed because it is no longer valid"
 msgstr "Alennus \"%s\" poistettu, koska se ei ole enää voimassa"
 
-#: includes/class-cart.php:1438
+#: includes/class-cart.php:1443
 msgid ""
 "Sorry, shipping is not available to the address you entered. Please double "
 "check the address or try a different shipping address."
@@ -5987,79 +5987,79 @@ msgstr ""
 "Valitettavasti toimitus ei ole mahdollinen antamaasi osoitteeseen. Tarkista "
 "osoite tai kokeile toista toimitusosoitetta."
 
-#: includes/class-cart.php:1717
+#: includes/class-cart.php:1722
 msgid "Contact Information"
 msgstr "Yhteystiedot"
 
-#: includes/class-cart.php:1722 includes/class-countries.php:3424
-#: includes/functions/account.php:620 templates/account/signup.php:20
+#: includes/class-cart.php:1727 includes/class-countries.php:3424
+#: includes/functions/account.php:628 templates/account/signup.php:20
 #: class-export-customers.php:12 class-export-gallery-visitors.php:17
 #: class-export-orders.php:528
 msgid "First Name"
 msgstr "Etunimi"
 
-#: includes/class-cart.php:1731 includes/class-countries.php:3433
-#: includes/functions/account.php:628 templates/account/signup.php:27
+#: includes/class-cart.php:1736 includes/class-countries.php:3433
+#: includes/functions/account.php:636 templates/account/signup.php:27
 #: class-export-customers.php:13 class-export-gallery-visitors.php:18
 #: class-export-orders.php:529
 msgid "Last Name"
 msgstr "Sukunimi"
 
-#: includes/class-cart.php:1757 templates/account/login.php:18
+#: includes/class-cart.php:1762 templates/account/login.php:18
 #: templates/account/signup.php:9 templates/shortcodes/password.php:4
 msgid "Password"
 msgstr "Salasana"
 
-#: includes/class-cart.php:1759
+#: includes/class-cart.php:1764
 msgid "Optionally set a password"
 msgstr "Vaihtoehtoisesti salasanan asettaminen"
 
-#: includes/class-cart.php:1776 templates/email/admin-receipt.php:198
+#: includes/class-cart.php:1781 templates/email/admin-receipt.php:198
 #: templates/email/customer-receipt.php:184
 #: templates/email/order-status.php:154 templates/invoice/admin.php:185
 #: templates/order/details.php:39 class-export-orders.php:532
 msgid "EU VAT Number"
 msgstr "EU:n alv-numero"
 
-#: includes/class-cart.php:1878
+#: includes/class-cart.php:1883
 msgid "Delivery Method"
 msgstr "Toimitustapa"
 
-#: includes/class-cart.php:1938 includes/class-cart.php:1955
+#: includes/class-cart.php:1943 includes/class-cart.php:1960
 #: templates/invoice/admin.php:174 class-export-orders.php:526
 msgid "Shipping Method"
 msgstr "Toimitustapa"
 
-#: includes/class-cart.php:2021
+#: includes/class-cart.php:2026
 msgid "Use shipping address as billing address"
 msgstr "Käytä toimitusosoitetta laskutusosoitteena"
 
-#: includes/class-cart.php:2059
+#: includes/class-cart.php:2064
 msgid "Same as shipping address"
 msgstr "Sama kuin toimitusosoite"
 
-#: includes/class-cart.php:2111
+#: includes/class-cart.php:2116
 msgid "Payment"
 msgstr "Maksu"
 
 #. translators: %s is the available credit amount formatted as price
-#: includes/class-cart.php:2121
+#: includes/class-cart.php:2126
 #, php-format
 msgid "Use my credits (%s available)"
 msgstr "Käytä hyvityksiäni (%s käytettävissä)"
 
 #. translators: %s is the order total amount formatted as price
-#: includes/class-cart.php:2129 includes/class-payment-method.php:256
+#: includes/class-cart.php:2134 includes/class-payment-method.php:256
 #, php-format
 msgid "Submit Order & Pay %s"
 msgstr "Lähetä tilaus ja maksa %s"
 
-#: includes/class-cart.php:2131
+#: includes/class-cart.php:2136
 msgid "Submit Order for Free"
 msgstr "Lähetä tilaus ilmaiseksi"
 
 #. translators: %1$s is the URL to the terms page, %2$s is the title of the terms page
-#: includes/class-cart.php:2156
+#: includes/class-cart.php:2161
 #, php-format
 msgid ""
 "By submitting this order, you agree to our <a href=\"%1$s\" "
@@ -6069,54 +6069,54 @@ msgstr ""
 "target=\"_blank\">%2$s</a>"
 
 #. translators: %s is the section name
-#: includes/class-cart.php:2197
+#: includes/class-cart.php:2202
 #, php-format
 msgid "Edit %s"
 msgstr "Muokkaa %s"
 
-#: includes/class-cart.php:2215
+#: includes/class-cart.php:2220
 msgid "Next Step"
 msgstr "Seuraava vaihe"
 
-#: includes/class-cart.php:2392
+#: includes/class-cart.php:2397
 msgid "Invalid checkout section"
 msgstr "Virheellinen kassan osio"
 
-#: includes/class-cart.php:2408
+#: includes/class-cart.php:2413
 msgid "Field contains invalid data"
 msgstr "Kenttä sisältää virheellisiä tietoja"
 
 #. translators: %s is the field name
-#: includes/class-cart.php:2431
+#: includes/class-cart.php:2436
 #, php-format
 msgid "%s is required"
 msgstr "%s on pakollinen"
 
-#: includes/class-cart.php:2443 frontend.php:176
+#: includes/class-cart.php:2448 frontend.php:176
 msgid "Invalid email"
 msgstr "Virheellinen sähköpostiosoite"
 
-#: includes/class-cart.php:2540 includes/class-cart.php:2968
-#: includes/class-cart.php:2976
+#: includes/class-cart.php:2545 includes/class-cart.php:2973
+#: includes/class-cart.php:2981
 msgid "Please select a payment method before completing your order."
 msgstr "Valitse maksutapa ennen kuin viimeistelet tilauksesi."
 
-#: includes/class-cart.php:2552 includes/class-cart.php:2825
+#: includes/class-cart.php:2557 includes/class-cart.php:2830
 msgid "Please select a shipping method before completing your order."
 msgstr "Valitse toimitustapa ennen tilauksen viimeistelyä."
 
 #. translators: %s is a comma separated list of checkout section names, e.g. "Shipping Address, Payment"
-#: includes/class-cart.php:2673
+#: includes/class-cart.php:2678
 #, php-format
 msgid "Please complete the following before submitting your order: %s"
 msgstr "Täytä seuraavat ennen tilauksen lähettämistä: %s"
 
-#: includes/class-cart.php:2683
+#: includes/class-cart.php:2688
 msgid "Please log in or create an account to complete this order"
 msgstr "Kirjaudu sisään tai luo tili viimeistelläksesi tämän tilauksen"
 
 #. translators: 1: the total the customer saw, 2: the total now
-#: includes/class-cart.php:2697
+#: includes/class-cart.php:2702
 #, php-format
 msgid ""
 "Your order total changed from %1$s to %2$s, so you were not charged. Please "
@@ -6125,30 +6125,30 @@ msgstr ""
 "Tilauksesi loppusumma muuttui summasta %1$s summaan %2$s, joten sinulta ei "
 "veloitettu mitään. Tarkista tilauksesi ja yritä uudelleen."
 
-#: includes/class-cart.php:2729
+#: includes/class-cart.php:2734
 msgid "Customer is trying to pay again"
 msgstr "Asiakas yrittää maksaa uudelleen"
 
-#: includes/class-cart.php:2742
+#: includes/class-cart.php:2747
 msgid ""
 "Error encountered during checkout process and your order has already been "
 "marked as paid."
 msgstr ""
 "Kassaprosessin aikana ilmeni virhe ja tilauksesi on jo merkitty maksetuksi."
 
-#: includes/class-cart.php:2742 includes/class-cart.php:3352
+#: includes/class-cart.php:2747 includes/class-cart.php:3357
 msgid "View the order"
 msgstr "Näytä tilaus"
 
-#: includes/class-cart.php:2754
+#: includes/class-cart.php:2759
 msgid "No payment method selected"
 msgstr "Maksutapaa ei ole valittu"
 
-#: includes/class-cart.php:2893
+#: includes/class-cart.php:2898
 msgid "Failed to initialize order"
 msgstr "Tilauksen alustaminen epäonnistui"
 
-#: includes/class-cart.php:2936
+#: includes/class-cart.php:2941
 msgid ""
 "Something happened while trying to process your order. Please contact the "
 "site owner for more details."
@@ -6156,12 +6156,12 @@ msgstr ""
 "Jotain tapahtui, kun yritimme käsitellä tilaustasi. Ota yhteyttä sivuston "
 "omistajaan saadaksesi lisätietoja."
 
-#: includes/class-cart.php:3010
+#: includes/class-cart.php:3015
 msgid "No payment method"
 msgstr "Ei maksutapaa"
 
 #. translators: 1: store credit the order used, 2: store credit the customer had left
-#: includes/class-cart.php:3176
+#: includes/class-cart.php:3181
 #, php-format
 msgid ""
 "This order used %1$s of store credit, but the customer only had %2$s left "
@@ -6171,7 +6171,7 @@ msgstr ""
 "jäljellä vain %2$s, kun tilaus maksettiin. Erotusta ei peritty."
 
 #. translators: %s is the discount code
-#: includes/class-cart.php:3200
+#: includes/class-cart.php:3205
 #, php-format
 msgid ""
 "Discount code %s had no uses left when this order was paid. The payment was "
@@ -6180,13 +6180,13 @@ msgstr ""
 "Alennuskoodilla %s ei ollut käyttökertoja jäljellä, kun tämä tilaus "
 "maksettiin. Maksu oli jo veloitettu, joten alennus jäi tilaukseen."
 
-#: includes/class-cart.php:3242
+#: includes/class-cart.php:3247
 msgid "Your store credit has changed. Please review your order and try again."
 msgstr ""
 "Kauppahyvityksesi on muuttunut. Tarkista tilauksesi ja yritä uudelleen."
 
 #. translators: %s is the discount code
-#: includes/class-cart.php:3250
+#: includes/class-cart.php:3255
 #, php-format
 msgid ""
 "Discount \"%s\" can no longer be used. Please review your order and try "
@@ -6194,11 +6194,11 @@ msgid ""
 msgstr ""
 "Alennusta \"%s\" ei voi enää käyttää. Tarkista tilauksesi ja yritä uudelleen."
 
-#: includes/class-cart.php:3269 includes/functions/account.php:291
+#: includes/class-cart.php:3274 includes/functions/account.php:301
 msgid "Too many signup attempts, please try again later"
 msgstr "Liian monta rekisteröitymisyritystä, yritä myöhemmin uudelleen"
 
-#: includes/class-cart.php:3281
+#: includes/class-cart.php:3286
 msgid ""
 "User account already exists with that email address - please login to "
 "continue"
@@ -6206,7 +6206,7 @@ msgstr ""
 "Käyttäjätili on jo olemassa tällä sähköpostiosoitteella - kirjaudu sisään "
 "jatkaaksesi"
 
-#: includes/class-cart.php:3352
+#: includes/class-cart.php:3357
 msgid "It appears your previous checkout has already been processed."
 msgstr "Näyttää siltä, että edellinen kassasi on jo käsitelty."
 
@@ -15086,7 +15086,7 @@ msgstr "Pahoittelut, sinulla ei ole oikeuksia katsoa tätä kuvaa"
 #: includes/functions/comments.php:16 includes/functions/comments.php:63
 #: includes/functions/image.php:712 includes/functions/share.php:12
 #: includes/functions/share.php:37 includes/functions/store.php:11
-#: includes/functions/store.php:170 includes/functions/store.php:225
+#: includes/functions/store.php:173 includes/functions/store.php:228
 #: includes/functions/template.php:399 frontend.php:165 frontend.php:795
 #: frontend.php:1083
 msgid "Access denied"
@@ -15757,16 +15757,16 @@ msgstr "Kommentti-ilmoitus ylläpitäjälle"
 msgid "A new comment by %1$s on %2$s"
 msgstr "Uusi kommentti %1$s aiheesta %2$s"
 
-#: includes/emails/class-email-order-comment.php:8
+#: includes/emails/class-email-order-comment.php:15
 msgid "Order Comment"
 msgstr "Tilaus Kommentti"
 
-#: includes/emails/class-email-order-comment.php:9
+#: includes/emails/class-email-order-comment.php:16
 msgid "Email sent to customer when comment added to order"
 msgstr "Sähköposti lähetetään asiakkaalle, kun kommentti lisätään tilaukseen"
 
 #. translators: %1$s is the order name, %2$s is the site name
-#: includes/emails/class-email-order-comment.php:11
+#: includes/emails/class-email-order-comment.php:18
 #, php-format
 msgid "A comment has been made on %1$s from %2$s"
 msgstr "Kommentti on tehty %1$s kohdasta %2$s"
@@ -15821,37 +15821,37 @@ msgstr ""
 msgid "%s summary"
 msgstr "%s yhteenveto"
 
-#: includes/functions/account.php:70 includes/functions/account.php:263
+#: includes/functions/account.php:70 includes/functions/account.php:273
 msgid "New accounts are not allowed"
 msgstr "Uusia tilejä ei sallita"
 
-#: includes/functions/account.php:107 includes/functions/account.php:176
-#: includes/functions/account.php:182 includes/functions/account.php:560
+#: includes/functions/account.php:107 includes/functions/account.php:188
+#: includes/functions/account.php:194 includes/functions/account.php:570
 msgid "Invalid login attempt"
 msgstr "Virheellinen kirjautumisyritys"
 
-#: includes/functions/account.php:194 includes/functions/account.php:574
+#: includes/functions/account.php:212 includes/functions/account.php:590
 msgid "Too many failed login attempts, please try again later"
 msgstr ""
 "Liian monta epäonnistunutta kirjautumisyritystä, yritä myöhemmin uudelleen"
 
-#: includes/functions/account.php:206 includes/functions/account.php:586
+#: includes/functions/account.php:216 includes/functions/account.php:594
 msgid "Invalid email or password, please try again"
 msgstr "Virheellinen sähköpostiosoite tai salasana, yritä uudelleen"
 
-#: includes/functions/account.php:213 includes/functions/account.php:590
+#: includes/functions/account.php:223 includes/functions/account.php:598
 msgid "You have been logged in"
 msgstr "Olet kirjautunut sisään"
 
-#: includes/functions/account.php:257 includes/functions/account.php:269
+#: includes/functions/account.php:267 includes/functions/account.php:279
 msgid "Invalid signup attempt"
 msgstr "Virheellinen rekisteröitymisyritys"
 
-#: includes/functions/account.php:283 includes/functions/account.php:384
+#: includes/functions/account.php:293 includes/functions/account.php:394
 msgid "Invalid email address"
 msgstr "Virheellinen sähköpostiosoite"
 
-#: includes/functions/account.php:298
+#: includes/functions/account.php:308
 msgid ""
 "An account could not be created with that email address. If you already have "
 "one, log in or reset your password."
@@ -15860,7 +15860,7 @@ msgstr ""
 "kirjaudu sisään tai nollaa salasanasi."
 
 #. translators: %s: User email address
-#: includes/functions/account.php:342
+#: includes/functions/account.php:352
 #, php-format
 msgid ""
 "A new user account for %s has been created and you have been automatically "
@@ -15868,13 +15868,13 @@ msgid ""
 msgstr ""
 "Uusi käyttäjätili %s on luotu ja sinut on automaattisesti kirjauduttu sisään"
 
-#: includes/functions/account.php:364 includes/functions/account.php:370
-#: includes/functions/account.php:421 includes/functions/account.php:434
+#: includes/functions/account.php:374 includes/functions/account.php:380
+#: includes/functions/account.php:431 includes/functions/account.php:444
 msgid "Invalid password reset attempt"
 msgstr "Virheellinen salasanan palautusyritys"
 
 #. translators: %s: User email address
-#: includes/functions/account.php:391
+#: includes/functions/account.php:401
 #, php-format
 msgid ""
 "If there is an account for %s, an email has been sent to it with information "
@@ -15883,63 +15883,63 @@ msgstr ""
 "Jos osoitteelle %s on tili, sinne on lähetetty sähköposti, jossa on ohjeet "
 "salasanan nollaamiseen"
 
-#: includes/functions/account.php:441
+#: includes/functions/account.php:451
 msgid "Passwords do not match"
 msgstr "Salasanat eivät täsmää"
 
-#: includes/functions/account.php:447
+#: includes/functions/account.php:457
 msgid "Password has been set"
 msgstr "Salasana on asetettu"
 
-#: includes/functions/account.php:465
+#: includes/functions/account.php:475
 msgid "Dashboard"
 msgstr "Ohjausnäkymä"
 
-#: includes/functions/account.php:642
+#: includes/functions/account.php:650
 msgid "Current Password"
 msgstr "Nykyinen salasana"
 
-#: includes/functions/account.php:643
+#: includes/functions/account.php:651
 msgid "Needed to change your email address or password"
 msgstr "Tarvitaan sähköpostiosoitteen tai salasanan vaihtamiseen"
 
-#: includes/functions/account.php:648 templates/account/reset-password.php:6
+#: includes/functions/account.php:656 templates/account/reset-password.php:6
 msgid "New Password"
 msgstr "Uusi salasana"
 
-#: includes/functions/account.php:649
+#: includes/functions/account.php:657
 msgid "Leave empty to keep current password"
 msgstr "Jätä tyhjäksi, jos haluat säilyttää nykyisen salasanan"
 
-#: includes/functions/account.php:654
+#: includes/functions/account.php:662
 msgid "Confirm New Password"
 msgstr "Vahvista uusi salasana"
 
-#: includes/functions/account.php:675
+#: includes/functions/account.php:683
 msgid "Your current password is not correct"
 msgstr "Nykyinen salasanasi ei ole oikein"
 
-#: includes/functions/account.php:677
+#: includes/functions/account.php:685
 msgid "Missing required password reset fields"
 msgstr "Puuttuvat vaaditut salasanan palautuskentät"
 
-#: includes/functions/account.php:679
+#: includes/functions/account.php:687
 msgid "New passwords do not match"
 msgstr "Uudet salasanat eivät täsmää"
 
-#: includes/functions/account.php:689
+#: includes/functions/account.php:697
 msgid "Password updated"
 msgstr "Salasana päivitetty"
 
-#: includes/functions/account.php:699
+#: includes/functions/account.php:707
 msgid "Please enter your current password to change your email address"
 msgstr "Anna nykyinen salasanasi vaihtaaksesi sähköpostiosoitteesi"
 
-#: includes/functions/account.php:713
+#: includes/functions/account.php:721
 msgid "Profile updated"
 msgstr "Profiili päivitetty"
 
-#: includes/functions/account.php:739
+#: includes/functions/account.php:747
 msgid "Addresses updated"
 msgstr "Päivitetyt osoitteet"
 
@@ -20555,7 +20555,9 @@ msgstr "Avaa päättyneet galleriat uudelleen"
 msgid ""
 "Days. The [gallery_links] tag gives each person their own link back into "
 "their expired galleries."
-msgstr "Päivää. Tagi [gallery_links] antaa jokaiselle oman linkin takaisin hänen päättyneisiin gallerioihinsa."
+msgstr ""
+"Päivää. Tagi [gallery_links] antaa jokaiselle oman linkin takaisin hänen "
+"päättyneisiin gallerioihinsa."
 
 #: class-admin-automated-emails.php:217
 msgid "Discount (optional)"
@@ -20623,7 +20625,9 @@ msgstr "Lähtee nyt"
 
 #: class-admin-automated-emails.php:401
 msgid "This date has passed, so it won't go out. Pick a later date to send it."
-msgstr "Tämä päivä on jo mennyt, joten sitä ei lähetetä. Valitse myöhäisempi päivä, jotta se lähtee."
+msgstr ""
+"Tämä päivä on jo mennyt, joten sitä ei lähetetä. Valitse myöhäisempi päivä, "
+"jotta se lähtee."
 
 #: class-admin-automated-emails.php:428
 msgid "Gallery tags"
@@ -21425,7 +21429,7 @@ msgstr "Tiedostoa ei voitu poistaa"
 #: frontend.php:60 frontend.php:151 frontend.php:253 frontend.php:390
 #: frontend.php:513 frontend.php:789 frontend.php:1077 order.php:420
 #: order.php:615 order.php:760 order.php:1034 exports.php:323 exports.php:333
-#: add-to-cart.php:76 cart.php:123 cart.php:144 shortcodes.php:79
+#: add-to-cart.php:76 cart.php:123 cart.php:144 shortcodes.php:81
 msgid "Invalid request"
 msgstr "Virheellinen pyyntö"
 
@@ -25092,11 +25096,11 @@ msgstr "Sijainti:"
 msgid "Invalid session fee URL"
 msgstr "Virheellinen istuntomaksun URL-osoite"
 
-#: shortcode.php:102
+#: shortcode.php:103
 msgid "Product ID not found"
 msgstr "Tuotetunnusta ei löydy"
 
-#: shortcode.php:116
+#: shortcode.php:117
 msgid "No session fees available"
 msgstr "Ei istuntomaksuja saatavilla"
 
@@ -27897,15 +27901,15 @@ msgstr "Valitse kelvollinen ennalta asetettu summa"
 msgid "Custom amount cannot exceed %s"
 msgstr "Mukautettu summa ei voi ylittää %s"
 
-#: shortcodes.php:54
+#: shortcodes.php:56
 msgid "Gift card product not found. Please configure the gift card product."
 msgstr "Lahjakorttituotetta ei löytynyt. Määritä lahjakorttituote."
 
-#: shortcodes.php:59
+#: shortcodes.php:61
 msgid "Invalid gift card product."
 msgstr "Lahjakortti on virheellinen."
 
-#: shortcodes.php:86
+#: shortcodes.php:88
 msgid "Gift card code not found"
 msgstr "Lahjakortin koodia ei löytynyt"
 
@@ -28002,15 +28006,15 @@ msgstr "Viesti (valinnainen):"
 msgid "Add a personal message to include in the email"
 msgstr "Lisää sähköpostiin henkilökohtainen viesti"
 
-#: templates/product-details.php:165
+#: templates/product-details.php:167
 msgid "Please select or enter an amount"
 msgstr "Valitse tai kirjoita summa"
 
-#: templates/product-details.php:197 templates/shortcode/buy-gift-card.php:254
+#: templates/product-details.php:199 templates/shortcode/buy-gift-card.php:254
 msgid "Error adding to cart"
 msgstr "Virhe ostoskoriin lisäämisessä"
 
-#: templates/product-details.php:207 templates/shortcode/buy-gift-card.php:264
+#: templates/product-details.php:209 templates/shortcode/buy-gift-card.php:264
 msgid "Error adding to cart. Please try again."
 msgstr "Virhe ostoskoriin lisäämisessä. Yritä uudelleen."
 
@@ -29257,7 +29261,7 @@ msgstr ""
 "Kuvan vaihtoehtoinen teksti galleriasivulla. Tyhjänä Sunshine käyttää kuvan "
 "nimeä. Ei käytössä, kun Pienoiskuvan sisältö on Ei mitään."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:77
+#: includes/controllers/v1/class-rest-orders-controller.php:67
 msgid ""
 "The amount already refunded to the customer. It can't be more than what is "
 "left of the order total."
@@ -29265,15 +29269,15 @@ msgstr ""
 "Asiakkaalle jo palautettu summa. Se ei voi olla suurempi kuin tilauksen "
 "loppusummasta jäljellä oleva."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:82
+#: includes/controllers/v1/class-rest-orders-controller.php:72
 msgid "Why it was refunded."
 msgstr "Miksi se palautettiin."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:99
+#: includes/controllers/v1/class-rest-orders-controller.php:89
 msgid "The order status slug."
 msgstr "Tilauksen tilan slug."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:103
+#: includes/controllers/v1/class-rest-orders-controller.php:93
 msgid ""
 "Send the customer the status email. Same as the order screen's \"notify "
 "customer\" box."
@@ -29281,7 +29285,7 @@ msgstr ""
 "Lähetä asiakkaalle tilasähköposti. Sama kuin tilausnäytön \"ilmoita "
 "asiakkaalle\" -valintaruutu."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:127
+#: includes/controllers/v1/class-rest-orders-controller.php:117
 msgid ""
 "The tracking number, as text: a long number sent as a JSON number loses "
 "digits."
@@ -29289,7 +29293,7 @@ msgstr ""
 "Seurantanumero tekstinä: pitkä numero, joka lähetetään JSON-lukuna, menettää "
 "numeroita."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:132
+#: includes/controllers/v1/class-rest-orders-controller.php:122
 msgid ""
 "The carrier, like UPS, USPS, FedEx or DHL. Those four get a tracking link "
 "made from the number."
@@ -29297,7 +29301,7 @@ msgstr ""
 "Kuljetusyhtiö, esimerkiksi UPS, USPS, FedEx tai DHL. Näille neljälle tehdään "
 "seurantalinkki numerosta."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:136
+#: includes/controllers/v1/class-rest-orders-controller.php:126
 msgid ""
 "A link to track the package. Needed for a carrier that isn't UPS, USPS, "
 "FedEx or DHL."
@@ -29305,7 +29309,7 @@ msgstr ""
 "Linkki paketin seurantaan. Tarvitaan muille kuljetusyhtiöille kuin UPS, "
 "USPS, FedEx tai DHL."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:140
+#: includes/controllers/v1/class-rest-orders-controller.php:130
 msgid ""
 "Email the customer their tracking (the Order Status Update email). Defaults "
 "to true."
@@ -29313,14 +29317,14 @@ msgstr ""
 "Lähetä asiakkaalle seurantatiedot sähköpostilla (Order Status Update "
 "-sähköposti). Oletus on true."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:159
+#: includes/controllers/v1/class-rest-orders-controller.php:149
 msgid "Include each file's download link. The manifest link works either way."
 msgstr ""
 "Sisällytä jokaisen tiedoston latauslinkki. Manifestin linkki toimii joka "
 "tapauksessa."
 
 #. translators: %s: the name of the field, after or before
-#: includes/controllers/v1/class-rest-orders-controller.php:213
+#: includes/controllers/v1/class-rest-orders-controller.php:203
 #: includes/controllers/v1/class-rest-reports-controller.php:128
 #, php-format
 msgid "`%s` is not a date. Use a date like 2026-11-18 or 2026-11-18T09:00:00."
@@ -29329,7 +29333,7 @@ msgstr ""
 "2026-11-18T09:00:00."
 
 #. translators: %s: field names, separated by commas
-#: includes/controllers/v1/class-rest-orders-controller.php:336
+#: includes/controllers/v1/class-rest-orders-controller.php:330
 #, php-format
 msgid ""
 "These order fields can't be changed through the API: %s. Use PUT /orders/"
@@ -29338,57 +29342,63 @@ msgstr ""
 "Näitä tilauksen kenttiä ei voi muuttaa API:n kautta: %s. Käytä tilaan PUT /"
 "orders/{id}/status ja palautuksen kirjaamiseen POST /orders/{id}/refunds."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:356
+#: includes/controllers/v1/class-rest-orders-controller.php:350
 msgid "That is not an email address."
 msgstr "Tämä ei ole sähköpostiosoite."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:378
-#: includes/controllers/v1/class-rest-orders-controller.php:443
+#: includes/controllers/v1/class-rest-orders-controller.php:372
+#: includes/controllers/v1/class-rest-orders-controller.php:453
 msgid "The order status could not be changed."
 msgstr "Tilauksen tilaa ei voitu muuttaa."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:411
+#: includes/controllers/v1/class-rest-orders-controller.php:404
 msgid "The order could not be deleted."
 msgstr "Tilausta ei voitu poistaa."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:436
+#: includes/controllers/v1/class-rest-orders-controller.php:432
+msgid ""
+"This order is in the trash. Restore it on the order screen before changing "
+"it."
+msgstr "Tämä tilaus on roskakorissa. Palauta se tilauksen näkymässä ennen kuin muokkaat sitä."
+
+#: includes/controllers/v1/class-rest-orders-controller.php:446
 msgid "A `status` slug is required."
 msgstr "`status`-slug vaaditaan."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:492
+#: includes/controllers/v1/class-rest-orders-controller.php:506
 msgid "A tracking number is needed to add a package."
 msgstr "Paketin lisäämiseen tarvitaan seurantanumero."
 
 #. translators: %1$s: carrier, %2$s: tracking number
-#: includes/controllers/v1/class-rest-orders-controller.php:500
+#: includes/controllers/v1/class-rest-orders-controller.php:514
 #, php-format
 msgid "Tracking added through Connect: %1$s %2$s"
 msgstr "Seuranta lisätty Connectin kautta: %1$s %2$s"
 
-#: includes/controllers/v1/class-rest-orders-controller.php:526
+#: includes/controllers/v1/class-rest-orders-controller.php:540
 msgid "Order tracking needs Sunshine Photo Cart 3.8.3 or newer."
 msgstr ""
 "Tilausten seuranta vaatii Sunshine Photo Cartin version 3.8.3 tai uudemman."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:559
+#: includes/controllers/v1/class-rest-orders-controller.php:573
 msgid "Each tracking package must be an object with a tracking_number."
 msgstr ""
 "Jokaisen seurantapaketin täytyy olla objekti, jossa on tracking_number."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:566
+#: includes/controllers/v1/class-rest-orders-controller.php:580
 msgid "Each tracking package needs a tracking_number or a tracking_url."
 msgstr ""
 "Jokaiselle seurantapaketille tarvitaan tracking_number tai tracking_url."
 
 #. translators: %s: the tracking link that was sent
-#: includes/controllers/v1/class-rest-orders-controller.php:572
+#: includes/controllers/v1/class-rest-orders-controller.php:586
 #, php-format
 msgid ""
 "The tracking link %s must be a web address starting with http:// or https://."
 msgstr ""
 "Seurantalinkin %s täytyy olla verkko-osoite, joka alkaa http:// tai https://."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:600
+#: includes/controllers/v1/class-rest-orders-controller.php:614
 msgid ""
 "tracking must be a list of packages, each with a tracking_number. Send an "
 "empty list to remove all tracking."
@@ -29397,24 +29407,24 @@ msgstr ""
 "Lähetä tyhjä lista poistaaksesi kaiken seurannan."
 
 #. translators: %s: a tracking number
-#: includes/controllers/v1/class-rest-orders-controller.php:614
+#: includes/controllers/v1/class-rest-orders-controller.php:628
 #, php-format
 msgid "Tracking number %s is in the list twice."
 msgstr "Seurantanumero %s on listassa kahdesti."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:779
+#: includes/controllers/v1/class-rest-orders-controller.php:797
 msgid "A refund amount must be more than zero."
 msgstr "Palautuksen summan täytyy olla suurempi kuin nolla."
 
 #. translators: 1: the refund amount sent, 2: the most that can still be refunded on the order
-#: includes/controllers/v1/class-rest-orders-controller.php:785
+#: includes/controllers/v1/class-rest-orders-controller.php:803
 #, php-format
 msgid "A refund of %1$s is more than the %2$s left to refund on this order."
 msgstr ""
 "Palautus %1$s on suurempi kuin tilauksesta jäljellä oleva palautettava %2$s."
 
 #. translators: %s: the order status slug that was sent
-#: includes/controllers/v1/class-rest-orders-controller.php:1064
+#: includes/controllers/v1/class-rest-orders-controller.php:1082
 #, php-format
 msgid ""
 "\"%s\" is not an order status on this site. Use a slug from GET /order-"
@@ -29423,18 +29433,18 @@ msgstr ""
 "\"%s\" ei ole tämän sivuston tilauksen tila. Käytä slugia, joka löytyy "
 "kohdasta GET /order-statuses."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1200
+#: includes/controllers/v1/class-rest-orders-controller.php:1218
 msgid "When the order was placed (ISO 8601, in UTC)."
 msgstr "Milloin tilaus tehtiin (ISO 8601, UTC-ajassa)."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1205
+#: includes/controllers/v1/class-rest-orders-controller.php:1223
 msgid ""
 "When the order was placed, in the site's time zone with its offset (ISO "
 "8601)."
 msgstr ""
 "Milloin tilaus tehtiin, sivuston aikavyöhykkeellä aikaerolla (ISO 8601)."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1209
+#: includes/controllers/v1/class-rest-orders-controller.php:1227
 msgid ""
 "The order status slug. Changing it sends the status email and runs the same "
 "steps as the order screen."
@@ -29442,18 +29452,18 @@ msgstr ""
 "Tilauksen tilan slug. Sen muuttaminen lähettää tilasähköpostin ja suorittaa "
 "samat vaiheet kuin tilausnäyttö."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1226
+#: includes/controllers/v1/class-rest-orders-controller.php:1244
 msgid ""
 "Store credit used on the order. The total is what is left to pay after it."
 msgstr ""
 "Tilauksessa käytetty kauppahyvitys. Kokonaissumma on se, mitä jää "
 "maksettavaksi sen jälkeen."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1233
+#: includes/controllers/v1/class-rest-orders-controller.php:1251
 msgid "The payment method's name as the customer saw it at checkout."
 msgstr "Maksutavan nimi sellaisena kuin asiakas näki sen kassalla."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1240
+#: includes/controllers/v1/class-rest-orders-controller.php:1258
 msgid ""
 "The packages the order went out in. Sending it replaces them all (an empty "
 "list removes them); POST /orders/{id}/tracking adds one. A new number emails "
@@ -29463,7 +29473,7 @@ msgstr ""
 "poistaa ne); POST /orders/{id}/tracking lisää yhden. Uusi numero lähettää "
 "asiakkaalle sähköpostin, ellei notify ole false."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1250
+#: includes/controllers/v1/class-rest-orders-controller.php:1268
 msgid ""
 "The link to track the package: tracking_url, or one made from the carrier "
 "and number."
@@ -29471,29 +29481,29 @@ msgstr ""
 "Linkki paketin seurantaan: tracking_url tai kuljetusyhtiöstä ja numerosta "
 "tehty linkki."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1261
+#: includes/controllers/v1/class-rest-orders-controller.php:1279
 msgid "Limit to orders for a customer (user id)."
 msgstr "Rajaa asiakkaan tilauksiin (käyttäjän id)."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1262
+#: includes/controllers/v1/class-rest-orders-controller.php:1280
 msgid "Limit to the order with this order number (the number customers see)."
 msgstr ""
 "Rajaa tilaukseen, jolla on tämä tilausnumero (numero, jonka asiakkaat "
 "näkevät)."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1263
+#: includes/controllers/v1/class-rest-orders-controller.php:1281
 msgid "Filter by order-status slug."
 msgstr "Suodata tilauksen tilan slugin mukaan."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1264
+#: includes/controllers/v1/class-rest-orders-controller.php:1282
 msgid "ISO 8601 date — only orders after this."
 msgstr "ISO 8601 -päivämäärä — vain tätä myöhemmät tilaukset."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1265
+#: includes/controllers/v1/class-rest-orders-controller.php:1283
 msgid "ISO 8601 date — only orders before this."
 msgstr "ISO 8601 -päivämäärä — vain tätä aiemmat tilaukset."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1270
+#: includes/controllers/v1/class-rest-orders-controller.php:1288
 msgid ""
 "Gallery id (or comma-separated list of ids). Returns only orders whose line "
 "items reference at least one of these galleries."
@@ -29502,7 +29512,7 @@ msgstr ""
 "tilaukset, joiden tilausrivit viittaavat vähintään yhteen näistä "
 "gallerioista."
 
-#: includes/controllers/v1/class-rest-orders-controller.php:1275
+#: includes/controllers/v1/class-rest-orders-controller.php:1293
 msgid ""
 "When `gallery` is set, also include orders touching any descendant gallery "
 "(sub-galleries at any depth)."
