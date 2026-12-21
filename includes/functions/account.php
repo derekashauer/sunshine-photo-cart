@@ -162,6 +162,18 @@ function sunshine_signon( $creds ) {
 	return $login;
 }
 
+// Sign in with the login limit enforced. False when the limit is used up and no sign in was tried.
+function sunshine_limited_signon( $creds ) {
+	return sunshine_limited_guess(
+		'login',
+		10,
+		15 * MINUTE_IN_SECONDS,
+		function () use ( $creds ) {
+			return sunshine_signon( $creds );
+		}
+	);
+}
+
 /**
  * Process login request
  *
@@ -189,19 +201,17 @@ function sunshine_modal_login() {
 		wp_send_json_error( $validation_error );
 	}
 
-	if ( sunshine_is_rate_limited( 'login', 10 ) ) {
-		SPC()->log( 'Login blocked - too many failed attempts' );
-		wp_send_json_error( __( 'Too many failed login attempts, please try again later', 'sunshine-photo-cart' ) );
-	}
-
 	$creds = array(
 		'user_login'    => sanitize_email( $post_data['email'] ),
 		'user_password' => sunshine_get_posted_password( 'password' ),
 		'remember'      => true,
 	);
-	$login = sunshine_signon( $creds );
+	$login = sunshine_limited_signon( $creds );
+	if ( false === $login ) {
+		SPC()->log( 'Login blocked - too many failed attempts' );
+		wp_send_json_error( __( 'Too many failed login attempts, please try again later', 'sunshine-photo-cart' ) );
+	}
 	if ( is_wp_error( $login ) ) {
-		sunshine_add_rate_limit_attempt( 'login', 15 * MINUTE_IN_SECONDS );
 		SPC()->log( 'Failed modal login: ' . $login->get_error_message() );
 		wp_send_json_error( __( 'Invalid email or password, please try again', 'sunshine-photo-cart' ) );
 	}
@@ -569,20 +579,18 @@ function sunshine_login_process() {
 		return;
 	}
 
-	if ( sunshine_is_rate_limited( 'login', 10 ) ) {
-		SPC()->log( 'Login blocked - too many failed attempts' );
-		SPC()->notices->add( __( 'Too many failed login attempts, please try again later', 'sunshine-photo-cart' ), 'error' );
-		return;
-	}
-
 	$creds = array(
 		'user_login'    => sanitize_email( $_POST['sunshine_login_email'] ),
 		'user_password' => sunshine_get_posted_password( 'sunshine_login_password' ),
 		'remember'      => true,
 	);
-	$login = sunshine_signon( $creds );
+	$login = sunshine_limited_signon( $creds );
+	if ( false === $login ) {
+		SPC()->log( 'Login blocked - too many failed attempts' );
+		SPC()->notices->add( __( 'Too many failed login attempts, please try again later', 'sunshine-photo-cart' ), 'error' );
+		return;
+	}
 	if ( is_wp_error( $login ) ) {
-		sunshine_add_rate_limit_attempt( 'login', 15 * MINUTE_IN_SECONDS );
 		SPC()->notices->add( __( 'Invalid email or password, please try again', 'sunshine-photo-cart' ), 'error' );
 		return;
 	}

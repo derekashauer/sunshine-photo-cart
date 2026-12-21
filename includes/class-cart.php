@@ -462,6 +462,11 @@ class SPC_Cart {
 			return false;
 		}
 
+		if ( ! $product->is_published() ) {
+			SPC()->log( 'Item not added to cart because product is not published: ' . $product_id );
+			return false;
+		}
+
 		if ( $product->get_price( $price_level ) === '' ) {
 			SPC()->log( 'Item not added to cart because product has no price: ' . $product_id );
 			return false;

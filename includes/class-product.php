@@ -333,6 +333,11 @@ class SPC_Product extends Sunshine_Data {
 		return false;
 	}
 
+	// Whether the product is published. A draft, pending, private or trashed one is not for sale or shown to visitors.
+	public function is_published() {
+		return 'publish' === get_post_status( $this->get_id() );
+	}
+
 	public function can_purchase() {
 		$can_purchase = true;
 		/*

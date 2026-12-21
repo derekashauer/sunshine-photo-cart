@@ -757,6 +757,33 @@ function sunshine_allow_guess( $action, $limit, $window, $is_right ) {
 	return $allowed;
 }
 
+/**
+ * Run one guess that can be wrong, like a login, so the limit holds even when many arrive together.
+ *
+ * Only one runs at a time for a visitor. The limit is checked, then $try runs, and a wrong one is counted before the next starts.
+ * Use sunshine_allow_guess() instead when the answer can be compared before asking the limiter.
+ *
+ * @param string   $action  What is being guessed.
+ * @param int      $limit   How many wrong ones are allowed.
+ * @param int      $window  They are forgotten once this many seconds pass without a new one.
+ * @param callable $try     Runs the guess. Returns a WP_Error when it was wrong.
+ * @return mixed|false What $try returned, or false when the limit was used up and $try didn't run.
+ */
+function sunshine_limited_guess( $action, $limit, $window, $try ) {
+	global $wpdb;
+	$key = sunshine_rate_limit_key( $action );
+	$wpdb->query( $wpdb->prepare( 'SELECT GET_LOCK(%s, 15)', $key ) );
+	$result = false;
+	if ( ! sunshine_is_rate_limited( $action, $limit ) ) {
+		$result = call_user_func( $try );
+		if ( is_wp_error( $result ) ) {
+			set_transient( $key, sunshine_get_rate_limit_attempts( $action ) + 1, $window );
+		}
+	}
+	$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $key ) );
+	return $result;
+}
+
 /* Comment feeds build their own query and skip the filter above, so leave order logs and gallery photo comments out of them too */
 add_filter( 'comment_feed_where', 'sunshine_hide_comments_from_feeds' );
 function sunshine_hide_comments_from_feeds( $where ) {

@@ -249,6 +249,8 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 * Security: Code a post's author adds to a button can no longer run when Sunshine opens a popup or loads more photos, so a Contributor can't run code in a visitor's or admin's browser
 * Security: The comment, share and favorites forms only read their own fields, so look-alike fields added to a post can't change what's sent
 * Security: The [sunshine_search] shortcode only shows a gallery's name to visitors who can see that gallery, so drafts and private galleries stay hidden
+* Security: Only a published product can be opened in a popup or added to the cart, not a draft, pending, private or trashed one
+* Security: Wrong logins count toward the limit one at a time, so many tries sent at the same moment can't get past it
 * Fix: On a customer's page, the gallery name under each favorite opens that gallery's edit screen instead of an empty Posts list
 * Fix: When the Order Comment email's Message has the [comment] tag, the comment shows there once, with its paragraph breaks, instead of twice
 

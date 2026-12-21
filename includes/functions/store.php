@@ -12,6 +12,9 @@ function sunshine_modal_display_store_product() {
 	}
 
 	$product = sunshine_get_product( intval( $_POST['productId'] ), $gallery->get_price_level() );
+	if ( ! $product->exists() || ! $product->is_published() ) {
+		wp_send_json_error();
+	}
 
 	$image_count = '';
 	if ( 'multi-image' == $product->get_type() ) {
