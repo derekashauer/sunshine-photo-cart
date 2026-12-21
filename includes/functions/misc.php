@@ -767,12 +767,15 @@ function sunshine_allow_guess( $action, $limit, $window, $is_right ) {
  * @param int      $limit   How many wrong ones are allowed.
  * @param int      $window  They are forgotten once this many seconds pass without a new one.
  * @param callable $try     Runs the guess. Returns a WP_Error when it was wrong.
- * @return mixed|false What $try returned, or false when the limit was used up and $try didn't run.
+ * @return mixed|false What $try returned, or false when the limit was used up or the turn couldn't be had, and $try didn't run.
  */
 function sunshine_limited_guess( $action, $limit, $window, $try ) {
 	global $wpdb;
 	$key = sunshine_rate_limit_key( $action );
-	$wpdb->query( $wpdb->prepare( 'SELECT GET_LOCK(%s, 15)', $key ) );
+	// No lock after 15 seconds means others are still waiting their turn: turn this one away rather than run it unguarded.
+	if ( 1 !== (int) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 15)', $key ) ) ) {
+		return false;
+	}
 	$result = false;
 	if ( ! sunshine_is_rate_limited( $action, $limit ) ) {
 		$result = call_user_func( $try );
