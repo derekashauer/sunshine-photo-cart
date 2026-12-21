@@ -144,6 +144,16 @@ function spc_once_tries( $action, $forget = false ) {
 }
 
 /**
+ * The class name of a result, or false.
+ *
+ * @param mixed $result What a guess returned.
+ * @return string|false
+ */
+function spc_once_kind( $result ) {
+	return is_object( $result ) ? get_class( $result ) : $result;
+}
+
+/**
  * Delete what this run made.
  */
 function spc_once_clean_up() {
@@ -239,13 +249,14 @@ $replies = spc_once_send(
 		20,
 		array(
 			'action'   => 'sunshine_modal_login',
-			'email'    => 'nobody@spc-at-once.example',
+			'email'    => get_userdata( 1 )->user_email, // A real account, so each try takes the time a password check does.
 			'password' => 'wrong',
 			'security' => wp_create_nonce( 'sunshine_login' ),
 		)
 	)
 );
-spc_once_same( '20 at once: every one that was checked is counted', spc_once_say( $replies, 'Invalid email or password' ), spc_once_tries( 'login' ) );
+spc_once_same( '20 at once: 10 are checked, 10 are turned away', array( 10, 10 ), array( spc_once_say( $replies, 'Invalid email or password' ), spc_once_say( $replies, 'Too many failed login attempts' ) ) );
+spc_once_same( 'and the 10 that were checked are counted', 10, spc_once_tries( 'login' ) );
 
 spc_once_clean_up();
 
@@ -257,6 +268,29 @@ for ( $i = 1; $i <= 4; $i++ ) {
 }
 spc_once_same( '3 wrong ones are allowed, the 4th is not', array( true, true, true, false ), $guesses );
 spc_once_same( 'nor is a right one after that', false, sunshine_allow_guess( 'spc_at_once', 3, MINUTE_IN_SECONDS, true ) );
+delete_transient( sunshine_rate_limit_key( 'spc_at_once' ) );
+
+WP_CLI::log( 'One guess at a time (sunshine_limited_guess)' );
+$ran   = 0;
+$wrong = function () use ( &$ran ) {
+	++$ran;
+	return new WP_Error( 'wrong' );
+};
+$right = function () use ( &$ran ) {
+	++$ran;
+	return 'in';
+};
+$results = array();
+for ( $i = 1; $i <= 4; $i++ ) {
+	$results[] = sunshine_limited_guess( 'spc_at_once', 3, MINUTE_IN_SECONDS, $wrong );
+}
+spc_once_same( '3 wrong ones run and are counted, the 4th is turned away without running', array( 'WP_Error', 'WP_Error', 'WP_Error', false ), array_map( 'spc_once_kind', $results ) );
+spc_once_same( 'only 3 ran', 3, $ran );
+spc_once_same( 'a right one is turned away after that too', false, sunshine_limited_guess( 'spc_at_once', 3, MINUTE_IN_SECONDS, $right ) );
+delete_transient( sunshine_rate_limit_key( 'spc_at_once' ) );
+sunshine_limited_guess( 'spc_at_once', 3, MINUTE_IN_SECONDS, $wrong );
+sunshine_limited_guess( 'spc_at_once', 3, MINUTE_IN_SECONDS, $right );
+spc_once_same( 'a right one is not counted', 1, sunshine_get_rate_limit_attempts( 'spc_at_once' ) );
 delete_transient( sunshine_rate_limit_key( 'spc_at_once' ) );
 wp_using_ext_object_cache( $had_cache );
 
