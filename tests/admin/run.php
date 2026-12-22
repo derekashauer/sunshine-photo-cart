@@ -11,6 +11,8 @@
  * - "All" above the Orders list counts the orders in that list. It also counted the trash (issue #124).
  * - Hide promos hides every promo, and only with a plan. Several promos ignored it (issue #123).
  *   Both are checked with real requests.
+ * - On the Add-ons screen, the Lightroom Plugin has a Download button and no switch when the plan
+ *   includes it. It installs in Lightroom, so its switch could only fail. Other plans see the upgrade.
  * - The Weekly Summary is meant for 8am in the site's time zone, not 8am UTC (issue #25). Sites
  *   with the old time get it moved once.
  *
@@ -226,6 +228,50 @@ foreach ( array(
 		}
 	}
 }
+/*
+ * The Lightroom Plugin on the Add-ons screen, next to an add-on that is a WordPress plugin.
+ */
+WP_CLI::log( 'Lightroom Plugin card' );
+$saved_addons = get_transient( 'sunshine_addons_data' );
+$make_addon   = function ( $id, $slug, $file ) {
+	return array(
+		'id'            => $id,
+		'title'         => $slug,
+		'slug'          => $slug,
+		'file'          => $file,
+		'url'           => 'https://www.sunshinephotocart.com/addon/' . $slug . '/',
+		'plan'          => 'pro',
+		'excerpt'       => '',
+		'price'         => '99.00',
+		'image'         => '',
+		'category'      => '',
+		'category_name' => '',
+	);
+};
+update_option( 'sunshine_license_status_sunshine-photo-cart-basic', '' );
+foreach ( array(
+	// Plan, download link in the saved list, then what shows: switch, link on the Download button.
+	array( 'pro', 'https://example.com/lightroom.zip', false, 'https://example.com/lightroom.zip' ),
+	array( 'pro', '', false, 'https://www.sunshinephotocart.com/account/' ),
+	array( 'plus', '', true, '' ),
+	array( 'none', '', true, '' ),
+) as $case ) {
+	list( $plan, $file, $has_switch, $link ) = $case;
+	update_option( 'sunshine_license_status_sunshine-photo-cart-pro', 'pro' === $plan ? 'valid' : '' );
+	update_option( 'sunshine_license_status_sunshine-photo-cart-plus', 'plus' === $plan ? 'valid' : '' );
+	set_transient( 'sunshine_addons_data', array( $make_addon( 1, 'lightroom', $file ), $make_addon( 2, 'packages', '' ) ), HOUR_IN_SECONDS );
+	$html  = wp_remote_retrieve_body( wp_remote_get( admin_url( 'admin.php?page=sunshine-addons' ), $request ) );
+	$label = 'Plan ' . $plan . ( $file ? '' : ', no download link in the list' );
+	spc_adm_check( $label . ': other add-ons keep their switch', false !== strpos( $html, 'name="addon" value="packages"' ) );
+	spc_adm_check( $label . ( $has_switch ? ': Lightroom opens the upgrade popup' : ': Lightroom has no switch' ), ( false !== strpos( $html, 'name="addon" value="lightroom"' ) ) === $has_switch );
+	spc_adm_check( $label . ( $link ? ': Download goes to ' . $link : ': no Download button' ), $link ? false !== strpos( $html, '<a href="' . $link . '" target="_blank" class="button-primary">Download</a>' ) : false === strpos( $html, '>Download</a>' ) );
+}
+if ( false === $saved_addons ) {
+	delete_transient( 'sunshine_addons_data' );
+} else {
+	set_transient( 'sunshine_addons_data', $saved_addons, DAY_IN_SECONDS * 3 );
+}
+
 foreach ( $saved_options as $name => $value ) {
 	if ( false === $value ) {
 		delete_option( $name );

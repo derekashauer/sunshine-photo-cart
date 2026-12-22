@@ -186,11 +186,21 @@ function sunshine_addons_page() {
 						<p><?php echo esc_html( $addon['excerpt'] ); ?></p>
 					</div>
 					<div class="sunshine--box--actions sunshine--addon--actions">
+						<?php
+						// The Lightroom Plugin installs in Lightroom, not WordPress, so there is nothing here to switch on.
+						if ( 'lightroom' === $addon['slug'] && sunshine_plan_covers_addon( $addon['plan'] ) ) {
+							// A list saved before the site had this plan has no download link.
+							$download_url = ! empty( $addon['file'] ) ? $addon['file'] : 'https://www.sunshinephotocart.com/account/';
+							?>
+						<a href="<?php echo esc_url( $download_url ); ?>" target="_blank" class="button-primary"><?php esc_html_e( 'Download', 'sunshine-photo-cart' ); ?></a>
+						<a href="https://www.sunshinephotocart.com/docs/lightroom-plugin/?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-setup" target="_blank" class="button"><?php esc_html_e( 'Setup guide', 'sunshine-photo-cart' ); ?></a>
+						<?php } else { ?>
 						<label class="sunshine-switch">
 							  <input type="checkbox" name="addon" value="<?php echo esc_attr( $addon['slug'] ); ?>" class="<?php echo esc_attr( $addon['plan'] ); ?>" <?php checked( 1, is_sunshine_addon_active( $addon['slug'] ) ); ?> />
 							  <span class="sunshine-switch-slider"></span>
 						</label>
 						<a href="<?php echo esc_url( $addon['url'] ); ?>?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-more" target="_blank" class="button">Learn more</a>
+						<?php } ?>
 					</div>
 
 					<div class="sunshine--addons--upgrade-modal" id="sunshine--addon--upgrade-modal--<?php echo esc_attr( $addon['slug'] ); ?>">
@@ -406,7 +416,8 @@ function sunshine_get_addon_data( $force = false ) {
 
 	if ( $force || empty( $addons ) ) {
 		// No referrer: the server does not use it, and its firewall refuses any address containing "localhost".
-		$url = SUNSHINE_PHOTO_CART_STORE_URL . '/?sunshine_addons_feed&time=' . time();
+		// lightroom_card: tells the store this version can show the Lightroom Plugin without an on/off switch.
+		$url = SUNSHINE_PHOTO_CART_STORE_URL . '/?sunshine_addons_feed&lightroom_card=1&time=' . time();
 		if ( ! empty( SPC()->plan ) ) {
 			$license_key = SPC()->plan->get_license_key();
 			if ( ! empty( $license_key ) ) {
