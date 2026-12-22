@@ -186,11 +186,21 @@ function sunshine_addons_page() {
 						<p><?php echo esc_html( $addon['excerpt'] ); ?></p>
 					</div>
 					<div class="sunshine--box--actions sunshine--addon--actions">
+						<?php
+						// The Lightroom Plugin installs in Lightroom, not WordPress, so there is nothing here to switch on.
+						if ( 'lightroom' === $addon['slug'] && sunshine_plan_covers_addon( $addon['plan'] ) ) {
+							// No link for a user who isn't an administrator (their page has no license key), or when the store refuses the key.
+							$download_url = ! empty( $addon['file'] ) ? $addon['file'] : 'https://www.sunshinephotocart.com/account/';
+							?>
+						<a href="<?php echo esc_url( $download_url ); ?>" target="_blank" class="button"><?php esc_html_e( 'Download', 'sunshine-photo-cart' ); ?></a>
+						<a href="https://www.sunshinephotocart.com/docs/lightroom-plugin/?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-setup" target="_blank"><?php esc_html_e( 'Setup guide', 'sunshine-photo-cart' ); ?></a>
+						<?php } else { ?>
 						<label class="sunshine-switch">
 							  <input type="checkbox" name="addon" value="<?php echo esc_attr( $addon['slug'] ); ?>" class="<?php echo esc_attr( $addon['plan'] ); ?>" <?php checked( 1, is_sunshine_addon_active( $addon['slug'] ) ); ?> />
 							  <span class="sunshine-switch-slider"></span>
 						</label>
-						<a href="<?php echo esc_url( $addon['url'] ); ?>?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-more" target="_blank" class="button">Learn more</a>
+						<a href="<?php echo esc_url( $addon['url'] ); ?>?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-more" target="_blank">Learn more</a>
+						<?php } ?>
 					</div>
 
 					<div class="sunshine--addons--upgrade-modal" id="sunshine--addon--upgrade-modal--<?php echo esc_attr( $addon['slug'] ); ?>">
@@ -402,16 +412,18 @@ function sunshine_plan_covers_addon( $addon_plan ) {
 add_action( 'sunshine_addon_check', 'sunshine_get_addon_data', 20 );
 function sunshine_get_addon_data( $force = false ) {
 
-	$addons = get_transient( 'sunshine_addons_data' );
+	$license_key = ! empty( SPC()->plan ) ? SPC()->plan->get_license_key() : '';
+
+	// The store's list depends on the license and the version asking, so a change to either gets a new list.
+	$transient = 'sunshine_addons_data_' . md5( SUNSHINE_PHOTO_CART_VERSION . $license_key );
+	$addons    = get_transient( $transient );
 
 	if ( $force || empty( $addons ) ) {
 		// No referrer: the server does not use it, and its firewall refuses any address containing "localhost".
-		$url = SUNSHINE_PHOTO_CART_STORE_URL . '/?sunshine_addons_feed&time=' . time();
-		if ( ! empty( SPC()->plan ) ) {
-			$license_key = SPC()->plan->get_license_key();
-			if ( ! empty( $license_key ) ) {
-				$url = add_query_arg( 'license_key', $license_key, $url );
-			}
+		// lightroom_card: tells the store this version can show the Lightroom Plugin without an on/off switch.
+		$url = SUNSHINE_PHOTO_CART_STORE_URL . '/?sunshine_addons_feed&lightroom_card=1&time=' . time();
+		if ( ! empty( $license_key ) ) {
+			$url = add_query_arg( 'license_key', $license_key, $url );
 		}
 		$feed = wp_remote_get( esc_url_raw( $url ) );
 
@@ -438,7 +450,7 @@ function sunshine_get_addon_data( $force = false ) {
 						);
 					}
 				}
-				set_transient( 'sunshine_addons_data', $addons, DAY_IN_SECONDS * 3 );
+				set_transient( $transient, $addons, DAY_IN_SECONDS * 3 );
 			}
 		}
 	}

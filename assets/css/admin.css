@@ -597,6 +597,7 @@ tr.sunshine-meta-field-upgrade td:before { content: "\f133"; font-family: "Sunsh
 
 /* Add-ons page */
 #sunshine--addons .sunshine--addon--needs-upgrade { color: var(--accent); background: var(--light); font-weight: bold; padding: 5px 15px; text-align: center; display: block; font-size: 13px; text-transform: uppercase; border-radius: 5px 5px 0 0; cursor: pointer; }
+#sunshine--addons .sunshine--addon--actions { box-sizing: border-box; min-height: 71px; }
 #sunshine--addons .sunshine--addon--error { color: red; font-weight: bold; flex-basis: 100%; }
 
 .sunshine--addons--upgrade-modal { display: none; position: fixed; z-index: 999; top: 0; right: 0; bottom: 0; left: 130px; overflow-y: scroll; }

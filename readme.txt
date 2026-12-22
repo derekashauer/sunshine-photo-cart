@@ -245,6 +245,9 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.8.7 =
+* New: With a Pro license, the Lightroom Plugin on the Add-ons screen has a Download button and a link to its setup guide
+
 = 3.8.6 - December 21, 2026 =
 * Security: Code a post's author adds to a button can no longer run when Sunshine opens a popup or loads more photos, so a Contributor can't run code in a visitor's or admin's browser
 * Security: The comment, share and favorites forms only read their own fields, so look-alike fields added to a post can't change what's sent
