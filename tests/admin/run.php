@@ -270,7 +270,7 @@ foreach ( array(
 	$label = 'Plan ' . ( $plan ? $plan : 'none' ) . ( $file ? '' : ', no download link in the list' );
 	spc_adm_check( $label . ': other add-ons keep their switch', false !== strpos( $html, 'name="addon" value="packages"' ) );
 	spc_adm_check( $label . ( $has_switch ? ': Lightroom opens the upgrade popup' : ': Lightroom has no switch' ), $has_switch === ( false !== strpos( $html, 'name="addon" value="lightroom"' ) ) );
-	spc_adm_check( $label . ( $download ? ': Download goes to ' . $download : ': no Download button' ), $download ? false !== strpos( $html, '<a href="' . $download . '" target="_blank" class="button-primary">Download</a>' ) : false === strpos( $html, '>Download</a>' ) );
+	spc_adm_check( $label . ( $download ? ': Download goes to ' . $download : ': no Download button' ), $download ? false !== strpos( $html, '<a href="' . $download . '" target="_blank" class="button">Download</a>' ) : false === strpos( $html, '>Download</a>' ) );
 	delete_transient( $saved_list );
 }
 

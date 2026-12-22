@@ -192,14 +192,14 @@ function sunshine_addons_page() {
 							// No link for a user who isn't an administrator (their page has no license key), or when the store refuses the key.
 							$download_url = ! empty( $addon['file'] ) ? $addon['file'] : 'https://www.sunshinephotocart.com/account/';
 							?>
-						<a href="<?php echo esc_url( $download_url ); ?>" target="_blank" class="button-primary"><?php esc_html_e( 'Download', 'sunshine-photo-cart' ); ?></a>
-						<a href="https://www.sunshinephotocart.com/docs/lightroom-plugin/?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-setup" target="_blank" class="button"><?php esc_html_e( 'Setup guide', 'sunshine-photo-cart' ); ?></a>
+						<a href="<?php echo esc_url( $download_url ); ?>" target="_blank" class="button"><?php esc_html_e( 'Download', 'sunshine-photo-cart' ); ?></a>
+						<a href="https://www.sunshinephotocart.com/docs/lightroom-plugin/?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-setup" target="_blank"><?php esc_html_e( 'Setup guide', 'sunshine-photo-cart' ); ?></a>
 						<?php } else { ?>
 						<label class="sunshine-switch">
 							  <input type="checkbox" name="addon" value="<?php echo esc_attr( $addon['slug'] ); ?>" class="<?php echo esc_attr( $addon['plan'] ); ?>" <?php checked( 1, is_sunshine_addon_active( $addon['slug'] ) ); ?> />
 							  <span class="sunshine-switch-slider"></span>
 						</label>
-						<a href="<?php echo esc_url( $addon['url'] ); ?>?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-more" target="_blank" class="button">Learn more</a>
+						<a href="<?php echo esc_url( $addon['url'] ); ?>?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-more" target="_blank">Learn more</a>
 						<?php } ?>
 					</div>
 
