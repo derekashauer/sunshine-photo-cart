@@ -189,7 +189,7 @@ function sunshine_addons_page() {
 						<?php
 						// The Lightroom Plugin installs in Lightroom, not WordPress, so there is nothing here to switch on.
 						if ( 'lightroom' === $addon['slug'] && sunshine_plan_covers_addon( $addon['plan'] ) ) {
-							// A list saved before the site had this plan has no download link.
+							// No link for a user who isn't an administrator (their page has no license key), or when the store refuses the key.
 							$download_url = ! empty( $addon['file'] ) ? $addon['file'] : 'https://www.sunshinephotocart.com/account/';
 							?>
 						<a href="<?php echo esc_url( $download_url ); ?>" target="_blank" class="button-primary"><?php esc_html_e( 'Download', 'sunshine-photo-cart' ); ?></a>
@@ -412,17 +412,18 @@ function sunshine_plan_covers_addon( $addon_plan ) {
 add_action( 'sunshine_addon_check', 'sunshine_get_addon_data', 20 );
 function sunshine_get_addon_data( $force = false ) {
 
-	$addons = get_transient( 'sunshine_addons_data' );
+	$license_key = ! empty( SPC()->plan ) ? SPC()->plan->get_license_key() : '';
+
+	// The store's list depends on the license and the version asking, so a change to either gets a new list.
+	$transient = 'sunshine_addons_data_' . md5( SUNSHINE_PHOTO_CART_VERSION . $license_key );
+	$addons    = get_transient( $transient );
 
 	if ( $force || empty( $addons ) ) {
 		// No referrer: the server does not use it, and its firewall refuses any address containing "localhost".
 		// lightroom_card: tells the store this version can show the Lightroom Plugin without an on/off switch.
 		$url = SUNSHINE_PHOTO_CART_STORE_URL . '/?sunshine_addons_feed&lightroom_card=1&time=' . time();
-		if ( ! empty( SPC()->plan ) ) {
-			$license_key = SPC()->plan->get_license_key();
-			if ( ! empty( $license_key ) ) {
-				$url = add_query_arg( 'license_key', $license_key, $url );
-			}
+		if ( ! empty( $license_key ) ) {
+			$url = add_query_arg( 'license_key', $license_key, $url );
 		}
 		$feed = wp_remote_get( esc_url_raw( $url ) );
 
@@ -449,7 +450,7 @@ function sunshine_get_addon_data( $force = false ) {
 						);
 					}
 				}
-				set_transient( 'sunshine_addons_data', $addons, DAY_IN_SECONDS * 3 );
+				set_transient( $transient, $addons, DAY_IN_SECONDS * 3 );
 			}
 		}
 	}

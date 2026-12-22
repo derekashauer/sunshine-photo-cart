@@ -232,8 +232,8 @@ foreach ( array(
  * The Lightroom Plugin on the Add-ons screen, next to an add-on that is a WordPress plugin.
  */
 WP_CLI::log( 'Lightroom Plugin card' );
-$saved_addons = get_transient( 'sunshine_addons_data' );
-$make_addon   = function ( $id, $slug, $file ) {
+require_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/addons.php';
+$make_addon = function ( $id, $slug, $file ) {
 	return array(
 		'id'            => $id,
 		'title'         => $slug,
@@ -248,29 +248,67 @@ $make_addon   = function ( $id, $slug, $file ) {
 		'category_name' => '',
 	);
 };
+foreach ( array( 'pro', 'plus' ) as $plan ) {
+	$name                   = 'sunshine_license_sunshine-photo-cart-' . $plan;
+	$saved_options[ $name ] = get_option( $name );
+	update_option( $name, 'test-key-' . $plan );
+}
 update_option( 'sunshine_license_status_sunshine-photo-cart-basic', '' );
 foreach ( array(
-	// Plan, download link in the saved list, then what shows: switch, link on the Download button.
+	// Plan, download link in the saved list, then what shows: switch, address of the Download button.
 	array( 'pro', 'https://example.com/lightroom.zip', false, 'https://example.com/lightroom.zip' ),
 	array( 'pro', '', false, 'https://www.sunshinephotocart.com/account/' ),
 	array( 'plus', '', true, '' ),
-	array( 'none', '', true, '' ),
+	array( '', '', true, '' ),
 ) as $case ) {
-	list( $plan, $file, $has_switch, $link ) = $case;
+	list( $plan, $file, $has_switch, $download ) = $case;
 	update_option( 'sunshine_license_status_sunshine-photo-cart-pro', 'pro' === $plan ? 'valid' : '' );
 	update_option( 'sunshine_license_status_sunshine-photo-cart-plus', 'plus' === $plan ? 'valid' : '' );
-	set_transient( 'sunshine_addons_data', array( $make_addon( 1, 'lightroom', $file ), $make_addon( 2, 'packages', '' ) ), HOUR_IN_SECONDS );
+	$saved_list = 'sunshine_addons_data_' . md5( SUNSHINE_PHOTO_CART_VERSION . ( $plan ? 'test-key-' . $plan : '' ) );
+	set_transient( $saved_list, array( $make_addon( 1, 'lightroom', $file ), $make_addon( 2, 'packages', '' ) ), HOUR_IN_SECONDS );
 	$html  = wp_remote_retrieve_body( wp_remote_get( admin_url( 'admin.php?page=sunshine-addons' ), $request ) );
-	$label = 'Plan ' . $plan . ( $file ? '' : ', no download link in the list' );
+	$label = 'Plan ' . ( $plan ? $plan : 'none' ) . ( $file ? '' : ', no download link in the list' );
 	spc_adm_check( $label . ': other add-ons keep their switch', false !== strpos( $html, 'name="addon" value="packages"' ) );
-	spc_adm_check( $label . ( $has_switch ? ': Lightroom opens the upgrade popup' : ': Lightroom has no switch' ), ( false !== strpos( $html, 'name="addon" value="lightroom"' ) ) === $has_switch );
-	spc_adm_check( $label . ( $link ? ': Download goes to ' . $link : ': no Download button' ), $link ? false !== strpos( $html, '<a href="' . $link . '" target="_blank" class="button-primary">Download</a>' ) : false === strpos( $html, '>Download</a>' ) );
+	spc_adm_check( $label . ( $has_switch ? ': Lightroom opens the upgrade popup' : ': Lightroom has no switch' ), $has_switch === ( false !== strpos( $html, 'name="addon" value="lightroom"' ) ) );
+	spc_adm_check( $label . ( $download ? ': Download goes to ' . $download : ': no Download button' ), $download ? false !== strpos( $html, '<a href="' . $download . '" target="_blank" class="button-primary">Download</a>' ) : false === strpos( $html, '>Download</a>' ) );
+	delete_transient( $saved_list );
 }
-if ( false === $saved_addons ) {
-	delete_transient( 'sunshine_addons_data' );
-} else {
-	set_transient( 'sunshine_addons_data', $saved_addons, DAY_IN_SECONDS * 3 );
-}
+
+// Buying Pro gets a new list right away, not the one saved without download links. The store's answer is faked.
+$asked      = array();
+$fake_store = function ( $answer, $args, $url ) use ( &$asked, $make_addon ) {
+	if ( false === strpos( $url, 'sunshine_addons_feed' ) ) {
+		return $answer;
+	}
+	$asked[] = $url;
+	$file    = false !== strpos( $url, 'license_key=test-key-pro' ) ? 'https://example.com/pro.zip' : '';
+	return array(
+		'headers'  => array(),
+		'body'     => wp_json_encode( array( $make_addon( 1, 'lightroom', $file ) ) ),
+		'response' => array(
+			'code'    => 200,
+			'message' => 'OK',
+		),
+		'cookies'  => array(),
+		'filename' => null,
+	);
+};
+add_filter( 'pre_http_request', $fake_store, 10, 3 );
+$saved_plan = SPC()->plan;
+SPC()->plan = null;
+sunshine_get_addon_data();
+sunshine_get_addon_data();
+spc_adm_check( 'the list is saved, so looking twice asks the store once', 1 === count( $asked ), count( $asked ) . ' requests' );
+spc_adm_check( 'the store is told this version can show the Lightroom card', false !== strpos( $asked[0], 'lightroom_card=1' ), $asked[0] );
+wp_set_current_user( $admin->ID ); // Only an administrator's page has the license key.
+SPC()->plan = new SPC_License( 44, 'Sunshine Photo Cart Pro', SUNSHINE_PHOTO_CART_VERSION, '', 'pro' );
+$list       = sunshine_get_addon_data();
+spc_adm_check( 'a new license gets a new list with the download link', 'https://example.com/pro.zip' === $list[0]['file'], $list[0]['file'] );
+SPC()->plan = $saved_plan;
+wp_set_current_user( 0 );
+remove_filter( 'pre_http_request', $fake_store, 10 );
+delete_transient( 'sunshine_addons_data_' . md5( SUNSHINE_PHOTO_CART_VERSION ) );
+delete_transient( 'sunshine_addons_data_' . md5( SUNSHINE_PHOTO_CART_VERSION . 'test-key-pro' ) );
 
 foreach ( $saved_options as $name => $value ) {
 	if ( false === $value ) {
