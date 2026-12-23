@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Sunshine Photo Cart\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sunshine-crop-"
 "wall-preview\n"
-"POT-Creation-Date: 2026-12-21T23:34:20+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:48:24+00:00\n"
 "PO-Revision-Date: 2026-03-02 20:27-0700\n"
 "Last-Translator: Derek Ashauer <derek@sunshinephotocart.com>\n"
 "Language-Team: \n"
@@ -82,18 +82,40 @@ msgstr ""
 msgid "Upgrade to %s"
 msgstr "שדרגי ל %s"
 
-#: includes/admin/addons.php:281
+#: includes/admin/addons.php:195 includes/admin/promos.php:27
+#: admin/products.php:7 class-download-delivery-method.php:7 frontend.php:19
+#: includes/background-download-helpers.php:617 order.php:136 order.php:140
+#: class-lightbox.php:440
+msgid "Download"
+msgstr "הורדה"
+
+#: includes/admin/addons.php:196
+msgid "Setup guide"
+msgstr "מדריך הגדרה"
+
+#. translators: %s is a link to the help doc
+#: includes/admin/addons.php:202 includes/admin/class-admin-meta-box.php:155
+#: includes/admin/class-admin-meta-box.php:675
+#: includes/admin/class-options.php:574
+#: includes/admin/sunshine-gallery.php:2348
+#: includes/class-payment-method.php:550
+#: includes/payment-methods/stripe.php:588 templates/admin/header.php:64
+#: class-admin-automated-emails.php:233
+msgid "Learn more"
+msgstr "הצג עוד"
+
+#: includes/admin/addons.php:291
 msgid "Your session has expired. Please reload this page and try again."
 msgstr "הסשן שלך פג. רענן את הדף ונסה שוב."
 
-#: includes/admin/addons.php:303
+#: includes/admin/addons.php:313
 msgid ""
 "You do not have permission to install plugins on this site. Ask an "
 "administrator to install this add-on."
 msgstr ""
 "אין לך הרשאה להתקין תוספים באתר הזה. בקש ממנהל האתר להתקין את התוסף הזה."
 
-#: includes/admin/addons.php:324
+#: includes/admin/addons.php:334
 msgid ""
 "No download is available for this add-on. Your license may not include it, "
 "or SunshinePhotoCart.com could not be reached."
@@ -101,7 +123,7 @@ msgstr ""
 "אין קובץ להורדה עבור התוסף הזה. ייתכן שהרישיון שלך לא כולל אותו, או שלא "
 "הצלחנו להתחבר ל-SunshinePhotoCart.com."
 
-#: includes/admin/addons.php:347
+#: includes/admin/addons.php:357
 msgid ""
 "WordPress could not write to your plugins folder, so this add-on could not "
 "be installed automatically. You can download it from your account and "
@@ -110,7 +132,7 @@ msgstr ""
 "וורדפרס לא הצליח לכתוב לתיקיית התוספים שלך, ולכן לא ניתן היה להתקין את התוסף "
 "הזה אוטומטית. אפשר להוריד אותו מהחשבון שלך ולהתקין ידנית."
 
-#: includes/admin/addons.php:350
+#: includes/admin/addons.php:360
 msgid "This add-on could not be installed."
 msgstr "לא ניתן היה להתקין את התוסף הזה."
 
@@ -218,17 +240,6 @@ msgstr "תיבת ניתוח על"
 #: includes/admin/class-options.php:529
 msgid "Documentation"
 msgstr "תיעוד"
-
-#. translators: %s is a link to the help doc
-#: includes/admin/class-admin-meta-box.php:155
-#: includes/admin/class-admin-meta-box.php:675
-#: includes/admin/class-options.php:574
-#: includes/admin/sunshine-gallery.php:2348
-#: includes/class-payment-method.php:421
-#: includes/payment-methods/stripe.php:587 templates/admin/header.php:64
-#: class-admin-automated-emails.php:233
-msgid "Learn more"
-msgstr "הצג עוד"
 
 #: includes/admin/class-admin-meta-box.php:456
 #: includes/admin/class-options.php:362
@@ -606,7 +617,7 @@ msgstr "שם"
 #: includes/admin/customers.php:268 includes/admin/reports.php:47
 #: includes/admin/settings-fields.php:337
 #: includes/admin/settings-fields.php:1019
-#: includes/admin/sunshine-order.php:434
+#: includes/admin/sunshine-order.php:435
 #: includes/class-sunshinephotocart.php:384 includes/functions/account.php:485
 #: reports.php:5 class-admin-automated-emails.php:150 hooks.php:764
 #: templates/account/downloads.php:30 class-export-galleries.php:11
@@ -647,7 +658,7 @@ msgstr "לא נמצאו אורחים"
 #: includes/admin/class-customers-table.php:44 includes/admin/customers.php:480
 #: includes/admin/customers.php:666 includes/admin/install.php:442
 #: includes/admin/settings-fields.php:261
-#: includes/admin/sunshine-gallery.php:199 includes/class-frontend.php:1083
+#: includes/admin/sunshine-gallery.php:199 includes/class-frontend.php:1081
 #: templates/multi-image-select/select-images.php:38
 #: class-export-customers.php:14 class-export-gallery-visitors.php:32
 msgid "Favorites"
@@ -1368,7 +1379,7 @@ msgstr "מספר הזמנה"
 #: includes/admin/class-privacy.php:475 includes/admin/sunshine-gallery.php:337
 #: includes/admin/sunshine-gallery.php:2254
 #: includes/admin/sunshine-gallery.php:2384
-#: includes/admin/sunshine-order.php:429 includes/admin/sunshine-order.php:767
+#: includes/admin/sunshine-order.php:430 includes/admin/sunshine-order.php:768
 #: templates/account/orders.php:6 templates/admin/order-items.php:61
 #: templates/invoice/admin.php:132 templates/order/details.php:18
 #: gallery.php:223 class-admin-automated-emails.php:82 admin/customers.php:22
@@ -1376,7 +1387,7 @@ msgstr "מספר הזמנה"
 msgid "Date"
 msgstr "תאריך"
 
-#: includes/admin/class-privacy.php:271 includes/admin/sunshine-order.php:431
+#: includes/admin/class-privacy.php:271 includes/admin/sunshine-order.php:432
 #: templates/account/orders.php:8 admin.php:103 admin.php:226 hooks.php:662
 #: admin/class-admin-webhooks.php:133 admin/class-admin-webhooks.php:447
 msgid "Status"
@@ -1401,13 +1412,13 @@ msgstr "שם משלוח"
 msgid "Shipping Address"
 msgstr "כתובת משלוח"
 
-#: includes/admin/class-privacy.php:292 includes/admin/sunshine-order.php:866
+#: includes/admin/class-privacy.php:292 includes/admin/sunshine-order.php:867
 #: templates/invoice/admin.php:202 class-export-orders.php:578
 msgid "Customer Notes"
 msgstr "הערות לקוח"
 
 #: includes/admin/class-privacy.php:293 includes/admin/customers.php:206
-#: includes/admin/customers.php:477 includes/admin/sunshine-order.php:989
+#: includes/admin/customers.php:477 includes/admin/sunshine-order.php:990
 #: templates/account/orders.php:7 templates/cart/item.php:19
 #: templates/checkout/summary.php:16 templates/invoice/admin.php:136
 #: templates/invoice/admin.php:245 templates/order/item.php:18
@@ -1455,7 +1466,7 @@ msgid "IP address"
 msgstr "כתובת IP"
 
 #: includes/admin/class-tool.php:165 includes/admin/gallery-navigator.php:79
-#: gallery.php:27 frontend.php:1296
+#: gallery.php:27 frontend.php:1303
 msgid "Security check failed"
 msgstr "בדיקת האבטחה נכשלה"
 
@@ -1463,7 +1474,7 @@ msgstr "בדיקת האבטחה נכשלה"
 msgid "You do not have permission to access this tool"
 msgstr "אין לך הרשאה לגשת לכלי זה"
 
-#: includes/admin/class-update.php:91 includes/admin/sunshine-order.php:543
+#: includes/admin/class-update.php:91 includes/admin/sunshine-order.php:544
 msgid "Update"
 msgstr "עדכון"
 
@@ -1608,7 +1619,7 @@ msgstr "שמור קרדיטים"
 msgid "Assigned Private Galleries"
 msgstr "גלריות פרטיות שהוקצו"
 
-#: includes/admin/customers.php:670 includes/admin/sunshine-order.php:179
+#: includes/admin/customers.php:670 includes/admin/sunshine-order.php:180
 msgid "Filter by gallery"
 msgstr "סנן לפי גלריה"
 
@@ -1664,8 +1675,8 @@ msgstr "ניקוי חיפוש"
 #: includes/admin/gallery-navigator.php:83
 #: includes/admin/gallery-navigator.php:207
 #: includes/admin/print-lab-products.php:336
-#: includes/payment-methods/stripe.php:1230
-#: includes/payment-methods/stripe.php:1255
+#: includes/payment-methods/stripe.php:1231
+#: includes/payment-methods/stripe.php:1256
 msgid "Permission denied"
 msgstr "גישה נדחתה"
 
@@ -1719,7 +1730,7 @@ msgstr[1] "תת-גלריות"
 #. translators: %s is the section name
 #: includes/admin/gallery-navigator.php:184
 #: includes/admin/gallery-navigator.php:348
-#: includes/admin/sunshine-order.php:630 includes/class-cart.php:2202
+#: includes/admin/sunshine-order.php:631 includes/class-cart.php:2202
 #: includes/admin-rooms.php:167
 msgid "Edit"
 msgstr "ערוך"
@@ -1837,7 +1848,7 @@ msgstr "ההזמנה שלך מוכנה לאיסוף"
 msgid "Failed"
 msgstr "נכשל"
 
-#: includes/admin/install.php:625 includes/functions/checkout.php:1104
+#: includes/admin/install.php:625 includes/functions/checkout.php:1117
 msgid "Payment failed"
 msgstr "התשלום נכשל"
 
@@ -1886,11 +1897,11 @@ msgstr "הגדר"
 #: includes/admin/options/emails.php:64
 #: includes/admin/options/payment-methods.php:63
 #: includes/admin/options/shipping-methods.php:85
-#: includes/class-frontend.php:577 includes/functions/checkout.php:98
-#: includes/functions/checkout.php:168 includes/functions/checkout.php:226
-#: includes/functions/checkout.php:251 includes/functions/checkout.php:276
-#: includes/functions/checkout.php:320 includes/functions/checkout.php:462
-#: includes/functions/checkout.php:490 includes/functions/checkout.php:570
+#: includes/class-frontend.php:575 includes/functions/checkout.php:98
+#: includes/functions/checkout.php:181 includes/functions/checkout.php:239
+#: includes/functions/checkout.php:264 includes/functions/checkout.php:289
+#: includes/functions/checkout.php:333 includes/functions/checkout.php:475
+#: includes/functions/checkout.php:503 includes/functions/checkout.php:583
 #: includes/admin-rooms.php:73
 msgid "Sorry, there was an error with your request"
 msgstr "מצטערים, אירעה שגיאה בבקשה שלך"
@@ -2205,7 +2216,7 @@ msgstr "העלות שלך"
 
 #: includes/admin/print-lab-products.php:262
 #: includes/admin/print-lab-products.php:296
-#: includes/admin/sunshine-order.php:986 includes/admin/sunshine-product.php:41
+#: includes/admin/sunshine-order.php:987 includes/admin/sunshine-product.php:41
 #: includes/admin/sunshine-product.php:118
 #: includes/class-shipping-method.php:199 templates/cart/item.php:12
 #: templates/invoice/admin.php:242 templates/order/item.php:15
@@ -2288,13 +2299,6 @@ msgstr "הקלד שם לקטגוריה החדשה."
 msgid "Options"
 msgstr "אפשרויות"
 
-#: includes/admin/promos.php:27 admin/products.php:7
-#: class-download-delivery-method.php:7 frontend.php:19
-#: includes/background-download-helpers.php:617 order.php:136 order.php:140
-#: class-lightbox.php:440
-msgid "Download"
-msgstr "הורדה"
-
 #: includes/admin/promos.php:42 admin.php:7
 msgid "Multi-Image"
 msgstr "ריבוי תמונה"
@@ -2327,7 +2331,7 @@ msgstr "מוצרים"
 
 #: includes/admin/reports.php:48 includes/admin/sunshine-gallery.php:34
 #: includes/admin/sunshine-gallery.php:336
-#: includes/admin/sunshine-order.php:876 includes/admin/tools.php:29
+#: includes/admin/sunshine-order.php:877 includes/admin/tools.php:29
 #: templates/store/product-details.php:21 reports.php:6 hooks.php:772
 #: class-export-galleries.php:17 class-export-orders.php:557
 msgid "Images"
@@ -2605,7 +2609,7 @@ msgstr "כתובות אתרים"
 msgid "Order Received"
 msgstr "ההזמנה התקבלה"
 
-#: includes/admin/settings-fields.php:295 includes/class-frontend.php:719
+#: includes/admin/settings-fields.php:295 includes/class-frontend.php:717
 #: templates/image/add-to-cart.php:85
 msgid "Store"
 msgstr "חנות"
@@ -2636,7 +2640,7 @@ msgstr "כתובות"
 msgid "Account Details"
 msgstr "פרטי חשבון"
 
-#: includes/admin/settings-fields.php:353 includes/class-frontend.php:662
+#: includes/admin/settings-fields.php:353 includes/class-frontend.php:660
 #: templates/account/login.php:9 templates/account/login.php:27
 msgid "Login"
 msgstr "התחבר"
@@ -2647,7 +2651,7 @@ msgstr "התחבר"
 msgid "Reset Password"
 msgstr "איפוס סיסמה"
 
-#: includes/admin/settings-fields.php:369 includes/class-frontend.php:645
+#: includes/admin/settings-fields.php:369 includes/class-frontend.php:643
 #: includes/functions/account.php:500
 msgid "Logout"
 msgstr "התנתק"
@@ -3556,7 +3560,7 @@ msgstr "שדות אחרים"
 
 #: includes/admin/settings-fields.php:1192
 #: includes/admin/settings-fields.php:1202
-#: includes/admin/sunshine-order.php:878 includes/class-cart.php:2089
+#: includes/admin/sunshine-order.php:879 includes/class-cart.php:2089
 #: templates/email/admin-receipt.php:145
 #: templates/email/customer-receipt.php:149
 #: templates/email/order-status.php:119 templates/order/details.php:59
@@ -4040,7 +4044,7 @@ msgid "When will this gallery expire and no longer be accessible"
 msgstr "מתי יפוג תוקף הגלריה הזו ולא תהיה יותר נגישה"
 
 #: includes/admin/sunshine-gallery.php:174
-#: includes/admin/sunshine-order.php:877 templates/image/add-comment.php:16
+#: includes/admin/sunshine-order.php:878 templates/image/add-comment.php:16
 #: class-lightbox.php:433
 msgid "Comments"
 msgstr "תגובות"
@@ -4591,72 +4595,72 @@ msgstr "לא ניתן היה לשלוח את האימייל. העתק את הק�
 msgid "That link was already cancelled or has ended."
 msgstr "הקישור הזה כבר בוטל או שפג תוקפו."
 
-#: includes/admin/sunshine-order.php:111 includes/admin/tools.php:80
+#: includes/admin/sunshine-order.php:112 includes/admin/tools.php:80
 #: common.php:583
 msgid "All"
 msgstr "הכל"
 
-#: includes/admin/sunshine-order.php:120
+#: includes/admin/sunshine-order.php:121
 msgid "Trash"
 msgstr "פח"
 
-#: includes/admin/sunshine-order.php:133
+#: includes/admin/sunshine-order.php:134
 msgid "All modes"
 msgstr "כל המצבים"
 
-#: includes/admin/sunshine-order.php:134
+#: includes/admin/sunshine-order.php:135
 #: includes/payment-methods/paypal-legacy.php:44
 #: includes/payment-methods/paypal.php:62
 #: includes/payment-methods/square.php:103
-#: includes/payment-methods/stripe.php:623 class-authorizenet.php:53
+#: includes/payment-methods/stripe.php:624 class-authorizenet.php:53
 #: class-mollie.php:47 class-mercadopago-pro.php:43 class-mercadopago.php:48
 #: class-payfast.php:57 class-paystack.php:35 class-quickpay.php:38
 #: systempay.php:55
 msgid "Live"
 msgstr "חי"
 
-#: includes/admin/sunshine-order.php:135 includes/admin/sunshine-order.php:457
-#: includes/payment-methods/stripe.php:624 includes/payment-methods/test.php:7
+#: includes/admin/sunshine-order.php:136 includes/admin/sunshine-order.php:458
+#: includes/payment-methods/stripe.php:625 includes/payment-methods/test.php:7
 #: class-authorizenet.php:54 class-mollie.php:48 class-mercadopago-pro.php:44
 #: class-mercadopago.php:49 class-payfast.php:58 class-paystack.php:36
 #: class-quickpay.php:39 systempay.php:56
 msgid "Test"
 msgstr "בדיקה"
 
-#: includes/admin/sunshine-order.php:138
+#: includes/admin/sunshine-order.php:139
 msgid "All payment methods"
 msgstr "כל אמצעי התשלום"
 
-#: includes/admin/sunshine-order.php:156
+#: includes/admin/sunshine-order.php:157
 msgid "Filter by customer"
 msgstr "סינון לפי לקוח"
 
-#: includes/admin/sunshine-order.php:357 includes/admin/sunshine-order.php:573
+#: includes/admin/sunshine-order.php:358 includes/admin/sunshine-order.php:574
 msgid "View packing list"
 msgstr "הצג רשימת אריזה"
 
 #. translators: %s is the status name
-#: includes/admin/sunshine-order.php:362
+#: includes/admin/sunshine-order.php:363
 #, php-format
 msgid "Change status to: %s"
 msgstr "שנה סטטוס ל: %s"
 
-#: includes/admin/sunshine-order.php:366
+#: includes/admin/sunshine-order.php:367
 msgid "Remove personal data"
 msgstr "הסירי פרטים אישיים"
 
-#: includes/admin/sunshine-order.php:427 templates/image/product-details.php:31
+#: includes/admin/sunshine-order.php:428 templates/image/product-details.php:31
 msgid "Select All"
 msgstr "בחר הכל"
 
-#: includes/admin/sunshine-order.php:428
-#: includes/admin/tools/import-tracking.php:178 includes/class-order.php:1141
+#: includes/admin/sunshine-order.php:429
+#: includes/admin/tools/import-tracking.php:178 includes/class-order.php:1175
 #: includes/class-sunshinephotocart.php:549 gallery.php:226 admin.php:237
 #: admin/customers.php:23 admin/customers.php:45 class-admin-gift-cards.php:189
 msgid "Order"
 msgstr "הזמנה"
 
-#: includes/admin/sunshine-order.php:430 includes/admin/sunshine-order.php:794
+#: includes/admin/sunshine-order.php:431 includes/admin/sunshine-order.php:795
 #: templates/admin/order-items.php:65
 #: templates/email/admin-payment-problem.php:13 templates/invoice/admin.php:156
 #: templates/order/details.php:4 class-reports-customers-table.php:34
@@ -4664,7 +4668,7 @@ msgstr "הזמנה"
 msgid "Customer"
 msgstr "לקוח"
 
-#: includes/admin/sunshine-order.php:432 includes/admin/sunshine-order.php:771
+#: includes/admin/sunshine-order.php:433 includes/admin/sunshine-order.php:772
 #: templates/email/admin-receipt.php:133
 #: templates/email/customer-receipt.php:137
 #: templates/email/order-status.php:107 templates/invoice/admin.php:170
@@ -4672,7 +4676,7 @@ msgstr "לקוח"
 msgid "Payment Method"
 msgstr "אמצעי תשלום"
 
-#: includes/admin/sunshine-order.php:433 includes/admin/sunshine-order.php:1045
+#: includes/admin/sunshine-order.php:434 includes/admin/sunshine-order.php:1046
 #: templates/cart/totals.php:70 templates/checkout/summary.php:106
 #: templates/email/admin-receipt.php:124
 #: templates/email/customer-receipt.php:128 templates/email/order-status.php:98
@@ -4681,127 +4685,127 @@ msgstr "אמצעי תשלום"
 msgid "Order Total"
 msgstr "סה\"כ הזמנה"
 
-#: includes/admin/sunshine-order.php:435 templates/account/orders.php:10
+#: includes/admin/sunshine-order.php:436 templates/account/orders.php:10
 msgid "Invoice"
 msgstr "חשבונית"
 
-#: includes/admin/sunshine-order.php:447 includes/admin/sunshine-order.php:796
-#: includes/admin/sunshine-order.php:842 includes/admin/sunshine-order.php:854
+#: includes/admin/sunshine-order.php:448 includes/admin/sunshine-order.php:797
+#: includes/admin/sunshine-order.php:843 includes/admin/sunshine-order.php:855
 msgid "Personal data removed"
 msgstr "נתונים אישיים שהוסרו"
 
-#: includes/admin/sunshine-order.php:477 includes/admin/sunshine-order.php:556
-#: includes/class-frontend.php:965
+#: includes/admin/sunshine-order.php:478 includes/admin/sunshine-order.php:557
+#: includes/class-frontend.php:963
 #: includes/emails/class-email-customer-receipt.php:59
 #: templates/account/orders.php:22 templates/email/customer-receipt.php:16
 #: templates/email/order-status.php:17
 msgid "View invoice"
 msgstr "צפה בחשבונית"
 
-#: includes/admin/sunshine-order.php:516 includes/admin/sunshine-order.php:579
+#: includes/admin/sunshine-order.php:517 includes/admin/sunshine-order.php:580
 msgid "Order Actions"
 msgstr "פעולות הזמנה"
 
-#: includes/admin/sunshine-order.php:525
+#: includes/admin/sunshine-order.php:526
 msgid "Order Data"
 msgstr "נתוני הזמנה"
 
-#: includes/admin/sunshine-order.php:547
+#: includes/admin/sunshine-order.php:548
 msgid "Delete permanently"
 msgstr "מחק לצמיתות"
 
-#: includes/admin/sunshine-order.php:549
+#: includes/admin/sunshine-order.php:550
 msgid "Move to Trash"
 msgstr "להעביר לפח"
 
-#: includes/admin/sunshine-order.php:584
+#: includes/admin/sunshine-order.php:585
 msgid "Choose an action..."
 msgstr "בחרי פעולה..."
 
-#: includes/admin/sunshine-order.php:591 templates/checkout/discount-form.php:4
+#: includes/admin/sunshine-order.php:592 templates/checkout/discount-form.php:4
 msgid "Apply"
 msgstr "הגש בקשה"
 
-#: includes/admin/sunshine-order.php:614 templates/email/order-tracking.php:12
+#: includes/admin/sunshine-order.php:615 templates/email/order-tracking.php:12
 msgid "Tracking"
 msgstr "מעקב"
 
-#: includes/admin/sunshine-order.php:623 templates/email/order-tracking.php:29
+#: includes/admin/sunshine-order.php:624 templates/email/order-tracking.php:29
 msgid "Track package"
 msgstr "עקוב אחרי החבילה"
 
-#: includes/admin/sunshine-order.php:630
+#: includes/admin/sunshine-order.php:631
 msgid "Add tracking"
 msgstr "הוסף מעקב"
 
-#: includes/admin/sunshine-order.php:642
+#: includes/admin/sunshine-order.php:643
 #: includes/admin/tools/import-tracking.php:26
 #: includes/admin/tools/import-tracking.php:179
 msgid "Carrier"
 msgstr "חברת משלוחים"
 
-#: includes/admin/sunshine-order.php:648 templates/product-details.php:41
+#: includes/admin/sunshine-order.php:649 templates/product-details.php:41
 #: templates/shortcode/buy-gift-card.php:38 admin/class-admin-webhooks.php:352
 msgid "Other"
 msgstr "אחר"
 
-#: includes/admin/sunshine-order.php:651
+#: includes/admin/sunshine-order.php:652
 #: includes/admin/tools/import-tracking.php:25
 #: includes/admin/tools/import-tracking.php:180
 msgid "Tracking number"
 msgstr "מספר מעקב"
 
-#: includes/admin/sunshine-order.php:655
+#: includes/admin/sunshine-order.php:656
 msgid "Carrier name"
 msgstr "שם חברת המשלוחים"
 
-#: includes/admin/sunshine-order.php:658
+#: includes/admin/sunshine-order.php:659
 #: includes/admin/tools/import-tracking.php:27
 msgid "Tracking link"
 msgstr "קישור למעקב"
 
-#: includes/admin/sunshine-order.php:664
+#: includes/admin/sunshine-order.php:665
 msgid "Add another package"
 msgstr "הוסף חבילה נוספת"
 
-#: includes/admin/sunshine-order.php:734
+#: includes/admin/sunshine-order.php:735
 #: includes/controllers/v1/class-rest-orders-controller.php:366
 msgid "Tracking updated"
 msgstr "המעקב עודכן"
 
-#: includes/admin/sunshine-order.php:749
+#: includes/admin/sunshine-order.php:750
 msgid "Resend order email to customer"
 msgstr "שלח שוב דוא\"ל הזמנה ללקוח"
 
-#: includes/admin/sunshine-order.php:761
+#: includes/admin/sunshine-order.php:762
 msgid "Test Order"
 msgstr "הזמנת בדיקה"
 
 #. translators: %1$s is the order name, %2$s is the total amount formatted as price
-#: includes/admin/sunshine-order.php:764
+#: includes/admin/sunshine-order.php:765
 #, php-format
 msgid "%1$s &mdash; %2$s"
 msgstr "%1$s &mdash; %2$s"
 
-#: includes/admin/sunshine-order.php:785
+#: includes/admin/sunshine-order.php:786
 msgid "Delivery/Shipping Method"
 msgstr "שיטת משלוח/משלוח"
 
-#: includes/admin/sunshine-order.php:815
+#: includes/admin/sunshine-order.php:816
 #: includes/class-sunshinephotocart.php:598
 #: includes/class-sunshinephotocart.php:609 class-export-orders.php:520
 #: class-export-orders.php:615
 msgid "Order Status"
 msgstr "סטטוס ההזמנה"
 
-#: includes/admin/sunshine-order.php:827
+#: includes/admin/sunshine-order.php:828
 msgid "Notify customer of status change"
 msgstr "הודע ללקוח על שינוי סטטוס"
 
-#: includes/admin/sunshine-order.php:840
+#: includes/admin/sunshine-order.php:841
 #: includes/payment-methods/square.php:1198
-#: includes/payment-methods/stripe.php:2303
-#: includes/payment-methods/stripe.php:2702 templates/cart/totals.php:17
+#: includes/payment-methods/stripe.php:2375
+#: includes/payment-methods/stripe.php:2774 templates/cart/totals.php:17
 #: templates/checkout/summary.php:46 templates/email/admin-receipt.php:183
 #: templates/email/customer-receipt.php:169
 #: templates/email/order-status.php:139 templates/order/details.php:46
@@ -4809,29 +4813,29 @@ msgstr "הודע ללקוח על שינוי סטטוס"
 msgid "Shipping"
 msgstr "משלוח"
 
-#: includes/admin/sunshine-order.php:846
+#: includes/admin/sunshine-order.php:847
 msgid "No shipping address collected for this order"
 msgstr "לא נאספה כתובת למשלוח עבור הזמנה זו"
 
-#: includes/admin/sunshine-order.php:852 templates/email/admin-receipt.php:190
+#: includes/admin/sunshine-order.php:853 templates/email/admin-receipt.php:190
 #: templates/email/customer-receipt.php:176
 #: templates/email/order-status.php:146 templates/order/details.php:52
 msgid "Billing"
 msgstr "חיוב"
 
-#: includes/admin/sunshine-order.php:858
+#: includes/admin/sunshine-order.php:859
 msgid "No billing address collected for this order"
 msgstr "לא נאספה כתובת לחיוב עבור הזמנה זו"
 
-#: includes/admin/sunshine-order.php:875 class-reports-galleries-table.php:38
+#: includes/admin/sunshine-order.php:876 class-reports-galleries-table.php:38
 msgid "Items"
 msgstr "פריטים"
 
-#: includes/admin/sunshine-order.php:879
+#: includes/admin/sunshine-order.php:880
 msgid "Log"
 msgstr "יומן"
 
-#: includes/admin/sunshine-order.php:882 includes/admin/sunshine-order.php:1040
+#: includes/admin/sunshine-order.php:883 includes/admin/sunshine-order.php:1041
 #: templates/email/admin-receipt.php:119
 #: templates/email/customer-receipt.php:123 templates/invoice/admin.php:306
 #: templates/order/totals.php:62 class-export-orders.php:581
@@ -4839,7 +4843,7 @@ msgid "Refunds"
 msgstr "החזרים"
 
 #. translators: 1: number of items in meta, 2: number of items in database, 3: URL to fix the order
-#: includes/admin/sunshine-order.php:926
+#: includes/admin/sunshine-order.php:927
 #, php-format
 msgid ""
 "This order has %1$d items in meta, but %2$d items in the database. <a "
@@ -4848,7 +4852,7 @@ msgstr ""
 "ההזמנה הזו כוללת %1$d פריטים במטא, אך %2$d פריטים בבסיס הנתונים. <a "
 "href=\"%3$s\">נסה לתקן זאת</a>."
 
-#: includes/admin/sunshine-order.php:938 includes/admin/sunshine-order.php:949
+#: includes/admin/sunshine-order.php:939 includes/admin/sunshine-order.php:950
 #: includes/admin/sunshine-product-category.php:8
 #: includes/admin/sunshine-product-category.php:93
 #: includes/admin/sunshine-product-category.php:168
@@ -4862,11 +4866,11 @@ msgstr ""
 msgid "Image"
 msgstr "תמונה"
 
-#: includes/admin/sunshine-order.php:939 includes/admin/sunshine-order.php:958
+#: includes/admin/sunshine-order.php:940 includes/admin/sunshine-order.php:959
 msgid "Image Data"
 msgstr "נתוני תמונה"
 
-#: includes/admin/sunshine-order.php:940 includes/admin/sunshine-order.php:977
+#: includes/admin/sunshine-order.php:941 includes/admin/sunshine-order.php:978
 #: includes/class-sunshinephotocart.php:437 templates/admin/order-items.php:104
 #: templates/cart/item.php:5 templates/cart/items.php:5
 #: templates/checkout/summary.php:12 templates/invoice/admin.php:214
@@ -4876,7 +4880,7 @@ msgstr "נתוני תמונה"
 msgid "Product"
 msgstr "מוצר"
 
-#: includes/admin/sunshine-order.php:941 includes/admin/sunshine-order.php:983
+#: includes/admin/sunshine-order.php:942 includes/admin/sunshine-order.php:984
 #: templates/admin/order-items.php:105 templates/cart/item.php:15
 #: templates/cart/items.php:7 templates/image/product-details.php:60
 #: templates/invoice/admin.php:215 templates/invoice/admin.php:239
@@ -4885,17 +4889,17 @@ msgstr "מוצר"
 msgid "Qty"
 msgstr "כמות"
 
-#: includes/admin/sunshine-order.php:942 templates/cart/items.php:6
+#: includes/admin/sunshine-order.php:943 templates/cart/items.php:6
 #: templates/invoice/admin.php:216 templates/order/items.php:8
 msgid "Item Price"
 msgstr "מחיר פריט"
 
-#: includes/admin/sunshine-order.php:943 templates/cart/items.php:8
+#: includes/admin/sunshine-order.php:944 templates/cart/items.php:8
 #: templates/invoice/admin.php:217 templates/order/items.php:9
 msgid "Item Total"
 msgstr "סה\"כ פריטים"
 
-#: includes/admin/sunshine-order.php:999 templates/cart/totals.php:3
+#: includes/admin/sunshine-order.php:1000 templates/cart/totals.php:3
 #: templates/checkout/summary.php:28 templates/email/admin-receipt.php:45
 #: templates/email/customer-receipt.php:49 templates/email/order-status.php:50
 #: templates/invoice/admin.php:257 templates/order/totals.php:5
@@ -4903,14 +4907,14 @@ msgid "Subtotal"
 msgstr "סה\"כ"
 
 #. translators: %s is the shipping method name
-#: includes/admin/sunshine-order.php:1005 templates/email/admin-receipt.php:59
+#: includes/admin/sunshine-order.php:1006 templates/email/admin-receipt.php:59
 #: templates/email/customer-receipt.php:63 templates/email/order-status.php:64
 #: templates/invoice/admin.php:271 templates/order/totals.php:19
 #, php-format
 msgid "Shipping via %s"
 msgstr "משלוח באמצעות %s"
 
-#: includes/admin/sunshine-order.php:1012 templates/cart/totals.php:30
+#: includes/admin/sunshine-order.php:1013 templates/cart/totals.php:30
 #: templates/cart/totals.php:50 templates/checkout/summary.php:65
 #: templates/checkout/summary.php:77 templates/email/admin-receipt.php:72
 #: templates/email/admin-receipt.php:92 templates/email/customer-receipt.php:76
@@ -4921,18 +4925,18 @@ msgstr "משלוח באמצעות %s"
 msgid "Discounts"
 msgstr "הנחות"
 
-#: includes/admin/sunshine-order.php:1034 templates/checkout/summary.php:95
+#: includes/admin/sunshine-order.php:1035 templates/checkout/summary.php:95
 #: templates/email/admin-receipt.php:113
 #: templates/email/customer-receipt.php:117 templates/email/order-status.php:93
 #: templates/invoice/admin.php:300 templates/order/totals.php:56
 msgid "Credits Applied"
 msgstr "זיכויים הוחלו"
 
-#: includes/admin/sunshine-order.php:1106
+#: includes/admin/sunshine-order.php:1107
 msgid "Copy to clipboard"
 msgstr "העתק ללוח העריכה"
 
-#: includes/admin/sunshine-order.php:1107
+#: includes/admin/sunshine-order.php:1108
 msgid ""
 "Copy and paste the file names above into Lightroom search feature (Library "
 "filter) to quickly find and create a new collection to make processing this "
@@ -4943,52 +4947,52 @@ msgstr ""
 "ספרייה) כדי למצוא וליצור במהירות אוסף חדש כדי להקל על עיבוד הסדר הזה. ודא "
 "שאתה משתמש בפרמטר החיפוש \"מכיל\" (ולא \"מכיל הכל\")."
 
-#: includes/admin/sunshine-order.php:1138
+#: includes/admin/sunshine-order.php:1139
 msgid "Notify customer?"
 msgstr "להודיע ללקוח?"
 
-#: includes/admin/sunshine-order.php:1139
+#: includes/admin/sunshine-order.php:1140
 msgid "Add comment"
 msgstr "הוסף הערה"
 
-#: includes/admin/sunshine-order.php:1219
+#: includes/admin/sunshine-order.php:1220
 msgid "This is for internal use only and is not visible to your customer"
 msgstr "זה מיועד לשימוש פנימי בלבד ואינו גלוי ללקוח שלך"
 
-#: includes/admin/sunshine-order.php:1221
+#: includes/admin/sunshine-order.php:1222
 msgid "Save notes"
 msgstr "שמור הערות"
 
-#: includes/admin/sunshine-order.php:1284
+#: includes/admin/sunshine-order.php:1285
 msgid "No log entries yet"
 msgstr "עדיין אין רשומות ביומן"
 
 #. translators: %s is the customer email address
-#: includes/admin/sunshine-order.php:1333 includes/class-order.php:1077
+#: includes/admin/sunshine-order.php:1352 includes/class-order.php:1111
 #: includes/controllers/v1/class-rest-orders-controller.php:743
 #, php-format
 msgid "Order status notification email sent to %s"
 msgstr "הודעת דוא\"ל על סטטוס הזמנה נשלחה אל %s"
 
-#: includes/admin/sunshine-order.php:1335 includes/class-order.php:1079
+#: includes/admin/sunshine-order.php:1354 includes/class-order.php:1113
 msgid "Order status notification email was not sent"
 msgstr "אימייל ההתראה על סטטוס ההזמנה לא נשלח"
 
-#: includes/admin/sunshine-order.php:1377
+#: includes/admin/sunshine-order.php:1396
 msgid "Order email was not sent"
 msgstr "אימייל ההזמנה לא נשלח"
 
-#: includes/admin/sunshine-order.php:1380
+#: includes/admin/sunshine-order.php:1399
 msgid "Order email successfully resent"
 msgstr "דוא\"ל ההזמנה נשלח שוב בהצלחה"
 
 #. translators: %s is the order name
-#: includes/admin/sunshine-order.php:1382
+#: includes/admin/sunshine-order.php:1401
 #, php-format
 msgid "Order email resent to customer for %s"
 msgstr "דוא\"ל הזמנה נשלח מחדש ללקוח עבור %s"
 
-#: includes/admin/sunshine-order.php:1392
+#: includes/admin/sunshine-order.php:1411
 msgid "Invalid order ID"
 msgstr "מספר זיהוי הזמנה לא חוקי"
 
@@ -5863,7 +5867,7 @@ msgid "Use my credits (%s available)"
 msgstr "השתמש בקרדיט שלי (%s זמין)"
 
 #. translators: %s is the order total amount formatted as price
-#: includes/class-cart.php:2134 includes/class-payment-method.php:256
+#: includes/class-cart.php:2134 includes/class-payment-method.php:385
 #, php-format
 msgid "Submit Order & Pay %s"
 msgstr "שלח הזמנה ושלם %s"
@@ -14751,27 +14755,27 @@ msgstr "הודעה"
 msgid "Search results"
 msgstr "תוצאות חיפוש"
 
-#: includes/class-frontend.php:319 class-mollie.php:231
+#: includes/class-frontend.php:317 class-mollie.php:231
 msgid "Your payment was not completed. You can try again below."
 msgstr "התשלום שלך לא הושלם. אפשר לנסות שוב למטה."
 
-#: includes/class-frontend.php:389
+#: includes/class-frontend.php:387
 msgid "Sorry, you do not have permission to view this page"
 msgstr "מצטערים, אין לך הרשאה לצפות בדף זה"
 
-#: includes/class-frontend.php:578
+#: includes/class-frontend.php:576
 msgid "You have already selected the maximum number of photos allowed"
 msgstr "כבר בחרת את מספר התמונות המרבי המותר"
 
-#: includes/class-frontend.php:579
+#: includes/class-frontend.php:577
 msgid "View Cart"
 msgstr "הצג עגלת קניות"
 
-#: includes/class-frontend.php:580
+#: includes/class-frontend.php:578
 msgid "Create an account to save your favorites permanently"
 msgstr "צור חשבון כדי לשמור את המועדפים שלך באופן קבוע"
 
-#: includes/class-frontend.php:581
+#: includes/class-frontend.php:579
 msgid ""
 "Your selections will only be saved for this browser session. To save them "
 "permanently, <a href=\"#\" id=\"sunshine--guest-to-signup\">create an "
@@ -14780,159 +14784,159 @@ msgstr ""
 "הבחירות שלך יישמרו רק עבור הפעלה זו של הדפדפן. כדי לשמור אותן באופן קבוע, <a "
 "href=\"#\" id=\"sunshine--guest-to-signup\">צור חשבון</a>."
 
-#: includes/class-frontend.php:582 templates/favorites/guest-choice.php:17
+#: includes/class-frontend.php:580 templates/favorites/guest-choice.php:17
 msgid "Continue as guest"
 msgstr "המשך כאורח"
 
-#: includes/class-frontend.php:583 templates/favorites/guest-choice.php:10
+#: includes/class-frontend.php:581 templates/favorites/guest-choice.php:10
 msgid "I already have an account"
 msgstr "כבר יש לי חשבון"
 
-#: includes/class-frontend.php:584
+#: includes/class-frontend.php:582
 msgid "Back to sign up"
 msgstr "חזרה להרשמה"
 
-#: includes/class-frontend.php:585
+#: includes/class-frontend.php:583
 msgid "I understand, continue"
 msgstr "אני מבין, המשך"
 
-#: includes/class-frontend.php:673 includes/emails/class-email-signup.php:8
+#: includes/class-frontend.php:671 includes/emails/class-email-signup.php:8
 #: templates/account/signup.php:1 admin.php:59 admin.php:54
 msgid "Sign Up"
 msgstr "הרשמה"
 
-#: includes/class-frontend.php:758 includes/class-frontend.php:864
+#: includes/class-frontend.php:756 includes/class-frontend.php:862
 #: templates/image/add-to-cart.php:2 templates/fill.php:20
 #: templates/fill.php:38
 msgid "Return to gallery"
 msgstr "חזרה לגלריה"
 
 #. translators: %s: image name
-#: includes/class-frontend.php:768
+#: includes/class-frontend.php:766
 #, php-format
 msgid "Favorite: %s"
 msgstr "מועדף: %s"
 
 #. translators: %s: image name
-#: includes/class-frontend.php:781 includes/class-frontend.php:794
+#: includes/class-frontend.php:779 includes/class-frontend.php:792
 #, php-format
 msgid "Purchase options: %s"
 msgstr "אפשרויות רכישה: %s"
 
 #. translators: %s: image name
-#: includes/class-frontend.php:814
+#: includes/class-frontend.php:812
 #, php-format
 msgid "Comments: %s"
 msgstr "תגובות: %s"
 
-#: includes/class-frontend.php:829 includes/class-frontend.php:873
+#: includes/class-frontend.php:827 includes/class-frontend.php:871
 #: class-lightbox.php:424
 msgid "Share"
 msgstr "שתף"
 
-#: includes/class-frontend.php:854
+#: includes/class-frontend.php:852
 msgid "Visit store"
 msgstr "בקר בחנות"
 
 #. translators: %s is the parent gallery name
 #. translators: %s is the gallery name
-#: includes/class-frontend.php:889 includes/class-frontend.php:899
+#: includes/class-frontend.php:887 includes/class-frontend.php:897
 #: templates/cart/cart.php:21 templates/cart/empty.php:7
 #: themes/cover/functions.php:60 themes/cover/functions.php:72
 #, php-format
 msgid "Return to %s"
 msgstr "חזור ל%s"
 
-#: includes/class-frontend.php:911
+#: includes/class-frontend.php:909
 msgid "Add all to cart"
 msgstr "הוסף הכל לעגלה"
 
-#: includes/class-frontend.php:923
+#: includes/class-frontend.php:921
 msgid "Share your favorites"
 msgstr "שתף את המועדפים שלך"
 
-#: includes/class-frontend.php:935
+#: includes/class-frontend.php:933
 msgid "Clear all favorites"
 msgstr "נקה את כל המועדפים"
 
 #. translators: %s is the gallery name
-#: includes/class-frontend.php:955 includes/functions/template.php:916
+#: includes/class-frontend.php:953 includes/functions/template.php:916
 #, php-format
 msgid "Return to gallery \"%s\""
 msgstr "חזור לגלריה \"%s\""
 
 #. translators: %1$s is the gallery name, %2$s is the site name
-#: includes/class-frontend.php:994
+#: includes/class-frontend.php:992
 #, php-format
 msgid "A photo from the gallery %1$s by %2$s"
 msgstr "תמונה מהגלריה %1$s מאת %2$s"
 
 #. translators: %1$s is the gallery name, %2$s is the site name
-#: includes/class-frontend.php:1024
+#: includes/class-frontend.php:1022
 #, php-format
 msgid "Photo gallery %1$s by %2$s"
 msgstr "גלריית תמונות %1$s מאת %2$s"
 
-#: includes/class-frontend.php:1081
+#: includes/class-frontend.php:1079
 msgid "Minimize"
 msgstr "מזער"
 
-#: includes/class-frontend.php:1087
+#: includes/class-frontend.php:1085
 msgid "Show favorites"
 msgstr "הצג מועדפים"
 
-#: includes/class-frontend.php:1116
+#: includes/class-frontend.php:1114
 msgid "Sorry, you are not allowed to view this image"
 msgstr "מצטערים, אינך רשאי לצפות בתמונה זו"
 
-#: includes/class-frontend.php:1116 includes/functions/add-to-cart.php:17
+#: includes/class-frontend.php:1114 includes/functions/add-to-cart.php:17
 #: includes/functions/comments.php:16 includes/functions/comments.php:63
 #: includes/functions/image.php:712 includes/functions/share.php:12
 #: includes/functions/share.php:37 includes/functions/store.php:11
 #: includes/functions/store.php:173 includes/functions/store.php:228
-#: includes/functions/template.php:399 frontend.php:165 frontend.php:795
-#: frontend.php:1083
+#: includes/functions/template.php:399 frontend.php:165 frontend.php:802
+#: frontend.php:1090
 msgid "Access denied"
 msgstr "הגישה נדחית"
 
-#: includes/class-frontend.php:1254 includes/class-frontend.php:1346
-#: frontend.php:188
+#: includes/class-frontend.php:1266 includes/class-frontend.php:1358
+#: frontend.php:202
 msgid "Too many incorrect attempts, please try again later"
 msgstr "יותר מדי ניסיונות שגויים, נסה שוב מאוחר יותר"
 
-#: includes/class-frontend.php:1275
+#: includes/class-frontend.php:1287
 msgid "No gallery found with that password"
 msgstr "לא נמצאה גלריה עם הסיסמה הזו"
 
-#: includes/class-frontend.php:1292
+#: includes/class-frontend.php:1304
 msgid "Invalid submission"
 msgstr "הגשה לא חוקית"
 
-#: includes/class-frontend.php:1306 includes/class-frontend.php:1335
+#: includes/class-frontend.php:1318 includes/class-frontend.php:1347
 msgid "Invalid gallery"
 msgstr "גלריה לא חוקית"
 
-#: includes/class-frontend.php:1310
+#: includes/class-frontend.php:1322
 msgid "Too many attempts, please try again later"
 msgstr "יותר מדי ניסיונות, נסה שוב מאוחר יותר"
 
-#: includes/class-frontend.php:1314
+#: includes/class-frontend.php:1326
 msgid "Please agree to the terms to view this gallery"
 msgstr "הסכם לתנאים כדי לצפות בגלריה הזו"
 
-#: includes/class-frontend.php:1319
+#: includes/class-frontend.php:1331
 msgid "The terms changed since this page loaded. Please read them again."
 msgstr "התנאים השתנו מאז שהעמוד נטען. קרא אותם שוב."
 
-#: includes/class-frontend.php:1325 includes/class-frontend.php:1386
+#: includes/class-frontend.php:1337 includes/class-frontend.php:1398
 msgid "Not a valid email address"
 msgstr "זוהי אינה כתובת אימייל תקינה"
 
-#: includes/class-frontend.php:1352
+#: includes/class-frontend.php:1364
 msgid "Gallery access code is incorrect, please try again"
 msgstr "קוד הגישה לגלריה שגוי, אנא נסה שוב"
 
-#: includes/class-frontend.php:1415
+#: includes/class-frontend.php:1427
 msgid "You have been logged out"
 msgstr "נותקת מהמערכת"
 
@@ -14968,16 +14972,16 @@ msgid "Status set to %s"
 msgstr "סטטוס מוגדר ל-%s"
 
 #. translators: %s is the order number
-#: includes/class-order.php:233 includes/class-order.php:1168
+#: includes/class-order.php:233 includes/class-order.php:1202
 #, php-format
 msgid "Order #%s"
 msgstr "הזמנה #%s"
 
 #. translators: %s is the refund amount formatted as price
 #. translators: %s: refund amount
-#: includes/class-order.php:986 includes/payment-methods/paypal.php:1203
-#: includes/payment-methods/square.php:2258
-#: includes/payment-methods/stripe.php:3985 class-authorizenet.php:586
+#: includes/class-order.php:1020 includes/payment-methods/paypal.php:1243
+#: includes/payment-methods/square.php:2304
+#: includes/payment-methods/stripe.php:4142 class-authorizenet.php:586
 #: class-mollie.php:601 trait-mercadopago-common.php:274 class-payfast.php:1094
 #: class-paystack.php:744 class-quickpay.php:721
 #, php-format
@@ -15029,13 +15033,26 @@ msgid "Customer sent email about refund"
 msgstr "הלקוח שלח דוא\"ל בנוגע להחזר כספי"
 
 #. translators: %s is the payment method name
-#: includes/class-payment-method.php:281
+#: includes/class-payment-method.php:313
+#, php-format
+msgid "Refunded in %s"
+msgstr "זוכה ב-%s"
+
+#: includes/class-payment-method.php:376 class-mollie.php:559
+#: class-paystack.php:697
+msgid ""
+"Another refund for this order is still being processed. Try again in a "
+"minute."
+msgstr "החזר אחר להזמנה הזו עדיין מתעבד. נסה שוב בעוד דקה."
+
+#. translators: %s is the payment method name
+#: includes/class-payment-method.php:410
 #, php-format
 msgid "%s fee"
 msgstr "%s הוספת עמלה"
 
 #. translators: %1$s is the payment method name, such as "Stripe", %2$s is the smallest amount it can take, formatted as a price
-#: includes/class-payment-method.php:337
+#: includes/class-payment-method.php:466
 #, php-format
 msgid ""
 "%1$s can't take payments under %2$s. Add more to your order or choose "
@@ -15044,7 +15061,7 @@ msgstr ""
 "%1$s לא מקבל תשלומים מתחת ל-%2$s. הוסף עוד להזמנה או בחר דרך תשלום אחרת."
 
 #. translators: %s is the add-on name, such as "Stripe Pro"
-#: includes/class-payment-method.php:416
+#: includes/class-payment-method.php:545
 #, php-format
 msgid ""
 "Your license already includes the %s add-on, which removes this fee. It just "
@@ -15052,22 +15069,22 @@ msgid ""
 msgstr ""
 "הרישיון שלך כבר כולל את התוסף %s, שמבטל את העמלה הזו. צריך רק להפעיל אותו."
 
-#: includes/class-payment-method.php:417
+#: includes/class-payment-method.php:546
 msgid "Turn it on"
 msgstr "הפעל את זה"
 
 #. translators: %s is the add-on name, such as "Stripe Pro"
-#: includes/class-payment-method.php:420
+#: includes/class-payment-method.php:549
 #, php-format
 msgid "The %s add-on removes this fee."
 msgstr "התוסף %s מבטל את העמלה הזו."
 
-#: includes/class-payment-method.php:446
+#: includes/class-payment-method.php:575
 msgid "Sunshine Photo Cart fee"
 msgstr "עמלת Sunshine Photo Cart"
 
 #. translators: 1: fee percentage, 2: payment method name, such as "Stripe"
-#: includes/class-payment-method.php:479
+#: includes/class-payment-method.php:608
 #, php-format
 msgid "Sunshine Photo Cart is taking a %1$s%% fee on every %2$s order."
 msgstr "Sunshine Photo Cart גובה עמלה של %1$s%% על כל הזמנת %2$s."
@@ -15822,23 +15839,23 @@ msgstr "אל תסגור או תרענן"
 msgid "Updating checkout"
 msgstr "עדכון תהליך התשלום"
 
-#: includes/functions/checkout.php:123
+#: includes/functions/checkout.php:136
 msgid "Processing checkout information, please be patient..."
 msgstr "עיבוד פרטי התשלום, אנא המתן..."
 
-#: includes/functions/checkout.php:166
+#: includes/functions/checkout.php:179
 msgid "Request timed out. Please check your internet connection and try again."
 msgstr "הזמן שהוקצב לבקשה פקע. אנא בדוק את חיבור האינטרנט שלך ונסה שוב."
 
-#: includes/functions/checkout.php:518
+#: includes/functions/checkout.php:531
 msgid "Please wait while payment is processing"
 msgstr "אנא המתן בזמן שהתשלום מעובד"
 
-#: includes/functions/checkout.php:518
+#: includes/functions/checkout.php:531
 msgid "Do not close or refresh your browser window"
 msgstr "אל תסגור או תרענן את חלון הדפדפן שלך"
 
-#: includes/functions/checkout.php:568
+#: includes/functions/checkout.php:581
 msgid "Payment request timed out. Please check your connection and try again."
 msgstr "זמן התגובה לבקשת התשלום פקע. אנא בדוק את החיבור שלך ונסה שוב."
 
@@ -17012,7 +17029,7 @@ msgstr "שלם עם כרטיס אשראי או חשבון PayPal שלך"
 #: includes/payment-methods/paypal-legacy.php:40
 #: includes/payment-methods/paypal.php:58
 #: includes/payment-methods/square.php:99
-#: includes/payment-methods/stripe.php:619 class-authorizenet.php:49
+#: includes/payment-methods/stripe.php:620 class-authorizenet.php:49
 #: class-export-orders.php:516 class-mollie.php:43 class-mercadopago-pro.php:39
 #: class-mercadopago.php:44 class-payfast.php:53 class-paystack.php:31
 #: class-quickpay.php:34 systempay.php:51
@@ -17035,16 +17052,16 @@ msgid "Submit payment via PayPal"
 msgstr "שלח תשלום באמצעות PayPal"
 
 #: includes/payment-methods/paypal-legacy.php:257
-#: includes/payment-methods/paypal.php:1119
+#: includes/payment-methods/paypal.php:1125
 #: includes/payment-methods/square.php:2067
-#: includes/payment-methods/stripe.php:3871 class-authorizenet.php:478
+#: includes/payment-methods/stripe.php:3976 class-authorizenet.php:478
 #: class-mollie.php:478 class-mercadopago-pro.php:402 class-mercadopago.php:504
 #: class-payfast.php:819 class-paystack.php:637 class-quickpay.php:529
 msgid "Transaction ID"
 msgstr "מזהה העיסקה"
 
 #: includes/payment-methods/paypal-legacy.php:260
-#: includes/payment-methods/paypal.php:1122
+#: includes/payment-methods/paypal.php:1128
 msgid "Transaction fees"
 msgstr "עמלות עסקה"
 
@@ -17211,7 +17228,7 @@ msgid "Label"
 msgstr "תווית"
 
 #: includes/payment-methods/paypal.php:177
-#: includes/payment-methods/paypal.php:1111
+#: includes/payment-methods/paypal.php:1117
 msgid "PayPal"
 msgstr "פייפאל"
 
@@ -17273,65 +17290,66 @@ msgstr ""
 
 #: includes/payment-methods/paypal.php:319
 #: includes/payment-methods/square.php:989
-#: includes/payment-methods/stripe.php:3766 class-authorizenet.php:132
+#: includes/payment-methods/stripe.php:3871 class-authorizenet.php:132
 #: class-mercadopago-pro.php:102 class-mercadopago.php:176
 msgid ""
 "This will be processed as a test payment and no real money will be exchanged"
 msgstr "זה יעובד כתשלום מבחן ולא יוחלף כסף אמיתי"
 
-#: includes/payment-methods/paypal.php:391
-#: includes/payment-methods/paypal.php:414
-#: includes/payment-methods/paypal.php:682
+#: includes/payment-methods/paypal.php:368
+#: includes/payment-methods/paypal.php:397
+#: includes/payment-methods/paypal.php:420
+#: includes/payment-methods/paypal.php:688
 msgid "Could not connect to PayPal"
 msgstr "לא ניתן להתחבר ל-PayPal"
 
-#: includes/payment-methods/paypal.php:699
-#: includes/payment-methods/stripe.php:2114
+#: includes/payment-methods/paypal.php:705
+#: includes/payment-methods/stripe.php:2186
 msgid ""
 "Your cart was changed in another tab, so you were not charged. Please review "
 "your order and try again."
 msgstr "הסל שלך שונה בכרטיסייה אחרת, ולכן לא חויבת. בדוק את ההזמנה ונסה שוב."
 
-#: includes/payment-methods/paypal.php:707
-#: includes/payment-methods/paypal.php:717
-#: includes/payment-methods/paypal.php:780
+#: includes/payment-methods/paypal.php:713
+#: includes/payment-methods/paypal.php:723
+#: includes/payment-methods/paypal.php:786
 msgid "Failed to capture PayPal payment"
 msgstr "לא הצליח ללכוד תשלום PayPal"
 
-#: includes/payment-methods/paypal.php:740
-#: includes/payment-methods/stripe.php:2960
+#: includes/payment-methods/paypal.php:746
+#: includes/payment-methods/stripe.php:3047
 msgid ""
 "This payment has already been processed for a different order. Please "
 "refresh the page and try again."
 msgstr "תשלום זה כבר עובד עבור הזמנה אחרת. אנא רענן את הדף ונסה שוב."
 
 #. translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED
-#: includes/payment-methods/paypal.php:755
+#: includes/payment-methods/paypal.php:761
 #, php-format
 msgid ""
 "PayPal payment %1$s was declined (status %2$s), so the order was not marked "
 "paid"
 msgstr "תשלום PayPal %1$s נדחה (סטטוס %2$s), ולכן ההזמנה לא סומנה כמשולמת"
 
-#: includes/payment-methods/paypal.php:758
+#: includes/payment-methods/paypal.php:764
 #: includes/payment-methods/square.php:1712
 msgid "Your payment was declined. Please try again or use another way to pay."
 msgstr "התשלום שלך נדחה. נסה שוב או בחר דרך תשלום אחרת."
 
-#: includes/payment-methods/paypal.php:764
+#: includes/payment-methods/paypal.php:770
 #: includes/payment-methods/square.php:1714
-#: includes/payment-methods/stripe.php:2981
+#: includes/payment-methods/stripe.php:3068
 msgid ""
 "Your payment did not match the order total, please contact the site owner"
 msgstr "התשלום שלך לא תאם לסכום ההזמנה, צור קשר עם בעל האתר"
 
 #. translators: %s: PayPal's reason, like "The instrument presented was declined."
-#: includes/payment-methods/paypal.php:773
+#: includes/payment-methods/paypal.php:779
 #, php-format
 msgid "Failed to capture PayPal payment: %s"
 msgstr "לכידת תשלום PayPal נכשלה: %s"
 
-#: includes/payment-methods/paypal.php:778
+#: includes/payment-methods/paypal.php:784
 msgid ""
 "PayPal did not confirm your payment. Please check your PayPal account before "
 "trying again, so you are not charged twice."
@@ -17339,7 +17357,7 @@ msgstr ""
 "PayPal לא אישר את התשלום שלך. בדוק את חשבון ה-PayPal שלך לפני שתנסה שוב, כדי "
 "שלא תחויב פעמיים."
 
-#: includes/payment-methods/paypal.php:800
+#: includes/payment-methods/paypal.php:806
 msgid ""
 "PayPal is still processing your payment. Your order will be confirmed by "
 "email once the payment clears."
@@ -17347,13 +17365,13 @@ msgstr ""
 "PayPal עדיין מעבד את התשלום שלך. ההזמנה שלך תאושר באימייל ברגע שהתשלום יתבצע."
 
 #. translators: %s is the payment method name
-#: includes/payment-methods/paypal.php:805
+#: includes/payment-methods/paypal.php:811
 #, php-format
 msgid "Payment processed by %s"
 msgstr "התשלום עובד על ידי %s"
 
 #. translators: 1: PayPal capture ID, 2: amount captured by PayPal
-#: includes/payment-methods/paypal.php:921
+#: includes/payment-methods/paypal.php:927
 #, php-format
 msgid ""
 "PayPal capture %1$s for %2$s does not match the order total, order was not "
@@ -17361,7 +17379,7 @@ msgid ""
 msgstr "גביית PayPal ‏%1$s על %2$s לא תואמת לסכום ההזמנה, ההזמנה לא הושלמה"
 
 #. translators: 1: PayPal capture ID, 2: PayPal's reason for holding it, e.g. ECHECK or PENDING_REVIEW
-#: includes/payment-methods/paypal.php:935
+#: includes/payment-methods/paypal.php:941
 #, php-format
 msgid ""
 "PayPal is holding payment %1$s (reason: %2$s). The order stays Pending "
@@ -17371,7 +17389,7 @@ msgstr ""
 "ש-PayPal ישחרר את הכסף."
 
 #. translators: 1: order status name, e.g. Cancelled, 2: PayPal order ID
-#: includes/payment-methods/paypal.php:1028
+#: includes/payment-methods/paypal.php:1034
 #, php-format
 msgid ""
 "Order is %1$s, so Sunshine stopped checking PayPal for payment. Check PayPal "
@@ -17380,26 +17398,26 @@ msgstr ""
 "סטטוס ההזמנה הוא %1$s, ולכן Sunshine הפסיק לבדוק את התשלום ב-PayPal. בדוק את "
 "הזמנת PayPal מספר %2$s למקרה שהכסף עדיין יגיע."
 
-#: includes/payment-methods/paypal.php:1037
+#: includes/payment-methods/paypal.php:1043
 msgid ""
 "Stopped checking PayPal for this payment after a month. Check the payment in "
 "PayPal."
 msgstr "הבדיקה של התשלום ב-PayPal הופסקה אחרי חודש. בדוק את התשלום ב-PayPal."
 
 #. translators: %s: PayPal capture ID
-#: includes/payment-methods/paypal.php:1066
+#: includes/payment-methods/paypal.php:1072
 #, php-format
 msgid "PayPal released payment %s, order completed"
 msgstr "PayPal שחרר את תשלום %s, ההזמנה הושלמה"
 
 #. translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED
-#: includes/payment-methods/paypal.php:1073
+#: includes/payment-methods/paypal.php:1079
 #, php-format
 msgid "PayPal did not accept payment %1$s (status %2$s)"
 msgstr "PayPal לא קיבל את תשלום %1$s (סטטוס %2$s)"
 
 #. translators: %s: PayPal's status for its order, e.g. APPROVED
-#: includes/payment-methods/paypal.php:1079
+#: includes/payment-methods/paypal.php:1085
 #, php-format
 msgid ""
 "PayPal has no taken payment for this order (PayPal order status: %s), "
@@ -17408,72 +17426,73 @@ msgstr ""
 "ב-PayPal אין תשלום שנגבה עבור ההזמנה הזו (סטטוס הזמנת PayPal: %s), הבדיקה "
 "הופסקה"
 
-#: includes/payment-methods/paypal.php:1125
+#: includes/payment-methods/paypal.php:1131
 msgid "Net amount"
 msgstr "סכום נטו"
 
-#: includes/payment-methods/paypal.php:1128
+#: includes/payment-methods/paypal.php:1134
 msgid "Payment Source"
 msgstr "מקור תשלום"
 
-#: includes/payment-methods/paypal.php:1131
+#: includes/payment-methods/paypal.php:1137
 msgid "Capture ID"
 msgstr "מזהה לכידה"
 
-#: includes/payment-methods/paypal.php:1139
+#: includes/payment-methods/paypal.php:1145
 msgid "Refund payment in PayPal"
 msgstr "החזר תשלום בפייפאל"
 
-#: includes/payment-methods/paypal.php:1147
+#: includes/payment-methods/paypal.php:1153
 #: includes/payment-methods/square.php:2133
-#: includes/payment-methods/stripe.php:3896 class-authorizenet.php:497
+#: includes/payment-methods/stripe.php:4001 class-authorizenet.php:497
 #: class-mollie.php:507 trait-mercadopago-common.php:182 class-payfast.php:944
 #: class-paystack.php:658 class-quickpay.php:558
 msgid "Notify customer via email"
 msgstr "הודע ללקוח באמצעות דואר אלקטרוני"
 
-#: includes/payment-methods/paypal.php:1148
+#: includes/payment-methods/paypal.php:1154
 #: includes/payment-methods/square.php:2134
-#: includes/payment-methods/stripe.php:3897 class-authorizenet.php:498
+#: includes/payment-methods/stripe.php:4002 class-authorizenet.php:498
 #: class-mollie.php:508 trait-mercadopago-common.php:183 class-payfast.php:945
 #: class-paystack.php:659 class-quickpay.php:559
 msgid "Full refund"
 msgstr "החזר מלא"
 
-#: includes/payment-methods/paypal.php:1149
+#: includes/payment-methods/paypal.php:1155
 #: includes/payment-methods/square.php:2135
-#: includes/payment-methods/stripe.php:3898 class-authorizenet.php:499
+#: includes/payment-methods/stripe.php:4003 class-authorizenet.php:499
 #: class-mollie.php:509 trait-mercadopago-common.php:184 class-payfast.php:946
 #: class-paystack.php:660 class-quickpay.php:560
 msgid "Amount to refund"
 msgstr "סכום להחזר"
 
 #. translators: %s is the order ID
-#: includes/payment-methods/paypal.php:1196
+#: includes/payment-methods/paypal.php:1236
 #, php-format
 msgid "Order %s refund is pending in PayPal"
 msgstr "ההחזר עבור הזמנה %s נמצא בהמתנה ב-PayPal"
 
-#: includes/payment-methods/paypal.php:1197
+#: includes/payment-methods/paypal.php:1237
 msgid "PayPal refund is pending"
 msgstr "החזר PayPal נמצא בהמתנה"
 
 #. translators: %s: PayPal's reason, may be empty
-#: includes/payment-methods/paypal.php:1217
+#: includes/payment-methods/paypal.php:1258
 #, php-format
 msgid "PayPal failed to refund. %s"
 msgstr "ההחזר ב-PayPal נכשל. %s"
 
 #. translators: 1: order ID, 2: PayPal's reason, may be empty
-#: includes/payment-methods/paypal.php:1219
+#: includes/payment-methods/paypal.php:1260
 #, php-format
 msgid "Order %1$s failed refund in PayPal. %2$s"
 msgstr "ההחזר עבור הזמנה %1$s ב-PayPal נכשל. %2$s"
 
-#: includes/payment-methods/paypal.php:1263
+#: includes/payment-methods/paypal.php:1292
 #: includes/payment-methods/square.php:1686
-#: includes/payment-methods/square.php:2313
-#: includes/payment-methods/stripe.php:4006 class-mercadopago.php:533
+#: includes/payment-methods/square.php:2359
+#: includes/payment-methods/stripe.php:3030
+#: includes/payment-methods/stripe.php:4163 class-mercadopago.php:533
 msgid "Invalid payment"
 msgstr "תשלום לא חוקי"
 
@@ -17483,7 +17502,7 @@ msgid "Square"
 msgstr "מרובע"
 
 #: includes/payment-methods/square.php:18
-#: includes/payment-methods/stripe.php:384 class-authorizenet.php:16
+#: includes/payment-methods/stripe.php:385 class-authorizenet.php:16
 #: class-mercadopago.php:11 class-payfast.php:16 class-paystack.php:9
 #: class-quickpay.php:9 systempay.php:34
 msgid "Pay with credit card"
@@ -17659,7 +17678,7 @@ msgid "Discount: %s"
 msgstr "הנחה: %s"
 
 #: includes/payment-methods/square.php:1238
-#: includes/payment-methods/stripe.php:2832 discounts.php:35
+#: includes/payment-methods/stripe.php:2904 discounts.php:35
 msgid "Discount"
 msgstr "הנחה"
 
@@ -17752,7 +17771,7 @@ msgid "exp."
 msgstr "תפוגה"
 
 #: includes/payment-methods/square.php:2108
-#: includes/payment-methods/stripe.php:3876
+#: includes/payment-methods/stripe.php:3981
 msgid "Application Fee Amount (To Sunshine)"
 msgstr "סכום דמי הבקשה (לשמש)"
 
@@ -17765,7 +17784,7 @@ msgid "Refund payment in Square"
 msgstr "תשלום החזר בכיכר"
 
 #. translators: %s is the order's Square mode (live or test)
-#: includes/payment-methods/square.php:2179
+#: includes/payment-methods/square.php:2230
 #, php-format
 msgid ""
 "Could not refund payment: no Square credentials are connected for this "
@@ -17779,40 +17798,40 @@ msgstr ""
 #. translators: %s is the error detail message
 #. translators: %s: error message
 #. translators: %s: error response
-#: includes/payment-methods/square.php:2221
-#: includes/payment-methods/square.php:2234
-#: includes/payment-methods/stripe.php:3973 trait-mercadopago-common.php:261
+#: includes/payment-methods/square.php:2272
+#: includes/payment-methods/square.php:2285
+#: includes/payment-methods/stripe.php:4134 trait-mercadopago-common.php:261
 #: trait-mercadopago-common.php:263 class-paystack.php:763
 #: class-quickpay.php:736
 #, php-format
 msgid "Could not refund payment: %s"
 msgstr "לא ניתן היה להחזיר תשלום: %s"
 
-#: includes/payment-methods/square.php:2231
+#: includes/payment-methods/square.php:2282
 msgid "Unknown error"
 msgstr "שגיאה לא ידועה"
 
-#: includes/payment-methods/square.php:2240
+#: includes/payment-methods/square.php:2291
 msgid "Could not refund payment: Square did not return a refund"
 msgstr "לא ניתן היה לזכות את התשלום: Square לא החזיר זיכוי"
 
 #. translators: %s is the refund amount formatted as price
-#: includes/payment-methods/square.php:2254
+#: includes/payment-methods/square.php:2300
 #, php-format
 msgid "Sunshine contributed %s towards refund from processing fees"
 msgstr "Sunshine תרמה %s להחזר מעמלות עיבוד"
 
-#: includes/payment-methods/square.php:2279
+#: includes/payment-methods/square.php:2325
 msgid ""
 "Square confirmed this payment was completed. The order has been finalized."
 msgstr "Square אישר שהתשלום הזה הושלם. ההזמנה נסגרה."
 
-#: includes/payment-methods/square.php:2282
+#: includes/payment-methods/square.php:2328
 msgid "This order is already marked as paid."
 msgstr "ההזמנה הזו כבר מסומנת כשולמה."
 
 #. translators: %s is the Square failure reason, if any
-#: includes/payment-methods/square.php:2287
+#: includes/payment-methods/square.php:2333
 #, php-format
 msgid ""
 "Square reports this payment failed or was canceled%s. The order has been "
@@ -17820,7 +17839,7 @@ msgid ""
 msgstr "Square מדווח שהתשלום הזה נכשל או בוטל%s. ההזמנה סומנה כנכשלה."
 
 #. translators: %s is the Square payment status
-#: includes/payment-methods/square.php:2292
+#: includes/payment-methods/square.php:2338
 #, php-format
 msgid ""
 "Square still reports this payment as %s. The order remains pending. Try "
@@ -17828,18 +17847,18 @@ msgid ""
 msgstr ""
 "Square עדיין מדווח על התשלום הזה כ-%s. ההזמנה נשארת ממתינה. נסה שוב בעוד רגע."
 
-#: includes/payment-methods/square.php:2295
+#: includes/payment-methods/square.php:2341
 msgid "Could not reach Square"
 msgstr "לא ניתן היה להתחבר ל-Square"
 
 #. translators: %s is the error message
-#: includes/payment-methods/square.php:2297
+#: includes/payment-methods/square.php:2343
 #, php-format
 msgid "Could not recheck this payment: %s"
 msgstr "לא ניתן היה לבדוק שוב את התשלום הזה: %s"
 
 #. translators: %s is the payment method name, such as "Stripe"
-#: includes/payment-methods/stripe.php:341
+#: includes/payment-methods/stripe.php:342
 #, php-format
 msgid ""
 "%s can't take a payment this small. Add more to your order or choose another "
@@ -17847,33 +17866,33 @@ msgid ""
 msgstr ""
 "%s לא יכול לקבל תשלום קטן כל כך. הוסף עוד להזמנה או בחר דרך תשלום אחרת."
 
-#: includes/payment-methods/stripe.php:382
-#: includes/payment-methods/stripe.php:3863
+#: includes/payment-methods/stripe.php:383
+#: includes/payment-methods/stripe.php:3968
 msgid "Stripe"
 msgstr "סטרייפ"
 
-#: includes/payment-methods/stripe.php:389
+#: includes/payment-methods/stripe.php:390
 msgid "Stripe Pro"
 msgstr "Stripe Pro"
 
-#: includes/payment-methods/stripe.php:451
+#: includes/payment-methods/stripe.php:452
 msgid "Stripe Processing Fee"
 msgstr "עמלת עיבוד של Stripe"
 
-#: includes/payment-methods/stripe.php:514
+#: includes/payment-methods/stripe.php:515
 msgid "Stripe webhook is not setup"
 msgstr "ה-webhook של Stripe אינו מוגדר"
 
-#: includes/payment-methods/stripe.php:514
+#: includes/payment-methods/stripe.php:515
 msgid "Configure here"
 msgstr "הגדר כאן"
 
-#: includes/payment-methods/stripe.php:542
+#: includes/payment-methods/stripe.php:543
 msgid "Continue to payment"
 msgstr "המשך לתשלום"
 
 #. translators: %s is the application fee percentage
-#: includes/payment-methods/stripe.php:560
+#: includes/payment-methods/stripe.php:561
 #, php-format
 msgid ""
 "Note: An additional %s%% fee is added to each Stripe order and goes to "
@@ -17882,19 +17901,19 @@ msgstr ""
 "לתשומת לבך: לכל הזמנה דרך Stripe מתווספת עמלה נוספת של %s%% שמגיעה "
 "ל-Sunshine Photo Cart, מעבר לעמלות העיבוד של Stripe עצמה."
 
-#: includes/payment-methods/stripe.php:566
+#: includes/payment-methods/stripe.php:567
 msgid "Checkout Mode"
 msgstr "מצב תשלום"
 
-#: includes/payment-methods/stripe.php:570
+#: includes/payment-methods/stripe.php:571
 msgid "Inline Payment Form (recommended)"
 msgstr "טופס תשלום מוטמע (מומלץ)"
 
-#: includes/payment-methods/stripe.php:571
+#: includes/payment-methods/stripe.php:572
 msgid "Redirect to Stripe Checkout"
 msgstr "הפניה ל-Stripe Checkout"
 
-#: includes/payment-methods/stripe.php:574
+#: includes/payment-methods/stripe.php:575
 msgid ""
 "Inline shows the payment form on your checkout page. Redirect sends "
 "customers to Stripe's hosted checkout page."
@@ -17902,23 +17921,23 @@ msgstr ""
 "Inline מציג את טופס התשלום בדף התשלום שלך. Redirect מפנה את הלקוחות לדף "
 "התשלום המארח של Stripe."
 
-#: includes/payment-methods/stripe.php:574
+#: includes/payment-methods/stripe.php:575
 msgid "Learn more about Stripe Checkout"
 msgstr "למידע נוסף על Stripe Checkout"
 
-#: includes/payment-methods/stripe.php:579
+#: includes/payment-methods/stripe.php:580
 msgid "Tax Calculation"
 msgstr "חישוב מס"
 
-#: includes/payment-methods/stripe.php:583
+#: includes/payment-methods/stripe.php:584
 msgid "Use Sunshine tax calculations"
 msgstr "השתמש בחישובי מס Sunshine"
 
-#: includes/payment-methods/stripe.php:584
+#: includes/payment-methods/stripe.php:585
 msgid "Use Stripe Tax (automatic)"
 msgstr "השתמש ב-Stripe Tax (אוטומטי)"
 
-#: includes/payment-methods/stripe.php:587
+#: includes/payment-methods/stripe.php:588
 msgid ""
 "When using Stripe Tax, tax is calculated automatically by Stripe based on "
 "customer location. Requires Stripe Tax to be enabled in your Stripe "
@@ -17927,55 +17946,55 @@ msgstr ""
 "בעת שימוש ב-Stripe Tax, המס מחושב באופן אוטומטי על ידי Stripe בהתאם למיקום "
 "הלקוח. נדרש להפעיל את Stripe Tax בלוח המחוונים של Stripe."
 
-#: includes/payment-methods/stripe.php:587
+#: includes/payment-methods/stripe.php:588
 msgid "Enable Stripe Tax"
 msgstr "הפעל מס Stripe"
 
-#: includes/payment-methods/stripe.php:599
+#: includes/payment-methods/stripe.php:600
 msgid "Layout"
 msgstr "פריסה"
 
-#: includes/payment-methods/stripe.php:603
+#: includes/payment-methods/stripe.php:604
 msgid "Tabs"
 msgstr "טאבים"
 
-#: includes/payment-methods/stripe.php:604
+#: includes/payment-methods/stripe.php:605
 msgid "Accordion"
 msgstr "אקורדיון"
 
-#: includes/payment-methods/stripe.php:606
+#: includes/payment-methods/stripe.php:607
 msgid "See differences in layout options"
 msgstr "ראה הבדלים באפשרויות הפריסה"
 
-#: includes/payment-methods/stripe.php:630
+#: includes/payment-methods/stripe.php:631
 msgid "Stripe Connection (Live)"
 msgstr "חיבור פס (חי)"
 
-#: includes/payment-methods/stripe.php:644
+#: includes/payment-methods/stripe.php:645
 msgid "Stripe Connection (Test)"
 msgstr "חיבור פס (בדיקה)"
 
-#: includes/payment-methods/stripe.php:660
+#: includes/payment-methods/stripe.php:661
 msgid "Stripe Webhook"
 msgstr "Stripe Webhook"
 
-#: includes/payment-methods/stripe.php:666
+#: includes/payment-methods/stripe.php:667
 msgid "Stripe Webhook Secret (Live)"
 msgstr "סוד Webhook של Stripe (Live)"
 
-#: includes/payment-methods/stripe.php:680
+#: includes/payment-methods/stripe.php:681
 msgid "Stripe Webhook Secret (Test)"
 msgstr "סוד Webhook של Stripe (בדיקה)"
 
-#: includes/payment-methods/stripe.php:696
+#: includes/payment-methods/stripe.php:697
 msgid "Bank Statement Descriptor"
 msgstr "תיאור דף חשבון בנק"
 
-#: includes/payment-methods/stripe.php:700
+#: includes/payment-methods/stripe.php:701
 msgid "e.g., WWW.YOURSITE.COM"
 msgstr "לדוגמה, WWW.YOURSITE.COM"
 
-#: includes/payment-methods/stripe.php:701
+#: includes/payment-methods/stripe.php:702
 msgid ""
 "The description that appears on your customer's bank statement. Max 22 "
 "characters, letters/numbers/spaces only. Leave blank to use your Stripe "
@@ -17985,11 +18004,11 @@ msgstr ""
 "אותיות/מספרים/רווחים בלבד. השאר ריק כדי להשתמש בברירת המחדל של חשבון Stripe "
 "שלך."
 
-#: includes/payment-methods/stripe.php:713
+#: includes/payment-methods/stripe.php:714
 msgid "Add Order Number to Statement"
 msgstr "הוסף מספר הזמנה לדוח"
 
-#: includes/payment-methods/stripe.php:717
+#: includes/payment-methods/stripe.php:718
 msgid ""
 "Append the order number to the bank statement descriptor (e.g., \"MYSHOP* "
 "#12345\"). Helps customers identify charges."
@@ -17997,15 +18016,15 @@ msgstr ""
 "הוסף את מספר ההזמנה לתיאור העסקה בדף החשבון הבנקאי (לדוגמה, \"MYSHOP* "
 "#12345\"). עוזר ללקוחות לזהות חיובים."
 
-#: includes/payment-methods/stripe.php:729
+#: includes/payment-methods/stripe.php:730
 msgid "Shortened Descriptor"
 msgstr "תיאור מקוצר"
 
-#: includes/payment-methods/stripe.php:733
+#: includes/payment-methods/stripe.php:734
 msgid "e.g., MYSHOP"
 msgstr "לדוגמה, MYSHOP"
 
-#: includes/payment-methods/stripe.php:734
+#: includes/payment-methods/stripe.php:735
 msgid ""
 "A shortened version (max 10 characters) used with the order number suffix. "
 "If blank, uses first 10 characters of the full descriptor."
@@ -18013,11 +18032,11 @@ msgstr ""
 "גרסה מקוצרת (מקסימום 10 תווים) המשמשת עם סיומת מספר ההזמנה. אם שדה זה ריק, "
 "ייעשה שימוש ב-10 התווים הראשונים של התיאור המלא."
 
-#: includes/payment-methods/stripe.php:753
+#: includes/payment-methods/stripe.php:754
 msgid "Optimized Checkout"
 msgstr "תשלום מיטבי"
 
-#: includes/payment-methods/stripe.php:757
+#: includes/payment-methods/stripe.php:758
 msgid ""
 "Use Stripe's Optimized Checkout Suite to dynamically display the most "
 "relevant payment methods to each customer. When disabled, you can manually "
@@ -18027,40 +18046,40 @@ msgstr ""
 "התשלום הרלוונטיים ביותר לכל לקוח. כאשר האפשרות מושבתת, תוכל לבחור באופן ידני "
 "אילו אמצעי תשלום להציע."
 
-#: includes/payment-methods/stripe.php:770
+#: includes/payment-methods/stripe.php:771
 msgid "Payment Methods"
 msgstr "שיטת תשלום"
 
-#: includes/payment-methods/stripe.php:806
+#: includes/payment-methods/stripe.php:807
 msgid "Connected"
 msgstr "מחובר"
 
-#: includes/payment-methods/stripe.php:810
+#: includes/payment-methods/stripe.php:811
 msgid "Account:"
 msgstr "שילוב דף חשבון WooCommerce"
 
-#: includes/payment-methods/stripe.php:817
-#: includes/payment-methods/stripe.php:822
+#: includes/payment-methods/stripe.php:818
+#: includes/payment-methods/stripe.php:823
 msgid "Account ID:"
 msgstr "מזהה חשבון:"
 
-#: includes/payment-methods/stripe.php:827
+#: includes/payment-methods/stripe.php:828
 msgid "Disconnect Stripe account"
 msgstr "נתק את חשבון Stripe"
 
-#: includes/payment-methods/stripe.php:833
+#: includes/payment-methods/stripe.php:834
 msgid "Connect to"
 msgstr "להתחבר ל"
 
-#: includes/payment-methods/stripe.php:843
+#: includes/payment-methods/stripe.php:844
 msgid "Learn how to setup Stripe Webhooks"
 msgstr "למד כיצד להגדיר Stripe Webhooks"
 
-#: includes/payment-methods/stripe.php:872
+#: includes/payment-methods/stripe.php:873
 msgid "Optimized Checkout is enabled"
 msgstr "תשלום מותאם מופעל"
 
-#: includes/payment-methods/stripe.php:873
+#: includes/payment-methods/stripe.php:874
 msgid ""
 "Stripe will automatically display the most relevant payment methods to each "
 "customer based on their location, device, and purchase amount. Disable "
@@ -18070,7 +18089,7 @@ msgstr ""
 "למיקומו, למכשיר שלו ולסכום הרכישה. השבת את האפשרות 'תשלום מותאם' שלעיל כדי "
 "לבחור באופן ידני את אמצעי התשלום."
 
-#: includes/payment-methods/stripe.php:913
+#: includes/payment-methods/stripe.php:914
 msgid ""
 "Greyed-out methods are not active on your Stripe account. Enable them in "
 "your Stripe Dashboard, then use Sync Payment Methods."
@@ -18079,7 +18098,7 @@ msgstr ""
 "Stripe ואז השתמש בסנכרון אמצעי התשלום."
 
 #. translators: %s is a link to the Stripe Dashboard Link settings page
-#: includes/payment-methods/stripe.php:917
+#: includes/payment-methods/stripe.php:918
 #, php-format
 msgid ""
 "When Link is enabled, Stripe automatically offers customers Link's own "
@@ -18091,205 +18110,211 @@ msgstr ""
 "(העברה בנקאית וקנה עכשיו, שלם אחר כך). Stripe לא מאפשר לכבות אותן בנפרד: כבה "
 "את Link למטה כדי להסיר אותן, או נהל את קנה עכשיו, שלם אחר כך ב-%s."
 
-#: includes/payment-methods/stripe.php:918
+#: includes/payment-methods/stripe.php:919
 msgid "Stripe Dashboard Link settings"
 msgstr "הגדרות קישור ללוח הבקרה של Stripe"
 
-#: includes/payment-methods/stripe.php:924
+#: includes/payment-methods/stripe.php:925
 msgid "Sync Payment Methods"
 msgstr "סנכרון אמצעי תשלום"
 
-#: includes/payment-methods/stripe.php:968
+#: includes/payment-methods/stripe.php:969
 msgid "Syncing..."
 msgstr "מסנכרן..."
 
-#: includes/payment-methods/stripe.php:979
+#: includes/payment-methods/stripe.php:980
 msgid "Synced successfully!"
 msgstr "הסנכרון בוצע בהצלחה!"
 
-#: includes/payment-methods/stripe.php:984
-#: includes/payment-methods/stripe.php:989
+#: includes/payment-methods/stripe.php:985
+#: includes/payment-methods/stripe.php:990
 msgid "Sync failed"
 msgstr "הסנכרון נכשל"
 
-#: includes/payment-methods/stripe.php:1020
+#: includes/payment-methods/stripe.php:1021
 msgid "Credit Card"
 msgstr "כרטיס אשראי"
 
-#: includes/payment-methods/stripe.php:1023
+#: includes/payment-methods/stripe.php:1024
 msgid "US Bank Account"
 msgstr "חשבון בנק בארה\"ב"
 
-#: includes/payment-methods/stripe.php:1026
+#: includes/payment-methods/stripe.php:1027
 msgid "Canadian Debit"
 msgstr "כרטיס חיוב קנדי"
 
-#: includes/payment-methods/stripe.php:1029
+#: includes/payment-methods/stripe.php:1030
 msgid "Affirm"
 msgstr "לאשר"
 
-#: includes/payment-methods/stripe.php:1032
+#: includes/payment-methods/stripe.php:1033
 msgid "Afterpay/Clearpay"
 msgstr "Afterpay/Clearpay"
 
-#: includes/payment-methods/stripe.php:1035
+#: includes/payment-methods/stripe.php:1036
 msgid "Alipay"
 msgstr "Alipay"
 
-#: includes/payment-methods/stripe.php:1038
+#: includes/payment-methods/stripe.php:1039
 msgid "Amazon Pay"
 msgstr "אמזון פיי"
 
-#: includes/payment-methods/stripe.php:1041
+#: includes/payment-methods/stripe.php:1042
 msgid "Apple Pay"
 msgstr "Apple Pay"
 
-#: includes/payment-methods/stripe.php:1044
+#: includes/payment-methods/stripe.php:1045
 msgid "Bacs Debit"
 msgstr "חיוב Bacs"
 
-#: includes/payment-methods/stripe.php:1047
+#: includes/payment-methods/stripe.php:1048
 msgid "Bancontact"
 msgstr "Bancontact"
 
-#: includes/payment-methods/stripe.php:1050
+#: includes/payment-methods/stripe.php:1051
 msgid "Cash App"
 msgstr "אפליקציית מזומן"
 
-#: includes/payment-methods/stripe.php:1053
+#: includes/payment-methods/stripe.php:1054
 msgid "EPS"
 msgstr "EPS"
 
-#: includes/payment-methods/stripe.php:1056
+#: includes/payment-methods/stripe.php:1057
 msgid "giropay"
 msgstr "giropay"
 
-#: includes/payment-methods/stripe.php:1059
+#: includes/payment-methods/stripe.php:1060
 msgid "Google Pay"
 msgstr "Google Pay"
 
-#: includes/payment-methods/stripe.php:1062
+#: includes/payment-methods/stripe.php:1063
 msgid "iDEAL"
 msgstr "iDEAL"
 
-#: includes/payment-methods/stripe.php:1065
+#: includes/payment-methods/stripe.php:1066
 msgid "Klarna"
 msgstr "קלרנה"
 
-#: includes/payment-methods/stripe.php:1068
+#: includes/payment-methods/stripe.php:1069
 msgid "Link"
 msgstr "קישור"
 
-#: includes/payment-methods/stripe.php:1071
+#: includes/payment-methods/stripe.php:1072
 msgid "Przelewy24"
 msgstr "Przelewy24"
 
-#: includes/payment-methods/stripe.php:1074
+#: includes/payment-methods/stripe.php:1075
 msgid "SEPA Direct Debit"
 msgstr "הוראת קבע SEPA"
 
-#: includes/payment-methods/stripe.php:1077
+#: includes/payment-methods/stripe.php:1078
 msgid "SOFORT"
 msgstr "SOFORT"
 
-#: includes/payment-methods/stripe.php:1080
+#: includes/payment-methods/stripe.php:1081
 msgid "WeChat Pay"
 msgstr "WeChat Pay"
 
-#: includes/payment-methods/stripe.php:1238
+#: includes/payment-methods/stripe.php:1239
 msgid "Could not sync payment methods from Stripe"
 msgstr "לא ניתן היה לסנכרן אמצעי תשלום מ-Stripe"
 
-#: includes/payment-methods/stripe.php:1263
+#: includes/payment-methods/stripe.php:1264
 msgid "Invalid payment method"
 msgstr "אמצעי תשלום לא תקין"
 
-#: includes/payment-methods/stripe.php:1267
+#: includes/payment-methods/stripe.php:1268
 msgid "Could not update payment method"
 msgstr "לא ניתן היה לעדכן את אמצעי התשלום"
 
-#: includes/payment-methods/stripe.php:1294
+#: includes/payment-methods/stripe.php:1295
 msgid "Stripe payment domain setup successfully"
 msgstr "הגדרת תחום התשלומים של Stripe בוצעה בהצלחה"
 
-#: includes/payment-methods/stripe.php:1296
+#: includes/payment-methods/stripe.php:1297
 msgid "Stripe payment domain setup failed"
 msgstr "הגדרת תחום התשלומים של Stripe נכשלה"
 
-#: includes/payment-methods/stripe.php:1355
+#: includes/payment-methods/stripe.php:1356
 msgid "Stripe could not be connected"
 msgstr "לא ניתן היה לחבר את הסטריפ"
 
-#: includes/payment-methods/stripe.php:1372
+#: includes/payment-methods/stripe.php:1373
 msgid "Stripe has successfully been connected"
 msgstr "Stripe חובר בהצלחה"
 
-#: includes/payment-methods/stripe.php:1388
+#: includes/payment-methods/stripe.php:1389
 msgid "Stripe could not be disconnected"
 msgstr "לא ניתן לנתק את Stripe"
 
-#: includes/payment-methods/stripe.php:1421
+#: includes/payment-methods/stripe.php:1422
 msgid "Stripe has successfully been disconnected"
 msgstr "Stripe נותק בהצלחה"
 
 #. translators: 1: Stripe payment intent ID, 2: amount paid in Stripe
 #. translators: 1: Stripe Checkout Session ID, 2: amount paid in Stripe
-#: includes/payment-methods/stripe.php:1561
-#: includes/payment-methods/stripe.php:1607
+#: includes/payment-methods/stripe.php:1562
+#: includes/payment-methods/stripe.php:1672
 #, php-format
 msgid ""
 "Stripe payment %1$s for %2$s does not match the order total, order was not "
 "completed"
 msgstr "תשלום Stripe ‏%1$s על %2$s לא תואם לסכום ההזמנה, ההזמנה לא הושלמה"
 
-#: includes/payment-methods/stripe.php:1754
-#: includes/payment-methods/stripe.php:1755
+#. translators: 1: Stripe payment intent ID, 2: name of the order it paid for
+#: includes/payment-methods/stripe.php:1626
+#, php-format
+msgid "Stripe payment %1$s already paid for %2$s, order was not completed"
+msgstr "תשלום Stripe ‏%1$s כבר שילם על %2$s, ההזמנה לא הושלמה"
+
+#: includes/payment-methods/stripe.php:1826
+#: includes/payment-methods/stripe.php:1827
 msgid ""
 "Payment form not properly initialized. Please refresh the page and try again."
 msgstr "טופס התשלום לא הותקן כהלכה. אנא רענן את הדף ונסה שוב."
 
-#: includes/payment-methods/stripe.php:1756
+#: includes/payment-methods/stripe.php:1828
 msgid ""
 "Payment form not properly mounted. Please refresh the page and try again."
 msgstr "טופס התשלום לא הותקן כהלכה. אנא רענן את הדף ונסה שוב."
 
-#: includes/payment-methods/stripe.php:1757
+#: includes/payment-methods/stripe.php:1829
 msgid "Payment intent not created. Please refresh the page and try again."
 msgstr "כוונת התשלום לא נוצרה. אנא רענן את הדף ונסה שוב."
 
-#: includes/payment-methods/stripe.php:1758
+#: includes/payment-methods/stripe.php:1830
 msgid "Payment was not processed, please try again"
 msgstr "התשלום לא עבר, אנא נסה שוב"
 
-#: includes/payment-methods/stripe.php:1759
+#: includes/payment-methods/stripe.php:1831
 msgid "Payment did not succeed"
 msgstr "התשלום לא הצליח"
 
-#: includes/payment-methods/stripe.php:1760
+#: includes/payment-methods/stripe.php:1832
 msgid "Payment processing failed:"
 msgstr "עיבוד התשלום נכשל:"
 
-#: includes/payment-methods/stripe.php:1761
+#: includes/payment-methods/stripe.php:1833
 msgid ""
 "Still waiting for your bank to confirm this payment. Please keep this page "
 "open."
 msgstr "עדיין ממתינים שהבנק שלך יאשר את התשלום. נא להשאיר את הדף הזה פתוח."
 
 #. translators: %s is the payment method name, such as "Stripe"
-#: includes/payment-methods/stripe.php:1763
-#: includes/payment-methods/stripe.php:1976
+#: includes/payment-methods/stripe.php:1835
+#: includes/payment-methods/stripe.php:2048
 #, php-format
 msgid "%s could not be loaded. Please try again or choose another way to pay."
 msgstr "לא ניתן היה לטעון את %s. נסה שוב או בחר דרך תשלום אחרת."
 
-#: includes/payment-methods/stripe.php:2200
+#: includes/payment-methods/stripe.php:2272
 msgid "Sales Tax"
 msgstr "מס מכירה"
 
-#: includes/payment-methods/stripe.php:2567
-#: includes/payment-methods/stripe.php:2578
-#: includes/payment-methods/stripe.php:2589
-#: includes/payment-methods/stripe.php:2691
+#: includes/payment-methods/stripe.php:2639
+#: includes/payment-methods/stripe.php:2650
+#: includes/payment-methods/stripe.php:2661
+#: includes/payment-methods/stripe.php:2763
 msgid ""
 "This order could not be sent to Stripe for the right amount, please contact "
 "the site owner"
@@ -18297,55 +18322,56 @@ msgstr ""
 "לא ניתן היה לשלוח את ההזמנה הזו ל-Stripe בסכום הנכון, צור קשר עם בעל האתר"
 
 #. translators: 1: product name, 2: quantity
-#: includes/payment-methods/stripe.php:2664
+#: includes/payment-methods/stripe.php:2736
 #, php-format
 msgid "%1$s × %2$d"
 msgstr "%1$s × %2$d"
 
-#: includes/payment-methods/stripe.php:2897
-#: includes/payment-methods/stripe.php:2904
+#: includes/payment-methods/stripe.php:2969
+#: includes/payment-methods/stripe.php:2976
 msgid "Redirecting to Stripe"
 msgstr "הפניה ל-Stripe"
 
-#: includes/payment-methods/stripe.php:2909
+#: includes/payment-methods/stripe.php:2981
 msgid "Click here to continue to payment"
 msgstr "לחץ כאן כדי להמשיך לתשלום"
 
-#: includes/payment-methods/stripe.php:2950
-#: includes/payment-methods/stripe.php:2969
-#: includes/payment-methods/stripe.php:3029
+#: includes/payment-methods/stripe.php:3022
+#: includes/payment-methods/stripe.php:3039
+#: includes/payment-methods/stripe.php:3056
+#: includes/payment-methods/stripe.php:3116
 msgid "Could not complete order, contact site owner for more details"
 msgstr "לא ניתן היה להשלים את ההזמנה, פנה לבעל האתר לקבלת פרטים נוספים"
 
-#: includes/payment-methods/stripe.php:2976
+#: includes/payment-methods/stripe.php:3063
 msgid "Payment was not successful, please try again"
 msgstr "התשלום לא הצליח, אנא נסה שוב"
 
-#: includes/payment-methods/stripe.php:3107 class-mercadopago-pro.php:261
+#: includes/payment-methods/stripe.php:3184 class-mercadopago-pro.php:261
 #: class-payfast.php:340
 msgid "Could not process order, please try another payment method"
 msgstr "לא ניתן לעבד את ההזמנה, אנא נסה אמצעי תשלום אחר"
 
-#: includes/payment-methods/stripe.php:3194
+#: includes/payment-methods/stripe.php:3271
 msgid "Customer cancelled the Stripe payment"
 msgstr "הלקוח ביטל את תשלום ה-Stripe"
 
-#: includes/payment-methods/stripe.php:3198
+#: includes/payment-methods/stripe.php:3275
 msgid "Stripe payment has been cancelled"
 msgstr "תשלום Stripe בוטל"
 
 #. translators: %s: Stripe Checkout Session ID
-#: includes/payment-methods/stripe.php:3291
+#: includes/payment-methods/stripe.php:3368
 #, php-format
 msgid "Stripe payment %s is not paid yet, waiting for it to clear"
 msgstr "תשלום Stripe ‏%s עדיין לא שולם, ממתין לאישור"
 
-#: includes/payment-methods/stripe.php:3615
+#: includes/payment-methods/stripe.php:3720
 msgid "Your payment was successful! Completing your order..."
 msgstr "התשלום שלך בוצע בהצלחה! השלמת ההזמנה שלך..."
 
 #. translators: %s is the order name/number
-#: includes/payment-methods/stripe.php:3635
+#: includes/payment-methods/stripe.php:3740
 #, php-format
 msgid ""
 "You have a recent pending order (#%s). If you recently made a payment, "
@@ -18354,40 +18380,50 @@ msgstr ""
 "יש לך הזמנה ממתינה אחרונה (#%s). אם ביצעת תשלום לאחרונה, אנא המתן רגע או פנה "
 "לתמיכה."
 
-#: includes/payment-methods/stripe.php:3776
+#: includes/payment-methods/stripe.php:3881
 msgid "You will be redirected to Stripe to complete your payment securely."
 msgstr "תועבר ל-Stripe כדי להשלים את התשלום בצורה מאובטחת."
 
-#: includes/payment-methods/stripe.php:3786
+#: includes/payment-methods/stripe.php:3891
 msgid "Loading secure payment form..."
 msgstr "טופס תשלום מאובטח נטען..."
 
 #. translators: %s is the payment method name
 #. translators: %s: payment method name
-#: includes/payment-methods/stripe.php:3888 class-mercadopago-pro.php:416
+#: includes/payment-methods/stripe.php:3993 class-mercadopago-pro.php:416
 #: class-mercadopago.php:518 class-payfast.php:933 class-paystack.php:650
 #: class-quickpay.php:545
 #, php-format
 msgid "Refund payment in %s"
 msgstr "החזר תשלום ב-%s"
 
+#. translators: %s is the name of the order the payment belongs to
+#: includes/payment-methods/stripe.php:4081
+#, php-format
+msgid "This Stripe payment paid for %s, so refund it there"
+msgstr "תשלום Stripe הזה שילם על %s, אז צריך לזכות אותו שם"
+
 #. translators: %s is the error message
-#: includes/payment-methods/stripe.php:3939
+#: includes/payment-methods/stripe.php:4090
 #, php-format
 msgid "Failed to connect: %s"
 msgstr "החיבור נכשל: %s"
 
-#: includes/payment-methods/stripe.php:3954
+#: includes/payment-methods/stripe.php:4110
 msgid "Refund amount is higher than allowed"
 msgstr "סכום ההחזר גבוה מהמותר"
 
 #. translators: %1$s is the maximum allowed refund amount, %2$s is the requested refund amount
-#: includes/payment-methods/stripe.php:3956
+#: includes/payment-methods/stripe.php:4112
 #, php-format
 msgid ""
 "Refund amount is higher than allowed (Total allowed: %1$s, Refund Requested: "
 "%2$s)"
 msgstr "סכום ההחזר גבוה מהמותר (סה\"כ מותר: %1$s, החזר מבוקש: %2$s)"
+
+#: includes/payment-methods/stripe.php:4129
+msgid "Stripe did not return a refund"
+msgstr "Stripe לא החזיר זיכוי"
 
 #: includes/payment-methods/test.php:9
 msgid "For processing test orders"
@@ -20987,8 +21023,8 @@ msgstr "הורד קרדיטים"
 msgid "Save download credits"
 msgstr "שמור קרדיטים להורדה"
 
-#: admin/galleries.php:7 admin/settings.php:102 frontend.php:1183
-#: frontend.php:1193 reports/class-reports-image-downloads.php:38
+#: admin/galleries.php:7 admin/settings.php:102 frontend.php:1190
+#: frontend.php:1200 reports/class-reports-image-downloads.php:38
 #: reports/class-reports-image-downloads.php:157
 msgid "Downloads"
 msgstr "הורדת קבצים"
@@ -21070,15 +21106,15 @@ msgid "File could not be deleted"
 msgstr "לא ניתן למחוק את המאגר"
 
 #: admin/orders.php:291 admin/orders.php:301 admin/orders.php:527
-#: frontend.php:60 frontend.php:151 frontend.php:253 frontend.php:390
-#: frontend.php:513 frontend.php:789 frontend.php:1077 order.php:420
+#: frontend.php:60 frontend.php:151 frontend.php:260 frontend.php:397
+#: frontend.php:520 frontend.php:796 frontend.php:1084 order.php:420
 #: order.php:615 order.php:760 order.php:1034 exports.php:323 exports.php:333
 #: add-to-cart.php:76 cart.php:123 cart.php:144 shortcodes.php:81
 msgid "Invalid request"
 msgstr "בקשה שגויה"
 
-#: admin/orders.php:372 frontend.php:381 frontend.php:504 frontend.php:614
-#: frontend.php:1068
+#: admin/orders.php:372 frontend.php:388 frontend.php:511 frontend.php:621
+#: frontend.php:1075
 msgid "Sorry, you do not have permission to download"
 msgstr "מצטערים, אין לך הרשאה להוריד"
 
@@ -21279,12 +21315,12 @@ msgid "Digital Download"
 msgstr "הורדה דיגיטלית"
 
 #. translators: %d: the photo's ID
-#: class-download.php:736
+#: class-download.php:742
 #, php-format
 msgid "Photo ID %d"
 msgstr "מזהה תמונה %d"
 
-#: class-download.php:823
+#: class-download.php:857
 msgid ""
 "These photos could not be found when this download was made, so they are not "
 "in it:"
@@ -21292,17 +21328,17 @@ msgstr ""
 "את התמונות האלה לא ניתן היה למצוא כשההורדה הזו נוצרה, ולכן הן לא כלולות בה:"
 
 #. translators: %s: the site's name
-#: class-download.php:829
+#: class-download.php:863
 #, php-format
 msgid "Please contact %s to get them."
 msgstr "פנה אל %s כדי לקבל אותן."
 
-#: class-download.php:838
+#: class-download.php:872
 msgid "Missing photos"
 msgstr "תמונות חסרות"
 
 #. translators: %s: list of photo file names
-#: class-download.php:868
+#: class-download.php:902
 #, php-format
 msgid ""
 "This photo could not be found when a download was made from this order, so "
@@ -21318,63 +21354,63 @@ msgstr[1] ""
 "אותן ללקוח בדרך אחרת."
 
 #. translators: %s: list of photo file names
-#: class-download.php:1107
+#: class-download.php:1141
 #, php-format
 msgid "These photos could not be found: %s"
 msgstr "את התמונות האלה לא ניתן היה למצוא: %s"
 
-#: class-download.php:1108 class-download.php:1122 class-download.php:1169
-#: class-download.php:1247 class-download.php:1311 class-download.php:1331
-#: class-download.php:1818 class-download.php:1868 class-download.php:2251
-#: class-download.php:2330 frontend.php:307 frontend.php:332 frontend.php:367
-#: frontend.php:464 frontend.php:583 frontend.php:948 frontend.php:956
+#: class-download.php:1142 class-download.php:1156 class-download.php:1203
+#: class-download.php:1281 class-download.php:1345 class-download.php:1365
+#: class-download.php:1852 class-download.php:1902 class-download.php:2285
+#: class-download.php:2364 frontend.php:314 frontend.php:339 frontend.php:374
+#: frontend.php:471 frontend.php:590 frontend.php:955 frontend.php:963
 #: includes/download-handler.php:99 includes/download-handler.php:142
 #: includes/download-handler.php:202 includes/download-handler.php:217
 #: includes/download-handler.php:224 includes/download-handler.php:250
 msgid "Download Error"
 msgstr "שגיאת הורדה"
 
-#: class-download.php:1121
+#: class-download.php:1155
 msgid "Unable to process download. The requested file may not be available."
 msgstr "לא ניתן לעבד את ההורדה. ייתכן שהקובץ המבוקש אינו זמין."
 
-#: class-download.php:1168 class-download.php:2250
+#: class-download.php:1202 class-download.php:2284
 msgid ""
 "Sorry, the requested file could not be found. Please try again or contact "
 "support."
 msgstr "מצטערים, לא ניתן למצוא את הקובץ המבוקש. אנא נסה שוב או פנה לתמיכה."
 
-#: class-download.php:1246
+#: class-download.php:1280
 msgid ""
 "Sorry, some of the files in this download could not be retrieved. Please try "
 "again or contact support."
 msgstr ""
 "מצטערים, חלק מהקבצים בהורדה הזו לא ניתנים לאחזור. נסה שוב או פנה לתמיכה."
 
-#: class-download.php:1310
+#: class-download.php:1344
 msgid ""
 "Sorry, this download could not be prepared. Please try again or contact "
 "support."
 msgstr "מצטערים, לא ניתן היה להכין את ההורדה הזו. נסה שוב או פנה לתמיכה."
 
-#: class-download.php:1330 class-download.php:1867
+#: class-download.php:1364 class-download.php:1901
 msgid ""
 "Sorry, some of the files in this download could not be read. Please try "
 "again or contact support."
 msgstr ""
 "מצטערים, חלק מהקבצים בהורדה הזו לא ניתנים לקריאה. נסה שוב או פנה לתמיכה."
 
-#: class-download.php:1817
+#: class-download.php:1851
 msgid ""
 "Sorry, some of the files in this download could not be found. Please try "
 "again or contact support."
 msgstr "מצטערים, חלק מהקבצים בהורדה הזו לא נמצאו. נסה שוב או פנה לתמיכה."
 
-#: class-download.php:2329
+#: class-download.php:2363
 msgid "Sorry, the file could not be downloaded. Please try again."
 msgstr "מצטערים, לא ניתן להוריד את הקובץ. אנא נסה שוב."
 
-#: class-download.php:2625
+#: class-download.php:2671
 msgid "original"
 msgstr "מקורי"
 
@@ -21472,36 +21508,36 @@ msgstr "כתובת מייל נדרשת"
 msgid "Passcode required"
 msgstr "נדרש קוד סיסמה"
 
-#: frontend.php:200
+#: frontend.php:206
 msgid "Invalid passcode"
 msgstr "קוד סיסמה לא חוקי"
 
-#: frontend.php:209
+#: frontend.php:216
 msgid "Must acknowledge print release"
 msgstr "חייב לאשר שחרור מודפס"
 
-#: frontend.php:307
+#: frontend.php:314
 msgid "Too many downloads at once. Please wait a moment and try again."
 msgstr "יותר מדי הורדות בבת אחת. המתן רגע ונסה שוב."
 
-#: frontend.php:332 frontend.php:464 frontend.php:583 frontend.php:948
+#: frontend.php:339 frontend.php:471 frontend.php:590 frontend.php:955
 msgid "Sorry, your download link has expired. Please go back and try again."
 msgstr "מצטערים, תוקף קישור ההורדה שלך פג. חזור ונסה שוב."
 
-#: frontend.php:367 frontend.php:956 frontend.php:1311
+#: frontend.php:374 frontend.php:963 frontend.php:1318
 #: includes/download-handler.php:250
 msgid "You do not have permission to download this file"
 msgstr "אין לך הרשאה להורדת קובץ זה"
 
-#: frontend.php:727
+#: frontend.php:734
 msgid "Download Gallery"
 msgstr "הורד את הגלריה"
 
-#: frontend.php:1281
+#: frontend.php:1288
 msgid "You have no available downloads"
 msgstr "אין לך הורדות זמינות"
 
-#: frontend.php:1304
+#: frontend.php:1311
 msgid "Please provide a valid email address"
 msgstr "אנא הזן כתובת אימייל תקינה"
 
@@ -22989,12 +23025,6 @@ msgstr "לא ניתן היה לעבד את ההחזר: מפתח ה-API של Moll
 msgid "Mollie says this payment cannot be refunded"
 msgstr "Mollie אומר שאי אפשר להחזיר את התשלום הזה"
 
-#: class-mollie.php:559 class-paystack.php:697
-msgid ""
-"Another refund for this order is still being processed. Try again in a "
-"minute."
-msgstr "החזר אחר להזמנה הזו עדיין מתעבד. נסה שוב בעוד דקה."
-
 #. translators: %s: amount
 #: class-mollie.php:579
 #, php-format
@@ -23390,7 +23420,7 @@ msgstr "Sunshine Photo Cart - הנחות כמות"
 msgid "Offer automatic discounts for customers the more they purchase"
 msgstr "הצע הנחות אוטומטיות ללקוחות ככל שהם קונים יותר"
 
-#: admin.php:8 templates/prices.php:13
+#: admin.php:8 templates/prices.php:9
 msgid "Quantity Discount"
 msgstr "הנחת כמות"
 
@@ -23409,25 +23439,25 @@ msgid "%1$s: %2$u or more in cart"
 msgstr "%1$s: %2$u או יותר בעגלה"
 
 #. translators: %1$s: additional quantity needed, %2$s: product name, %3$s: savings amount per item
-#: frontend.php:286
+#: frontend.php:287
 #, php-format
 msgid "Add %1$s more %2$s to cart to save %3$s on each"
 msgstr "הוסף עוד %1$s %2$s לעגלה כדי לחסוך %3$s בכל אחד מהם"
 
 #. translators: 1: quantity number, 2: formatted price
-#: templates/prices.php:21
+#: templates/prices.php:17
 #, php-format
 msgid "%1$u total in your cart for %2$s each"
 msgstr "%1$u סה\"כ בעגלת הקניות עבור %2$s כל אחד"
 
 #. translators: 1: quantity number, 2: formatted price
-#: templates/prices.php:30
+#: templates/prices.php:26
 #, php-format
 msgid "Buy %1$u for %2$s each"
 msgstr "קנה %1$u במחיר %2$s ליחידה"
 
 #. translators: 1: quantity in cart, 2: product name
-#: templates/prices.php:45
+#: templates/prices.php:41
 #, php-format
 msgid "You have (%1$u) %2$s in cart already"
 msgstr "יש לך כבר (%1$u) %2$s בעגלה"
@@ -24257,20 +24287,20 @@ msgid "Manage stock levels for this item. Leave blank to allow unlimited."
 msgstr "נהל את רמות המלאי עבור פריט זה. השאר ריק כדי לאפשר כמות בלתי מוגבלת."
 
 #. translators: %1$s is the product name, %2$d is how many are left
-#: sell-anything.php:246
+#: sell-anything.php:251
 #, php-format
 msgid ""
 "Sorry, only %2$d of %1$s are left. Please change the quantity in your cart."
 msgstr "סליחה, נשארו רק %2$d יחידות של %1$s. שנה את הכמות בסל הקניות שלך."
 
 #. translators: %s is the product name
-#: sell-anything.php:249
+#: sell-anything.php:254
 #, php-format
 msgid "Sorry, %s is sold out. Please remove it from your cart."
 msgstr "סליחה, %s אזל מהמלאי. הסר אותו מסל הקניות שלך."
 
 #. translators: 1: product name, 2: how many were ordered, 3: how many were in stock
-#: sell-anything.php:301
+#: sell-anything.php:306
 #, php-format
 msgid ""
 "Not enough stock of %1$s: %2$d ordered, %3$d left. Another order took the "

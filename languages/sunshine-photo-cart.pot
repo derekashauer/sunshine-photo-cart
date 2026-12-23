@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T23:34:20+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:48:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sunshine-photo-cart\n"
@@ -117,23 +117,52 @@ msgstr ""
 msgid "Upgrade to %s"
 msgstr ""
 
-#: includes/admin/addons.php:281
+#: includes/admin/addons.php:195
+#: includes/admin/promos.php:27
+#: admin/products.php:7
+#: class-download-delivery-method.php:7
+#: frontend.php:19
+#: includes/background-download-helpers.php:617
+#: order.php:136
+#: order.php:140
+#: class-lightbox.php:440
+msgid "Download"
+msgstr ""
+
+#: includes/admin/addons.php:196
+msgid "Setup guide"
+msgstr ""
+
+#. translators: %s is a link to the help doc
+#: includes/admin/addons.php:202
+#: includes/admin/class-admin-meta-box.php:155
+#: includes/admin/class-admin-meta-box.php:675
+#: includes/admin/class-options.php:574
+#: includes/admin/sunshine-gallery.php:2348
+#: includes/class-payment-method.php:550
+#: includes/payment-methods/stripe.php:588
+#: templates/admin/header.php:64
+#: class-admin-automated-emails.php:233
+msgid "Learn more"
+msgstr ""
+
+#: includes/admin/addons.php:291
 msgid "Your session has expired. Please reload this page and try again."
 msgstr ""
 
-#: includes/admin/addons.php:303
+#: includes/admin/addons.php:313
 msgid "You do not have permission to install plugins on this site. Ask an administrator to install this add-on."
 msgstr ""
 
-#: includes/admin/addons.php:324
+#: includes/admin/addons.php:334
 msgid "No download is available for this add-on. Your license may not include it, or SunshinePhotoCart.com could not be reached."
 msgstr ""
 
-#: includes/admin/addons.php:347
+#: includes/admin/addons.php:357
 msgid "WordPress could not write to your plugins folder, so this add-on could not be installed automatically. You can download it from your account and install it manually."
 msgstr ""
 
-#: includes/admin/addons.php:350
+#: includes/admin/addons.php:360
 msgid "This add-on could not be installed."
 msgstr ""
 
@@ -236,18 +265,6 @@ msgstr ""
 #: includes/admin/class-options.php:160
 #: includes/admin/class-options.php:529
 msgid "Documentation"
-msgstr ""
-
-#. translators: %s is a link to the help doc
-#: includes/admin/class-admin-meta-box.php:155
-#: includes/admin/class-admin-meta-box.php:675
-#: includes/admin/class-options.php:574
-#: includes/admin/sunshine-gallery.php:2348
-#: includes/class-payment-method.php:421
-#: includes/payment-methods/stripe.php:587
-#: templates/admin/header.php:64
-#: class-admin-automated-emails.php:233
-msgid "Learn more"
 msgstr ""
 
 #: includes/admin/class-admin-meta-box.php:456
@@ -608,7 +625,7 @@ msgstr ""
 #: includes/admin/reports.php:47
 #: includes/admin/settings-fields.php:337
 #: includes/admin/settings-fields.php:1019
-#: includes/admin/sunshine-order.php:434
+#: includes/admin/sunshine-order.php:435
 #: includes/class-sunshinephotocart.php:384
 #: includes/functions/account.php:485
 #: reports.php:5
@@ -669,7 +686,7 @@ msgstr ""
 #: includes/admin/install.php:442
 #: includes/admin/settings-fields.php:261
 #: includes/admin/sunshine-gallery.php:199
-#: includes/class-frontend.php:1083
+#: includes/class-frontend.php:1081
 #: templates/multi-image-select/select-images.php:38
 #: class-export-customers.php:14
 #: class-export-gallery-visitors.php:32
@@ -1308,8 +1325,8 @@ msgstr ""
 #: includes/admin/sunshine-gallery.php:337
 #: includes/admin/sunshine-gallery.php:2254
 #: includes/admin/sunshine-gallery.php:2384
-#: includes/admin/sunshine-order.php:429
-#: includes/admin/sunshine-order.php:767
+#: includes/admin/sunshine-order.php:430
+#: includes/admin/sunshine-order.php:768
 #: templates/account/orders.php:6
 #: templates/admin/order-items.php:61
 #: templates/invoice/admin.php:132
@@ -1323,7 +1340,7 @@ msgid "Date"
 msgstr ""
 
 #: includes/admin/class-privacy.php:271
-#: includes/admin/sunshine-order.php:431
+#: includes/admin/sunshine-order.php:432
 #: templates/account/orders.php:8
 #: admin.php:103
 #: admin.php:226
@@ -1357,7 +1374,7 @@ msgid "Shipping Address"
 msgstr ""
 
 #: includes/admin/class-privacy.php:292
-#: includes/admin/sunshine-order.php:866
+#: includes/admin/sunshine-order.php:867
 #: templates/invoice/admin.php:202
 #: class-export-orders.php:578
 msgid "Customer Notes"
@@ -1366,7 +1383,7 @@ msgstr ""
 #: includes/admin/class-privacy.php:293
 #: includes/admin/customers.php:206
 #: includes/admin/customers.php:477
-#: includes/admin/sunshine-order.php:989
+#: includes/admin/sunshine-order.php:990
 #: templates/account/orders.php:7
 #: templates/cart/item.php:19
 #: templates/checkout/summary.php:16
@@ -1424,7 +1441,7 @@ msgstr ""
 #: includes/admin/class-tool.php:165
 #: includes/admin/gallery-navigator.php:79
 #: gallery.php:27
-#: frontend.php:1296
+#: frontend.php:1303
 msgid "Security check failed"
 msgstr ""
 
@@ -1433,7 +1450,7 @@ msgid "You do not have permission to access this tool"
 msgstr ""
 
 #: includes/admin/class-update.php:91
-#: includes/admin/sunshine-order.php:543
+#: includes/admin/sunshine-order.php:544
 msgid "Update"
 msgstr ""
 
@@ -1596,7 +1613,7 @@ msgid "Assigned Private Galleries"
 msgstr ""
 
 #: includes/admin/customers.php:670
-#: includes/admin/sunshine-order.php:179
+#: includes/admin/sunshine-order.php:180
 msgid "Filter by gallery"
 msgstr ""
 
@@ -1653,8 +1670,8 @@ msgstr ""
 #: includes/admin/gallery-navigator.php:83
 #: includes/admin/gallery-navigator.php:207
 #: includes/admin/print-lab-products.php:336
-#: includes/payment-methods/stripe.php:1230
-#: includes/payment-methods/stripe.php:1255
+#: includes/payment-methods/stripe.php:1231
+#: includes/payment-methods/stripe.php:1256
 msgid "Permission denied"
 msgstr ""
 
@@ -1708,7 +1725,7 @@ msgstr[1] ""
 #. translators: %s is the section name
 #: includes/admin/gallery-navigator.php:184
 #: includes/admin/gallery-navigator.php:348
-#: includes/admin/sunshine-order.php:630
+#: includes/admin/sunshine-order.php:631
 #: includes/class-cart.php:2202
 #: includes/admin-rooms.php:167
 msgid "Edit"
@@ -1840,7 +1857,7 @@ msgid "Failed"
 msgstr ""
 
 #: includes/admin/install.php:625
-#: includes/functions/checkout.php:1104
+#: includes/functions/checkout.php:1117
 msgid "Payment failed"
 msgstr ""
 
@@ -1885,16 +1902,16 @@ msgstr ""
 #: includes/admin/options/emails.php:64
 #: includes/admin/options/payment-methods.php:63
 #: includes/admin/options/shipping-methods.php:85
-#: includes/class-frontend.php:577
+#: includes/class-frontend.php:575
 #: includes/functions/checkout.php:98
-#: includes/functions/checkout.php:168
-#: includes/functions/checkout.php:226
-#: includes/functions/checkout.php:251
-#: includes/functions/checkout.php:276
-#: includes/functions/checkout.php:320
-#: includes/functions/checkout.php:462
-#: includes/functions/checkout.php:490
-#: includes/functions/checkout.php:570
+#: includes/functions/checkout.php:181
+#: includes/functions/checkout.php:239
+#: includes/functions/checkout.php:264
+#: includes/functions/checkout.php:289
+#: includes/functions/checkout.php:333
+#: includes/functions/checkout.php:475
+#: includes/functions/checkout.php:503
+#: includes/functions/checkout.php:583
 #: includes/admin-rooms.php:73
 msgid "Sorry, there was an error with your request"
 msgstr ""
@@ -2210,7 +2227,7 @@ msgstr ""
 
 #: includes/admin/print-lab-products.php:262
 #: includes/admin/print-lab-products.php:296
-#: includes/admin/sunshine-order.php:986
+#: includes/admin/sunshine-order.php:987
 #: includes/admin/sunshine-product.php:41
 #: includes/admin/sunshine-product.php:118
 #: includes/class-shipping-method.php:199
@@ -2294,17 +2311,6 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: includes/admin/promos.php:27
-#: admin/products.php:7
-#: class-download-delivery-method.php:7
-#: frontend.php:19
-#: includes/background-download-helpers.php:617
-#: order.php:136
-#: order.php:140
-#: class-lightbox.php:440
-msgid "Download"
-msgstr ""
-
 #: includes/admin/promos.php:42
 #: admin.php:7
 msgid "Multi-Image"
@@ -2348,7 +2354,7 @@ msgstr ""
 #: includes/admin/reports.php:48
 #: includes/admin/sunshine-gallery.php:34
 #: includes/admin/sunshine-gallery.php:336
-#: includes/admin/sunshine-order.php:876
+#: includes/admin/sunshine-order.php:877
 #: includes/admin/tools.php:29
 #: templates/store/product-details.php:21
 #: reports.php:6
@@ -2613,7 +2619,7 @@ msgid "Order Received"
 msgstr ""
 
 #: includes/admin/settings-fields.php:295
-#: includes/class-frontend.php:719
+#: includes/class-frontend.php:717
 #: templates/image/add-to-cart.php:85
 msgid "Store"
 msgstr ""
@@ -2643,7 +2649,7 @@ msgid "Account Details"
 msgstr ""
 
 #: includes/admin/settings-fields.php:353
-#: includes/class-frontend.php:662
+#: includes/class-frontend.php:660
 #: templates/account/login.php:9
 #: templates/account/login.php:27
 msgid "Login"
@@ -2657,7 +2663,7 @@ msgid "Reset Password"
 msgstr ""
 
 #: includes/admin/settings-fields.php:369
-#: includes/class-frontend.php:645
+#: includes/class-frontend.php:643
 #: includes/functions/account.php:500
 msgid "Logout"
 msgstr ""
@@ -3420,7 +3426,7 @@ msgstr ""
 
 #: includes/admin/settings-fields.php:1192
 #: includes/admin/settings-fields.php:1202
-#: includes/admin/sunshine-order.php:878
+#: includes/admin/sunshine-order.php:879
 #: includes/class-cart.php:2089
 #: templates/email/admin-receipt.php:145
 #: templates/email/customer-receipt.php:149
@@ -3875,7 +3881,7 @@ msgid "When will this gallery expire and no longer be accessible"
 msgstr ""
 
 #: includes/admin/sunshine-gallery.php:174
-#: includes/admin/sunshine-order.php:877
+#: includes/admin/sunshine-order.php:878
 #: templates/image/add-comment.php:16
 #: class-lightbox.php:433
 msgid "Comments"
@@ -4391,25 +4397,25 @@ msgstr ""
 msgid "That link was already cancelled or has ended."
 msgstr ""
 
-#: includes/admin/sunshine-order.php:111
+#: includes/admin/sunshine-order.php:112
 #: includes/admin/tools.php:80
 #: common.php:583
 msgid "All"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:120
+#: includes/admin/sunshine-order.php:121
 msgid "Trash"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:133
+#: includes/admin/sunshine-order.php:134
 msgid "All modes"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:134
+#: includes/admin/sunshine-order.php:135
 #: includes/payment-methods/paypal-legacy.php:44
 #: includes/payment-methods/paypal.php:62
 #: includes/payment-methods/square.php:103
-#: includes/payment-methods/stripe.php:623
+#: includes/payment-methods/stripe.php:624
 #: class-authorizenet.php:53
 #: class-mollie.php:47
 #: class-mercadopago-pro.php:43
@@ -4421,9 +4427,9 @@ msgstr ""
 msgid "Live"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:135
-#: includes/admin/sunshine-order.php:457
-#: includes/payment-methods/stripe.php:624
+#: includes/admin/sunshine-order.php:136
+#: includes/admin/sunshine-order.php:458
+#: includes/payment-methods/stripe.php:625
 #: includes/payment-methods/test.php:7
 #: class-authorizenet.php:54
 #: class-mollie.php:48
@@ -4436,37 +4442,37 @@ msgstr ""
 msgid "Test"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:138
+#: includes/admin/sunshine-order.php:139
 msgid "All payment methods"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:156
+#: includes/admin/sunshine-order.php:157
 msgid "Filter by customer"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:357
-#: includes/admin/sunshine-order.php:573
+#: includes/admin/sunshine-order.php:358
+#: includes/admin/sunshine-order.php:574
 msgid "View packing list"
 msgstr ""
 
 #. translators: %s is the status name
-#: includes/admin/sunshine-order.php:362
+#: includes/admin/sunshine-order.php:363
 #, php-format
 msgid "Change status to: %s"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:366
+#: includes/admin/sunshine-order.php:367
 msgid "Remove personal data"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:427
+#: includes/admin/sunshine-order.php:428
 #: templates/image/product-details.php:31
 msgid "Select All"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:428
+#: includes/admin/sunshine-order.php:429
 #: includes/admin/tools/import-tracking.php:178
-#: includes/class-order.php:1141
+#: includes/class-order.php:1175
 #: includes/class-sunshinephotocart.php:549
 #: gallery.php:226
 #: admin.php:237
@@ -4476,8 +4482,8 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:430
-#: includes/admin/sunshine-order.php:794
+#: includes/admin/sunshine-order.php:431
+#: includes/admin/sunshine-order.php:795
 #: templates/admin/order-items.php:65
 #: templates/email/admin-payment-problem.php:13
 #: templates/invoice/admin.php:156
@@ -4488,8 +4494,8 @@ msgstr ""
 msgid "Customer"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:432
-#: includes/admin/sunshine-order.php:771
+#: includes/admin/sunshine-order.php:433
+#: includes/admin/sunshine-order.php:772
 #: templates/email/admin-receipt.php:133
 #: templates/email/customer-receipt.php:137
 #: templates/email/order-status.php:107
@@ -4499,8 +4505,8 @@ msgstr ""
 msgid "Payment Method"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:433
-#: includes/admin/sunshine-order.php:1045
+#: includes/admin/sunshine-order.php:434
+#: includes/admin/sunshine-order.php:1046
 #: templates/cart/totals.php:70
 #: templates/checkout/summary.php:106
 #: templates/email/admin-receipt.php:124
@@ -4512,21 +4518,21 @@ msgstr ""
 msgid "Order Total"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:435
+#: includes/admin/sunshine-order.php:436
 #: templates/account/orders.php:10
 msgid "Invoice"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:447
-#: includes/admin/sunshine-order.php:796
-#: includes/admin/sunshine-order.php:842
-#: includes/admin/sunshine-order.php:854
+#: includes/admin/sunshine-order.php:448
+#: includes/admin/sunshine-order.php:797
+#: includes/admin/sunshine-order.php:843
+#: includes/admin/sunshine-order.php:855
 msgid "Personal data removed"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:477
-#: includes/admin/sunshine-order.php:556
-#: includes/class-frontend.php:965
+#: includes/admin/sunshine-order.php:478
+#: includes/admin/sunshine-order.php:557
+#: includes/class-frontend.php:963
 #: includes/emails/class-email-customer-receipt.php:59
 #: templates/account/orders.php:22
 #: templates/email/customer-receipt.php:16
@@ -4534,102 +4540,102 @@ msgstr ""
 msgid "View invoice"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:516
-#: includes/admin/sunshine-order.php:579
+#: includes/admin/sunshine-order.php:517
+#: includes/admin/sunshine-order.php:580
 msgid "Order Actions"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:525
+#: includes/admin/sunshine-order.php:526
 msgid "Order Data"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:547
+#: includes/admin/sunshine-order.php:548
 msgid "Delete permanently"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:549
+#: includes/admin/sunshine-order.php:550
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:584
+#: includes/admin/sunshine-order.php:585
 msgid "Choose an action..."
 msgstr ""
 
-#: includes/admin/sunshine-order.php:591
+#: includes/admin/sunshine-order.php:592
 #: templates/checkout/discount-form.php:4
 msgid "Apply"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:614
+#: includes/admin/sunshine-order.php:615
 #: templates/email/order-tracking.php:12
 msgid "Tracking"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:623
+#: includes/admin/sunshine-order.php:624
 #: templates/email/order-tracking.php:29
 msgid "Track package"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:630
+#: includes/admin/sunshine-order.php:631
 msgid "Add tracking"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:642
+#: includes/admin/sunshine-order.php:643
 #: includes/admin/tools/import-tracking.php:26
 #: includes/admin/tools/import-tracking.php:179
 msgid "Carrier"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:648
+#: includes/admin/sunshine-order.php:649
 #: templates/product-details.php:41
 #: templates/shortcode/buy-gift-card.php:38
 #: admin/class-admin-webhooks.php:352
 msgid "Other"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:651
+#: includes/admin/sunshine-order.php:652
 #: includes/admin/tools/import-tracking.php:25
 #: includes/admin/tools/import-tracking.php:180
 msgid "Tracking number"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:655
+#: includes/admin/sunshine-order.php:656
 msgid "Carrier name"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:658
+#: includes/admin/sunshine-order.php:659
 #: includes/admin/tools/import-tracking.php:27
 msgid "Tracking link"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:664
+#: includes/admin/sunshine-order.php:665
 msgid "Add another package"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:734
+#: includes/admin/sunshine-order.php:735
 #: includes/controllers/v1/class-rest-orders-controller.php:366
 msgid "Tracking updated"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:749
+#: includes/admin/sunshine-order.php:750
 msgid "Resend order email to customer"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:761
+#: includes/admin/sunshine-order.php:762
 msgid "Test Order"
 msgstr ""
 
 #. translators: %1$s is the order name, %2$s is the total amount formatted as price
-#: includes/admin/sunshine-order.php:764
+#: includes/admin/sunshine-order.php:765
 #, php-format
 msgid "%1$s &mdash; %2$s"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:785
+#: includes/admin/sunshine-order.php:786
 msgid "Delivery/Shipping Method"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:815
+#: includes/admin/sunshine-order.php:816
 #: includes/class-sunshinephotocart.php:598
 #: includes/class-sunshinephotocart.php:609
 #: class-export-orders.php:520
@@ -4637,14 +4643,14 @@ msgstr ""
 msgid "Order Status"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:827
+#: includes/admin/sunshine-order.php:828
 msgid "Notify customer of status change"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:840
+#: includes/admin/sunshine-order.php:841
 #: includes/payment-methods/square.php:1198
-#: includes/payment-methods/stripe.php:2303
-#: includes/payment-methods/stripe.php:2702
+#: includes/payment-methods/stripe.php:2375
+#: includes/payment-methods/stripe.php:2774
 #: templates/cart/totals.php:17
 #: templates/checkout/summary.php:46
 #: templates/email/admin-receipt.php:183
@@ -4655,11 +4661,11 @@ msgstr ""
 msgid "Shipping"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:846
+#: includes/admin/sunshine-order.php:847
 msgid "No shipping address collected for this order"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:852
+#: includes/admin/sunshine-order.php:853
 #: templates/email/admin-receipt.php:190
 #: templates/email/customer-receipt.php:176
 #: templates/email/order-status.php:146
@@ -4667,21 +4673,21 @@ msgstr ""
 msgid "Billing"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:858
+#: includes/admin/sunshine-order.php:859
 msgid "No billing address collected for this order"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:875
+#: includes/admin/sunshine-order.php:876
 #: class-reports-galleries-table.php:38
 msgid "Items"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:879
+#: includes/admin/sunshine-order.php:880
 msgid "Log"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:882
-#: includes/admin/sunshine-order.php:1040
+#: includes/admin/sunshine-order.php:883
+#: includes/admin/sunshine-order.php:1041
 #: templates/email/admin-receipt.php:119
 #: templates/email/customer-receipt.php:123
 #: templates/invoice/admin.php:306
@@ -4691,13 +4697,13 @@ msgid "Refunds"
 msgstr ""
 
 #. translators: 1: number of items in meta, 2: number of items in database, 3: URL to fix the order
-#: includes/admin/sunshine-order.php:926
+#: includes/admin/sunshine-order.php:927
 #, php-format
 msgid "This order has %1$d items in meta, but %2$d items in the database. <a href=\"%3$s\">Attempt to fix it</a>"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:938
-#: includes/admin/sunshine-order.php:949
+#: includes/admin/sunshine-order.php:939
+#: includes/admin/sunshine-order.php:950
 #: includes/admin/sunshine-product-category.php:8
 #: includes/admin/sunshine-product-category.php:93
 #: includes/admin/sunshine-product-category.php:168
@@ -4718,13 +4724,13 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:939
-#: includes/admin/sunshine-order.php:958
+#: includes/admin/sunshine-order.php:940
+#: includes/admin/sunshine-order.php:959
 msgid "Image Data"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:940
-#: includes/admin/sunshine-order.php:977
+#: includes/admin/sunshine-order.php:941
+#: includes/admin/sunshine-order.php:978
 #: includes/class-sunshinephotocart.php:437
 #: templates/admin/order-items.php:104
 #: templates/cart/item.php:5
@@ -4741,8 +4747,8 @@ msgstr ""
 msgid "Product"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:941
-#: includes/admin/sunshine-order.php:983
+#: includes/admin/sunshine-order.php:942
+#: includes/admin/sunshine-order.php:984
 #: templates/admin/order-items.php:105
 #: templates/cart/item.php:15
 #: templates/cart/items.php:7
@@ -4756,21 +4762,21 @@ msgstr ""
 msgid "Qty"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:942
+#: includes/admin/sunshine-order.php:943
 #: templates/cart/items.php:6
 #: templates/invoice/admin.php:216
 #: templates/order/items.php:8
 msgid "Item Price"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:943
+#: includes/admin/sunshine-order.php:944
 #: templates/cart/items.php:8
 #: templates/invoice/admin.php:217
 #: templates/order/items.php:9
 msgid "Item Total"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:999
+#: includes/admin/sunshine-order.php:1000
 #: templates/cart/totals.php:3
 #: templates/checkout/summary.php:28
 #: templates/email/admin-receipt.php:45
@@ -4782,7 +4788,7 @@ msgid "Subtotal"
 msgstr ""
 
 #. translators: %s is the shipping method name
-#: includes/admin/sunshine-order.php:1005
+#: includes/admin/sunshine-order.php:1006
 #: templates/email/admin-receipt.php:59
 #: templates/email/customer-receipt.php:63
 #: templates/email/order-status.php:64
@@ -4792,7 +4798,7 @@ msgstr ""
 msgid "Shipping via %s"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1012
+#: includes/admin/sunshine-order.php:1013
 #: templates/cart/totals.php:30
 #: templates/cart/totals.php:50
 #: templates/checkout/summary.php:65
@@ -4813,7 +4819,7 @@ msgstr ""
 msgid "Discounts"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1034
+#: includes/admin/sunshine-order.php:1035
 #: templates/checkout/summary.php:95
 #: templates/email/admin-receipt.php:113
 #: templates/email/customer-receipt.php:117
@@ -4823,62 +4829,62 @@ msgstr ""
 msgid "Credits Applied"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1106
+#: includes/admin/sunshine-order.php:1107
 msgid "Copy to clipboard"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1107
+#: includes/admin/sunshine-order.php:1108
 msgid "Copy and paste the file names above into Lightroom search feature (Library filter) to quickly find and create a new collection to make processing this order easier. Make sure you are using the \"Contains\" (and not \"Contains All\") search parameter."
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1138
+#: includes/admin/sunshine-order.php:1139
 msgid "Notify customer?"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1139
+#: includes/admin/sunshine-order.php:1140
 msgid "Add comment"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1219
+#: includes/admin/sunshine-order.php:1220
 msgid "This is for internal use only and is not visible to your customer"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1221
+#: includes/admin/sunshine-order.php:1222
 msgid "Save notes"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1284
+#: includes/admin/sunshine-order.php:1285
 msgid "No log entries yet"
 msgstr ""
 
 #. translators: %s is the customer email address
-#: includes/admin/sunshine-order.php:1333
-#: includes/class-order.php:1077
+#: includes/admin/sunshine-order.php:1352
+#: includes/class-order.php:1111
 #: includes/controllers/v1/class-rest-orders-controller.php:743
 #, php-format
 msgid "Order status notification email sent to %s"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1335
-#: includes/class-order.php:1079
+#: includes/admin/sunshine-order.php:1354
+#: includes/class-order.php:1113
 msgid "Order status notification email was not sent"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1377
+#: includes/admin/sunshine-order.php:1396
 msgid "Order email was not sent"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1380
+#: includes/admin/sunshine-order.php:1399
 msgid "Order email successfully resent"
 msgstr ""
 
 #. translators: %s is the order name
-#: includes/admin/sunshine-order.php:1382
+#: includes/admin/sunshine-order.php:1401
 #, php-format
 msgid "Order email resent to customer for %s"
 msgstr ""
 
-#: includes/admin/sunshine-order.php:1392
+#: includes/admin/sunshine-order.php:1411
 msgid "Invalid order ID"
 msgstr ""
 
@@ -5658,7 +5664,7 @@ msgstr ""
 
 #. translators: %s is the order total amount formatted as price
 #: includes/class-cart.php:2134
-#: includes/class-payment-method.php:256
+#: includes/class-payment-method.php:385
 #, php-format
 msgid "Submit Order & Pay %s"
 msgstr ""
@@ -14590,50 +14596,50 @@ msgstr ""
 msgid "Search results"
 msgstr ""
 
-#: includes/class-frontend.php:319
+#: includes/class-frontend.php:317
 #: class-mollie.php:231
 msgid "Your payment was not completed. You can try again below."
 msgstr ""
 
-#: includes/class-frontend.php:389
+#: includes/class-frontend.php:387
 msgid "Sorry, you do not have permission to view this page"
 msgstr ""
 
-#: includes/class-frontend.php:578
+#: includes/class-frontend.php:576
 msgid "You have already selected the maximum number of photos allowed"
 msgstr ""
 
-#: includes/class-frontend.php:579
+#: includes/class-frontend.php:577
 msgid "View Cart"
 msgstr ""
 
-#: includes/class-frontend.php:580
+#: includes/class-frontend.php:578
 msgid "Create an account to save your favorites permanently"
 msgstr ""
 
-#: includes/class-frontend.php:581
+#: includes/class-frontend.php:579
 msgid "Your selections will only be saved for this browser session. To save them permanently, <a href=\"#\" id=\"sunshine--guest-to-signup\">create an account</a>."
 msgstr ""
 
-#: includes/class-frontend.php:582
+#: includes/class-frontend.php:580
 #: templates/favorites/guest-choice.php:17
 msgid "Continue as guest"
 msgstr ""
 
-#: includes/class-frontend.php:583
+#: includes/class-frontend.php:581
 #: templates/favorites/guest-choice.php:10
 msgid "I already have an account"
 msgstr ""
 
-#: includes/class-frontend.php:584
+#: includes/class-frontend.php:582
 msgid "Back to sign up"
 msgstr ""
 
-#: includes/class-frontend.php:585
+#: includes/class-frontend.php:583
 msgid "I understand, continue"
 msgstr ""
 
-#: includes/class-frontend.php:673
+#: includes/class-frontend.php:671
 #: includes/emails/class-email-signup.php:8
 #: templates/account/signup.php:1
 #: admin.php:59
@@ -14641,8 +14647,8 @@ msgstr ""
 msgid "Sign Up"
 msgstr ""
 
-#: includes/class-frontend.php:758
-#: includes/class-frontend.php:864
+#: includes/class-frontend.php:756
+#: includes/class-frontend.php:862
 #: templates/image/add-to-cart.php:2
 #: templates/fill.php:20
 #: templates/fill.php:38
@@ -14650,38 +14656,38 @@ msgid "Return to gallery"
 msgstr ""
 
 #. translators: %s: image name
-#: includes/class-frontend.php:768
+#: includes/class-frontend.php:766
 #, php-format
 msgid "Favorite: %s"
 msgstr ""
 
 #. translators: %s: image name
-#: includes/class-frontend.php:781
-#: includes/class-frontend.php:794
+#: includes/class-frontend.php:779
+#: includes/class-frontend.php:792
 #, php-format
 msgid "Purchase options: %s"
 msgstr ""
 
 #. translators: %s: image name
-#: includes/class-frontend.php:814
+#: includes/class-frontend.php:812
 #, php-format
 msgid "Comments: %s"
 msgstr ""
 
-#: includes/class-frontend.php:829
-#: includes/class-frontend.php:873
+#: includes/class-frontend.php:827
+#: includes/class-frontend.php:871
 #: class-lightbox.php:424
 msgid "Share"
 msgstr ""
 
-#: includes/class-frontend.php:854
+#: includes/class-frontend.php:852
 msgid "Visit store"
 msgstr ""
 
 #. translators: %s is the parent gallery name
 #. translators: %s is the gallery name
-#: includes/class-frontend.php:889
-#: includes/class-frontend.php:899
+#: includes/class-frontend.php:887
+#: includes/class-frontend.php:897
 #: templates/cart/cart.php:21
 #: templates/cart/empty.php:7
 #: themes/cover/functions.php:60
@@ -14690,50 +14696,50 @@ msgstr ""
 msgid "Return to %s"
 msgstr ""
 
-#: includes/class-frontend.php:911
+#: includes/class-frontend.php:909
 msgid "Add all to cart"
 msgstr ""
 
-#: includes/class-frontend.php:923
+#: includes/class-frontend.php:921
 msgid "Share your favorites"
 msgstr ""
 
-#: includes/class-frontend.php:935
+#: includes/class-frontend.php:933
 msgid "Clear all favorites"
 msgstr ""
 
 #. translators: %s is the gallery name
-#: includes/class-frontend.php:955
+#: includes/class-frontend.php:953
 #: includes/functions/template.php:916
 #, php-format
 msgid "Return to gallery \"%s\""
 msgstr ""
 
 #. translators: %1$s is the gallery name, %2$s is the site name
-#: includes/class-frontend.php:994
+#: includes/class-frontend.php:992
 #, php-format
 msgid "A photo from the gallery %1$s by %2$s"
 msgstr ""
 
 #. translators: %1$s is the gallery name, %2$s is the site name
-#: includes/class-frontend.php:1024
+#: includes/class-frontend.php:1022
 #, php-format
 msgid "Photo gallery %1$s by %2$s"
 msgstr ""
 
-#: includes/class-frontend.php:1081
+#: includes/class-frontend.php:1079
 msgid "Minimize"
 msgstr ""
 
-#: includes/class-frontend.php:1087
+#: includes/class-frontend.php:1085
 msgid "Show favorites"
 msgstr ""
 
-#: includes/class-frontend.php:1116
+#: includes/class-frontend.php:1114
 msgid "Sorry, you are not allowed to view this image"
 msgstr ""
 
-#: includes/class-frontend.php:1116
+#: includes/class-frontend.php:1114
 #: includes/functions/add-to-cart.php:17
 #: includes/functions/comments.php:16
 #: includes/functions/comments.php:63
@@ -14745,52 +14751,52 @@ msgstr ""
 #: includes/functions/store.php:228
 #: includes/functions/template.php:399
 #: frontend.php:165
-#: frontend.php:795
-#: frontend.php:1083
+#: frontend.php:802
+#: frontend.php:1090
 msgid "Access denied"
 msgstr ""
 
-#: includes/class-frontend.php:1254
-#: includes/class-frontend.php:1346
-#: frontend.php:188
+#: includes/class-frontend.php:1266
+#: includes/class-frontend.php:1358
+#: frontend.php:202
 msgid "Too many incorrect attempts, please try again later"
 msgstr ""
 
-#: includes/class-frontend.php:1275
+#: includes/class-frontend.php:1287
 msgid "No gallery found with that password"
 msgstr ""
 
-#: includes/class-frontend.php:1292
+#: includes/class-frontend.php:1304
 msgid "Invalid submission"
 msgstr ""
 
-#: includes/class-frontend.php:1306
-#: includes/class-frontend.php:1335
+#: includes/class-frontend.php:1318
+#: includes/class-frontend.php:1347
 msgid "Invalid gallery"
 msgstr ""
 
-#: includes/class-frontend.php:1310
+#: includes/class-frontend.php:1322
 msgid "Too many attempts, please try again later"
 msgstr ""
 
-#: includes/class-frontend.php:1314
+#: includes/class-frontend.php:1326
 msgid "Please agree to the terms to view this gallery"
 msgstr ""
 
-#: includes/class-frontend.php:1319
+#: includes/class-frontend.php:1331
 msgid "The terms changed since this page loaded. Please read them again."
 msgstr ""
 
-#: includes/class-frontend.php:1325
-#: includes/class-frontend.php:1386
+#: includes/class-frontend.php:1337
+#: includes/class-frontend.php:1398
 msgid "Not a valid email address"
 msgstr ""
 
-#: includes/class-frontend.php:1352
+#: includes/class-frontend.php:1364
 msgid "Gallery access code is incorrect, please try again"
 msgstr ""
 
-#: includes/class-frontend.php:1415
+#: includes/class-frontend.php:1427
 msgid "You have been logged out"
 msgstr ""
 
@@ -14824,17 +14830,17 @@ msgstr ""
 
 #. translators: %s is the order number
 #: includes/class-order.php:233
-#: includes/class-order.php:1168
+#: includes/class-order.php:1202
 #, php-format
 msgid "Order #%s"
 msgstr ""
 
 #. translators: %s is the refund amount formatted as price
 #. translators: %s: refund amount
-#: includes/class-order.php:986
-#: includes/payment-methods/paypal.php:1203
-#: includes/payment-methods/square.php:2258
-#: includes/payment-methods/stripe.php:3985
+#: includes/class-order.php:1020
+#: includes/payment-methods/paypal.php:1243
+#: includes/payment-methods/square.php:2304
+#: includes/payment-methods/stripe.php:4142
 #: class-authorizenet.php:586
 #: class-mollie.php:601
 #: trait-mercadopago-common.php:274
@@ -14894,39 +14900,51 @@ msgid "Customer sent email about refund"
 msgstr ""
 
 #. translators: %s is the payment method name
-#: includes/class-payment-method.php:281
+#: includes/class-payment-method.php:313
+#, php-format
+msgid "Refunded in %s"
+msgstr ""
+
+#: includes/class-payment-method.php:376
+#: class-mollie.php:559
+#: class-paystack.php:697
+msgid "Another refund for this order is still being processed. Try again in a minute."
+msgstr ""
+
+#. translators: %s is the payment method name
+#: includes/class-payment-method.php:410
 #, php-format
 msgid "%s fee"
 msgstr ""
 
 #. translators: %1$s is the payment method name, such as "Stripe", %2$s is the smallest amount it can take, formatted as a price
-#: includes/class-payment-method.php:337
+#: includes/class-payment-method.php:466
 #, php-format
 msgid "%1$s can't take payments under %2$s. Add more to your order or choose another way to pay."
 msgstr ""
 
 #. translators: %s is the add-on name, such as "Stripe Pro"
-#: includes/class-payment-method.php:416
+#: includes/class-payment-method.php:545
 #, php-format
 msgid "Your license already includes the %s add-on, which removes this fee. It just needs to be turned on."
 msgstr ""
 
-#: includes/class-payment-method.php:417
+#: includes/class-payment-method.php:546
 msgid "Turn it on"
 msgstr ""
 
 #. translators: %s is the add-on name, such as "Stripe Pro"
-#: includes/class-payment-method.php:420
+#: includes/class-payment-method.php:549
 #, php-format
 msgid "The %s add-on removes this fee."
 msgstr ""
 
-#: includes/class-payment-method.php:446
+#: includes/class-payment-method.php:575
 msgid "Sunshine Photo Cart fee"
 msgstr ""
 
 #. translators: 1: fee percentage, 2: payment method name, such as "Stripe"
-#: includes/class-payment-method.php:479
+#: includes/class-payment-method.php:608
 #, php-format
 msgid "Sunshine Photo Cart is taking a %1$s%% fee on every %2$s order."
 msgstr ""
@@ -15680,23 +15698,23 @@ msgstr ""
 msgid "Updating checkout"
 msgstr ""
 
-#: includes/functions/checkout.php:123
+#: includes/functions/checkout.php:136
 msgid "Processing checkout information, please be patient..."
 msgstr ""
 
-#: includes/functions/checkout.php:166
+#: includes/functions/checkout.php:179
 msgid "Request timed out. Please check your internet connection and try again."
 msgstr ""
 
-#: includes/functions/checkout.php:518
+#: includes/functions/checkout.php:531
 msgid "Please wait while payment is processing"
 msgstr ""
 
-#: includes/functions/checkout.php:518
+#: includes/functions/checkout.php:531
 msgid "Do not close or refresh your browser window"
 msgstr ""
 
-#: includes/functions/checkout.php:568
+#: includes/functions/checkout.php:581
 msgid "Payment request timed out. Please check your connection and try again."
 msgstr ""
 
@@ -16802,7 +16820,7 @@ msgstr ""
 #: includes/payment-methods/paypal-legacy.php:40
 #: includes/payment-methods/paypal.php:58
 #: includes/payment-methods/square.php:99
-#: includes/payment-methods/stripe.php:619
+#: includes/payment-methods/stripe.php:620
 #: class-authorizenet.php:49
 #: class-export-orders.php:516
 #: class-mollie.php:43
@@ -16831,9 +16849,9 @@ msgid "Submit payment via PayPal"
 msgstr ""
 
 #: includes/payment-methods/paypal-legacy.php:257
-#: includes/payment-methods/paypal.php:1119
+#: includes/payment-methods/paypal.php:1125
 #: includes/payment-methods/square.php:2067
-#: includes/payment-methods/stripe.php:3871
+#: includes/payment-methods/stripe.php:3976
 #: class-authorizenet.php:478
 #: class-mollie.php:478
 #: class-mercadopago-pro.php:402
@@ -16845,7 +16863,7 @@ msgid "Transaction ID"
 msgstr ""
 
 #: includes/payment-methods/paypal-legacy.php:260
-#: includes/payment-methods/paypal.php:1122
+#: includes/payment-methods/paypal.php:1128
 msgid "Transaction fees"
 msgstr ""
 
@@ -16979,7 +16997,7 @@ msgid "Label"
 msgstr ""
 
 #: includes/payment-methods/paypal.php:177
-#: includes/payment-methods/paypal.php:1111
+#: includes/payment-methods/paypal.php:1117
 msgid "PayPal"
 msgstr ""
 
@@ -17031,131 +17049,132 @@ msgstr ""
 
 #: includes/payment-methods/paypal.php:319
 #: includes/payment-methods/square.php:989
-#: includes/payment-methods/stripe.php:3766
+#: includes/payment-methods/stripe.php:3871
 #: class-authorizenet.php:132
 #: class-mercadopago-pro.php:102
 #: class-mercadopago.php:176
 msgid "This will be processed as a test payment and no real money will be exchanged"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:391
-#: includes/payment-methods/paypal.php:414
-#: includes/payment-methods/paypal.php:682
+#: includes/payment-methods/paypal.php:368
+#: includes/payment-methods/paypal.php:397
+#: includes/payment-methods/paypal.php:420
+#: includes/payment-methods/paypal.php:688
 msgid "Could not connect to PayPal"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:699
-#: includes/payment-methods/stripe.php:2114
+#: includes/payment-methods/paypal.php:705
+#: includes/payment-methods/stripe.php:2186
 msgid "Your cart was changed in another tab, so you were not charged. Please review your order and try again."
 msgstr ""
 
-#: includes/payment-methods/paypal.php:707
-#: includes/payment-methods/paypal.php:717
-#: includes/payment-methods/paypal.php:780
+#: includes/payment-methods/paypal.php:713
+#: includes/payment-methods/paypal.php:723
+#: includes/payment-methods/paypal.php:786
 msgid "Failed to capture PayPal payment"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:740
-#: includes/payment-methods/stripe.php:2960
+#: includes/payment-methods/paypal.php:746
+#: includes/payment-methods/stripe.php:3047
 msgid "This payment has already been processed for a different order. Please refresh the page and try again."
 msgstr ""
 
 #. translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED
-#: includes/payment-methods/paypal.php:755
+#: includes/payment-methods/paypal.php:761
 #, php-format
 msgid "PayPal payment %1$s was declined (status %2$s), so the order was not marked paid"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:758
+#: includes/payment-methods/paypal.php:764
 #: includes/payment-methods/square.php:1712
 msgid "Your payment was declined. Please try again or use another way to pay."
 msgstr ""
 
-#: includes/payment-methods/paypal.php:764
+#: includes/payment-methods/paypal.php:770
 #: includes/payment-methods/square.php:1714
-#: includes/payment-methods/stripe.php:2981
+#: includes/payment-methods/stripe.php:3068
 msgid "Your payment did not match the order total, please contact the site owner"
 msgstr ""
 
 #. translators: %s: PayPal's reason, like "The instrument presented was declined."
-#: includes/payment-methods/paypal.php:773
+#: includes/payment-methods/paypal.php:779
 #, php-format
 msgid "Failed to capture PayPal payment: %s"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:778
+#: includes/payment-methods/paypal.php:784
 msgid "PayPal did not confirm your payment. Please check your PayPal account before trying again, so you are not charged twice."
 msgstr ""
 
-#: includes/payment-methods/paypal.php:800
+#: includes/payment-methods/paypal.php:806
 msgid "PayPal is still processing your payment. Your order will be confirmed by email once the payment clears."
 msgstr ""
 
 #. translators: %s is the payment method name
-#: includes/payment-methods/paypal.php:805
+#: includes/payment-methods/paypal.php:811
 #, php-format
 msgid "Payment processed by %s"
 msgstr ""
 
 #. translators: 1: PayPal capture ID, 2: amount captured by PayPal
-#: includes/payment-methods/paypal.php:921
+#: includes/payment-methods/paypal.php:927
 #, php-format
 msgid "PayPal capture %1$s for %2$s does not match the order total, order was not completed"
 msgstr ""
 
 #. translators: 1: PayPal capture ID, 2: PayPal's reason for holding it, e.g. ECHECK or PENDING_REVIEW
-#: includes/payment-methods/paypal.php:935
+#: includes/payment-methods/paypal.php:941
 #, php-format
 msgid "PayPal is holding payment %1$s (reason: %2$s). The order stays Pending Payment until PayPal releases the money."
 msgstr ""
 
 #. translators: 1: order status name, e.g. Cancelled, 2: PayPal order ID
-#: includes/payment-methods/paypal.php:1028
+#: includes/payment-methods/paypal.php:1034
 #, php-format
 msgid "Order is %1$s, so Sunshine stopped checking PayPal for payment. Check PayPal order %2$s in case the money still arrives."
 msgstr ""
 
-#: includes/payment-methods/paypal.php:1037
+#: includes/payment-methods/paypal.php:1043
 msgid "Stopped checking PayPal for this payment after a month. Check the payment in PayPal."
 msgstr ""
 
 #. translators: %s: PayPal capture ID
-#: includes/payment-methods/paypal.php:1066
+#: includes/payment-methods/paypal.php:1072
 #, php-format
 msgid "PayPal released payment %s, order completed"
 msgstr ""
 
 #. translators: 1: PayPal capture ID, 2: status from PayPal, e.g. DECLINED
-#: includes/payment-methods/paypal.php:1073
+#: includes/payment-methods/paypal.php:1079
 #, php-format
 msgid "PayPal did not accept payment %1$s (status %2$s)"
 msgstr ""
 
 #. translators: %s: PayPal's status for its order, e.g. APPROVED
-#: includes/payment-methods/paypal.php:1079
+#: includes/payment-methods/paypal.php:1085
 #, php-format
 msgid "PayPal has no taken payment for this order (PayPal order status: %s), stopped checking"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:1125
+#: includes/payment-methods/paypal.php:1131
 msgid "Net amount"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:1128
+#: includes/payment-methods/paypal.php:1134
 msgid "Payment Source"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:1131
+#: includes/payment-methods/paypal.php:1137
 msgid "Capture ID"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:1139
+#: includes/payment-methods/paypal.php:1145
 msgid "Refund payment in PayPal"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:1147
+#: includes/payment-methods/paypal.php:1153
 #: includes/payment-methods/square.php:2133
-#: includes/payment-methods/stripe.php:3896
+#: includes/payment-methods/stripe.php:4001
 #: class-authorizenet.php:497
 #: class-mollie.php:507
 #: trait-mercadopago-common.php:182
@@ -17165,9 +17184,9 @@ msgstr ""
 msgid "Notify customer via email"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:1148
+#: includes/payment-methods/paypal.php:1154
 #: includes/payment-methods/square.php:2134
-#: includes/payment-methods/stripe.php:3897
+#: includes/payment-methods/stripe.php:4002
 #: class-authorizenet.php:498
 #: class-mollie.php:508
 #: trait-mercadopago-common.php:183
@@ -17177,9 +17196,9 @@ msgstr ""
 msgid "Full refund"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:1149
+#: includes/payment-methods/paypal.php:1155
 #: includes/payment-methods/square.php:2135
-#: includes/payment-methods/stripe.php:3898
+#: includes/payment-methods/stripe.php:4003
 #: class-authorizenet.php:499
 #: class-mollie.php:509
 #: trait-mercadopago-common.php:184
@@ -17190,31 +17209,32 @@ msgid "Amount to refund"
 msgstr ""
 
 #. translators: %s is the order ID
-#: includes/payment-methods/paypal.php:1196
+#: includes/payment-methods/paypal.php:1236
 #, php-format
 msgid "Order %s refund is pending in PayPal"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:1197
+#: includes/payment-methods/paypal.php:1237
 msgid "PayPal refund is pending"
 msgstr ""
 
 #. translators: %s: PayPal's reason, may be empty
-#: includes/payment-methods/paypal.php:1217
+#: includes/payment-methods/paypal.php:1258
 #, php-format
 msgid "PayPal failed to refund. %s"
 msgstr ""
 
 #. translators: 1: order ID, 2: PayPal's reason, may be empty
-#: includes/payment-methods/paypal.php:1219
+#: includes/payment-methods/paypal.php:1260
 #, php-format
 msgid "Order %1$s failed refund in PayPal. %2$s"
 msgstr ""
 
-#: includes/payment-methods/paypal.php:1263
+#: includes/payment-methods/paypal.php:1292
 #: includes/payment-methods/square.php:1686
-#: includes/payment-methods/square.php:2313
-#: includes/payment-methods/stripe.php:4006
+#: includes/payment-methods/square.php:2359
+#: includes/payment-methods/stripe.php:3030
+#: includes/payment-methods/stripe.php:4163
 #: class-mercadopago.php:533
 msgid "Invalid payment"
 msgstr ""
@@ -17225,7 +17245,7 @@ msgid "Square"
 msgstr ""
 
 #: includes/payment-methods/square.php:18
-#: includes/payment-methods/stripe.php:384
+#: includes/payment-methods/stripe.php:385
 #: class-authorizenet.php:16
 #: class-mercadopago.php:11
 #: class-payfast.php:16
@@ -17382,7 +17402,7 @@ msgid "Discount: %s"
 msgstr ""
 
 #: includes/payment-methods/square.php:1238
-#: includes/payment-methods/stripe.php:2832
+#: includes/payment-methods/stripe.php:2904
 #: discounts.php:35
 msgid "Discount"
 msgstr ""
@@ -17466,7 +17486,7 @@ msgid "exp."
 msgstr ""
 
 #: includes/payment-methods/square.php:2108
-#: includes/payment-methods/stripe.php:3876
+#: includes/payment-methods/stripe.php:3981
 msgid "Application Fee Amount (To Sunshine)"
 msgstr ""
 
@@ -17479,7 +17499,7 @@ msgid "Refund payment in Square"
 msgstr ""
 
 #. translators: %s is the order's Square mode (live or test)
-#: includes/payment-methods/square.php:2179
+#: includes/payment-methods/square.php:2230
 #, php-format
 msgid "Could not refund payment: no Square credentials are connected for this order's mode (%s). This order may have been placed under a different Square connection."
 msgstr ""
@@ -17488,9 +17508,9 @@ msgstr ""
 #. translators: %s is the error detail message
 #. translators: %s: error message
 #. translators: %s: error response
-#: includes/payment-methods/square.php:2221
-#: includes/payment-methods/square.php:2234
-#: includes/payment-methods/stripe.php:3973
+#: includes/payment-methods/square.php:2272
+#: includes/payment-methods/square.php:2285
+#: includes/payment-methods/stripe.php:4134
 #: trait-mercadopago-common.php:261
 #: trait-mercadopago-common.php:263
 #: class-paystack.php:763
@@ -17499,512 +17519,519 @@ msgstr ""
 msgid "Could not refund payment: %s"
 msgstr ""
 
-#: includes/payment-methods/square.php:2231
+#: includes/payment-methods/square.php:2282
 msgid "Unknown error"
 msgstr ""
 
-#: includes/payment-methods/square.php:2240
+#: includes/payment-methods/square.php:2291
 msgid "Could not refund payment: Square did not return a refund"
 msgstr ""
 
 #. translators: %s is the refund amount formatted as price
-#: includes/payment-methods/square.php:2254
+#: includes/payment-methods/square.php:2300
 #, php-format
 msgid "Sunshine contributed %s towards refund from processing fees"
 msgstr ""
 
-#: includes/payment-methods/square.php:2279
+#: includes/payment-methods/square.php:2325
 msgid "Square confirmed this payment was completed. The order has been finalized."
 msgstr ""
 
-#: includes/payment-methods/square.php:2282
+#: includes/payment-methods/square.php:2328
 msgid "This order is already marked as paid."
 msgstr ""
 
 #. translators: %s is the Square failure reason, if any
-#: includes/payment-methods/square.php:2287
+#: includes/payment-methods/square.php:2333
 #, php-format
 msgid "Square reports this payment failed or was canceled%s. The order has been marked as failed."
 msgstr ""
 
 #. translators: %s is the Square payment status
-#: includes/payment-methods/square.php:2292
+#: includes/payment-methods/square.php:2338
 #, php-format
 msgid "Square still reports this payment as %s. The order remains pending. Try again in a moment."
 msgstr ""
 
-#: includes/payment-methods/square.php:2295
+#: includes/payment-methods/square.php:2341
 msgid "Could not reach Square"
 msgstr ""
 
 #. translators: %s is the error message
-#: includes/payment-methods/square.php:2297
+#: includes/payment-methods/square.php:2343
 #, php-format
 msgid "Could not recheck this payment: %s"
 msgstr ""
 
 #. translators: %s is the payment method name, such as "Stripe"
-#: includes/payment-methods/stripe.php:341
+#: includes/payment-methods/stripe.php:342
 #, php-format
 msgid "%s can't take a payment this small. Add more to your order or choose another way to pay."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:382
-#: includes/payment-methods/stripe.php:3863
+#: includes/payment-methods/stripe.php:383
+#: includes/payment-methods/stripe.php:3968
 msgid "Stripe"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:389
+#: includes/payment-methods/stripe.php:390
 msgid "Stripe Pro"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:451
+#: includes/payment-methods/stripe.php:452
 msgid "Stripe Processing Fee"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:514
+#: includes/payment-methods/stripe.php:515
 msgid "Stripe webhook is not setup"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:514
+#: includes/payment-methods/stripe.php:515
 msgid "Configure here"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:542
+#: includes/payment-methods/stripe.php:543
 msgid "Continue to payment"
 msgstr ""
 
 #. translators: %s is the application fee percentage
-#: includes/payment-methods/stripe.php:560
+#: includes/payment-methods/stripe.php:561
 #, php-format
 msgid "Note: An additional %s%% fee is added to each Stripe order and goes to Sunshine Photo Cart, on top of Stripe's own processing fees."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:566
+#: includes/payment-methods/stripe.php:567
 msgid "Checkout Mode"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:570
+#: includes/payment-methods/stripe.php:571
 msgid "Inline Payment Form (recommended)"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:571
+#: includes/payment-methods/stripe.php:572
 msgid "Redirect to Stripe Checkout"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:574
+#: includes/payment-methods/stripe.php:575
 msgid "Inline shows the payment form on your checkout page. Redirect sends customers to Stripe's hosted checkout page."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:574
+#: includes/payment-methods/stripe.php:575
 msgid "Learn more about Stripe Checkout"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:579
+#: includes/payment-methods/stripe.php:580
 msgid "Tax Calculation"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:583
+#: includes/payment-methods/stripe.php:584
 msgid "Use Sunshine tax calculations"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:584
+#: includes/payment-methods/stripe.php:585
 msgid "Use Stripe Tax (automatic)"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:587
+#: includes/payment-methods/stripe.php:588
 msgid "When using Stripe Tax, tax is calculated automatically by Stripe based on customer location. Requires Stripe Tax to be enabled in your Stripe Dashboard."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:587
+#: includes/payment-methods/stripe.php:588
 msgid "Enable Stripe Tax"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:599
+#: includes/payment-methods/stripe.php:600
 msgid "Layout"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:603
+#: includes/payment-methods/stripe.php:604
 msgid "Tabs"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:604
+#: includes/payment-methods/stripe.php:605
 msgid "Accordion"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:606
+#: includes/payment-methods/stripe.php:607
 msgid "See differences in layout options"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:630
+#: includes/payment-methods/stripe.php:631
 msgid "Stripe Connection (Live)"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:644
+#: includes/payment-methods/stripe.php:645
 msgid "Stripe Connection (Test)"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:660
+#: includes/payment-methods/stripe.php:661
 msgid "Stripe Webhook"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:666
+#: includes/payment-methods/stripe.php:667
 msgid "Stripe Webhook Secret (Live)"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:680
+#: includes/payment-methods/stripe.php:681
 msgid "Stripe Webhook Secret (Test)"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:696
+#: includes/payment-methods/stripe.php:697
 msgid "Bank Statement Descriptor"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:700
+#: includes/payment-methods/stripe.php:701
 msgid "e.g., WWW.YOURSITE.COM"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:701
+#: includes/payment-methods/stripe.php:702
 msgid "The description that appears on your customer's bank statement. Max 22 characters, letters/numbers/spaces only. Leave blank to use your Stripe account default."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:713
+#: includes/payment-methods/stripe.php:714
 msgid "Add Order Number to Statement"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:717
+#: includes/payment-methods/stripe.php:718
 msgid "Append the order number to the bank statement descriptor (e.g., \"MYSHOP* #12345\"). Helps customers identify charges."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:729
+#: includes/payment-methods/stripe.php:730
 msgid "Shortened Descriptor"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:733
+#: includes/payment-methods/stripe.php:734
 msgid "e.g., MYSHOP"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:734
+#: includes/payment-methods/stripe.php:735
 msgid "A shortened version (max 10 characters) used with the order number suffix. If blank, uses first 10 characters of the full descriptor."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:753
+#: includes/payment-methods/stripe.php:754
 msgid "Optimized Checkout"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:757
+#: includes/payment-methods/stripe.php:758
 msgid "Use Stripe's Optimized Checkout Suite to dynamically display the most relevant payment methods to each customer. When disabled, you can manually select which payment methods to offer."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:770
+#: includes/payment-methods/stripe.php:771
 msgid "Payment Methods"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:806
+#: includes/payment-methods/stripe.php:807
 msgid "Connected"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:810
+#: includes/payment-methods/stripe.php:811
 msgid "Account:"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:817
-#: includes/payment-methods/stripe.php:822
+#: includes/payment-methods/stripe.php:818
+#: includes/payment-methods/stripe.php:823
 msgid "Account ID:"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:827
+#: includes/payment-methods/stripe.php:828
 msgid "Disconnect Stripe account"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:833
+#: includes/payment-methods/stripe.php:834
 msgid "Connect to"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:843
+#: includes/payment-methods/stripe.php:844
 msgid "Learn how to setup Stripe Webhooks"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:872
+#: includes/payment-methods/stripe.php:873
 msgid "Optimized Checkout is enabled"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:873
+#: includes/payment-methods/stripe.php:874
 msgid "Stripe will automatically display the most relevant payment methods to each customer based on their location, device, and purchase amount. Disable Optimized Checkout above to manually select payment methods."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:913
+#: includes/payment-methods/stripe.php:914
 msgid "Greyed-out methods are not active on your Stripe account. Enable them in your Stripe Dashboard, then use Sync Payment Methods."
 msgstr ""
 
 #. translators: %s is a link to the Stripe Dashboard Link settings page
-#: includes/payment-methods/stripe.php:917
+#: includes/payment-methods/stripe.php:918
 #, php-format
 msgid "When Link is enabled, Stripe automatically offers customers Link's own options (bank transfer and Buy Now, Pay Later). Stripe does not allow these to be turned off individually: turn Link off below to remove them, or manage Buy Now, Pay Later in your %s."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:918
+#: includes/payment-methods/stripe.php:919
 msgid "Stripe Dashboard Link settings"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:924
+#: includes/payment-methods/stripe.php:925
 msgid "Sync Payment Methods"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:968
+#: includes/payment-methods/stripe.php:969
 msgid "Syncing..."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:979
+#: includes/payment-methods/stripe.php:980
 msgid "Synced successfully!"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:984
-#: includes/payment-methods/stripe.php:989
+#: includes/payment-methods/stripe.php:985
+#: includes/payment-methods/stripe.php:990
 msgid "Sync failed"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1020
+#: includes/payment-methods/stripe.php:1021
 msgid "Credit Card"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1023
+#: includes/payment-methods/stripe.php:1024
 msgid "US Bank Account"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1026
+#: includes/payment-methods/stripe.php:1027
 msgid "Canadian Debit"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1029
+#: includes/payment-methods/stripe.php:1030
 msgid "Affirm"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1032
+#: includes/payment-methods/stripe.php:1033
 msgid "Afterpay/Clearpay"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1035
+#: includes/payment-methods/stripe.php:1036
 msgid "Alipay"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1038
+#: includes/payment-methods/stripe.php:1039
 msgid "Amazon Pay"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1041
+#: includes/payment-methods/stripe.php:1042
 msgid "Apple Pay"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1044
+#: includes/payment-methods/stripe.php:1045
 msgid "Bacs Debit"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1047
+#: includes/payment-methods/stripe.php:1048
 msgid "Bancontact"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1050
+#: includes/payment-methods/stripe.php:1051
 msgid "Cash App"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1053
+#: includes/payment-methods/stripe.php:1054
 msgid "EPS"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1056
+#: includes/payment-methods/stripe.php:1057
 msgid "giropay"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1059
+#: includes/payment-methods/stripe.php:1060
 msgid "Google Pay"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1062
+#: includes/payment-methods/stripe.php:1063
 msgid "iDEAL"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1065
+#: includes/payment-methods/stripe.php:1066
 msgid "Klarna"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1068
+#: includes/payment-methods/stripe.php:1069
 msgid "Link"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1071
+#: includes/payment-methods/stripe.php:1072
 msgid "Przelewy24"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1074
+#: includes/payment-methods/stripe.php:1075
 msgid "SEPA Direct Debit"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1077
+#: includes/payment-methods/stripe.php:1078
 msgid "SOFORT"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1080
+#: includes/payment-methods/stripe.php:1081
 msgid "WeChat Pay"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1238
+#: includes/payment-methods/stripe.php:1239
 msgid "Could not sync payment methods from Stripe"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1263
+#: includes/payment-methods/stripe.php:1264
 msgid "Invalid payment method"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1267
+#: includes/payment-methods/stripe.php:1268
 msgid "Could not update payment method"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1294
+#: includes/payment-methods/stripe.php:1295
 msgid "Stripe payment domain setup successfully"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1296
+#: includes/payment-methods/stripe.php:1297
 msgid "Stripe payment domain setup failed"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1355
+#: includes/payment-methods/stripe.php:1356
 msgid "Stripe could not be connected"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1372
+#: includes/payment-methods/stripe.php:1373
 msgid "Stripe has successfully been connected"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1388
+#: includes/payment-methods/stripe.php:1389
 msgid "Stripe could not be disconnected"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1421
+#: includes/payment-methods/stripe.php:1422
 msgid "Stripe has successfully been disconnected"
 msgstr ""
 
 #. translators: 1: Stripe payment intent ID, 2: amount paid in Stripe
 #. translators: 1: Stripe Checkout Session ID, 2: amount paid in Stripe
-#: includes/payment-methods/stripe.php:1561
-#: includes/payment-methods/stripe.php:1607
+#: includes/payment-methods/stripe.php:1562
+#: includes/payment-methods/stripe.php:1672
 #, php-format
 msgid "Stripe payment %1$s for %2$s does not match the order total, order was not completed"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1754
-#: includes/payment-methods/stripe.php:1755
+#. translators: 1: Stripe payment intent ID, 2: name of the order it paid for
+#: includes/payment-methods/stripe.php:1626
+#, php-format
+msgid "Stripe payment %1$s already paid for %2$s, order was not completed"
+msgstr ""
+
+#: includes/payment-methods/stripe.php:1826
+#: includes/payment-methods/stripe.php:1827
 msgid "Payment form not properly initialized. Please refresh the page and try again."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1756
+#: includes/payment-methods/stripe.php:1828
 msgid "Payment form not properly mounted. Please refresh the page and try again."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1757
+#: includes/payment-methods/stripe.php:1829
 msgid "Payment intent not created. Please refresh the page and try again."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1758
+#: includes/payment-methods/stripe.php:1830
 msgid "Payment was not processed, please try again"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1759
+#: includes/payment-methods/stripe.php:1831
 msgid "Payment did not succeed"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1760
+#: includes/payment-methods/stripe.php:1832
 msgid "Payment processing failed:"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:1761
+#: includes/payment-methods/stripe.php:1833
 msgid "Still waiting for your bank to confirm this payment. Please keep this page open."
 msgstr ""
 
 #. translators: %s is the payment method name, such as "Stripe"
-#: includes/payment-methods/stripe.php:1763
-#: includes/payment-methods/stripe.php:1976
+#: includes/payment-methods/stripe.php:1835
+#: includes/payment-methods/stripe.php:2048
 #, php-format
 msgid "%s could not be loaded. Please try again or choose another way to pay."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:2200
+#: includes/payment-methods/stripe.php:2272
 msgid "Sales Tax"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:2567
-#: includes/payment-methods/stripe.php:2578
-#: includes/payment-methods/stripe.php:2589
-#: includes/payment-methods/stripe.php:2691
+#: includes/payment-methods/stripe.php:2639
+#: includes/payment-methods/stripe.php:2650
+#: includes/payment-methods/stripe.php:2661
+#: includes/payment-methods/stripe.php:2763
 msgid "This order could not be sent to Stripe for the right amount, please contact the site owner"
 msgstr ""
 
 #. translators: 1: product name, 2: quantity
-#: includes/payment-methods/stripe.php:2664
+#: includes/payment-methods/stripe.php:2736
 #, php-format
 msgid "%1$s × %2$d"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:2897
-#: includes/payment-methods/stripe.php:2904
+#: includes/payment-methods/stripe.php:2969
+#: includes/payment-methods/stripe.php:2976
 msgid "Redirecting to Stripe"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:2909
+#: includes/payment-methods/stripe.php:2981
 msgid "Click here to continue to payment"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:2950
-#: includes/payment-methods/stripe.php:2969
-#: includes/payment-methods/stripe.php:3029
+#: includes/payment-methods/stripe.php:3022
+#: includes/payment-methods/stripe.php:3039
+#: includes/payment-methods/stripe.php:3056
+#: includes/payment-methods/stripe.php:3116
 msgid "Could not complete order, contact site owner for more details"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:2976
+#: includes/payment-methods/stripe.php:3063
 msgid "Payment was not successful, please try again"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:3107
+#: includes/payment-methods/stripe.php:3184
 #: class-mercadopago-pro.php:261
 #: class-payfast.php:340
 msgid "Could not process order, please try another payment method"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:3194
+#: includes/payment-methods/stripe.php:3271
 msgid "Customer cancelled the Stripe payment"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:3198
+#: includes/payment-methods/stripe.php:3275
 msgid "Stripe payment has been cancelled"
 msgstr ""
 
 #. translators: %s: Stripe Checkout Session ID
-#: includes/payment-methods/stripe.php:3291
+#: includes/payment-methods/stripe.php:3368
 #, php-format
 msgid "Stripe payment %s is not paid yet, waiting for it to clear"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:3615
+#: includes/payment-methods/stripe.php:3720
 msgid "Your payment was successful! Completing your order..."
 msgstr ""
 
 #. translators: %s is the order name/number
-#: includes/payment-methods/stripe.php:3635
+#: includes/payment-methods/stripe.php:3740
 #, php-format
 msgid "You have a recent pending order (#%s). If you recently made a payment, please wait a moment or contact support."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:3776
+#: includes/payment-methods/stripe.php:3881
 msgid "You will be redirected to Stripe to complete your payment securely."
 msgstr ""
 
-#: includes/payment-methods/stripe.php:3786
+#: includes/payment-methods/stripe.php:3891
 msgid "Loading secure payment form..."
 msgstr ""
 
 #. translators: %s is the payment method name
 #. translators: %s: payment method name
-#: includes/payment-methods/stripe.php:3888
+#: includes/payment-methods/stripe.php:3993
 #: class-mercadopago-pro.php:416
 #: class-mercadopago.php:518
 #: class-payfast.php:933
@@ -18014,20 +18041,30 @@ msgstr ""
 msgid "Refund payment in %s"
 msgstr ""
 
+#. translators: %s is the name of the order the payment belongs to
+#: includes/payment-methods/stripe.php:4081
+#, php-format
+msgid "This Stripe payment paid for %s, so refund it there"
+msgstr ""
+
 #. translators: %s is the error message
-#: includes/payment-methods/stripe.php:3939
+#: includes/payment-methods/stripe.php:4090
 #, php-format
 msgid "Failed to connect: %s"
 msgstr ""
 
-#: includes/payment-methods/stripe.php:3954
+#: includes/payment-methods/stripe.php:4110
 msgid "Refund amount is higher than allowed"
 msgstr ""
 
 #. translators: %1$s is the maximum allowed refund amount, %2$s is the requested refund amount
-#: includes/payment-methods/stripe.php:3956
+#: includes/payment-methods/stripe.php:4112
 #, php-format
 msgid "Refund amount is higher than allowed (Total allowed: %1$s, Refund Requested: %2$s)"
+msgstr ""
+
+#: includes/payment-methods/stripe.php:4129
+msgid "Stripe did not return a refund"
 msgstr ""
 
 #: includes/payment-methods/test.php:9
@@ -20492,8 +20529,8 @@ msgstr ""
 
 #: admin/galleries.php:7
 #: admin/settings.php:102
-#: frontend.php:1183
-#: frontend.php:1193
+#: frontend.php:1190
+#: frontend.php:1200
 #: reports/class-reports-image-downloads.php:38
 #: reports/class-reports-image-downloads.php:157
 msgid "Downloads"
@@ -20573,11 +20610,11 @@ msgstr ""
 #: admin/orders.php:527
 #: frontend.php:60
 #: frontend.php:151
-#: frontend.php:253
-#: frontend.php:390
-#: frontend.php:513
-#: frontend.php:789
-#: frontend.php:1077
+#: frontend.php:260
+#: frontend.php:397
+#: frontend.php:520
+#: frontend.php:796
+#: frontend.php:1084
 #: order.php:420
 #: order.php:615
 #: order.php:760
@@ -20592,10 +20629,10 @@ msgid "Invalid request"
 msgstr ""
 
 #: admin/orders.php:372
-#: frontend.php:381
-#: frontend.php:504
-#: frontend.php:614
-#: frontend.php:1068
+#: frontend.php:388
+#: frontend.php:511
+#: frontend.php:621
+#: frontend.php:1075
 msgid "Sorry, you do not have permission to download"
 msgstr ""
 
@@ -20768,27 +20805,27 @@ msgid "Digital Download"
 msgstr ""
 
 #. translators: %d: the photo's ID
-#: class-download.php:736
+#: class-download.php:742
 #, php-format
 msgid "Photo ID %d"
 msgstr ""
 
-#: class-download.php:823
+#: class-download.php:857
 msgid "These photos could not be found when this download was made, so they are not in it:"
 msgstr ""
 
 #. translators: %s: the site's name
-#: class-download.php:829
+#: class-download.php:863
 #, php-format
 msgid "Please contact %s to get them."
 msgstr ""
 
-#: class-download.php:838
+#: class-download.php:872
 msgid "Missing photos"
 msgstr ""
 
 #. translators: %s: list of photo file names
-#: class-download.php:868
+#: class-download.php:902
 #, php-format
 msgid "This photo could not be found when a download was made from this order, so it was left out: %s. Send it to the customer another way."
 msgid_plural "These photos could not be found when a download was made from this order, so they were left out: %s. Send them to the customer another way."
@@ -20796,28 +20833,28 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: list of photo file names
-#: class-download.php:1107
+#: class-download.php:1141
 #, php-format
 msgid "These photos could not be found: %s"
 msgstr ""
 
-#: class-download.php:1108
-#: class-download.php:1122
-#: class-download.php:1169
-#: class-download.php:1247
-#: class-download.php:1311
-#: class-download.php:1331
-#: class-download.php:1818
-#: class-download.php:1868
-#: class-download.php:2251
-#: class-download.php:2330
-#: frontend.php:307
-#: frontend.php:332
-#: frontend.php:367
-#: frontend.php:464
-#: frontend.php:583
-#: frontend.php:948
-#: frontend.php:956
+#: class-download.php:1142
+#: class-download.php:1156
+#: class-download.php:1203
+#: class-download.php:1281
+#: class-download.php:1345
+#: class-download.php:1365
+#: class-download.php:1852
+#: class-download.php:1902
+#: class-download.php:2285
+#: class-download.php:2364
+#: frontend.php:314
+#: frontend.php:339
+#: frontend.php:374
+#: frontend.php:471
+#: frontend.php:590
+#: frontend.php:955
+#: frontend.php:963
 #: includes/download-handler.php:99
 #: includes/download-handler.php:142
 #: includes/download-handler.php:202
@@ -20827,37 +20864,37 @@ msgstr ""
 msgid "Download Error"
 msgstr ""
 
-#: class-download.php:1121
+#: class-download.php:1155
 msgid "Unable to process download. The requested file may not be available."
 msgstr ""
 
-#: class-download.php:1168
-#: class-download.php:2250
+#: class-download.php:1202
+#: class-download.php:2284
 msgid "Sorry, the requested file could not be found. Please try again or contact support."
 msgstr ""
 
-#: class-download.php:1246
+#: class-download.php:1280
 msgid "Sorry, some of the files in this download could not be retrieved. Please try again or contact support."
 msgstr ""
 
-#: class-download.php:1310
+#: class-download.php:1344
 msgid "Sorry, this download could not be prepared. Please try again or contact support."
 msgstr ""
 
-#: class-download.php:1330
-#: class-download.php:1867
+#: class-download.php:1364
+#: class-download.php:1901
 msgid "Sorry, some of the files in this download could not be read. Please try again or contact support."
 msgstr ""
 
-#: class-download.php:1817
+#: class-download.php:1851
 msgid "Sorry, some of the files in this download could not be found. Please try again or contact support."
 msgstr ""
 
-#: class-download.php:2329
+#: class-download.php:2363
 msgid "Sorry, the file could not be downloaded. Please try again."
 msgstr ""
 
-#: class-download.php:2625
+#: class-download.php:2671
 msgid "original"
 msgstr ""
 
@@ -20956,41 +20993,41 @@ msgstr ""
 msgid "Passcode required"
 msgstr ""
 
-#: frontend.php:200
+#: frontend.php:206
 msgid "Invalid passcode"
 msgstr ""
 
-#: frontend.php:209
+#: frontend.php:216
 msgid "Must acknowledge print release"
 msgstr ""
 
-#: frontend.php:307
+#: frontend.php:314
 msgid "Too many downloads at once. Please wait a moment and try again."
 msgstr ""
 
-#: frontend.php:332
-#: frontend.php:464
-#: frontend.php:583
-#: frontend.php:948
+#: frontend.php:339
+#: frontend.php:471
+#: frontend.php:590
+#: frontend.php:955
 msgid "Sorry, your download link has expired. Please go back and try again."
 msgstr ""
 
-#: frontend.php:367
-#: frontend.php:956
-#: frontend.php:1311
+#: frontend.php:374
+#: frontend.php:963
+#: frontend.php:1318
 #: includes/download-handler.php:250
 msgid "You do not have permission to download this file"
 msgstr ""
 
-#: frontend.php:727
+#: frontend.php:734
 msgid "Download Gallery"
 msgstr ""
 
-#: frontend.php:1281
+#: frontend.php:1288
 msgid "You have no available downloads"
 msgstr ""
 
-#: frontend.php:1304
+#: frontend.php:1311
 msgid "Please provide a valid email address"
 msgstr ""
 
@@ -22456,11 +22493,6 @@ msgstr ""
 msgid "Mollie says this payment cannot be refunded"
 msgstr ""
 
-#: class-mollie.php:559
-#: class-paystack.php:697
-msgid "Another refund for this order is still being processed. Try again in a minute."
-msgstr ""
-
 #. translators: %s: amount
 #: class-mollie.php:579
 #, php-format
@@ -22846,7 +22878,7 @@ msgid "Offer automatic discounts for customers the more they purchase"
 msgstr ""
 
 #: admin.php:8
-#: templates/prices.php:13
+#: templates/prices.php:9
 msgid "Quantity Discount"
 msgstr ""
 
@@ -22868,25 +22900,25 @@ msgid "%1$s: %2$u or more in cart"
 msgstr ""
 
 #. translators: %1$s: additional quantity needed, %2$s: product name, %3$s: savings amount per item
-#: frontend.php:286
+#: frontend.php:287
 #, php-format
 msgid "Add %1$s more %2$s to cart to save %3$s on each"
 msgstr ""
 
 #. translators: 1: quantity number, 2: formatted price
-#: templates/prices.php:21
+#: templates/prices.php:17
 #, php-format
 msgid "%1$u total in your cart for %2$s each"
 msgstr ""
 
 #. translators: 1: quantity number, 2: formatted price
-#: templates/prices.php:30
+#: templates/prices.php:26
 #, php-format
 msgid "Buy %1$u for %2$s each"
 msgstr ""
 
 #. translators: 1: quantity in cart, 2: product name
-#: templates/prices.php:45
+#: templates/prices.php:41
 #, php-format
 msgid "You have (%1$u) %2$s in cart already"
 msgstr ""
@@ -23664,19 +23696,19 @@ msgid "Manage stock levels for this item. Leave blank to allow unlimited."
 msgstr ""
 
 #. translators: %1$s is the product name, %2$d is how many are left
-#: sell-anything.php:246
+#: sell-anything.php:251
 #, php-format
 msgid "Sorry, only %2$d of %1$s are left. Please change the quantity in your cart."
 msgstr ""
 
 #. translators: %s is the product name
-#: sell-anything.php:249
+#: sell-anything.php:254
 #, php-format
 msgid "Sorry, %s is sold out. Please remove it from your cart."
 msgstr ""
 
 #. translators: 1: product name, 2: how many were ordered, 3: how many were in stock
-#: sell-anything.php:301
+#: sell-anything.php:306
 #, php-format
 msgid "Not enough stock of %1$s: %2$d ordered, %3$d left. Another order took the rest."
 msgstr ""
