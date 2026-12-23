@@ -51,7 +51,7 @@ $stripe_reuse_earlier = function ( $order ) {
 };
 
 // The browser sends the order in with $posted as the payment ID. Stripe knows the payments in
-// $paid (25.00 USD each, succeeded): ID => metadata. Returns the order's status after.
+// $paid (25.00 USD each, succeeded). Returns the order's status after.
 $stripe_reuse_submit = function ( $order, $posted, $paid ) use ( $finish_guest_run ) {
 	$finish_guest_run(
 		'Stripe checkout with ' . $posted,
@@ -64,7 +64,7 @@ $stripe_reuse_submit = function ( $order, $posted, $paid ) use ( $finish_guest_r
 			'post'  => array( 'stripe_payment_intent_id' => $posted ),
 			'reply' => function ( $request ) use ( $paid ) {
 				$id = rawurldecode( basename( $request['path'] ) );
-				if ( 'api.stripe.com' !== $request['host'] || ! isset( $paid[ $id ] ) ) {
+				if ( 'api.stripe.com' !== $request['host'] || ! in_array( $id, $paid, true ) ) {
 					return array( 404, array( 'error' => array( 'message' => 'No such payment_intent' ) ) );
 				}
 				return array(
@@ -75,7 +75,6 @@ $stripe_reuse_submit = function ( $order, $posted, $paid ) use ( $finish_guest_r
 						'amount'          => 2500,
 						'amount_received' => 2500,
 						'currency'        => 'usd',
-						'metadata'        => $paid[ $id ],
 					),
 				);
 			},
@@ -89,39 +88,32 @@ foreach ( array( '', '#a', '?a=1', '/', '%23a', '/../pi_spcpaid' ) as $stripe_re
 		'Stripe payment form: a payment that paid for one order is refused for the next, sent as pi_spcpaid' . $stripe_reuse_ending,
 		function () use ( $t, $stripe_reuse_place, $stripe_reuse_submit, $stripe_reuse_ending ) {
 			$first = $stripe_reuse_place( 'pi_spcpaid' );
-			$t::same( 'new', $stripe_reuse_submit( $first, 'pi_spcpaid', array( 'pi_spcpaid' => array() ) ), 'the first order is paid' );
+			$t::same( 'new', $stripe_reuse_submit( $first, 'pi_spcpaid', array( 'pi_spcpaid' ) ), 'the first order is paid' );
 			$second = $stripe_reuse_place( 'pi_spcunpaid' );
-			$t::same( 'pending', $stripe_reuse_submit( $second, 'pi_spcpaid' . $stripe_reuse_ending, array( 'pi_spcpaid' => array() ) ), 'the second order is not paid' );
+			$t::same( 'pending', $stripe_reuse_submit( $second, 'pi_spcpaid' . $stripe_reuse_ending, array( 'pi_spcpaid' ) ), 'the second order is not paid' );
 		}
 	);
 }
 
 // The webhook can finish an order while the visitor's session still holds the payment. A second
 // order started then holds the same payment ID, and is the newest order that does.
-foreach ( array( 'new', 'refunded', 'trash', 'deleted' ) as $stripe_reuse_state ) {
+foreach ( array( 'new', 'refunded', 'trash', 'status only' ) as $stripe_reuse_state ) {
 	$t::test(
 		'Stripe payment form: a second order in the same visit is refused the payment of the first (first order: ' . $stripe_reuse_state . ')',
 		function () use ( $t, $stripe_reuse_place, $stripe_reuse_submit, $stripe_reuse_earlier, $stripe_reuse_state ) {
 			$first    = $stripe_reuse_place( 'pi_spcpaid' );
 			$first_id = $first->get_id();
-			$metadata = array(
-				'order_id'   => (string) $first_id,
-				'order_name' => $first->get_name(),
-			);
-			$t::same( 'new', $stripe_reuse_submit( $first, 'pi_spcpaid', array( 'pi_spcpaid' => $metadata ) ), 'the first order is paid' );
+			$t::same( 'new', $stripe_reuse_submit( $first, 'pi_spcpaid', array( 'pi_spcpaid' ) ), 'the first order is paid' );
+			$stripe_reuse_earlier( $first );
 			if ( 'refunded' === $stripe_reuse_state ) {
 				sunshine_get_order( $first_id )->set_status( 'refunded' );
 			} elseif ( 'trash' === $stripe_reuse_state ) {
-				$metadata = array(); // The webhook finishes an order without writing its name in Stripe.
 				wp_trash_post( $first_id );
-			} elseif ( 'deleted' === $stripe_reuse_state ) {
-				wp_delete_post( $first_id, true );
-			}
-			if ( 'deleted' !== $stripe_reuse_state ) {
-				$stripe_reuse_earlier( $first );
+			} elseif ( 'status only' === $stripe_reuse_state ) {
+				delete_post_meta( $first_id, 'post_processed' ); // Marked paid, still sending its emails.
 			}
 			$second = $stripe_reuse_place( 'pi_spcpaid' );
-			$t::same( 'pending', $stripe_reuse_submit( $second, 'pi_spcpaid', array( 'pi_spcpaid' => $metadata ) ), 'the second order is not paid' );
+			$t::same( 'pending', $stripe_reuse_submit( $second, 'pi_spcpaid', array( 'pi_spcpaid' ) ), 'the second order is not paid' );
 		}
 	);
 }
@@ -130,7 +122,7 @@ $t::test(
 	'Stripe payment form: a late webhook for a used payment does not finish the newer order holding it',
 	function () use ( $t, $stripe_reuse_place, $stripe_reuse_submit, $stripe_reuse_earlier, $finish_guest_stripe_event ) {
 		$first = $stripe_reuse_place( 'pi_spcpaid' );
-		$t::same( 'new', $stripe_reuse_submit( $first, 'pi_spcpaid', array( 'pi_spcpaid' => array() ) ), 'the first order is paid' );
+		$t::same( 'new', $stripe_reuse_submit( $first, 'pi_spcpaid', array( 'pi_spcpaid' ) ), 'the first order is paid' );
 		$stripe_reuse_earlier( $first );
 		$second = $stripe_reuse_place( 'pi_spcpaid' );
 		$run    = $finish_guest_stripe_event(
@@ -160,17 +152,55 @@ foreach ( array( 'pending', 'failed', 'cancelled' ) as $stripe_reuse_state ) {
 	$t::test(
 		'Stripe payment form: a payment whose first order never finished still pays for the second try (first order: ' . $stripe_reuse_state . ')',
 		function () use ( $t, $stripe_reuse_place, $stripe_reuse_submit, $stripe_reuse_earlier, $stripe_reuse_state ) {
-			$first    = $stripe_reuse_place( 'pi_spcpaid' );
-			$metadata = array(
-				'order_id'   => (string) $first->get_id(),
-				'order_name' => $first->get_name(),
-			);
+			$first = $stripe_reuse_place( 'pi_spcpaid' );
 			sunshine_get_order( $first->get_id() )->set_status( $stripe_reuse_state );
 			$stripe_reuse_earlier( $first );
 			$second = $stripe_reuse_place( 'pi_spcpaid' );
-			$t::same( 'new', $stripe_reuse_submit( $second, 'pi_spcpaid', array( 'pi_spcpaid' => $metadata ) ), 'the second order is paid' );
+			$t::same( 'new', $stripe_reuse_submit( $second, 'pi_spcpaid', array( 'pi_spcpaid' ) ), 'the second order is paid' );
 		}
 	);
 }
 
+// A payment taken by another shop or form on the same Stripe account never belonged to this visit.
+$t::test(
+	'Stripe payment form: a payment not made in this visit is refused',
+	function () use ( $t, $stripe_reuse_place, $stripe_reuse_submit ) {
+		SPC()->session->set( 'stripe_payment_intents_made', '' );
+		$order = $stripe_reuse_place( 'pi_spcunpaid' );
+		$t::same( 'pending', $stripe_reuse_submit( $order, 'pi_spcelsewhere', array( 'pi_spcelsewhere' ) ), 'the order is not paid' );
+	}
+);
+
+// Another tab moved the visit on to a new payment while the customer was paying the first one.
+$t::test(
+	'Stripe payment form: an earlier payment from the same visit still pays for the order',
+	function () use ( $t, $stripe_reuse_place, $stripe_reuse_submit ) {
+		$order = $stripe_reuse_place( 'pi_spcunpaid' );
+		$t::same( 'pending', $order->get_status(), 'the order waits for payment' );
+		SPC()->session->set( 'stripe_payment_intents_made', array( 'pi_spcpaid', 'pi_spcunpaid' ) );
+		$t::same( 'new', $stripe_reuse_submit( $order, 'pi_spcpaid', array( 'pi_spcpaid' ) ), 'the order is paid' );
+	}
+);
+
+// Refused once, the customer must get a new payment, not the used one again.
+$t::test(
+	'Stripe payment form: a refused payment is forgotten and the photographer is told',
+	function () use ( $t, $stripe_reuse_place, $stripe_reuse_submit, $stripe_reuse_earlier ) {
+		$problems = 0;
+		$count    = function () use ( &$problems ) {
+			++$problems;
+		};
+		$first    = $stripe_reuse_place( 'pi_spcpaid' );
+		$stripe_reuse_submit( $first, 'pi_spcpaid', array( 'pi_spcpaid' ) );
+		$stripe_reuse_earlier( $first );
+		$second = $stripe_reuse_place( 'pi_spcpaid' );
+		add_action( 'sunshine_order_payment_problem', $count );
+		$stripe_reuse_submit( $second, 'pi_spcpaid', array( 'pi_spcpaid' ) );
+		remove_action( 'sunshine_order_payment_problem', $count );
+		$t::same( '', (string) SPC()->session->get( 'stripe_payment_intent_id' ), 'the visit no longer holds the used payment' );
+		$t::same( 1, $problems, 'payment problem reported once' );
+	}
+);
+
+SPC()->session->set( 'stripe_payment_intents_made', '' );
 $finish_guest_tidy( true );
