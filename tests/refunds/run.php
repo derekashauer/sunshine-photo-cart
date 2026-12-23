@@ -210,9 +210,9 @@ class SPC_Refund_Test_Input { // phpcs:ignore Generic.Files.OneObjectStructurePe
 		return array();
 	}
 }
-$notice = function ( $payment_intent, $secret = 'whsec_refund_tests' ) {
+$notice = function ( $payment_intent, $secret = 'whsec_refund_tests', $event = null ) {
 	SPC_Refund_Test_Input::$body = wp_json_encode(
-		array(
+		$event ? $event : array(
 			'type' => 'charge.refunded',
 			'data' => array(
 				'object' => array(
@@ -290,6 +290,42 @@ try {
 	$notice( $pi );
 	$check( 'refunding the rest makes the order Refunded', '25.5 + 25.5 + 49, refunded', $saved( $id ) );
 	$check( 'a refund of a payment that is not an order here is taken and ignored', '200', $notice( 'pi_from_other_software' ) );
+
+	WP_CLI::log( 'Two orders holding the same Stripe payment' );
+	$paid           = $order( 'stripe', array( 'stripe_payment_intent_id' => 'pi_shared' ) );
+	$refused        = $order( 'stripe', array( 'stripe_payment_intent_id' => 'pi_shared' ), 'pending' );
+	$stripe_refunds = array();
+	sunshine_get_payment_method_by_id( 'stripe' )->process_refund( $refused );
+	$check( 'the unpaid one cannot send back the money of the paid one', 0, count( $stripe_refunds ) );
+	$stripe_refunds = array( array( 're_shared', 10000, 'succeeded' ) );
+	$open( $refused );
+	$check( 'opening the unpaid one leaves it Pending', 'none, pending', $saved( $refused ) );
+	$notice( 'pi_shared' );
+	$check( 'the refund goes on the paid one', '100, refunded', $saved( $paid ) );
+	$check( 'and not on the unpaid one', 'none, pending', $saved( $refused ) );
+
+	WP_CLI::log( 'A second Stripe payment for an order that is finished' );
+	$id = $order(
+		'stripe',
+		array(
+			'stripe_payment_intent_id' => 'pi_kept',
+			'post_processed'           => 1,
+		)
+	);
+	$notice(
+		'',
+		'whsec_refund_tests',
+		array(
+			'type' => 'payment_intent.succeeded',
+			'data' => array(
+				'object' => array(
+					'id'       => 'pi_extra',
+					'metadata' => array( 'order_id' => (string) $id ),
+				),
+			),
+		)
+	);
+	$check( 'the order keeps the payment it was finished with', 'pi_kept', get_post_meta( $id, 'stripe_payment_intent_id', true ) );
 
 	WP_CLI::log( 'A refund from the order screen' );
 	$id                            = $order( 'stripe' );

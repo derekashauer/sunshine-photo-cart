@@ -3426,7 +3426,15 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 		// A refund, from the Stripe dashboard or the order screen. The notice only says which order to
 		// look at: Stripe is asked for the refunds, so the same notice twice changes nothing.
 		if ( 'charge.refunded' === $event_type ) {
-			$order = empty( $event['data']['object']['payment_intent'] ) ? false : $this->get_order_by_payment_intent( $event['data']['object']['payment_intent'] );
+			$payment_intent_id = $event['data']['object']['payment_intent'] ?? '';
+			$order             = false;
+			if ( $payment_intent_id ) {
+				// A newer order that was never paid can hold the same payment ID.
+				$order = $this->get_order_paid_by_payment_intent( $payment_intent_id );
+				if ( ! $order ) {
+					$order = $this->get_order_by_payment_intent( $payment_intent_id );
+				}
+			}
 			if ( ! $order ) {
 				SPC()->log( 'Stripe Webhook: ignoring charge.refunded not tied to a Sunshine order: ' . ( $event['data']['object']['id'] ?? '' ) );
 			} elseif ( ! $this->sync_gateway_refunds( $order->get_id() ) ) {
@@ -3447,7 +3455,8 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 			// carries the order post ID in metadata, so match on that and resync the stored ID.
 			if ( ( ! $order || ! $order->exists() ) && ! empty( $payment_intent['metadata']['order_id'] ) ) {
 				$order = sunshine_get_order( $payment_intent['metadata']['order_id'] );
-				if ( $order && $order->exists() ) {
+				// A finished order keeps the payment that paid for it: refunds are looked up by it.
+				if ( $order && $order->exists() && ! $order->get_meta_value( 'post_processed' ) ) {
 					$order->update_meta_value( 'stripe_payment_intent_id', $payment_intent['id'] );
 					SPC()->log( 'Stripe Webhook: matched order via metadata.order_id fallback: ' . $order->get_id() );
 				}
@@ -4021,7 +4030,8 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 	 */
 	protected function fetch_gateway_refunds( $order ) {
 		$payment_intent_id = $order->get_meta_value( 'stripe_payment_intent_id' );
-		if ( empty( $payment_intent_id ) ) {
+		// An order that was refused because its payment paid for another one still holds the payment ID.
+		if ( empty( $payment_intent_id ) || $this->get_order_paid_by_payment_intent( $payment_intent_id, $order->get_id() ) ) {
 			return array();
 		}
 		$response = $this->make_stripe_request(
@@ -4064,6 +4074,13 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 		$this->setup( $order->get_mode() );
 
 		$payment_intent_id = $order->get_meta_value( 'stripe_payment_intent_id' );
+
+		$paid_order = $payment_intent_id ? $this->get_order_paid_by_payment_intent( $payment_intent_id, $order_id ) : false;
+		if ( $paid_order ) {
+			/* translators: %s is the name of the order the payment belongs to */
+			SPC()->notices->add_admin( 'stripe_refund_fail_' . $payment_intent_id, sprintf( __( 'This Stripe payment paid for %s, so refund it there', 'sunshine-photo-cart' ), $paid_order->get_name() ), 'error' );
+			return;
+		}
 
 		$payment_intent = $this->make_stripe_request( "payment_intents/$payment_intent_id" );
 
