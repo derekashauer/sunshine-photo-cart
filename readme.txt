@@ -6,7 +6,7 @@ Tags: client photo gallery, photo proofing, client proofing, sell photos, client
 Requires at least: 5.9
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.8.6
+Stable tag: 3.8.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -245,7 +245,7 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 3.8.7 =
+= 3.8.7 - December 23, 2026 =
 * New: With a Pro license, the Lightroom Plugin on the Add-ons screen has a Download button and a link to its setup guide
 * Security: Order pages of customers who checked out as a guest can no longer be opened by guessing the order number
 * Security: One Stripe payment can only pay for one order, so a payment that was already used can't be sent again to mark another order as paid
