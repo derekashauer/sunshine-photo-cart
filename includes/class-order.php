@@ -967,13 +967,20 @@ class SPC_Order extends Sunshine_Data {
 		return $this->get_meta_value( 'refunds' );
 	}
 
-	public function add_refund( $amount, $reason = '' ) {
+	/**
+	 * Record a refund on this order. Does not send any money back.
+	 *
+	 * @param float  $amount The amount.
+	 * @param string $reason Shown next to the refund on the order screen.
+	 * @param int    $date   When the refund was made (Unix time), or 0 for now.
+	 */
+	public function add_refund( $amount, $reason = '', $date = 0 ) {
 		$refunds = $this->get_refunds();
 		if ( empty( $refunds ) ) {
 			$refunds = array();
 		}
 		$refunds[] = array(
-			'date'   => current_time( 'timestamp' ),
+			'date'   => $date ? strtotime( wp_date( 'Y-m-d H:i:s', $date ) ) : current_time( 'timestamp' ),
 			// To the order currency's decimals, so 19.80 is saved as 19.8 and not 19.800000000000001.
 			'amount' => round( (float) $amount, sunshine_currency_decimals( $this->get_currency() ) ),
 			'reason' => $reason,

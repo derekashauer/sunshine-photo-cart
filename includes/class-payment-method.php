@@ -247,6 +247,143 @@ class SPC_Payment_Method {
 		SPC()->notices->add_admin( $this->id . '_refund_notify_' . $order->get_id(), __( 'Customer sent email about refund', 'sunshine-photo-cart' ) );
 	}
 
+	/**
+	 * Refunds the payment company has given on this order's payment, wherever they were started.
+	 * Failed and cancelled ones are left out. A payment method that can look them up overrides this.
+	 *
+	 * @param SPC_Order $order The order.
+	 * @return array[]|false Each has id, amount and date (Unix time). False when the payment company
+	 *                       could not be asked.
+	 */
+	protected function fetch_gateway_refunds( $order ) {
+		return array();
+	}
+
+	/**
+	 * Record refunds made on the payment company's own site on the order. Each one is recorded once,
+	 * by its ID there. A refund on the order that has no ID (made before IDs were kept, or recorded
+	 * by hand) stands for one of the same amount, so that one isn't recorded again.
+	 *
+	 * @param int $order_id The order.
+	 * @return bool False when it could not be checked and should be tried again.
+	 */
+	public function sync_gateway_refunds( $order_id ) {
+		if ( ! $this->lock_gateway_refunds( $order_id ) ) {
+			return false;
+		}
+		$order = new SPC_Order( $order_id );
+		$mode  = $order->get_meta_value( 'mode' );
+		if ( $order->get_payment_method() !== $this->id
+			|| in_array( $order->get_status(), array( 'pending', 'failed' ), true ) // Never paid.
+			|| ( $mode && $mode !== $this->get_mode_value() ) // Paid in the other account, live or test.
+			|| $order->get_total_minus_refunds() < 0.005
+		) {
+			$this->unlock_gateway_refunds( $order_id );
+			return true;
+		}
+
+		$refunds = $this->fetch_gateway_refunds( $order );
+		if ( false === $refunds ) {
+			$this->unlock_gateway_refunds( $order_id );
+			SPC()->log( $this->id . ': could not look up refunds for order ' . $order_id );
+			return false;
+		}
+
+		$recorded  = $this->get_recorded_refund_ids( $order );
+		$untracked = array(); // Amounts on the order that no recorded ID stands for.
+		$rows      = $order->get_refunds();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$untracked[] = number_format( (float) $row['amount'], 3, '.', '' );
+		}
+		$new = array();
+		foreach ( $refunds as $refund ) {
+			if ( ! in_array( $refund['id'], $recorded, true ) ) {
+				$new[] = $refund;
+				continue;
+			}
+			$match = array_search( number_format( $refund['amount'], 3, '.', '' ), $untracked, true );
+			if ( false !== $match ) {
+				unset( $untracked[ $match ] );
+			}
+		}
+
+		foreach ( $new as $refund ) {
+			$match = array_search( number_format( $refund['amount'], 3, '.', '' ), $untracked, true );
+			if ( false !== $match ) {
+				unset( $untracked[ $match ] );
+				$this->remember_refund_id( $order, $refund['id'] );
+				continue;
+			}
+			// Never more than what is left, when refunds typed in by hand already cover part of it.
+			$amount = min( $refund['amount'], $order->get_total_minus_refunds() );
+			if ( $amount < 0.005 ) {
+				break;
+			}
+			/* translators: %s is the payment method name */
+			$this->record_gateway_refund( $order, $amount, $refund['id'], sprintf( __( 'Refunded in %s', 'sunshine-photo-cart' ), $this->name ), $refund['date'] );
+		}
+
+		$this->unlock_gateway_refunds( $order_id );
+		return true;
+	}
+
+	/**
+	 * Put a refund the payment company gave on the order.
+	 *
+	 * @param SPC_Order $order     The order.
+	 * @param float     $amount    The amount.
+	 * @param string    $refund_id The payment company's ID for the refund.
+	 * @param string    $reason    Shown next to the refund on the order screen.
+	 * @param int       $date      When it was made (Unix time), or 0 for now.
+	 */
+	protected function record_gateway_refund( $order, $amount, $refund_id, $reason = '', $date = 0 ) {
+		$order->add_refund( $amount, $reason, $date );
+		$this->remember_refund_id( $order, $refund_id );
+		// Only a refund of everything that was left makes the order Refunded. A part refund
+		// keeps the order's status; the refund is recorded on it and comes off its total.
+		if ( $order->get_total_minus_refunds() < 0.005 && ! $order->has_status( 'refunded' ) ) {
+			$order->set_status( 'refunded' );
+		}
+	}
+
+	private function get_recorded_refund_ids( $order ) {
+		$ids = $order->get_meta_value( 'gateway_refund_ids' );
+		return is_array( $ids ) ? $ids : array();
+	}
+
+	private function remember_refund_id( $order, $refund_id ) {
+		if ( $refund_id ) {
+			$order->update_meta_value( 'gateway_refund_ids', array_merge( $this->get_recorded_refund_ids( $order ), array( (string) $refund_id ) ) );
+		}
+	}
+
+	/**
+	 * One refund is recorded at a time. The payment company's notice about a refund can arrive before
+	 * the order screen that started it has saved it, so one waits for the other. Get the order again
+	 * after this: another request may have recorded a refund while this one waited.
+	 *
+	 * @param int $order_id The order.
+	 * @return bool Whether this request may go on.
+	 */
+	protected function lock_gateway_refunds( $order_id ) {
+		$locked = sunshine_import_lock_wait( 'gateway_refund_' . $order_id, 60 );
+		clean_post_cache( $order_id );
+		return $locked;
+	}
+
+	protected function unlock_gateway_refunds( $order_id ) {
+		sunshine_import_unlock( 'gateway_refund_' . $order_id );
+	}
+
+	/**
+	 * Stop a refund from the order screen while another one on the same order is still running.
+	 *
+	 * @param int $order_id The order.
+	 */
+	protected function refund_busy_notice( $order_id ) {
+		SPC()->notices->add_admin( $this->id . '_refund_busy_' . $order_id, __( 'Another refund for this order is still being processed. Try again in a minute.', 'sunshine-photo-cart' ), 'error' );
+	}
+
 	public function get_fields() {
 		return false;
 	}

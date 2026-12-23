@@ -1168,6 +1168,34 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		<?php
 	}
 
+	/**
+	 * Refunds PayPal has given on this order's payment.
+	 *
+	 * @param SPC_Order $order The order.
+	 * @return array[]|false
+	 */
+	protected function fetch_gateway_refunds( $order ) {
+		$paypal_order_id = $order->get_meta_value( 'paypal_order_id' );
+		if ( empty( $paypal_order_id ) ) {
+			return array();
+		}
+		$paypal_order = $this->make_request( 'checkout/orders/' . $paypal_order_id, '', array(), 'GET' );
+		if ( ! $this->is_paypal_order( $paypal_order ) ) {
+			return false;
+		}
+		$refunds = array();
+		foreach ( $paypal_order->purchase_units[0]->payments->refunds ?? array() as $refund ) {
+			if ( in_array( $refund->status, array( 'COMPLETED', 'PENDING' ), true ) ) {
+				$refunds[] = array(
+					'id'     => $refund->id,
+					'amount' => (float) $refund->amount->value,
+					'date'   => strtotime( $refund->create_time ),
+				);
+			}
+		}
+		return $refunds;
+	}
+
 	function process_refund( $order_id ) {
 
 		$order      = new SPC_Order( $order_id );
@@ -1176,6 +1204,11 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 
 			$this->setup();
 
+			if ( ! $this->lock_gateway_refunds( $order_id ) ) {
+				$this->refund_busy_notice( $order_id );
+				return;
+			}
+			$order         = new SPC_Order( $order_id );
 			$refund_amount = $order->get_total();
 
 			if ( ! empty( $_POST['paypal_refund_amount'] ) && $_POST['paypal_refund_amount'] < $refund_amount ) {
@@ -1195,16 +1228,17 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				/* translators: %s is the order ID */
 				$order->add_log( sprintf( __( 'Order %s refund is pending in PayPal', 'sunshine-photo-cart' ), $order_id ) );
 				SPC()->notices->add_admin( 'paypal_refund_' . $capture_id, __( 'PayPal refund is pending', 'sunshine-photo-cart' ), 'error' );
-				$order->add_refund( $refund_amount );
-				$this->maybe_mark_refunded( $order );
+				$this->record_gateway_refund( $order, $refund_amount, $request->id );
+				$this->unlock_gateway_refunds( $order_id );
 				$this->maybe_notify_refund( $order );
 			} elseif ( ! empty( $request->status ) && $request->status == 'COMPLETED' ) {
 				/* translators: %s is the refund amount formatted as price */
 				SPC()->notices->add_admin( 'paypal_refund_' . $capture_id, sprintf( __( 'Refund has been processed for %s', 'sunshine-photo-cart' ), sunshine_price( $refund_amount, false, $order->get_currency() ) ) );
-				$order->add_refund( $refund_amount );
-				$this->maybe_mark_refunded( $order );
+				$this->record_gateway_refund( $order, $refund_amount, $request->id );
+				$this->unlock_gateway_refunds( $order_id );
 				$this->maybe_notify_refund( $order );
 			} else {
+				$this->unlock_gateway_refunds( $order_id );
 				// PayPal's own reason, like "You cannot do a refund less than the original capture amount."
 				$reason = '';
 				if ( ! empty( $request->details[0]->description ) ) {
@@ -1233,18 +1267,6 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 	private function format_amount( $amount, $currency = '' ) {
 		$decimals = (int) sunshine_currency_decimals( $currency );
 		return number_format( round( (float) $amount, $decimals ), $decimals, '.', '' );
-	}
-
-	/**
-	 * Mark the order Refunded once nothing is left after its refunds. A part refund keeps the
-	 * order's status; the refund is recorded on it and comes off its total.
-	 *
-	 * @param SPC_Order $order The order.
-	 */
-	private function maybe_mark_refunded( $order ) {
-		if ( $order->get_total_minus_refunds() < 0.005 ) {
-			$order->set_status( 'refunded' );
-		}
 	}
 
 	public function mode( $mode, $order ) {

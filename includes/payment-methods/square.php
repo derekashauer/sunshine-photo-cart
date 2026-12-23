@@ -2154,7 +2154,57 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 		<?php
 	}
 
+	/**
+	 * Refunds Square has given on this order's payment.
+	 *
+	 * @param SPC_Order $order The order.
+	 * @return array[]|false
+	 */
+	protected function fetch_gateway_refunds( $order ) {
+		$payment_id = $this->get_transaction_id( $order );
+		if ( empty( $payment_id ) ) {
+			return array();
+		}
+		$this->setup();
+		$payment = $this->get_from_square( 'v2/payments/' . $payment_id );
+		if ( empty( $payment['payment'] ) ) {
+			return false;
+		}
+		$refunds = array();
+		foreach ( $payment['payment']['refund_ids'] ?? array() as $refund_id ) {
+			$refund = $this->get_from_square( 'v2/refunds/' . $refund_id );
+			if ( empty( $refund['refund'] ) ) {
+				return false;
+			}
+			$refund = $refund['refund'];
+			if ( in_array( $refund['status'], array( 'COMPLETED', 'PENDING' ), true ) ) {
+				$refunds[] = array(
+					'id'     => $refund['id'],
+					'amount' => $refund['amount_money']['amount'] / $this->get_amount_multiplier(),
+					'date'   => strtotime( $refund['created_at'] ),
+				);
+			}
+		}
+		return $refunds;
+	}
+
+	private function get_from_square( $endpoint ) {
+		$response = $this->api_request( $endpoint, array(), 'GET' );
+		return is_wp_error( $response ) ? array() : json_decode( wp_remote_retrieve_body( $response ), true );
+	}
+
 	function process_refund( $order_id ) {
+
+		if ( ! $this->lock_gateway_refunds( $order_id ) ) {
+			$this->refund_busy_notice( $order_id );
+			return;
+		}
+		$this->refund_locked_order( $order_id );
+		$this->unlock_gateway_refunds( $order_id );
+
+	}
+
+	private function refund_locked_order( $order_id ) {
 
 		$order = new SPC_Order( $order_id );
 
@@ -2242,12 +2292,7 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 		}
 
 		// No $order->update() here: it would switch a fully refunded order's payment method to Free.
-		$order->add_refund( $refund_amount );
-		// Only a refund of everything that was left makes the order Refunded. A part refund
-		// keeps the order's status; the refund is recorded on it and comes off its total.
-		if ( $order->get_total_minus_refunds() < 0.005 ) {
-			$order->set_status( 'refunded' );
-		}
+		$this->record_gateway_refund( $order, $refund_amount, $body['refund']['id'] );
 
 		if ( ! empty( $refund_app_fee ) ) {
 			/* translators: %s is the refund amount formatted as price */
