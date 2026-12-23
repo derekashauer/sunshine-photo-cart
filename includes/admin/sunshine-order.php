@@ -43,6 +43,7 @@ class SPC_Admin_Order {
 		add_action( 'sunshine_admin_order_tab_notes', array( $this, 'notes_tab' ) );
 		add_action( 'sunshine_admin_order_tab_log', array( $this, 'log_tab' ) );
 		add_action( 'sunshine_admin_order_tab_refunds', array( $this, 'refunds_tab' ) );
+		add_action( 'load-post.php', array( $this, 'check_refunds' ) );
 
 		// Save order
 		add_action( 'save_post', array( $this, 'save_post' ) );
@@ -1284,6 +1285,24 @@ class SPC_Admin_Order {
 			echo '<p>' . esc_html__( 'No log entries yet', 'sunshine-photo-cart' ) . '</p>';
 		}
 
+	}
+
+	/**
+	 * Opening an order asks the payment company for refunds made on its own site, so they show
+	 * without any notice from it.
+	 */
+	public function check_refunds() {
+		if ( empty( $_GET['post'] ) || ! is_scalar( $_GET['post'] ) || empty( $_GET['action'] ) || 'edit' !== $_GET['action'] ) {
+			return;
+		}
+		$post_id = intval( $_GET['post'] );
+		if ( 'sunshine-order' !== get_post_type( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		$payment_method = SPC()->payment_methods->get_payment_method_by_id( (string) get_post_meta( $post_id, 'payment_method', true ) );
+		if ( $payment_method ) {
+			$payment_method->sync_gateway_refunds( $post_id, false );
+		}
 	}
 
 	public function refunds_tab( $order ) {

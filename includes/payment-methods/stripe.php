@@ -136,13 +136,13 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 	 * @param string $method HTTP method (GET, POST, etc.)
 	 * @return array|WP_Error Response data or error
 	 */
-	private function make_stripe_request( $endpoint, $args = array(), $method = 'GET' ) {
+	private function make_stripe_request( $endpoint, $args = array(), $method = 'GET', $timeout = 45 ) {
 		// Encode each part, so a # or ? inside an ID can't change what Stripe is asked for.
 		$url = 'https://api.stripe.com/v1/' . implode( '/', array_map( 'rawurlencode', explode( '/', ltrim( $endpoint, '/' ) ) ) );
 
 		$request_args = array(
 			'method'      => $method,
-			'timeout'     => 45,
+			'timeout'     => $timeout,
 			'redirection' => 5,
 			'httpversion' => '1.0',
 			'blocking'    => true,
@@ -3423,6 +3423,28 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 			exit;
 		}
 
+		// A refund, from the Stripe dashboard or the order screen. The notice only says which order to
+		// look at: Stripe is asked for the refunds, so the same notice twice changes nothing.
+		if ( 'charge.refunded' === $event_type ) {
+			$payment_intent_id = $event['data']['object']['payment_intent'] ?? '';
+			$order             = false;
+			if ( $payment_intent_id ) {
+				// A newer order that was never paid can hold the same payment ID.
+				$order = $this->get_order_paid_by_payment_intent( $payment_intent_id );
+				if ( ! $order ) {
+					$order = $this->get_order_by_payment_intent( $payment_intent_id );
+				}
+			}
+			if ( ! $order ) {
+				SPC()->log( 'Stripe Webhook: ignoring charge.refunded not tied to a Sunshine order: ' . ( $event['data']['object']['id'] ?? '' ) );
+			} elseif ( ! $this->sync_gateway_refunds( $order->get_id() ) ) {
+				status_header( 503 ); // Stripe sends it again later.
+				exit;
+			}
+			status_header( 200 );
+			exit;
+		}
+
 		// Handle payment_intent.succeeded (for inline checkout mode)
 		if ( $event_type === 'payment_intent.succeeded' ) {
 			$payment_intent = $event['data']['object'];
@@ -3433,7 +3455,8 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 			// carries the order post ID in metadata, so match on that and resync the stored ID.
 			if ( ( ! $order || ! $order->exists() ) && ! empty( $payment_intent['metadata']['order_id'] ) ) {
 				$order = sunshine_get_order( $payment_intent['metadata']['order_id'] );
-				if ( $order && $order->exists() ) {
+				// A finished order keeps the payment that paid for it: refunds are looked up by it.
+				if ( $order && $order->exists() && ! $order->get_meta_value( 'post_processed' ) ) {
 					$order->update_meta_value( 'stripe_payment_intent_id', $payment_intent['id'] );
 					SPC()->log( 'Stripe Webhook: matched order via metadata.order_id fallback: ' . $order->get_id() );
 				}
@@ -4000,6 +4023,45 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 	}
 
 	/**
+	 * Refunds Stripe has given on this order's payment.
+	 *
+	 * @param SPC_Order $order The order.
+	 * @return array[]|false
+	 */
+	protected function fetch_gateway_refunds( $order ) {
+		$payment_intent_id = $order->get_meta_value( 'stripe_payment_intent_id' );
+		// An order that was refused because its payment paid for another one still holds the payment ID.
+		if ( empty( $payment_intent_id ) || $this->get_order_paid_by_payment_intent( $payment_intent_id, $order->get_id() ) ) {
+			return array();
+		}
+		$response = $this->make_stripe_request(
+			'refunds',
+			array(
+				'payment_intent' => $payment_intent_id,
+				'limit'          => 100,
+			),
+			'GET',
+			10 // The order screen waits for this.
+		);
+		if ( is_wp_error( $response ) || ! isset( $response['data'] ) ) {
+			return false;
+		}
+		$this->currency = $order->get_currency() ? $order->get_currency() : SPC()->get_option( 'currency' );
+		$refunds        = array();
+		foreach ( array_reverse( $response['data'] ) as $refund ) { // Stripe lists the newest first.
+			if ( ! in_array( $refund['status'], array( 'failed', 'canceled' ), true ) ) {
+				$refunds[] = array(
+					'id'      => $refund['id'],
+					'amount'  => $this->convert_amount_from_stripe( $refund['amount'] ),
+					'date'    => $refund['created'],
+					'pending' => 'succeeded' !== $refund['status'],
+				);
+			}
+		}
+		return $refunds;
+	}
+
+	/**
 	 * Process refund for Stripe payment
 	 *
 	 * @param int $order_id The order ID to refund
@@ -4013,6 +4075,13 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 
 		$payment_intent_id = $order->get_meta_value( 'stripe_payment_intent_id' );
 
+		$paid_order = $payment_intent_id ? $this->get_order_paid_by_payment_intent( $payment_intent_id, $order_id ) : false;
+		if ( $paid_order ) {
+			/* translators: %s is the name of the order the payment belongs to */
+			SPC()->notices->add_admin( 'stripe_refund_fail_' . $payment_intent_id, sprintf( __( 'This Stripe payment paid for %s, so refund it there', 'sunshine-photo-cart' ), $paid_order->get_name() ), 'error' );
+			return;
+		}
+
 		$payment_intent = $this->make_stripe_request( "payment_intents/$payment_intent_id" );
 
 		if ( is_wp_error( $payment_intent ) ) {
@@ -4023,6 +4092,11 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 			return;
 		}
 
+		if ( ! $this->lock_gateway_refunds( $order_id ) ) {
+			$this->refund_busy_notice( $order_id );
+			return;
+		}
+		$order         = new SPC_Order( $order_id );
 		$refund_amount = $order->get_total_minus_refunds();
 
 		if ( ! empty( $_POST['stripe_refund_amount'] ) && $_POST['stripe_refund_amount'] < $refund_amount ) {
@@ -4036,6 +4110,7 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 			SPC()->notices->add_admin( 'stripe_refund_fail_' . $payment_intent_id, __( 'Refund amount is higher than allowed', 'sunshine-photo-cart' ), 'error' );
 			/* translators: %1$s is the maximum allowed refund amount, %2$s is the requested refund amount */
 			$order->add_log( sprintf( __( 'Refund amount is higher than allowed (Total allowed: %1$s, Refund Requested: %2$s)', 'sunshine-photo-cart' ), $this->convert_amount_from_stripe( $payment_intent['amount'] ), $refund_amount ) );
+			$this->unlock_gateway_refunds( $order_id );
 			return;
 		}
 
@@ -4050,19 +4125,19 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 
 		$refund_response = $this->make_stripe_request( 'refunds', $args, 'POST' );
 
+		if ( ! is_wp_error( $refund_response ) && empty( $refund_response['id'] ) ) {
+			$refund_response = new WP_Error( 'stripe_no_refund', __( 'Stripe did not return a refund', 'sunshine-photo-cart' ) );
+		}
 		if ( is_wp_error( $refund_response ) ) {
+			$this->unlock_gateway_refunds( $order_id );
 			/* translators: %s is the error message */
 			SPC()->notices->add_admin( 'stripe_refund_fail_' . $payment_intent_id, sprintf( __( 'Could not refund payment: %s', 'sunshine-photo-cart' ), $refund_response->get_error_message() ), 'error' );
 			$order->add_log( sprintf( 'Could not refund payment in Stripe: %s', $refund_response->get_error_message() ) );
 			return;
 		}
 
-		$order->add_refund( $refund_amount );
-		// Only a refund of everything that was left makes the order Refunded. A part refund
-		// keeps the order's status; the refund is recorded on it and comes off its total.
-		if ( $order->get_total_minus_refunds() < 0.005 ) {
-			$order->set_status( 'refunded' );
-		}
+		$this->record_gateway_refund( $order, $refund_amount, $refund_response['id'] );
+		$this->unlock_gateway_refunds( $order_id );
 		/* translators: %s is the refund amount formatted as price */
 		SPC()->notices->add_admin( 'stripe_refund_success_' . $payment_intent_id, sprintf( __( 'Refund has been processed for %s', 'sunshine-photo-cart' ), sunshine_price( $refund_amount, false, $order->get_currency() ) ) );
 

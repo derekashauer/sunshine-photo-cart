@@ -199,7 +199,7 @@ function sunshine_addons_page() {
 							  <input type="checkbox" name="addon" value="<?php echo esc_attr( $addon['slug'] ); ?>" class="<?php echo esc_attr( $addon['plan'] ); ?>" <?php checked( 1, is_sunshine_addon_active( $addon['slug'] ) ); ?> />
 							  <span class="sunshine-switch-slider"></span>
 						</label>
-						<a href="<?php echo esc_url( $addon['url'] ); ?>?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-more" target="_blank">Learn more</a>
+						<a href="<?php echo esc_url( $addon['url'] ); ?>?utm_source=plugin&utm_medium=link&utm_campaign=addons-list-more" target="_blank"><?php esc_html_e( 'Learn more', 'sunshine-photo-cart' ); ?></a>
 						<?php } ?>
 					</div>
 

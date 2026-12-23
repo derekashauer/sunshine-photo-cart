@@ -1053,7 +1053,7 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 		return substr( apply_filters( 'sunshine_square_idempotency_key', sha1( get_option( 'siteurl' ) . $key_input ) . ( $append_key_input ? ':' . $key_input : '' ) ), -40 );
 	}
 
-	private function api_request( $endpoint, $body = array(), $method = 'POST', $mode = '' ) {
+	private function api_request( $endpoint, $body = array(), $method = 'POST', $mode = '', $timeout = 45 ) {
 
 		if ( empty( $mode ) ) {
 			$mode = $this->get_mode_value();
@@ -1068,7 +1068,7 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 				'Accept'        => 'application/json',
 			),
 			'body'    => ( ! empty( $body ) ) ? json_encode( $body ) : '',
-			'timeout' => 45,
+			'timeout' => $timeout,
 		);
 
 		return wp_remote_request( $url, $args );
@@ -1726,9 +1726,9 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 	 *
 	 * @return int What to multiply an amount by to get Square's amount.
 	 */
-	private function get_amount_multiplier() {
+	private function get_amount_multiplier( $currency = '' ) {
 		$zero_decimal_currencies = array( 'BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'VND', 'VUV', 'XAF', 'XOF', 'XPF' );
-		return in_array( SPC()->get_option( 'currency' ), $zero_decimal_currencies, true ) ? 1 : 100;
+		return in_array( $currency ? $currency : SPC()->get_option( 'currency' ), $zero_decimal_currencies, true ) ? 1 : 100;
 	}
 
 	/**
@@ -2154,7 +2154,58 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 		<?php
 	}
 
+	/**
+	 * Refunds Square has given on this order's payment.
+	 *
+	 * @param SPC_Order $order The order.
+	 * @return array[]|false
+	 */
+	protected function fetch_gateway_refunds( $order ) {
+		$payment_id = $this->get_transaction_id( $order );
+		if ( empty( $payment_id ) ) {
+			return array();
+		}
+		$this->setup();
+		$payment = $this->get_from_square( 'v2/payments/' . $payment_id );
+		if ( empty( $payment['payment'] ) ) {
+			return false;
+		}
+		$refunds = array();
+		foreach ( $payment['payment']['refund_ids'] ?? array() as $refund_id ) {
+			$refund = $this->get_from_square( 'v2/refunds/' . $refund_id );
+			if ( empty( $refund['refund'] ) ) {
+				return false;
+			}
+			$refund = $refund['refund'];
+			if ( in_array( $refund['status'], array( 'COMPLETED', 'PENDING' ), true ) ) {
+				$refunds[] = array(
+					'id'      => $refund['id'],
+					'amount'  => $refund['amount_money']['amount'] / $this->get_amount_multiplier( $refund['amount_money']['currency'] ),
+					'date'    => strtotime( $refund['created_at'] ),
+					'pending' => 'PENDING' === $refund['status'],
+				);
+			}
+		}
+		return $refunds;
+	}
+
+	private function get_from_square( $endpoint ) {
+		$response = $this->api_request( $endpoint, array(), 'GET', '', 10 ); // The order screen waits for this.
+		return is_wp_error( $response ) ? array() : json_decode( wp_remote_retrieve_body( $response ), true );
+	}
+
 	function process_refund( $order_id ) {
+
+		if ( ! $this->lock_gateway_refunds( $order_id ) ) {
+			$this->refund_busy_notice( $order_id );
+			return;
+		}
+		$this->refund_locked_order( $order_id );
+		$this->unlock_gateway_refunds( $order_id );
+
+	}
+
+	private function refund_locked_order( $order_id ) {
 
 		$order = new SPC_Order( $order_id );
 
@@ -2242,12 +2293,7 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 		}
 
 		// No $order->update() here: it would switch a fully refunded order's payment method to Free.
-		$order->add_refund( $refund_amount );
-		// Only a refund of everything that was left makes the order Refunded. A part refund
-		// keeps the order's status; the refund is recorded on it and comes off its total.
-		if ( $order->get_total_minus_refunds() < 0.005 ) {
-			$order->set_status( 'refunded' );
-		}
+		$this->record_gateway_refund( $order, $refund_amount, $body['refund']['id'] );
 
 		if ( ! empty( $refund_app_fee ) ) {
 			/* translators: %s is the refund amount formatted as price */
