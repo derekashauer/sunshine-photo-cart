@@ -247,11 +247,10 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 = 3.8.7 =
 * New: With a Pro license, the Lightroom Plugin on the Add-ons screen has a Download button and a link to its setup guide
-* Security: Tighter order links for visitors who aren't logged in
+* Security: Order pages of customers who checked out as a guest can no longer be opened by guessing the order number
 * Security: One Stripe payment can only pay for one order, so a payment that was already used can't be sent again to mark another order as paid
 * Security: Removed a leftover testing option that let a visitor slow down their own Stripe checkout request
-* Fix: Refunds made in your Stripe, PayPal or Square account show on the order when you open it, instead of the order staying paid in full
-* Fix: With a Stripe webhook that has the charge.refunded event, refunds made in Stripe show on the order right away
+* Fix: Refunds made in your Stripe, PayPal or Square account show on the order when you open it, instead of the order staying paid in full. Stripe refunds show right away when your Stripe webhook has the charge.refunded event
 * Fix: Pressing Enter on the Payment step of checkout works like the submit button, instead of showing "Invalid payment" or, after a declined card, paying the total from before the cart was changed
 * Fix: When PayPal can't load at checkout, the customer sees that it couldn't connect instead of a submit button that ends in "Invalid payment"
 * Fix: The View invoice link in emails opens the invoice, also when the customer isn't logged in
