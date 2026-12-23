@@ -202,5 +202,37 @@ $t::test(
 	}
 );
 
+// Checkout can hold a payment longer than the webhook waits. If checkout then fails, Stripe's next
+// notice is what finishes the order, and the customer must not be charged again. Waits 15s twice.
+$t::test(
+	'Stripe payment form: a payment another request is busy with is kept, and Stripe is asked to try again',
+	function () use ( $t, $stripe_reuse_place, $stripe_reuse_submit, $finish_guest_stripe_event ) {
+		$order = $stripe_reuse_place( 'pi_spcpaid' );
+		$event = array(
+			'type' => 'payment_intent.succeeded',
+			'data' => array(
+				'object' => array(
+					'id'              => 'pi_spcpaid',
+					'status'          => 'succeeded',
+					'amount_received' => 2500,
+					'currency'        => 'usd',
+					'customer'        => 'cus_spcguest',
+				),
+			),
+		);
+		// This connection may hold it from a test before.
+		$GLOBALS['wpdb']->query( 'DO RELEASE_ALL_LOCKS()' );
+		$other = new wpdb( DB_USER, DB_PASSWORD, DB_NAME, DB_HOST );
+		$t::same( '1', (string) $other->get_var( $other->prepare( 'SELECT GET_LOCK(%s, 0)', 'sunshine_' . md5( 'pi_spcpaid' ) ) ), 'another request holds the payment' );
+		$t::same( 'pending', $stripe_reuse_submit( $order, 'pi_spcpaid', array( 'pi_spcpaid' ) ), 'checkout does not finish the order' );
+		$t::same( 'pi_spcpaid', SPC()->session->get( 'stripe_payment_intent_id' ), 'the visit keeps the payment' );
+		$run = $finish_guest_stripe_event( $order->get_id(), $event );
+		$t::same( 503, $run['status'], 'Stripe is asked to try again' );
+		$other->close();
+		$finish_guest_stripe_event( $order->get_id(), $event );
+		$t::same( 'new', sunshine_get_order( $order->get_id() )->get_status(), 'the next notice finishes the order' );
+	}
+);
+
 SPC()->session->set( 'stripe_payment_intents_made', '' );
 $finish_guest_tidy( true );

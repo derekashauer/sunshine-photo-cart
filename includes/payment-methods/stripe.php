@@ -1608,25 +1608,25 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 	 *
 	 * @param string    $payment_intent_id Payment intent ID.
 	 * @param SPC_Order $order             The order about to be finished with it.
-	 * @return bool False if the payment can't be used for this order.
+	 * @return string 'held', 'used' when it paid for another order, or 'busy' when another request has it.
 	 */
 	private function claim_payment_intent( $payment_intent_id, $order ) {
 		global $wpdb;
 		// Never let go here: the database does when this request ends, after the order is finished.
 		if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 15)', 'sunshine_' . md5( $payment_intent_id ) ) ) ) {
 			SPC()->log( 'Stripe payment intent ' . $payment_intent_id . ' is in use by another request, not using it for order ' . $order->get_id() );
-			return false;
+			return 'busy';
 		}
 		$paid_order = $this->get_order_paid_by_payment_intent( $payment_intent_id, $order->get_id() );
 		if ( ! $paid_order ) {
-			return true;
+			return 'held';
 		}
 		SPC()->log( 'Payment intent ' . $payment_intent_id . ' already used for order ' . $paid_order->get_id() . ', current order is ' . $order->get_id() );
 		/* translators: 1: Stripe payment intent ID, 2: name of the order it paid for */
 		$note = sprintf( __( 'Stripe payment %1$s already paid for %2$s, order was not completed', 'sunshine-photo-cart' ), $payment_intent_id, $paid_order->get_name() );
 		$order->add_log( $note );
 		sunshine_order_payment_problem( $order, $note, $this->id );
-		return false;
+		return 'used';
 	}
 
 	/**
@@ -3033,7 +3033,13 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 
 		// CRITICAL: One payment pays for one order. This prevents the scenario where a payment
 		// from a previous order is reused for a new order, resulting in an unpaid order being marked as paid.
-		if ( ! $this->claim_payment_intent( $payment_intent_id, $order ) ) {
+		$claim = $this->claim_payment_intent( $payment_intent_id, $order );
+		if ( 'busy' === $claim ) {
+			// Keep the payment: it may still be this order's, and forgetting it would charge the customer again.
+			SPC()->cart->add_error( __( 'Could not complete order, contact site owner for more details', 'sunshine-photo-cart' ) );
+			return;
+		}
+		if ( 'used' === $claim ) {
 			// Forget it, so the customer gets a new payment form when they try again.
 			$this->set_payment_intent_id( '' );
 			$this->set_client_secret( '' );
@@ -3463,7 +3469,12 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 				exit;
 			}
 
-			if ( ! $this->claim_payment_intent( $payment_intent['id'], $order ) || ! $this->payment_intent_matches_order( $payment_intent, $order ) ) {
+			$claim = $this->claim_payment_intent( $payment_intent['id'], $order );
+			if ( 'busy' === $claim ) {
+				status_header( 503 ); // Stripe sends the notice again later.
+				exit;
+			}
+			if ( 'used' === $claim || ! $this->payment_intent_matches_order( $payment_intent, $order ) ) {
 				status_header( 200 );
 				exit;
 			}
