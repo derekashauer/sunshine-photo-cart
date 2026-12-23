@@ -331,9 +331,9 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 					$( document ).on( 'change', 'input[name="payment_method"]', function(){
 						var sunshine_paypal_selected_payment_method = $( 'input[name="payment_method"]:checked' ).val();
 						if ( sunshine_paypal_selected_payment_method == 'paypal' ) {
-							sunshine_render_paypal_buttons();
 							$( '#sunshine--form--field--sunshine--checkout--submit' ).hide();
 							$( '#sunshine--checkout--paypal-buttons' ).show();
+							sunshine_render_paypal_buttons();
 						} else {
 							$( '#sunshine--form--field--sunshine--checkout--submit' ).show();
 							$( '#sunshine--checkout--paypal-buttons' ).hide();
@@ -343,9 +343,9 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 					// Check if PayPal selected on load
 					var sunshine_paypal_selected_payment_method = $( 'input[name="payment_method"]:checked' ).val();
 					if ( sunshine_paypal_selected_payment_method == 'paypal' ) {
-						sunshine_render_paypal_buttons();
 						$( '#sunshine--form--field--sunshine--checkout--submit' ).hide();
 						$( '#sunshine--checkout--paypal-buttons' ).show();
+						sunshine_render_paypal_buttons();
 					} else {
 						$( '#sunshine--form--field--sunshine--checkout--submit' ).show();
 						$( '#sunshine--checkout--paypal-buttons' ).hide();
@@ -362,6 +362,12 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 			function sunshine_render_paypal_buttons() {
 
 				jQuery( '#sunshine--checkout--paypal-buttons' ).html( '' );
+
+				// PayPal's script didn't load (blocked by a browser extension, for example).
+				if ( typeof paypal === 'undefined' || ! paypal.Buttons ) {
+					jQuery( '#sunshine--checkout--paypal-buttons' ).html( '<div id="sunshine--checkout--paypal-errors"><?php echo esc_js( __( 'Could not connect to PayPal', 'sunshine-photo-cart' ) ); ?></div>' );
+					return;
+				}
 
 				paypal.Buttons({
 
