@@ -292,15 +292,13 @@ class SPC_Frontend {
 		} elseif ( get_query_var( SPC()->get_option( 'account_view_order_endpoint', 'order-details' ) ) ) {
 			$order_id = get_query_var( SPC()->get_option( 'account_view_order_endpoint', 'order-details' ) );
 			$order    = new SPC_Order( $order_id );
-			if ( $order->can_access() ) { // Permission check to make sure access to this sensitive data is allowed
+			if ( $order->can_access() || $this->can_view_invoice( $order ) ) { // Permission check to make sure access to this sensitive data is allowed
 				$this->current_order = $order;
 			} else {
-				// TODO: Redirect to login page?
-				$url = sunshine_get_page_url( 'account' );
-				$url = add_query_arg( 'redirect', $order->get_permalink(), $url );
+				// The account page's login form brings the customer back to this same address.
+				$url = add_query_arg( 'redirect', rawurlencode( sunshine_current_url( false ) ), sunshine_get_page_url( 'account' ) );
 				wp_safe_redirect( $url );
 				exit;
-				// $this->die();
 			}
 		} elseif ( get_query_var( sunshine_get_order_received_endpoint() ) ) {
 			$order_id = get_query_var( sunshine_get_order_received_endpoint() );
@@ -1186,9 +1184,23 @@ class SPC_Frontend {
 		return $output;
 	}
 
+	/**
+	 * Is this a request for an order's invoice, from someone who may see it.
+	 *
+	 * @param SPC_Order $order The order.
+	 * @return bool
+	 */
+	private function can_view_invoice( $order ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- A link from an email can't have a nonce, the invoice key takes its place.
+		return isset( $_GET['order_invoice'] ) && is_string( $_GET['order_invoice'] ) && ! SPC()->get_option( 'disable_invoice' ) && $order->can_access_invoice( sanitize_text_field( wp_unslash( $_GET['order_invoice'] ) ) );
+		// phpcs:enable
+	}
+
 	function order_invoice_pdf() {
 
-		if ( $this->is_order() && isset( $_GET['order_invoice'] ) && wp_verify_nonce( $_GET['order_invoice'], 'order_invoice_' . $this->current_order->get_id() ) && ! SPC()->get_option( 'disable_invoice' ) ) {
+		if ( $this->is_order() && $this->can_view_invoice( $this->current_order ) ) {
+
+			$this->no_cache();
 
 			// Template has been fully escaped by the previous functions used to build this massive HTML string.
 			echo sunshine_get_template( 'invoice/order', array( 'order' => $this->current_order ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
