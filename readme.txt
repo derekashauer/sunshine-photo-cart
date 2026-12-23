@@ -247,6 +247,8 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 = 3.8.7 =
 * New: With a Pro license, the Lightroom Plugin on the Add-ons screen has a Download button and a link to its setup guide
+* Fix: Pressing Enter on the Payment step of checkout works like the submit button, instead of showing "Invalid payment" or, after a declined card, paying the total from before the cart was changed
+* Fix: When PayPal can't load at checkout, the customer sees that it couldn't connect instead of a submit button that ends in "Invalid payment"
 
 = 3.8.6 - December 21, 2026 =
 * Security: Code a post's author adds to a button can no longer run when Sunshine opens a popup or loads more photos, so a Contributor can't run code in a visitor's or admin's browser

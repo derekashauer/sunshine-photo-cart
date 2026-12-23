@@ -114,6 +114,16 @@ function sunshine_checkout_scripts() {
 			if ( e.keyCode === 13 ) {
 				console.log( 'Enter key pressed in input field' );
 				e.preventDefault();
+				if ( $( 'input[name="sunshine_checkout_section"]' ).val() === 'payment' ) {
+					// Paying starts with the submit button: it saves the order and runs the payment method's own step.
+					// Nothing to press while checkout is updating, before a payment method is picked, or when the
+					// payment method has its own buttons (like PayPal) and hides this one.
+					var $payment_methods = $( 'input[name="payment_method"]' );
+					if ( ! $( 'body' ).hasClass( 'sunshine--loading' ) && ( ! $payment_methods.length || $payment_methods.is( ':checked' ) ) ) {
+						$( 'button#sunshine--checkout--submit:visible' ).trigger( 'click' );
+					}
+					return;
+				}
 				// Manually trigger form submission
 				$( this ).closest( 'form' ).trigger( 'submit' );
 			}
