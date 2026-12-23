@@ -56,6 +56,12 @@ add_filter(
 		return 'refund-tests';
 	}
 );
+add_filter(
+	'pre_option_timezone_string',
+	function () {
+		return 'America/Denver';
+	}
+);
 add_filter( 'pre_wp_mail', '__return_true' );
 
 // What each payment company says. A refund is array( ID, amount, status ).
@@ -131,7 +137,10 @@ add_filter(
 					array(
 						'refund' => array(
 							'id'           => $id,
-							'amount_money' => array( 'amount' => $square_refunds[ $id ] ),
+							'amount_money' => array(
+								'amount'   => $square_refunds[ $id ],
+								'currency' => 'USD',
+							),
 							'status'       => 'COMPLETED',
 							'created_at'   => gmdate( 'Y-m-d\TH:i:s\Z', $made_at ),
 						),
@@ -268,13 +277,16 @@ try {
 	$check( 'a notice about a part refund is taken', '200', $notice( $pi ) );
 	$check( 'the part refund is on the order, the failed one is not, and the status stays', '25.5, new', $saved( $id ) );
 	$rows = get_post_meta( $id, 'refunds', true );
-	$check( 'it has the day it was made at Stripe', wp_date( 'Y-m-d H:i', 1766000000 ), $rows ? gmdate( 'Y-m-d H:i', $rows[0]['date'] ) : 'no refund' );
+	$check( 'it has the day it was made at Stripe', '2025-12-17 12:33', $rows ? gmdate( 'Y-m-d H:i', $rows[0]['date'] ) : 'no refund' );
 	$notice( $pi );
 	$check( 'the same notice again changes nothing', '25.5, new', $saved( $id ) );
 	$stripe_refunds[] = array( 're_2', 2550, 'succeeded' );
 	$notice( $pi );
 	$check( 'a second refund of the same amount is recorded too', '25.5 + 25.5, new', $saved( $id ) );
 	$stripe_refunds[] = array( 're_3', 4900, 'pending' );
+	$notice( $pi );
+	$check( 'a refund Stripe has not finished waits, it can still fail', '25.5 + 25.5, new', $saved( $id ) );
+	$stripe_refunds[3][2] = 'succeeded';
 	$notice( $pi );
 	$check( 'refunding the rest makes the order Refunded', '25.5 + 25.5 + 49, refunded', $saved( $id ) );
 	$check( 'a refund of a payment that is not an order here is taken and ignored', '200', $notice( 'pi_from_other_software' ) );
@@ -295,7 +307,7 @@ try {
 	$check( 'shows a part refund made in PayPal, not a cancelled one', '30, new', $saved( $id ) );
 	$open( $id );
 	$check( 'a second time changes nothing', '30, new', $saved( $id ) );
-	$paypal_refunds[] = array( 'PP3', '70.00', 'PENDING' );
+	$paypal_refunds[] = array( 'PP3', '70.00', 'COMPLETED' );
 	$open( $id );
 	$check( 'shows the rest refunded in PayPal', '30 + 70, refunded', $saved( $id ) );
 
@@ -303,6 +315,14 @@ try {
 	$id             = $order( 'square' );
 	$open( $id );
 	$check( 'shows a part refund made in Square', '12.34, new', $saved( $id ) );
+	$yen = function () {
+		return 'JPY';
+	};
+	add_filter( 'pre_option_sunshine_currency', $yen, 20 );
+	$id = $order( 'square' );
+	$open( $id );
+	remove_filter( 'pre_option_sunshine_currency', $yen, 20 );
+	$check( 'in the money it was paid in, also when the store has changed to yen', '12.34, new', $saved( $id ) );
 
 	$stripe_refunds = array( array( 're_jp', 700, 'succeeded' ) );
 	$id             = $order(
@@ -327,15 +347,23 @@ try {
 	$id             = $order( 'paypal', array( 'refunds' => array( $row( 30 ) ) ) );
 	$open( $id );
 	$check( 'one saved before this version is not added again, the missing one is', '30 + 10, new', $saved( $id ) );
-	$paypal_refunds = array( array( 'PP1', '50.00', 'COMPLETED' ) );
-	$id             = $order( 'paypal', array( 'refunds' => array( $row( 80 ) ) ) );
+	$paypal_refunds = array( array( 'PP1', '20.00', 'COMPLETED' ), array( 'PP2', '30.00', 'COMPLETED' ) );
+	$id             = $order( 'paypal', array( 'refunds' => array( $row( 50 ) ) ) );
 	$open( $id );
-	$check( 'never more is refunded than the order total', '80 + 20, refunded', $saved( $id ) );
+	$check( 'two refunds recorded as one are not added again', '50, new', $saved( $id ) );
+	$paypal_refunds[] = array( 'PP3', '5.00', 'COMPLETED' );
+	$open( $id );
+	$check( 'and the next refund still is', '50 + 5, new', $saved( $id ) );
+	$paypal_refunds = array( array( 'PP1', '150.00', 'COMPLETED' ) );
+	$id             = $order( 'paypal' );
+	$open( $id );
+	$check( 'never more is refunded than the order total', '100, refunded', $saved( $id ) );
 
-	WP_CLI::log( 'Orders left alone' );
 	$id = $order( 'paypal', array(), 'pending' );
 	$open( $id );
-	$check( 'an order that was never paid', 'none, pending', $saved( $id ) );
+	$check( 'a payment refunded while its order was held as Pending shows too', '100, refunded', $saved( $id ) );
+
+	WP_CLI::log( 'Orders left alone' );
 	$id = $order( 'paypal', array( 'mode' => 'live' ) );
 	$open( $id );
 	$check( 'an order paid in the live account while the store is in test mode', 'none, new', $saved( $id ) );

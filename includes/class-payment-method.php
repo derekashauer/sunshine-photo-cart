@@ -252,7 +252,7 @@ class SPC_Payment_Method {
 	 * Failed and cancelled ones are left out. A payment method that can look them up overrides this.
 	 *
 	 * @param SPC_Order $order The order.
-	 * @return array[]|false Each has id, amount and date (Unix time). False when the payment company
+	 * @return array[]|false Each has id, amount, date (Unix time) and pending. False when the payment company
 	 *                       could not be asked.
 	 */
 	protected function fetch_gateway_refunds( $order ) {
@@ -261,20 +261,20 @@ class SPC_Payment_Method {
 
 	/**
 	 * Record refunds made on the payment company's own site on the order. Each one is recorded once,
-	 * by its ID there. A refund on the order that has no ID (made before IDs were kept, or recorded
-	 * by hand) stands for one of the same amount, so that one isn't recorded again.
+	 * by its ID there. Refunds on the order that have no ID (made before IDs were kept, or recorded
+	 * through the API) count as already covering that much, so only what is missing is added.
 	 *
-	 * @param int $order_id The order.
+	 * @param int  $order_id The order.
+	 * @param bool $wait     Whether to wait when another request is recording a refund on it.
 	 * @return bool False when it could not be checked and should be tried again.
 	 */
-	public function sync_gateway_refunds( $order_id ) {
-		if ( ! $this->lock_gateway_refunds( $order_id ) ) {
+	public function sync_gateway_refunds( $order_id, $wait = true ) {
+		if ( ! $this->lock_gateway_refunds( $order_id, $wait ) ) {
 			return false;
 		}
 		$order = new SPC_Order( $order_id );
 		$mode  = $order->get_meta_value( 'mode' );
 		if ( $order->get_payment_method() !== $this->id
-			|| in_array( $order->get_status(), array( 'pending', 'failed' ), true ) // Never paid.
 			|| ( $mode && $mode !== $this->get_mode_value() ) // Paid in the other account, live or test.
 			|| $order->get_total_minus_refunds() < 0.005
 		) {
@@ -289,35 +289,25 @@ class SPC_Payment_Method {
 			return false;
 		}
 
-		$recorded  = $this->get_recorded_refund_ids( $order );
-		$untracked = array(); // Amounts on the order that no recorded ID stands for.
-		$rows      = $order->get_refunds();
-		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
-			$untracked[] = number_format( (float) $row['amount'], 3, '.', '' );
-		}
-		$new = array();
+		// What the order already shows as refunded beyond the refunds recorded by ID.
+		$recorded = $this->get_recorded_refund_ids( $order );
+		$no_id    = $order->get_refund_total();
 		foreach ( $refunds as $refund ) {
-			if ( ! in_array( $refund['id'], $recorded, true ) ) {
-				$new[] = $refund;
-				continue;
-			}
-			$match = array_search( number_format( $refund['amount'], 3, '.', '' ), $untracked, true );
-			if ( false !== $match ) {
-				unset( $untracked[ $match ] );
+			if ( in_array( $refund['id'], $recorded, true ) ) {
+				$no_id -= $refund['amount'];
 			}
 		}
 
-		foreach ( $new as $refund ) {
-			$match = array_search( number_format( $refund['amount'], 3, '.', '' ), $untracked, true );
-			if ( false !== $match ) {
-				unset( $untracked[ $match ] );
+		foreach ( $refunds as $refund ) {
+			if ( $refund['pending'] || in_array( $refund['id'], $recorded, true ) ) {
+				continue; // A pending one can still fail. It is recorded once the money went back.
+			}
+			$covered = max( 0, min( $no_id, $refund['amount'] ) );
+			$no_id  -= $covered;
+			$amount  = min( $refund['amount'] - $covered, $order->get_total_minus_refunds() );
+			if ( $amount < 0.005 ) {
 				$this->remember_refund_id( $order, $refund['id'] );
 				continue;
-			}
-			// Never more than what is left, when refunds typed in by hand already cover part of it.
-			$amount = min( $refund['amount'], $order->get_total_minus_refunds() );
-			if ( $amount < 0.005 ) {
-				break;
 			}
 			/* translators: %s is the payment method name */
 			$this->record_gateway_refund( $order, $amount, $refund['id'], sprintf( __( 'Refunded in %s', 'sunshine-photo-cart' ), $this->name ), $refund['date'] );
@@ -362,11 +352,13 @@ class SPC_Payment_Method {
 	 * the order screen that started it has saved it, so one waits for the other. Get the order again
 	 * after this: another request may have recorded a refund while this one waited.
 	 *
-	 * @param int $order_id The order.
+	 * @param int  $order_id The order.
+	 * @param bool $wait     Whether to wait for another request that has it.
 	 * @return bool Whether this request may go on.
 	 */
-	protected function lock_gateway_refunds( $order_id ) {
-		$locked = sunshine_import_lock_wait( 'gateway_refund_' . $order_id, 60 );
+	protected function lock_gateway_refunds( $order_id, $wait = true ) {
+		$key    = 'gateway_refund_' . $order_id;
+		$locked = $wait ? sunshine_import_lock_wait( $key, 60 ) : sunshine_import_lock( $key, 60 );
 		clean_post_cache( $order_id );
 		return $locked;
 	}

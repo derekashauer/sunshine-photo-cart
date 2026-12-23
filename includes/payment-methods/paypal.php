@@ -1187,9 +1187,10 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		foreach ( $paypal_order->purchase_units[0]->payments->refunds ?? array() as $refund ) {
 			if ( in_array( $refund->status, array( 'COMPLETED', 'PENDING' ), true ) ) {
 				$refunds[] = array(
-					'id'     => $refund->id,
-					'amount' => (float) $refund->amount->value,
-					'date'   => strtotime( $refund->create_time ),
+					'id'      => $refund->id,
+					'amount'  => (float) $refund->amount->value,
+					'date'    => strtotime( $refund->create_time ),
+					'pending' => 'PENDING' === $refund->status,
 				);
 			}
 		}

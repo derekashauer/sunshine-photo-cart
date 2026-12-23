@@ -1301,7 +1301,7 @@ class SPC_Admin_Order {
 		}
 		$payment_method = SPC()->payment_methods->get_payment_method_by_id( (string) get_post_meta( $post_id, 'payment_method', true ) );
 		if ( $payment_method ) {
-			$payment_method->sync_gateway_refunds( $post_id );
+			$payment_method->sync_gateway_refunds( $post_id, false );
 		}
 	}
 

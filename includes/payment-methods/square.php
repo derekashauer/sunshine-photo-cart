@@ -1053,7 +1053,7 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 		return substr( apply_filters( 'sunshine_square_idempotency_key', sha1( get_option( 'siteurl' ) . $key_input ) . ( $append_key_input ? ':' . $key_input : '' ) ), -40 );
 	}
 
-	private function api_request( $endpoint, $body = array(), $method = 'POST', $mode = '' ) {
+	private function api_request( $endpoint, $body = array(), $method = 'POST', $mode = '', $timeout = 45 ) {
 
 		if ( empty( $mode ) ) {
 			$mode = $this->get_mode_value();
@@ -1068,7 +1068,7 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 				'Accept'        => 'application/json',
 			),
 			'body'    => ( ! empty( $body ) ) ? json_encode( $body ) : '',
-			'timeout' => 45,
+			'timeout' => $timeout,
 		);
 
 		return wp_remote_request( $url, $args );
@@ -1726,9 +1726,9 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 	 *
 	 * @return int What to multiply an amount by to get Square's amount.
 	 */
-	private function get_amount_multiplier() {
+	private function get_amount_multiplier( $currency = '' ) {
 		$zero_decimal_currencies = array( 'BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'VND', 'VUV', 'XAF', 'XOF', 'XPF' );
-		return in_array( SPC()->get_option( 'currency' ), $zero_decimal_currencies, true ) ? 1 : 100;
+		return in_array( $currency ? $currency : SPC()->get_option( 'currency' ), $zero_decimal_currencies, true ) ? 1 : 100;
 	}
 
 	/**
@@ -2179,9 +2179,10 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 			$refund = $refund['refund'];
 			if ( in_array( $refund['status'], array( 'COMPLETED', 'PENDING' ), true ) ) {
 				$refunds[] = array(
-					'id'     => $refund['id'],
-					'amount' => $refund['amount_money']['amount'] / $this->get_amount_multiplier(),
-					'date'   => strtotime( $refund['created_at'] ),
+					'id'      => $refund['id'],
+					'amount'  => $refund['amount_money']['amount'] / $this->get_amount_multiplier( $refund['amount_money']['currency'] ),
+					'date'    => strtotime( $refund['created_at'] ),
+					'pending' => 'PENDING' === $refund['status'],
 				);
 			}
 		}
@@ -2189,7 +2190,7 @@ class SPC_Payment_Method_Square extends SPC_Payment_Method {
 	}
 
 	private function get_from_square( $endpoint ) {
-		$response = $this->api_request( $endpoint, array(), 'GET' );
+		$response = $this->api_request( $endpoint, array(), 'GET', '', 10 ); // The order screen waits for this.
 		return is_wp_error( $response ) ? array() : json_decode( wp_remote_retrieve_body( $response ), true );
 	}
 

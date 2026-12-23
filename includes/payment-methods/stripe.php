@@ -136,12 +136,12 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 	 * @param string $method HTTP method (GET, POST, etc.)
 	 * @return array|WP_Error Response data or error
 	 */
-	private function make_stripe_request( $endpoint, $args = array(), $method = 'GET' ) {
+	private function make_stripe_request( $endpoint, $args = array(), $method = 'GET', $timeout = 45 ) {
 		$url = 'https://api.stripe.com/v1/' . ltrim( $endpoint, '/' );
 
 		$request_args = array(
 			'method'      => $method,
-			'timeout'     => 45,
+			'timeout'     => $timeout,
 			'redirection' => 5,
 			'httpversion' => '1.0',
 			'blocking'    => true,
@@ -3348,7 +3348,7 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 
 		// A refund, from the Stripe dashboard or the order screen. The notice only says which order to
 		// look at: Stripe is asked for the refunds, so the same notice twice changes nothing.
-		if ( $event_type === 'charge.refunded' ) {
+		if ( 'charge.refunded' === $event_type ) {
 			$order = empty( $event['data']['object']['payment_intent'] ) ? false : $this->get_order_by_payment_intent( $event['data']['object']['payment_intent'] );
 			if ( ! $order ) {
 				SPC()->log( 'Stripe Webhook: ignoring charge.refunded not tied to a Sunshine order: ' . ( $event['data']['object']['id'] ?? '' ) );
@@ -3947,7 +3947,9 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 			array(
 				'payment_intent' => $payment_intent_id,
 				'limit'          => 100,
-			)
+			),
+			'GET',
+			10 // The order screen waits for this.
 		);
 		if ( is_wp_error( $response ) || ! isset( $response['data'] ) ) {
 			return false;
@@ -3957,9 +3959,10 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 		foreach ( array_reverse( $response['data'] ) as $refund ) { // Stripe lists the newest first.
 			if ( ! in_array( $refund['status'], array( 'failed', 'canceled' ), true ) ) {
 				$refunds[] = array(
-					'id'     => $refund['id'],
-					'amount' => $this->convert_amount_from_stripe( $refund['amount'] ),
-					'date'   => $refund['created'],
+					'id'      => $refund['id'],
+					'amount'  => $this->convert_amount_from_stripe( $refund['amount'] ),
+					'date'    => $refund['created'],
+					'pending' => 'succeeded' !== $refund['status'],
 				);
 			}
 		}
@@ -4023,6 +4026,9 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 
 		$refund_response = $this->make_stripe_request( 'refunds', $args, 'POST' );
 
+		if ( ! is_wp_error( $refund_response ) && empty( $refund_response['id'] ) ) {
+			$refund_response = new WP_Error( 'stripe_no_refund', __( 'Stripe did not return a refund', 'sunshine-photo-cart' ) );
+		}
 		if ( is_wp_error( $refund_response ) ) {
 			$this->unlock_gateway_refunds( $order_id );
 			/* translators: %s is the error message */
