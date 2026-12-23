@@ -893,8 +893,35 @@ class SPC_Order extends Sunshine_Data {
 		return false;
 	}
 
+	/**
+	 * The code that opens this order's invoice, and nothing else, without logging in.
+	 *
+	 * @return string Empty for an order without a key.
+	 */
+	public function get_invoice_key() {
+		$order_key = (string) $this->get_order_key();
+		return $order_key ? substr( hash_hmac( 'sha256', 'order_invoice_' . $this->get_id(), $order_key ), 0, 32 ) : '';
+	}
+
+	/**
+	 * May this visitor see the invoice: anyone who may see the order, or who has the invoice's key.
+	 *
+	 * @param string $invoice_key Key from the invoice's address.
+	 * @return bool
+	 */
+	public function can_access_invoice( $invoice_key ) {
+		$stored_key = $this->get_invoice_key();
+		return $this->can_access() || ( $stored_key && hash_equals( $stored_key, (string) $invoice_key ) );
+	}
+
+	/**
+	 * The invoice's address. It opens from an email whoever made the link, so only give it to someone
+	 * who may see the order.
+	 *
+	 * @return string
+	 */
 	public function get_invoice_permalink() {
-		return apply_filters( 'sunshine_order_invoice_permalink', wp_nonce_url( $this->get_permalink(), 'order_invoice_' . $this->get_id(), 'order_invoice' ), $this );
+		return apply_filters( 'sunshine_order_invoice_permalink', add_query_arg( 'order_invoice', $this->get_invoice_key() ? $this->get_invoice_key() : 1, $this->get_permalink() ), $this );
 	}
 
 	public function get_comments() {
