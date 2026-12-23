@@ -137,7 +137,8 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 	 * @return array|WP_Error Response data or error
 	 */
 	private function make_stripe_request( $endpoint, $args = array(), $method = 'GET' ) {
-		$url = 'https://api.stripe.com/v1/' . ltrim( $endpoint, '/' );
+		// Encode each part, so a # or ? inside an ID can't change what Stripe is asked for.
+		$url = 'https://api.stripe.com/v1/' . implode( '/', array_map( 'rawurlencode', explode( '/', ltrim( $endpoint, '/' ) ) ) );
 
 		$request_args = array(
 			'method'      => $method,
@@ -1565,6 +1566,68 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 	}
 
 	/**
+	 * Whether text is shaped like a Stripe payment ID. For IDs that come from the browser.
+	 *
+	 * @param string $id Text to check.
+	 * @return bool
+	 */
+	private function is_payment_intent_id( $id ) {
+		return 1 === preg_match( '/^pi_[A-Za-z0-9_]+$/D', $id );
+	}
+
+	/**
+	 * Whether a payment already paid for a different order. One payment pays for one order.
+	 *
+	 * @param array     $payment_intent Payment intent from Stripe.
+	 * @param SPC_Order $order          The order about to be finished with it.
+	 * @return bool
+	 */
+	private function payment_intent_paid_another_order( $payment_intent, $order ) {
+		// Every order, not just the newest: a new order started in the same visit holds the same
+		// payment ID. Trash is listed by name because 'any' leaves it out.
+		$other_order_ids = get_posts(
+			array(
+				'post_type'      => 'sunshine-order',
+				'post_status'    => array( 'any', 'trash' ),
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+				'post__not_in'   => array( $order->get_id() ),
+				'meta_query'     => array(
+					array(
+						'key'   => 'stripe_payment_intent_id',
+						'value' => $payment_intent['id'],
+					),
+					// An order finished with another payment method can still hold an unused payment.
+					array(
+						'key'   => 'payment_method',
+						'value' => $this->id,
+					),
+					array(
+						'key'     => 'post_processed',
+						'compare' => 'EXISTS',
+					),
+				),
+			)
+		);
+		$other_order_id = $other_order_ids ? $other_order_ids[0] : 0;
+
+		// process_payment() writes the order's name on the payment in Stripe, which still tells after
+		// that order is deleted. An order that never got paid doesn't count.
+		if ( ! $other_order_id && ! empty( $payment_intent['metadata']['order_name'] ) && ! empty( $payment_intent['metadata']['order_id'] ) && intval( $payment_intent['metadata']['order_id'] ) !== intval( $order->get_id() ) ) {
+			$named_order = sunshine_get_order( intval( $payment_intent['metadata']['order_id'] ) );
+			if ( ! $named_order || ! $named_order->exists() || ! in_array( $named_order->get_status(), array( 'pending', 'failed', 'cancelled' ), true ) ) {
+				$other_order_id = intval( $payment_intent['metadata']['order_id'] );
+			}
+		}
+
+		if ( $other_order_id ) {
+			SPC()->log( 'Stripe payment intent ' . $payment_intent['id'] . ' already paid for order ' . $other_order_id . ', not using it for order ' . $order->get_id() );
+			return true;
+		}
+		return false;
+	}
+
+	/**
 	 * Amount a Checkout Session charges, in Stripe units, not counting tax
 	 *
 	 * @param array $session Checkout Session from Stripe.
@@ -2951,6 +3014,12 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 			return;
 		}
 
+		if ( ! $this->is_payment_intent_id( $payment_intent_id ) ) {
+			SPC()->log( 'Not a Stripe payment intent ID, cannot process payment for order ' . $order->get_id() );
+			SPC()->cart->add_error( __( 'Invalid payment', 'sunshine-photo-cart' ) );
+			return;
+		}
+
 		// CRITICAL: Check if this payment intent is already associated with a different order
 		// This prevents the scenario where a stale payment intent from a previous order
 		// is reused for a new order, resulting in an unpaid order being marked as paid.
@@ -2967,6 +3036,18 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 		if ( is_wp_error( $payment_intent_object ) ) {
 			SPC()->log( 'Error getting the Stripe payment intent (' . $payment_intent_id . '): ' . $payment_intent_object->get_error_message() );
 			SPC()->cart->add_error( __( 'Could not complete order, contact site owner for more details', 'sunshine-photo-cart' ) );
+			return;
+		}
+
+		// Stripe has to answer about the same payment that was checked above.
+		if ( empty( $payment_intent_object['id'] ) || ! hash_equals( $payment_intent_object['id'], $payment_intent_id ) ) {
+			SPC()->log( 'Stripe answered about a different payment intent than ' . $payment_intent_id );
+			SPC()->cart->add_error( __( 'Invalid payment', 'sunshine-photo-cart' ) );
+			return;
+		}
+
+		if ( $this->payment_intent_paid_another_order( $payment_intent_object, $order ) ) {
+			SPC()->cart->add_error( __( 'This payment has already been processed for a different order. Please refresh the page and try again.', 'sunshine-photo-cart' ) );
 			return;
 		}
 
@@ -3042,16 +3123,6 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 		SPC()->log( 'Stripe payment processing complete' );
 		$this->payment_confirmed = true;
 
-		// DEBUG: Add artificial delay to test race condition
-		if ( isset( $_GET['test_race_condition'] ) ) {
-			$delay = intval( $_GET['test_race_condition'] );
-			if ( $delay > 0 && $delay <= 30 ) {
-				SPC()->log( '!!! TESTING RACE CONDITION: Sleeping for ' . $delay . ' seconds !!!' );
-				sleep( $delay );
-				SPC()->log( '!!! Sleep complete, continuing to redirect !!!' );
-			}
-		}
-
 	}
 
 
@@ -3068,6 +3139,9 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 
 		$payment_intent_id = sanitize_text_field( $_GET['payment_intent'] );
 		$client_secret     = sanitize_text_field( $_GET['payment_intent_client_secret'] );
+		if ( ! $this->is_payment_intent_id( $payment_intent_id ) ) {
+			return;
+		}
 
 		$payment_intent_object = $this->make_stripe_request( "payment_intents/$payment_intent_id" );
 
@@ -3392,7 +3466,7 @@ class SPC_Payment_Method_Stripe extends SPC_Payment_Method {
 				exit;
 			}
 
-			if ( ! $this->payment_intent_matches_order( $payment_intent, $order ) ) {
+			if ( $this->payment_intent_paid_another_order( $payment_intent, $order ) || ! $this->payment_intent_matches_order( $payment_intent, $order ) ) {
 				status_header( 200 );
 				exit;
 			}

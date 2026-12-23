@@ -247,6 +247,8 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 = 3.8.7 =
 * New: With a Pro license, the Lightroom Plugin on the Add-ons screen has a Download button and a link to its setup guide
+* Security: One Stripe payment can only pay for one order, so a payment that was already used can't be sent again to mark another order as paid
+* Security: Removed a leftover testing option that let a visitor slow down their own Stripe checkout request
 
 = 3.8.6 - December 21, 2026 =
 * Security: Code a post's author adds to a button can no longer run when Sunshine opens a popup or loads more photos, so a Contributor can't run code in a visitor's or admin's browser
