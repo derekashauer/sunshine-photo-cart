@@ -63,4 +63,5 @@ check( 'Payment step, PayPal picked: Enter does nothing, its own buttons take th
 check( 'Payment step, no payment method picked yet: Enter does nothing', { picked: false }, 'nothing' );
 check( 'Payment step, checkout still updating: Enter does nothing', { loading: true }, 'nothing' );
 check( 'Contact step: Enter sends the step', { section: 'contact' }, 'submit form' );
+check( 'Contact step, already sending: Enter does nothing', { section: 'contact', loading: true }, 'nothing' );
 process.exit( failed ? 1 : 0 );

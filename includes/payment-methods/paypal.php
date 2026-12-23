@@ -364,7 +364,7 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 				jQuery( '#sunshine--checkout--paypal-buttons' ).html( '' );
 
 				// PayPal's script didn't load (blocked by a browser extension, for example).
-				if ( typeof paypal === 'undefined' ) {
+				if ( typeof paypal === 'undefined' || ! paypal.Buttons ) {
 					jQuery( '#sunshine--checkout--paypal-buttons' ).html( '<div id="sunshine--checkout--paypal-errors"><?php echo esc_js( __( 'Could not connect to PayPal', 'sunshine-photo-cart' ) ); ?></div>' );
 					return;
 				}
