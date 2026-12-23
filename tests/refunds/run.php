@@ -1,0 +1,351 @@
+<?php
+/**
+ * Refunds made on Stripe's, PayPal's or Square's own site show on the order, each one once.
+ *
+ * A refund given in the Stripe dashboard or in PayPal never reached the order (issue #162): it
+ * stayed paid in full, reports counted the whole amount, and it could be refunded a second time.
+ *
+ * Nothing leaves the site: the payment companies' replies are made up here, and the settings used
+ * are only changed for this run. A stand-in proves what Sunshine does with a reply, not that the
+ * payment company sends it. Test a change to the requests with real test accounts too.
+ *
+ * Run on a test site, never a live store:
+ *   wp eval-file wp-content/plugins/sunshine-photo-cart/tests/refunds/run.php
+ *
+ * @package SunshinePhotoCart
+ */
+
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+	exit;
+}
+if ( 'production' === wp_get_environment_type() ) {
+	WP_CLI::error( 'Run these tests on a test site.' );
+}
+
+$passes   = 0;
+$failures = 0;
+$check    = function ( $what, $expected, $found ) use ( &$passes, &$failures ) {
+	if ( $expected === $found ) {
+		++$passes;
+		WP_CLI::log( "  ok    $what" );
+	} else {
+		++$failures;
+		WP_CLI::log( "  FAIL  $what (expected $expected, found $found)" );
+	}
+};
+
+foreach ( array(
+	'stripe_mode'                => 'test',
+	'stripe_secret_key_test'     => 'sk_test_refund_tests',
+	'stripe_webhook_secret_test' => 'whsec_refund_tests',
+	'paypal_mode'                => 'test',
+	'square_mode'                => 'test',
+	'square_access_token_test'   => 'refund-tests',
+	'currency'                   => 'USD',
+) as $key => $value ) {
+	add_filter(
+		'pre_option_sunshine_' . $key,
+		function () use ( $value ) {
+			return $value;
+		}
+	);
+}
+add_filter(
+	'pre_transient_sunshine_paypal_token_test',
+	function () {
+		return 'refund-tests';
+	}
+);
+add_filter( 'pre_wp_mail', '__return_true' );
+
+// What each payment company says. A refund is array( ID, amount, status ).
+$stripe_refunds = array();
+$stripe_down    = false;
+$paypal_refunds = array();
+$square_refunds = array();
+$answer         = function ( $body ) {
+	return array(
+		'headers'  => array(),
+		'body'     => wp_json_encode( $body ),
+		'response' => array(
+			'code'    => 200,
+			'message' => 'OK',
+		),
+		'cookies'  => array(),
+		'filename' => null,
+	);
+};
+$made_at = 1766000000; // December 17, 2025, 19:33:20 UTC.
+add_filter(
+	'pre_http_request',
+	function ( $pre, $args, $url ) use ( &$stripe_refunds, &$stripe_down, &$paypal_refunds, &$square_refunds, $answer, $made_at ) {
+		$path = wp_parse_url( $url, PHP_URL_PATH );
+		if ( false !== strpos( $url, 'api.stripe.com' ) ) {
+			if ( $stripe_down ) {
+				return new WP_Error( 'http_request_failed', 'Stripe is down' );
+			}
+			if ( 'POST' === $args['method'] ) { // A refund from the order screen.
+				parse_str( $args['body'], $sent );
+				$stripe_refunds[] = array( 're_screen', (int) $sent['amount'], 'succeeded' );
+				return $answer( array( 'id' => 're_screen' ) );
+			}
+			if ( '/v1/refunds' !== $path ) {
+				return $answer( array( 'amount' => 10000 ) );
+			}
+			$list = array();
+			foreach ( array_reverse( $stripe_refunds ) as $refund ) { // Newest first, like Stripe.
+				$list[] = array(
+					'id'      => $refund[0],
+					'amount'  => $refund[1],
+					'status'  => $refund[2],
+					'created' => $made_at,
+				);
+			}
+			return $answer( array( 'data' => $list ) );
+		}
+		if ( false !== strpos( $url, 'paypal.com' ) ) {
+			$list = array();
+			foreach ( $paypal_refunds as $refund ) {
+				$list[] = array(
+					'id'          => $refund[0],
+					'amount'      => array(
+						'value'         => $refund[1],
+						'currency_code' => 'USD',
+					),
+					'status'      => $refund[2],
+					'create_time' => gmdate( 'Y-m-d\TH:i:s\Z', $made_at ),
+				);
+			}
+			return $answer(
+				array(
+					'id'             => 'PAYPALORDER',
+					'status'         => 'COMPLETED',
+					'purchase_units' => array( array( 'payments' => array( 'refunds' => $list ) ) ),
+				)
+			);
+		}
+		if ( false !== strpos( $url, 'squareup' ) ) {
+			$id = basename( $path );
+			if ( isset( $square_refunds[ $id ] ) ) {
+				return $answer(
+					array(
+						'refund' => array(
+							'id'           => $id,
+							'amount_money' => array( 'amount' => $square_refunds[ $id ] ),
+							'status'       => 'COMPLETED',
+							'created_at'   => gmdate( 'Y-m-d\TH:i:s\Z', $made_at ),
+						),
+					)
+				);
+			}
+			return $answer( array( 'payment' => array( 'refund_ids' => array_keys( $square_refunds ) ) ) );
+		}
+		return new WP_Error( 'blocked', 'Refund tests make no outside requests' );
+	},
+	10,
+	3
+);
+
+$orders = array();
+$order  = function ( $method, $meta = array(), $status = 'new' ) use ( &$orders ) {
+	$id = wp_insert_post(
+		array(
+			'post_type'   => 'sunshine-order',
+			'post_title'  => 'Refund test order',
+			'post_status' => 'publish',
+			'meta_input'  => $meta + array(
+				'payment_method'           => $method,
+				'mode'                     => 'test',
+				'total'                    => 100,
+				'currency'                 => 'USD',
+				'email'                    => 'refund-test@example.com',
+				'stripe_payment_intent_id' => 'pi_refund_test_' . count( $orders ),
+				'paypal_order_id'          => 'PAYPALORDER',
+				'square_payment_id'        => 'SQUAREPAYMENT',
+			),
+		)
+	);
+	wp_set_object_terms( $id, $status, 'sunshine-order-status' );
+	$orders[] = $id;
+	return $id;
+};
+
+// The order as saved: its refunds, and its status.
+$saved = function ( $id ) {
+	clean_post_cache( $id );
+	$order   = new SPC_Order( $id );
+	$amounts = array();
+	foreach ( (array) ( $order->get_refunds() ? $order->get_refunds() : array() ) as $refund ) {
+		$amounts[] = $refund['amount'];
+	}
+	return ( $amounts ? implode( ' + ', $amounts ) : 'none' ) . ', ' . $order->get_status();
+};
+
+// Send Stripe's notice about a refund the way Stripe does. Returns the HTTP status Stripe gets.
+class SPC_Refund_Test_Input { // phpcs:ignore Generic.Files.OneObjectStructurePerFile.MultipleFound
+	public static $body = '';
+	public $context;
+	private $position = 0;
+	public function stream_open( $path ) {
+		return 'php://input' === $path;
+	}
+	public function stream_read( $count ) {
+		$chunk           = substr( self::$body, $this->position, $count );
+		$this->position += strlen( $chunk );
+		return $chunk;
+	}
+	public function stream_eof() {
+		return $this->position >= strlen( self::$body );
+	}
+	public function stream_stat() {
+		return array();
+	}
+}
+$notice = function ( $payment_intent, $secret = 'whsec_refund_tests' ) {
+	SPC_Refund_Test_Input::$body = wp_json_encode(
+		array(
+			'type' => 'charge.refunded',
+			'data' => array(
+				'object' => array(
+					'id'             => 'ch_test',
+					'payment_intent' => $payment_intent,
+				),
+			),
+		)
+	);
+	$_GET['sunshine_stripe_webhook']  = 1;
+	$_SERVER['HTTP_STRIPE_SIGNATURE'] = 't=1,v1=' . hash_hmac( 'sha256', '1.' . SPC_Refund_Test_Input::$body, $secret );
+	// The handler ends with exit, right after it sets the status.
+	$stop = function ( $header, $code ) {
+		throw new RuntimeException( (string) $code );
+	};
+	add_filter( 'status_header', $stop, 10, 2 );
+	stream_wrapper_unregister( 'php' );
+	stream_wrapper_register( 'php', 'SPC_Refund_Test_Input' );
+	$code = 'no answer';
+	try {
+		sunshine_get_payment_method_by_id( 'stripe' )->process_webhook();
+	} catch ( RuntimeException $e ) {
+		$code = $e->getMessage();
+	}
+	stream_wrapper_restore( 'php' );
+	remove_filter( 'status_header', $stop, 10 );
+	unset( $_GET['sunshine_stripe_webhook'], $_SERVER['HTTP_STRIPE_SIGNATURE'] );
+	return $code;
+};
+
+// Open the order on its screen in wp-admin, before anything is shown.
+if ( ! class_exists( 'SPC_Admin_Order' ) ) {
+	include_once SUNSHINE_PHOTO_CART_PATH . 'includes/admin/sunshine-order.php';
+}
+$admins = get_users(
+	array(
+		'role'   => 'administrator',
+		'number' => 1,
+	)
+);
+wp_set_current_user( $admins[0]->ID );
+$open = function ( $id ) {
+	$_GET = array(
+		'post'   => $id,
+		'action' => 'edit',
+	);
+	do_action( 'load-post.php' ); // phpcs:ignore WordPress.NamingConventions
+	$_GET = array();
+};
+
+try {
+	WP_CLI::log( 'Stripe tells the site' );
+	$id             = $order( 'stripe' );
+	$pi             = get_post_meta( $id, 'stripe_payment_intent_id', true );
+	$stripe_refunds = array( array( 're_1', 2550, 'succeeded' ), array( 're_bad', 900, 'failed' ) );
+	$check( 'a notice signed with another secret is refused', '400', $notice( $pi, 'whsec_somebody_else' ) );
+	$check( 'and records nothing', 'none, new', $saved( $id ) );
+	$stripe_down = true;
+	$check( 'when Stripe cannot be asked, Stripe is told to send the notice again', '503', $notice( $pi ) );
+	$check( 'and nothing is recorded', 'none, new', $saved( $id ) );
+	$stripe_down = false;
+	$check( 'a notice about a part refund is taken', '200', $notice( $pi ) );
+	$check( 'the part refund is on the order, the failed one is not, and the status stays', '25.5, new', $saved( $id ) );
+	$rows = get_post_meta( $id, 'refunds', true );
+	$check( 'it has the day it was made at Stripe', wp_date( 'Y-m-d H:i', 1766000000 ), $rows ? gmdate( 'Y-m-d H:i', $rows[0]['date'] ) : 'no refund' );
+	$notice( $pi );
+	$check( 'the same notice again changes nothing', '25.5, new', $saved( $id ) );
+	$stripe_refunds[] = array( 're_2', 2550, 'succeeded' );
+	$notice( $pi );
+	$check( 'a second refund of the same amount is recorded too', '25.5 + 25.5, new', $saved( $id ) );
+	$stripe_refunds[] = array( 're_3', 4900, 'pending' );
+	$notice( $pi );
+	$check( 'refunding the rest makes the order Refunded', '25.5 + 25.5 + 49, refunded', $saved( $id ) );
+	$check( 'a refund of a payment that is not an order here is taken and ignored', '200', $notice( 'pi_from_other_software' ) );
+
+	WP_CLI::log( 'A refund from the order screen' );
+	$id                            = $order( 'stripe' );
+	$stripe_refunds                = array();
+	$_POST['stripe_refund_amount'] = '40';
+	sunshine_get_payment_method_by_id( 'stripe' )->process_refund( $id );
+	$_POST = array();
+	$notice( get_post_meta( $id, 'stripe_payment_intent_id', true ) );
+	$check( 'is not counted again when Stripe tells the site about it', '40, new', $saved( $id ) );
+
+	WP_CLI::log( 'Opening the order' );
+	$paypal_refunds = array( array( 'PP1', '30.00', 'COMPLETED' ), array( 'PP2', '5.00', 'CANCELLED' ) );
+	$id             = $order( 'paypal' );
+	$open( $id );
+	$check( 'shows a part refund made in PayPal, not a cancelled one', '30, new', $saved( $id ) );
+	$open( $id );
+	$check( 'a second time changes nothing', '30, new', $saved( $id ) );
+	$paypal_refunds[] = array( 'PP3', '70.00', 'PENDING' );
+	$open( $id );
+	$check( 'shows the rest refunded in PayPal', '30 + 70, refunded', $saved( $id ) );
+
+	$square_refunds = array( 'SQ1' => 1234 );
+	$id             = $order( 'square' );
+	$open( $id );
+	$check( 'shows a part refund made in Square', '12.34, new', $saved( $id ) );
+
+	$stripe_refunds = array( array( 're_jp', 700, 'succeeded' ) );
+	$id             = $order(
+		'stripe',
+		array(
+			'currency' => 'JPY',
+			'total'    => 1000,
+		)
+	);
+	$open( $id );
+	$check( 'shows a Stripe refund in yen as yen', '700, new', $saved( $id ) );
+
+	WP_CLI::log( 'Refunds already on the order' );
+	$row            = function ( $amount ) {
+		return array(
+			'date'   => 1,
+			'amount' => $amount,
+			'reason' => '',
+		);
+	};
+	$paypal_refunds = array( array( 'PP1', '30.00', 'COMPLETED' ), array( 'PP2', '10.00', 'COMPLETED' ) );
+	$id             = $order( 'paypal', array( 'refunds' => array( $row( 30 ) ) ) );
+	$open( $id );
+	$check( 'one saved before this version is not added again, the missing one is', '30 + 10, new', $saved( $id ) );
+	$paypal_refunds = array( array( 'PP1', '50.00', 'COMPLETED' ) );
+	$id             = $order( 'paypal', array( 'refunds' => array( $row( 80 ) ) ) );
+	$open( $id );
+	$check( 'never more is refunded than the order total', '80 + 20, refunded', $saved( $id ) );
+
+	WP_CLI::log( 'Orders left alone' );
+	$id = $order( 'paypal', array(), 'pending' );
+	$open( $id );
+	$check( 'an order that was never paid', 'none, pending', $saved( $id ) );
+	$id = $order( 'paypal', array( 'mode' => 'live' ) );
+	$open( $id );
+	$check( 'an order paid in the live account while the store is in test mode', 'none, new', $saved( $id ) );
+} finally {
+	foreach ( $orders as $id ) {
+		wp_delete_post( $id, true );
+	}
+}
+
+WP_CLI::log( "$passes passed, $failures failed" );
+if ( $failures ) {
+	WP_CLI::halt( 1 );
+}
