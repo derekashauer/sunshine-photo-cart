@@ -463,8 +463,8 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 					'headers'    => array(
 						'Content-Type'  => 'application/x-www-form-urlencoded',
 						'Authorization' => sprintf( 'Basic %s', base64_encode( sprintf( '%s:%s', $this->get_client_id(), $this->get_secret() ) ) ),
-						'timeout'       => 15,
 					),
+					'timeout'    => 15,
 					'body'       => array(
 						'grant_type' => 'client_credentials',
 					),
@@ -1220,6 +1220,10 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		if ( ! $this->is_active() || ! $this->get_client_id() || ! $this->get_secret() || 'https' !== wp_parse_url( $this->get_webhook_url(), PHP_URL_SCHEME ) ) {
 			return;
 		}
+		// A staging copy of a live store must not get the live store's notices.
+		if ( 'live' === $this->get_mode_value() && 'production' !== wp_get_environment_type() ) {
+			return;
+		}
 		$key = $this->get_webhook_key();
 		if ( get_option( 'sunshine_paypal_webhook_' . $this->get_mode_value() ) === $key || get_transient( 'sunshine_paypal_webhook_tried' ) === $key ) {
 			return;
@@ -1293,9 +1297,15 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 		if ( empty( $order_ids ) ) {
 			// Other software can take payments through the same PayPal app.
 			SPC()->log( 'PayPal notice ignored, not a refund on a Sunshine order: ' . $capture_id );
-		} elseif ( ! $this->sync_gateway_refunds( $order_ids[0], false ) ) {
-			status_header( 503 ); // PayPal sends it again later.
-			exit;
+		} else {
+			$synced = $this->sync_gateway_refunds( $order_ids[0], false );
+			$order  = new SPC_Order( $order_ids[0] );
+			// Done only once this refund is on the order. PayPal may not list it yet, it may still be
+			// pending, or the store may be in the other mode (live or sandbox) right now.
+			if ( ! $synced || ( $order->get_total_minus_refunds() >= 0.005 && ! in_array( $event->resource->id ?? '', (array) $order->get_meta_value( 'gateway_refund_ids' ), true ) ) ) {
+				status_header( 503 ); // PayPal sends it again later, for up to 3 days.
+				exit;
+			}
 		}
 		status_header( 200 );
 		exit;

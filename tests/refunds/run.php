@@ -182,7 +182,7 @@ add_filter(
 		return $paypal_client;
 	}
 );
-$paypal_signed_up = array( get_option( 'sunshine_paypal_webhook_test' ), get_transient( 'sunshine_paypal_webhook_tried' ) );
+$paypal_signed_up = get_option( 'sunshine_paypal_webhook_test' );
 delete_option( 'sunshine_paypal_webhook_test' );
 delete_transient( 'sunshine_paypal_webhook_tried' );
 
@@ -282,21 +282,21 @@ $notice  = function ( $payment_intent, $secret = 'whsec_refund_tests', $event = 
 	return $code;
 };
 // PayPal's notice, trimmed from a real one. "up" is the payment the refund was given on.
-$paypal_notice = function ( $capture_id, $type = 'PAYMENT.CAPTURE.REFUNDED' ) use ( $deliver ) {
+$paypal_notice = function ( $capture_id, $refund_id = 'PP1', $type = 'PAYMENT.CAPTURE.REFUNDED' ) use ( $deliver ) {
 	return $deliver(
 		'paypal',
 		wp_json_encode(
 			array(
 				'event_type' => $type,
 				'resource'   => array(
-					'id'     => 'PP1',
+					'id'     => $refund_id,
 					'amount' => array(
 						'value'         => '999.00',
 						'currency_code' => 'USD',
 					),
 					'links'  => array(
 						array(
-							'href' => 'https://api.sandbox.paypal.com/v2/payments/refunds/PP1',
+							'href' => 'https://api.sandbox.paypal.com/v2/payments/refunds/' . $refund_id,
 							'rel'  => 'self',
 						),
 						array(
@@ -473,16 +473,30 @@ try {
 	$check( 'when PayPal cannot be asked, PayPal is told to send the notice again', '503', $paypal_notice( 'CAPTURE1' ) );
 	$paypal_down = false;
 	$check( 'and nothing is recorded from the notice alone', 'none, new', $saved( $id ) );
-	$check( 'a notice about another kind of event is taken and ignored', '200, none, new', $paypal_notice( 'CAPTURE1', 'PAYMENT.CAPTURE.COMPLETED' ) . ', ' . $saved( $id ) );
+	$check( 'a notice about another kind of event is taken and ignored', '200, none, new', $paypal_notice( 'CAPTURE1', 'PP1', 'PAYMENT.CAPTURE.COMPLETED' ) . ', ' . $saved( $id ) );
 	$check( 'a notice about a part refund is taken', '200', $paypal_notice( 'CAPTURE1' ) );
 	$check( 'the refund shows, with the amount PayPal gives when asked and not the one in the notice', '30, new', $saved( $id ) );
 	$paypal_notice( 'CAPTURE1' );
 	$check( 'the same notice again changes nothing', '30, new', $saved( $id ) );
-	$paypal_refunds[] = array( 'PP2', '70.00', 'COMPLETED' );
-	$paypal_notice( 'CAPTURE1' );
+	$check( 'a refund PayPal does not list yet is asked for again', '503, 30, new', $paypal_notice( 'CAPTURE1', 'PP2' ) . ', ' . $saved( $id ) );
+	$paypal_refunds[1] = array( 'PP2', '70.00', 'PENDING' );
+	$check( 'so is one PayPal has not finished', '503, 30, new', $paypal_notice( 'CAPTURE1', 'PP2' ) . ', ' . $saved( $id ) );
+	$paypal_refunds[1] = array( 'PP2', '70.00', 'COMPLETED' );
+	$paypal_notice( 'CAPTURE1', 'PP2' );
 	$check( 'a notice about the rest makes the order Refunded', '30 + 70, refunded', $saved( $id ) );
 	$check( 'a refund of a payment that is not an order here is taken and ignored', '200', $paypal_notice( 'FROM_OTHER_SOFTWARE' ) );
-	$check( 'a notice without a payment does not match orders that have none', '200', $paypal_notice( '' ) );
+	$check( 'a notice about a refund recorded by hand on a refunded order is taken', '200', $paypal_notice( 'CAPTURE1', 'PP3' ) );
+	$id = $order( 'paypal', array( 'paypal_capture_id' => '' ) );
+	$deliver( 'paypal', '{"event_type":"PAYMENT.CAPTURE.REFUNDED","resource":{"id":"PP1","links":[]}}' );
+	$check( 'a notice without a payment does not match an order that has none', 'none, new', $saved( $id ) );
+	$id = $order(
+		'paypal',
+		array(
+			'paypal_capture_id' => 'CAPTURELIVE',
+			'mode'              => 'live',
+		)
+	);
+	$check( 'a live refund while the store is in Sandbox mode is asked for again', '503, none, new', $paypal_notice( 'CAPTURELIVE' ) . ', ' . $saved( $id ) );
 	foreach ( array( '', 'not json', '[]', '{"event_type":"PAYMENT.CAPTURE.REFUNDED","resource":{"links":["x",{"rel":"up","href":["y"]}]}}' ) as $junk ) {
 		$check( 'junk is taken and ignored: ' . $junk, '200', $deliver( 'paypal', $junk ) );
 	}
@@ -528,8 +542,12 @@ try {
 	foreach ( $orders as $id ) {
 		wp_delete_post( $id, true );
 	}
-	update_option( 'sunshine_paypal_webhook_test', $paypal_signed_up[0], false );
-	set_transient( 'sunshine_paypal_webhook_tried', $paypal_signed_up[1], DAY_IN_SECONDS );
+	// Only "signed up" is put back. A site that was not signs up on its next admin visit.
+	delete_option( 'sunshine_paypal_webhook_test' );
+	delete_transient( 'sunshine_paypal_webhook_tried' );
+	if ( $paypal_signed_up ) {
+		update_option( 'sunshine_paypal_webhook_test', $paypal_signed_up, false );
+	}
 }
 
 WP_CLI::log( "$passes passed, $failures failed" );
