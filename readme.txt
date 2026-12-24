@@ -245,6 +245,10 @@ Please report security bugs through the [Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.8.8 =
+* New: Refunds made in your PayPal account show on the order right away, without opening it. Sunshine sets this up with PayPal by itself
+* Fix: Changing your PayPal Client ID or Secret takes effect right away, instead of Sunshine using the old PayPal account for up to a few hours
+
 = 3.8.7 - December 23, 2026 =
 * New: With a Pro license, the Lightroom Plugin on the Add-ons screen has a Download button and a link to its setup guide
 * Security: Order pages of customers who checked out as a guest can no longer be opened by guessing the order number

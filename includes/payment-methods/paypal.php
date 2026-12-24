@@ -43,6 +43,10 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 
 		add_action( 'sunshine_checkout_validation', array( $this, 'checkout_validation' ) );
 
+		add_action( 'admin_init', array( $this, 'schedule_webhook_setup' ) );
+		add_action( 'sunshine_paypal_setup_webhook', array( $this, 'setup_webhook' ) );
+		add_action( 'wp', array( $this, 'process_webhook' ) );
+
 	}
 
 	public function options( $options ) {
@@ -78,6 +82,7 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 					'action'  => 'show',
 				),
 			),
+			'callback'         => array( $this, 'reset_token' ),
 			'hide_system_info' => true,
 		);
 		$options[] = array(
@@ -93,6 +98,7 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 					'action'  => 'show',
 				),
 			),
+			'callback'         => array( $this, 'reset_token' ),
 			'hide_system_info' => true,
 		);
 		$options[] = array(
@@ -125,6 +131,7 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 					'action'  => 'show',
 				),
 			),
+			'callback'         => array( $this, 'reset_token' ),
 			'hide_system_info' => true,
 		);
 		$options[] = array(
@@ -273,9 +280,9 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 	public function setup() {
 
 		if ( $this->get_mode_value() == 'live' ) {
-			$this->api_url = 'https://api-m.paypal.com/v2/';
+			$this->api_url = 'https://api-m.paypal.com/';
 		} else {
-			$this->api_url = 'https://api-m.sandbox.paypal.com/v2/';
+			$this->api_url = 'https://api-m.sandbox.paypal.com/';
 		}
 
 		$this->token = $this->generate_access_token();
@@ -456,8 +463,8 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 					'headers'    => array(
 						'Content-Type'  => 'application/x-www-form-urlencoded',
 						'Authorization' => sprintf( 'Basic %s', base64_encode( sprintf( '%s:%s', $this->get_client_id(), $this->get_secret() ) ) ),
-						'timeout'       => 15,
 					),
+					'timeout'    => 15,
 					'body'       => array(
 						'grant_type' => 'client_credentials',
 					),
@@ -485,15 +492,15 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 
 	public function reset_token( $value ) {
 		delete_transient( 'sunshine_paypal_token_live' );
-		delete_transient( 'sunshine_paypal_token_sandbox' );
+		delete_transient( 'sunshine_paypal_token_test' );
 		return $value;
 	}
 
-	private function make_request( $endpoint, $body = array(), $headers = array(), $method = 'POST' ) {
+	private function make_request( $endpoint, $body = array(), $headers = array(), $method = 'POST', $version = 'v2' ) {
 
 		$this->setup();
 
-		$api_url = $this->api_url . $endpoint;
+		$api_url = $this->api_url . $version . '/' . $endpoint;
 
 		$headers = wp_parse_args(
 			$headers,
@@ -1201,6 +1208,107 @@ class SPC_Payment_Method_PayPal extends SPC_Payment_Method {
 			}
 		}
 		return $refunds;
+	}
+
+	/**
+	 * Have PayPal tell this site about refunds, so ones made on PayPal's site show without opening
+	 * the order. Signs up in the background, once for each PayPal app and site address. If it
+	 * doesn't work, it is tried again a day later.
+	 */
+	public function schedule_webhook_setup() {
+		// PayPal only sends notices to https addresses.
+		if ( ! $this->is_active() || ! $this->get_client_id() || ! $this->get_secret() || 'https' !== wp_parse_url( $this->get_webhook_url(), PHP_URL_SCHEME ) ) {
+			return;
+		}
+		// A staging copy of a live store must not get the live store's notices.
+		if ( 'live' === $this->get_mode_value() && 'production' !== wp_get_environment_type() ) {
+			return;
+		}
+		$key = $this->get_webhook_key();
+		if ( get_option( 'sunshine_paypal_webhook_' . $this->get_mode_value() ) === $key || get_transient( 'sunshine_paypal_webhook_tried' ) === $key ) {
+			return;
+		}
+		set_transient( 'sunshine_paypal_webhook_tried', $key, DAY_IN_SECONDS );
+		wp_schedule_single_event( time(), 'sunshine_paypal_setup_webhook' );
+	}
+
+	public function setup_webhook() {
+		$response = $this->make_request(
+			'notifications/webhooks',
+			array(
+				'url'         => $this->get_webhook_url(),
+				'event_types' => array( array( 'name' => 'PAYMENT.CAPTURE.REFUNDED' ) ),
+			),
+			array(),
+			'POST',
+			'v1'
+		);
+		if ( empty( $response->id ) && 'WEBHOOK_URL_ALREADY_EXISTS' !== ( $response->name ?? '' ) ) {
+			SPC()->log( 'PayPal refund notices could not be set up: ' . wp_json_encode( $response ) );
+			return;
+		}
+		update_option( 'sunshine_paypal_webhook_' . $this->get_mode_value(), $this->get_webhook_key(), false );
+		SPC()->log( 'PayPal refund notices are set up' );
+	}
+
+	private function get_webhook_url() {
+		// Not home_url(): translation plugins change that one per language.
+		return add_query_arg( 'sunshine_paypal_webhook', 1, trailingslashit( get_option( 'home' ) ) );
+	}
+
+	private function get_webhook_key() {
+		return wp_hash( $this->get_client_id() . '|' . $this->get_secret() . '|' . $this->get_webhook_url() );
+	}
+
+	/**
+	 * A refund notice from PayPal. Anyone can send one, so nothing in it is trusted: it only says
+	 * which order to look at, and PayPal is asked for that order's refunds.
+	 */
+	public function process_webhook() {
+		if ( ! isset( $_GET['sunshine_paypal_webhook'] ) ) {
+			return;
+		}
+
+		$event      = json_decode( file_get_contents( 'php://input' ) );
+		$capture_id = '';
+		if ( 'PAYMENT.CAPTURE.REFUNDED' === ( $event->event_type ?? '' ) && is_array( $event->resource->links ?? '' ) ) {
+			foreach ( $event->resource->links as $link ) {
+				// "up" is the payment the refund was given on: .../v2/payments/captures/ID.
+				if ( 'up' === ( $link->rel ?? '' ) && is_string( $link->href ?? null ) ) {
+					$capture_id = sanitize_text_field( basename( $link->href ) );
+				}
+			}
+		}
+
+		$order_ids = array();
+		if ( $capture_id ) {
+			$order_ids = get_posts(
+				array(
+					'post_type'      => 'sunshine-order',
+					'post_status'    => 'any',
+					'fields'         => 'ids',
+					'posts_per_page' => 1,
+					'meta_key'       => 'paypal_capture_id',
+					'meta_value'     => $capture_id,
+				)
+			);
+		}
+
+		if ( empty( $order_ids ) ) {
+			// Other software can take payments through the same PayPal app.
+			SPC()->log( 'PayPal notice ignored, not a refund on a Sunshine order: ' . $capture_id );
+		} else {
+			$synced = $this->sync_gateway_refunds( $order_ids[0], false );
+			$order  = new SPC_Order( $order_ids[0] );
+			// Done only once this refund is on the order. PayPal may not list it yet, it may still be
+			// pending, or the store may be in the other mode (live or sandbox) right now.
+			if ( ! $synced || ( $order->get_total_minus_refunds() >= 0.005 && ! in_array( $event->resource->id ?? '', (array) $order->get_meta_value( 'gateway_refund_ids' ), true ) ) ) {
+				status_header( 503 ); // PayPal sends it again later, for up to 3 days.
+				exit;
+			}
+		}
+		status_header( 200 );
+		exit;
 	}
 
 	function process_refund( $order_id ) {
