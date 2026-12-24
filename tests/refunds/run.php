@@ -39,6 +39,8 @@ foreach ( array(
 	'stripe_secret_key_test'     => 'sk_test_refund_tests',
 	'stripe_webhook_secret_test' => 'whsec_refund_tests',
 	'paypal_mode'                => 'test',
+	'paypal_active'              => '1',
+	'paypal_secret_sandbox'      => 'refund-tests',
 	'square_mode'                => 'test',
 	'square_access_token_test'   => 'refund-tests',
 	'currency'                   => 'USD',
@@ -68,6 +70,10 @@ add_filter( 'pre_wp_mail', '__return_true' );
 $stripe_refunds = array();
 $stripe_down    = false;
 $paypal_refunds = array();
+$paypal_down    = false;
+// Sign-ups for PayPal's notices, and what PayPal answers to one.
+$paypal_webhooks       = array();
+$paypal_webhook_answer = array( 'id' => 'WEBHOOK1' );
 $square_refunds = array();
 $answer         = function ( $body ) {
 	return array(
@@ -84,7 +90,7 @@ $answer         = function ( $body ) {
 $made_at = 1766000000; // December 17, 2025, 19:33:20 UTC.
 add_filter(
 	'pre_http_request',
-	function ( $pre, $args, $url ) use ( &$stripe_refunds, &$stripe_down, &$paypal_refunds, &$square_refunds, $answer, $made_at ) {
+	function ( $pre, $args, $url ) use ( &$stripe_refunds, &$stripe_down, &$paypal_refunds, &$paypal_down, &$paypal_webhook_answer, &$paypal_webhooks, &$square_refunds, $answer, $made_at ) {
 		$path = wp_parse_url( $url, PHP_URL_PATH );
 		if ( false !== strpos( $url, 'api.stripe.com' ) ) {
 			if ( $stripe_down ) {
@@ -110,6 +116,13 @@ add_filter(
 			return $answer( array( 'data' => $list ) );
 		}
 		if ( false !== strpos( $url, 'paypal.com' ) ) {
+			if ( $paypal_down ) {
+				return new WP_Error( 'http_request_failed', 'PayPal is down' );
+			}
+			if ( '/v1/notifications/webhooks' === $path ) {
+				$paypal_webhooks[] = json_decode( $args['body'], true );
+				return $answer( $paypal_webhook_answer );
+			}
 			$list = array();
 			foreach ( $paypal_refunds as $refund ) {
 				$list[] = array(
@@ -154,6 +167,24 @@ add_filter(
 	10,
 	3
 );
+
+$home          = home_url();
+$paypal_client = 'refund-tests';
+add_filter(
+	'pre_option_home',
+	function () use ( &$home ) {
+		return $home;
+	}
+);
+add_filter(
+	'pre_option_sunshine_paypal_client_id_sandbox',
+	function () use ( &$paypal_client ) {
+		return $paypal_client;
+	}
+);
+$paypal_signed_up = array( get_option( 'sunshine_paypal_webhook_test' ), get_transient( 'sunshine_paypal_webhook_tried' ) );
+delete_option( 'sunshine_paypal_webhook_test' );
+delete_transient( 'sunshine_paypal_webhook_tried' );
 
 $orders = array();
 $order  = function ( $method, $meta = array(), $status = 'new' ) use ( &$orders ) {
@@ -210,8 +241,30 @@ class SPC_Refund_Test_Input { // phpcs:ignore Generic.Files.OneObjectStructurePe
 		return array();
 	}
 }
-$notice = function ( $payment_intent, $secret = 'whsec_refund_tests', $event = null ) {
-	SPC_Refund_Test_Input::$body = wp_json_encode(
+// Hand a notice to a payment method the way WordPress does. Returns the HTTP status it answers.
+$deliver = function ( $method, $body ) {
+	SPC_Refund_Test_Input::$body                = $body;
+	$_GET[ 'sunshine_' . $method . '_webhook' ] = 1;
+	// The handler ends with exit, right after it sets the status.
+	$stop = function ( $header, $code ) {
+		throw new RuntimeException( (string) $code );
+	};
+	add_filter( 'status_header', $stop, 10, 2 );
+	stream_wrapper_unregister( 'php' );
+	stream_wrapper_register( 'php', 'SPC_Refund_Test_Input' );
+	$code = 'no answer';
+	try {
+		sunshine_get_payment_method_by_id( $method )->process_webhook();
+	} catch ( RuntimeException $e ) {
+		$code = $e->getMessage();
+	}
+	stream_wrapper_restore( 'php' );
+	remove_filter( 'status_header', $stop, 10 );
+	unset( $_GET[ 'sunshine_' . $method . '_webhook' ] );
+	return $code;
+};
+$notice  = function ( $payment_intent, $secret = 'whsec_refund_tests', $event = null ) use ( $deliver ) {
+	$body = wp_json_encode(
 		$event ? $event : array(
 			'type' => 'charge.refunded',
 			'data' => array(
@@ -222,25 +275,39 @@ $notice = function ( $payment_intent, $secret = 'whsec_refund_tests', $event = n
 			),
 		)
 	);
-	$_GET['sunshine_stripe_webhook']  = 1;
-	$_SERVER['HTTP_STRIPE_SIGNATURE'] = 't=1,v1=' . hash_hmac( 'sha256', '1.' . SPC_Refund_Test_Input::$body, $secret );
-	// The handler ends with exit, right after it sets the status.
-	$stop = function ( $header, $code ) {
-		throw new RuntimeException( (string) $code );
-	};
-	add_filter( 'status_header', $stop, 10, 2 );
-	stream_wrapper_unregister( 'php' );
-	stream_wrapper_register( 'php', 'SPC_Refund_Test_Input' );
-	$code = 'no answer';
-	try {
-		sunshine_get_payment_method_by_id( 'stripe' )->process_webhook();
-	} catch ( RuntimeException $e ) {
-		$code = $e->getMessage();
-	}
-	stream_wrapper_restore( 'php' );
-	remove_filter( 'status_header', $stop, 10 );
-	unset( $_GET['sunshine_stripe_webhook'], $_SERVER['HTTP_STRIPE_SIGNATURE'] );
+	$_SERVER['HTTP_STRIPE_SIGNATURE'] = 't=1,v1=' . hash_hmac( 'sha256', '1.' . $body, $secret );
+
+	$code = $deliver( 'stripe', $body );
+	unset( $_SERVER['HTTP_STRIPE_SIGNATURE'] );
 	return $code;
+};
+// PayPal's notice, trimmed from a real one. "up" is the payment the refund was given on.
+$paypal_notice = function ( $capture_id, $type = 'PAYMENT.CAPTURE.REFUNDED' ) use ( $deliver ) {
+	return $deliver(
+		'paypal',
+		wp_json_encode(
+			array(
+				'event_type' => $type,
+				'resource'   => array(
+					'id'     => 'PP1',
+					'amount' => array(
+						'value'         => '999.00',
+						'currency_code' => 'USD',
+					),
+					'links'  => array(
+						array(
+							'href' => 'https://api.sandbox.paypal.com/v2/payments/refunds/PP1',
+							'rel'  => 'self',
+						),
+						array(
+							'href' => 'https://api.sandbox.paypal.com/v2/payments/captures/' . $capture_id,
+							'rel'  => 'up',
+						),
+					),
+				),
+			)
+		)
+	);
 };
 
 // Open the order on its screen in wp-admin, before anything is shown.
@@ -399,6 +466,60 @@ try {
 	$open( $id );
 	$check( 'a payment refunded while its order was held as Pending shows too', '100, refunded', $saved( $id ) );
 
+	WP_CLI::log( 'A refund notice from PayPal' );
+	$paypal_refunds = array( array( 'PP1', '30.00', 'COMPLETED' ) );
+	$id             = $order( 'paypal', array( 'paypal_capture_id' => 'CAPTURE1' ) );
+	$paypal_down    = true;
+	$check( 'when PayPal cannot be asked, PayPal is told to send the notice again', '503', $paypal_notice( 'CAPTURE1' ) );
+	$paypal_down = false;
+	$check( 'and nothing is recorded from the notice alone', 'none, new', $saved( $id ) );
+	$check( 'a notice about another kind of event is taken and ignored', '200, none, new', $paypal_notice( 'CAPTURE1', 'PAYMENT.CAPTURE.COMPLETED' ) . ', ' . $saved( $id ) );
+	$check( 'a notice about a part refund is taken', '200', $paypal_notice( 'CAPTURE1' ) );
+	$check( 'the refund shows, with the amount PayPal gives when asked and not the one in the notice', '30, new', $saved( $id ) );
+	$paypal_notice( 'CAPTURE1' );
+	$check( 'the same notice again changes nothing', '30, new', $saved( $id ) );
+	$paypal_refunds[] = array( 'PP2', '70.00', 'COMPLETED' );
+	$paypal_notice( 'CAPTURE1' );
+	$check( 'a notice about the rest makes the order Refunded', '30 + 70, refunded', $saved( $id ) );
+	$check( 'a refund of a payment that is not an order here is taken and ignored', '200', $paypal_notice( 'FROM_OTHER_SOFTWARE' ) );
+	$check( 'a notice without a payment does not match orders that have none', '200', $paypal_notice( '' ) );
+	foreach ( array( '', 'not json', '[]', '{"event_type":"PAYMENT.CAPTURE.REFUNDED","resource":{"links":["x",{"rel":"up","href":["y"]}]}}' ) as $junk ) {
+		$check( 'junk is taken and ignored: ' . $junk, '200', $deliver( 'paypal', $junk ) );
+	}
+
+	WP_CLI::log( 'Signing up for notices from PayPal' );
+	$paypal = sunshine_get_payment_method_by_id( 'paypal' );
+	$home   = 'https://photos.example.com';
+	$sign_up = function () use ( $paypal, &$paypal_webhooks ) {
+		$paypal_webhooks = array();
+		wp_clear_scheduled_hook( 'sunshine_paypal_setup_webhook' );
+		$paypal->schedule_webhook_setup();
+		if ( wp_next_scheduled( 'sunshine_paypal_setup_webhook' ) ) {
+			wp_clear_scheduled_hook( 'sunshine_paypal_setup_webhook' );
+			$paypal->setup_webhook();
+		}
+		return count( $paypal_webhooks );
+	};
+	$check( 'a new site signs up', 1, $sign_up() );
+	$check( 'for refunds, at its own address', 'https://photos.example.com/?sunshine_paypal_webhook=1 PAYMENT.CAPTURE.REFUNDED', $paypal_webhooks[0]['url'] . ' ' . implode( ',', wp_list_pluck( $paypal_webhooks[0]['event_types'], 'name' ) ) );
+	$check( 'only once', 0, $sign_up() );
+	$paypal_client = 'another-app';
+	$check( 'again with a new PayPal app', 1, $sign_up() );
+	$home                  = 'https://moved.example.com';
+	$paypal_webhook_answer = array( 'name' => 'VALIDATION_ERROR' );
+	$check( 'and again after the site moved', 1, $sign_up() );
+	$check( 'when PayPal says no, it is not asked again right away', 0, $sign_up() );
+	delete_transient( 'sunshine_paypal_webhook_tried' );
+	$paypal_webhook_answer = array( 'name' => 'WEBHOOK_URL_ALREADY_EXISTS' );
+	$check( 'but a day later it is', 1, $sign_up() );
+	delete_transient( 'sunshine_paypal_webhook_tried' );
+	$check( 'an address PayPal already has counts as signed up', 0, $sign_up() );
+	$home = 'http://photos.example.com';
+	$check( 'a site without https does not try, PayPal would refuse it', 0, $sign_up() );
+	$home          = 'https://third.example.com';
+	$paypal_client = '';
+	$check( 'nor does one without PayPal keys', 0, $sign_up() );
+
 	WP_CLI::log( 'Orders left alone' );
 	$id = $order( 'paypal', array( 'mode' => 'live' ) );
 	$open( $id );
@@ -407,6 +528,8 @@ try {
 	foreach ( $orders as $id ) {
 		wp_delete_post( $id, true );
 	}
+	update_option( 'sunshine_paypal_webhook_test', $paypal_signed_up[0], false );
+	set_transient( 'sunshine_paypal_webhook_tried', $paypal_signed_up[1], DAY_IN_SECONDS );
 }
 
 WP_CLI::log( "$passes passed, $failures failed" );
